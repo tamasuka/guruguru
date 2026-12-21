@@ -1,0 +1,2750 @@
+<!-- =========================================================================
+  『七花ループ 〜異形パーツと歩数ガチャの無人島〜』プロトタイプ v0.1
+  ---------------------------------------------------------------------------
+  【設計コンセプト】
+  - ダイス1タップ周回（ロの字20マス・強制ミニゲーム完全なし）
+  - 歩数ガチャで「武器（2D盤面の器）」＆「⚡必殺の点火マス（ランダム厳選）」を獲得
+  - 武器レベル・累計撃破・回路最大2枠は武器種で永続共有（HP0時に周回分をEXP精算）
+  - 異形OPパーツを回転して「自分盤面」「バディ盤面」へ自由にパズル配置
+    * 触れた⚡マスの数で必殺倍率が伸びる（1:×1.0 / 2:×1.5 / 3:×2.0 / 4:×2.5...）
+    * 全マス埋め【PERFECT FIT!!】で盤面全OP効果+25%
+    * 同タグ隣接でシナジー発動＆パチモン武器装備でパチモン特化OP出現率UP
+  - 基本オート戦闘＋ボス大技予兆時のみ「自分⚡ or バディ⚡」1タップ割り込み点火
+  - 完全オフライン・単一HTML（Vanilla HTML/CSS/JS）
+========================================================================= -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>七花ループ 〜異形パーツと歩数ガチャの無人島〜 v0.1</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b101d;
+    --bg-panel: #131b2e;
+    --bg-card: #1a243d;
+    --bg-hover: #233154;
+    --border: #2a395e;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --gold: #fbbf24;
+    --danger: #f87171;
+    --good: #4ade80;
+    --purple: #c084fc;
+    --pink: #f472b6;
+    --r1: #cbd5e1;
+    --r2: #4ade80;
+    --r3: #60a5fa;
+    --r4: #c084fc;
+    --r5: #fbbf24;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.08s, background 0.15s, border-color 0.15s;
+  }
+  button:active:not(:disabled) { transform: scale(0.96); }
+  button:hover:not(:disabled) { background: var(--bg-hover); border-color: #3d5285; }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+  .btn-primary { background: #1e3a8a; border-color: #3b82f6; color: #dbeafe; }
+  .btn-gold { background: linear-gradient(135deg, #78350f, #b45309); border-color: var(--gold); color: #fef3c7; }
+  .btn-green { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+  .btn-danger { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+  .btn-purple { background: #4c1d95; border-color: #a855f7; color: #f3e8ff; }
+  .btn-pink { background: #831843; border-color: #f472b6; color: #fce7f3; }
+
+  .r-1 { color: var(--r1); }
+  .r-2 { color: var(--r2); }
+  .r-3 { color: var(--r3); }
+  .r-4 { color: var(--r4); }
+  .r-5 { color: var(--r5); }
+
+  .app-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.34);
+  }
+  .row-between {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .row-gap {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: #172138; border: 1px solid var(--border); color: var(--text);
+  }
+  .pill-gold { border-color: var(--gold); color: #fde68a; background: rgba(251,191,36,0.12); }
+  .pill-blue { border-color: var(--accent); color: #bfdbfe; background: rgba(96,165,250,0.12); }
+  .pill-purple { border-color: var(--purple); color: #f3e8ff; background: rgba(192,132,252,0.15); }
+  .pill-pink { border-color: var(--pink); color: #fbcfe8; background: rgba(244,114,182,0.15); }
+  .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700;
+    background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
+  }
+  .badge-gold { background: rgba(251,191,36,0.2); border-color: var(--gold); color: #fde047; }
+  .badge-purple { background: rgba(168,85,247,0.22); border-color: #c084fc; color: #f3e8ff; }
+  .badge-green { background: rgba(34,197,94,0.18); border-color: #4ade80; color: #bbf7d0; }
+  .badge-red { background: rgba(248,113,113,0.2); border-color: #f87171; color: #fecaca; }
+  .badge-blue { background: rgba(96,165,250,0.2); border-color: #60a5fa; color: #bfdbfe; }
+
+  /* HP/ゲージバー */
+  .bar-wrap { width: 100%; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-muted); margin-bottom: 2px; }
+  .bar-bg { height: 8px; background: #090e1a; border-radius: 999px; overflow: hidden; border: 1px solid #1e293b; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s; }
+  .bar-hp { background: linear-gradient(90deg, #ef4444, #4ade80); }
+  .bar-enemy { background: linear-gradient(90deg, #b91c1c, #f87171); }
+  .bar-step { background: linear-gradient(90deg, #d97706, #fde047); }
+  .bar-exp { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+
+  /* ロの字ループ盤面 (6x6外周 = 20マス) */
+  .loop-board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, minmax(46px, auto));
+    gap: 4px;
+    max-width: 540px;
+    margin: 0 auto;
+    user-select: none;
+  }
+  .ltile {
+    position: relative;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #141e36;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 3px 2px;
+    text-align: center;
+    font-size: 10px;
+    min-height: 48px;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .ltile-icon { font-size: 16px; line-height: 1.1; }
+  .ltile-lbl { font-size: 9px; color: var(--text-muted); white-space: nowrap; overflow: hidden; max-width: 100%; }
+  .ltile.t-camp { background: linear-gradient(135deg, #13384c, #1e3a5f); border-color: #38bdf8; }
+  .ltile.t-battle { background: #26172a; border-color: #6b21a8; }
+  .ltile.t-elite { background: #361722; border-color: #e11d48; }
+  .ltile.t-boss { background: linear-gradient(135deg, #4c1120, #7f1d1d); border-color: #f87171; }
+  .ltile.t-loot { background: #142e29; border-color: #10b981; }
+  .ltile.t-shop { background: #2b2314; border-color: #d97706; }
+  .ltile.t-buddy { background: #331830; border-color: #ec4899; }
+  .ltile.cur {
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 12px rgba(251,191,36,0.75);
+    transform: scale(1.04);
+    z-index: 3;
+  }
+  .player-pin {
+    position: absolute; top: -5px; right: -4px;
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--gold); background: #0f172a;
+    object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  }
+  .loop-center {
+    grid-column: 2 / 6;
+    grid-row: 2 / 6;
+    background: #0b1120;
+    border: 1px solid #2b3c66;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .dice-btn {
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 15px;
+    font-weight: 900;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    border: 2px solid #60a5fa;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.42);
+  }
+  .dice-btn:hover:not(:disabled) { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+  .dice-anim {
+    display: inline-block;
+    font-size: 18px;
+    margin-right: 4px;
+  }
+
+  /* 戦闘表示（センター内） */
+  .battle-stage {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    justify-content: space-between;
+  }
+  .battle-stage.active { display: flex; }
+  .explore-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    justify-content: space-between;
+  }
+  .explore-stage.hidden { display: none; }
+  .telegraph-box {
+    display: none;
+    background: rgba(239,68,68,0.16);
+    border: 2px solid #f87171;
+    border-radius: 9px;
+    padding: 7px;
+    animation: pulseWarn 1.1s infinite alternate;
+  }
+  .telegraph-box.show { display: block; }
+  @keyframes pulseWarn {
+    from { box-shadow: 0 0 6px rgba(248,113,113,0.3); }
+    to { box-shadow: 0 0 16px rgba(251,191,36,0.7); }
+  }
+  .bt-mini-log {
+    background: #060a14;
+    border: 1px solid #1e293b;
+    border-radius: 7px;
+    padding: 5px 7px;
+    font-size: 10.6px;
+    height: 76px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+
+  /* パーティミニバー */
+  .party-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 520px) { .party-strip { grid-template-columns: 1fr; } }
+  .mini-char {
+    display: flex; gap: 8px; align-items: center;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px;
+  }
+  .av-sm {
+    width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--accent); flex-shrink: 0; background: #0f172a;
+  }
+  .av-sm.buddy { border-color: var(--pink); }
+
+  /* タブ */
+  .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+  .tab-btn { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .tab-btn.active { background: #1e3a8a; border-color: #60a5fa; color: #fff; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* 2D武器盤面パズル */
+  .puzzle-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .puzzle-layout { grid-template-columns: 1.05fr 0.95fr; }
+  }
+  .board-wrap {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px;
+  }
+  .board-wrap.perfect {
+    border-color: var(--gold);
+    box-shadow: 0 0 14px rgba(251,191,36,0.28);
+  }
+  .wgrid {
+    display: grid;
+    gap: 4px;
+    margin: 8px auto;
+    justify-content: center;
+    user-select: none;
+  }
+  .wcell {
+    width: 44px; height: 44px;
+    border-radius: 7px;
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800;
+    transition: transform 0.08s, background 0.12s, border-color 0.12s;
+  }
+  @media (max-width: 420px) {
+    .wcell { width: 38px; height: 38px; font-size: 10px; }
+  }
+  .wcell.void {
+    background: transparent; border: 1px dashed rgba(148,163,184,0.1); cursor: default;
+  }
+  .wcell.open {
+    background: #172138; border: 1px solid #334873; cursor: pointer;
+  }
+  .wcell.open:hover { border-color: var(--accent); background: #1e2d4d; }
+  .wcell.spark {
+    border: 2px solid var(--gold);
+    box-shadow: inset 0 0 10px rgba(251,191,36,0.34);
+  }
+  .wcell.spark::after {
+    content: "⚡";
+    position: absolute; top: 1px; right: 2px;
+    font-size: 10px; line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  }
+  .wcell.filled {
+    cursor: pointer;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+  }
+  .wcell.syn-glow {
+    box-shadow: inset 0 0 0 2px #f472b6, 0 0 8px rgba(244,114,182,0.5);
+  }
+  .wcell.preview-ok {
+    outline: 2px solid #4ade80;
+    background: rgba(74,222,128,0.28) !important;
+  }
+  .wcell.preview-ng {
+    outline: 2px solid #f87171;
+    background: rgba(248,113,113,0.28) !important;
+  }
+
+  /* ミニ盤面プレビュー（武器庫・ガチャ比較・パーツトレイ用） */
+  .mini-grid {
+    display: inline-grid;
+    gap: 2px;
+    padding: 3px;
+    background: #070b14;
+    border-radius: 6px;
+    border: 1px solid #1e293b;
+  }
+  .mcell { width: 10px; height: 10px; border-radius: 2px; background: transparent; }
+  .mcell.on { background: #3b5387; }
+  .mcell.sp { background: #fbbf24; box-shadow: 0 0 4px #fbbf24; }
+
+  /* OPトレイ */
+  .op-tray {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+  .op-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px;
+    cursor: pointer;
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 11px;
+  }
+  .op-card:hover { border-color: var(--accent); }
+  .op-card.selected {
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, rgba(251,191,36,0.16), rgba(26,36,61,0.96));
+    box-shadow: 0 0 10px rgba(251,191,36,0.28);
+  }
+
+  /* 武器庫カード */
+  .wep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .wep-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 11px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .wep-card.eq-p { border-color: var(--accent); box-shadow: 0 0 10px rgba(96,165,250,0.22); }
+  .wep-card.eq-b { border-color: var(--pink); box-shadow: 0 0 10px rgba(244,114,182,0.22); }
+
+  /* ログ */
+  .log-box {
+    height: 150px; overflow-y: auto; background: #090e1a;
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px;
+    font-size: 11px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .lg-good { color: #86efac; }
+  .lg-warn { color: #fca5a5; }
+  .lg-gold { color: #fde047; font-weight: 700; }
+  .lg-buddy { color: #f9a8d4; }
+  .lg-sys { color: #93c5fd; }
+
+  /* モーダル */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(3,7,18,0.82);
+    display: none; align-items: center; justify-content: center;
+    padding: 12px; z-index: 100;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--bg-panel); border: 1px solid #3b4f7d; border-radius: 14px;
+    width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+    padding: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+  }
+  .modal-title {
+    margin: 0 0 10px 0; font-size: 15px; font-weight: 800;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .pick-grid {
+    display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px;
+  }
+  .pick-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px; cursor: pointer; display: flex; gap: 10px; align-items: center;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .pick-card:hover { border-color: var(--gold); background: var(--bg-hover); }
+
+  .toast {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #1e293b; border: 1px solid var(--gold); color: #fef3c7;
+    padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5); z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  input[type="text"], textarea {
+    background: #0b1120; border: 1px solid var(--border); color: var(--text);
+    border-radius: 7px; padding: 6px 8px; font-family: inherit; font-size: 12px;
+  }
+  #recoveryOverlay {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: #0b101d; color: #f8fafc; padding: 24px;
+    flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div id="recoveryOverlay">
+  <h2>⚠️ 読み込みエラー</h2>
+  <p id="recoveryMsg" style="color:#94a3b8; font-size:12px;"></p>
+  <button class="btn-danger" onclick="hardReset()">データを初期化して再起動</button>
+</div>
+
+<div class="app-wrap">
+  <!-- ヘッダー -->
+  <div class="panel">
+    <div class="row-between">
+      <div class="row-gap">
+        <strong style="font-size:16px;">🏝️ 七花ループ</strong>
+        <span class="badge badge-blue">v0.1 試作</span>
+        <span id="uiLoopBadge" class="pill pill-gold">🔄 1周目</span>
+        <span id="uiCoinPill" class="pill">🪙 0</span>
+        <span id="uiTicketPill" class="pill pill-purple" style="cursor:pointer;" onclick="switchTab('gacha')">🎰 ガチャ券: 3</span>
+      </div>
+      <div class="row-gap">
+        <button class="btn-sm btn-primary" onclick="openModal('modalHelp')">？遊び方</button>
+        <button class="btn-sm" onclick="openSettings()">⚙️ 設定</button>
+      </div>
+    </div>
+    <div style="margin-top:7px;">
+      <div class="bar-lbl">
+        <span id="uiStepLbl">👣 歩数ガチャゲージ (12歩でガチャ券+1)</span>
+        <span id="uiStepVal">0 / 12歩</span>
+      </div>
+      <div class="bar-bg"><div id="barStep" class="bar-fill bar-step" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- ロの字ループ盤面＋センター操作＆戦闘 -->
+  <div class="panel">
+    <div class="loop-board" id="loopBoard">
+      <div class="loop-center" id="loopCenter">
+        <!-- 探索時 -->
+        <div class="explore-stage" id="exploreStage">
+          <div>
+            <div class="row-between" style="font-size:11px;">
+              <strong id="uiCurTileName" style="color:#7dd3fc;">🏕️ 無人島の拠点</strong>
+              <span id="uiPatiBonusBadge" class="badge badge-purple" style="display:none;">🎭 パチモンOP率UP中</span>
+            </div>
+            <div id="uiBuddyQuip" style="font-size:10.8px; color:#f9a8d4; margin-top:4px; min-height:30px;">
+              💬 バディ「よし、サイコロ振って島をぐるっと回ろう！」
+            </div>
+          </div>
+          <div class="bt-mini-log" id="miniExploreLog"></div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <button class="dice-btn" id="btnDice" onclick="rollDice()">
+              <span class="dice-anim" id="diceIcon">🎲</span>ダイスを振る (1〜6歩)
+            </button>
+            <div class="row-between" style="font-size:10.5px; color:var(--text-muted);">
+              <span>最高記録：<b id="uiBestLoop">1</b>周目</span>
+              <button class="btn-sm btn-danger" onclick="confirmRetireRun()">🏳️ 精算して拠点へ戻る</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 戦闘時 -->
+        <div class="battle-stage" id="battleStage">
+          <div>
+            <div class="row-between">
+              <strong id="btEnemyName" style="font-size:13.5px; color:#fecaca;">敵の名前</strong>
+              <span id="btTurnBadge" class="badge badge-red">TURN 1</span>
+            </div>
+            <div class="bar-wrap" style="margin-top:4px;">
+              <div class="bar-lbl"><span id="btEnemySt">敵HP</span><span id="btEnemyHpTxt">50/50</span></div>
+              <div class="bar-bg"><div id="btEnemyHpBar" class="bar-fill bar-enemy" style="width:100%"></div></div>
+            </div>
+          </div>
+
+          <!-- ボス大技予兆時だけ出現する1タップ⚡必殺割り込み -->
+          <div class="telegraph-box" id="telegraphBox">
+            <div style="font-size:11px; font-weight:800; color:#fde047; margin-bottom:5px;" id="telegraphMsg">
+              ⚠️ ボス大技予兆！どちらの⚡必殺回路を点火する？
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+              <button class="btn-sm btn-gold" onclick="triggerOverdrive('player')" id="btnOdPlayer">⚡ 自分の回路を点火</button>
+              <button class="btn-sm btn-pink" onclick="triggerOverdrive('buddy')" id="btnOdBuddy">🤝 バディ回路を点火</button>
+            </div>
+          </div>
+
+          <div class="bt-mini-log" id="btMiniLog"></div>
+          <div class="row-between" style="font-size:10.5px;">
+            <span id="btAutoStatus" style="color:#93c5fd;">⚔️ オート戦闘進行中…</span>
+            <button class="btn-sm" id="btnSpeed" onclick="toggleBattleSpeed()">⏩ 速度: 普通</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- パーティミニステータス -->
+    <div class="party-strip" style="margin-top:8px;">
+      <div class="mini-char">
+        <img id="uiPAv" class="av-sm" alt="P">
+        <div style="flex:1; min-width:0;">
+          <div class="row-between">
+            <strong id="uiPName" style="font-size:12px;">あなた</strong>
+            <span id="uiPWepTag" class="badge badge-blue">武器</span>
+          </div>
+          <div class="bar-wrap" style="margin-top:3px;">
+            <div class="bar-lbl">
+              <span>❤️ HP <b id="uiShieldTxt" style="color:#7dd3fc;"></b></span>
+              <span id="uiPHpTxt">120/120</span>
+            </div>
+            <div class="bar-bg"><div id="barPHp" class="bar-fill bar-hp" style="width:100%"></div></div>
+          </div>
+          <div id="uiPStatLine" style="font-size:10.3px; color:#cbd5e1; margin-top:2px;">ATK 10 / 会心 5%</div>
+        </div>
+      </div>
+
+      <div class="mini-char">
+        <img id="uiBAv" class="av-sm buddy" alt="B">
+        <div style="flex:1; min-width:0;">
+          <div class="row-between">
+            <strong id="uiBName" style="font-size:12px;">じぇみー</strong>
+            <span id="uiBWepTag" class="badge badge-purple">バディ武器</span>
+          </div>
+          <div id="uiBStatLine" style="font-size:10.6px; color:#fbcfe8; margin-top:4px;">援護ATK 12 × 1回 / 必殺⚡0個点火</div>
+          <div id="uiBSynLine" style="font-size:10px; color:var(--text-muted); margin-top:2px;">盤面タップでOPを詰め込もう！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下段タブ -->
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="puzzle" onclick="switchTab('puzzle')">🧩 盤面パズル</button>
+      <button class="tab-btn" data-tab="gacha" onclick="switchTab('gacha')">🎰 歩数ガチャ＆武器庫</button>
+      <button class="tab-btn" data-tab="status" onclick="switchTab('status')">📊 必殺プレビュー＆ログ</button>
+    </div>
+
+    <!-- タブ1：2D武器盤面パズル -->
+    <div class="tab-pane active" id="tab-puzzle">
+      <div class="row-between" style="margin-bottom:6px;">
+        <div class="row-gap">
+          <button class="btn-sm btn-primary" id="btnEditP" onclick="setEditTarget('player')">🗡️ 自分の武器盤面</button>
+          <button class="btn-sm" id="btnEditB" onclick="setEditTarget('buddy')">🤝 バディの武器盤面</button>
+        </div>
+        <span style="font-size:10.5px; color:var(--text-muted);">下のOPを選択 → 盤面タップで配置（置いたOPタップで外す）</span>
+      </div>
+
+      <div class="puzzle-layout">
+        <!-- 左：武器グリッド盤面 -->
+        <div class="board-wrap" id="boardWrap">
+          <div class="row-between">
+            <div>
+              <strong id="pzWepName" style="font-size:13.5px;">フライパン Lv.1</strong>
+              <span id="pzCircuitBadge" class="badge badge-gold" style="margin-left:4px;">【密集・3】</span>
+            </div>
+            <span id="pzFitBadge" class="badge">0/9マス</span>
+          </div>
+          <div id="pzWepSub" style="font-size:10.5px; color:var(--text-muted); margin-top:2px;"></div>
+          <div class="wgrid" id="wgrid"></div>
+          <div id="pzBoardSummary" style="font-size:10.8px; color:#cbd5e1; margin-top:4px; line-height:1.5;"></div>
+        </div>
+
+        <!-- 右：未配置OPトレイ＆操作 -->
+        <div class="board-wrap">
+          <div class="row-between">
+            <strong style="font-size:12px;">🎒 所持OPパーツ (<span id="opBagCount">0</span>)</strong>
+            <div class="row-gap">
+              <button class="btn-sm btn-gold" id="btnRotateOp" onclick="rotateSelectedOp()" disabled>↻ 90°回転</button>
+              <button class="btn-sm btn-danger" id="btnSellOp" onclick="sellSelectedOp()" disabled>🪙 売却(+15)</button>
+            </div>
+          </div>
+          <div id="selOpDetail" style="margin-top:5px; padding:6px 8px; border-radius:8px; background:#141d33; border:1px solid var(--border); font-size:11px; min-height:46px; color:var(--text-muted);">
+            下のパーツをタップして選ぶと、回転＆盤面への配置ができます。
+          </div>
+          <div class="op-tray" id="opTray"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- タブ2：歩数ガチャ＆武器庫 -->
+    <div class="tab-pane" id="tab-gacha">
+      <div style="background:#0b1120; border:1px solid var(--gold); border-radius:10px; padding:10px; margin-bottom:10px;">
+        <div class="row-between">
+          <div>
+            <strong style="font-size:13.5px; color:#fde68a;">🎰 漂流歩数ガチャ（武器＆⚡必殺回路厳選）</strong>
+            <div style="font-size:10.8px; color:var(--text-muted); margin-top:2px;">
+              同じ武器でも引くたびに<b>⚡必殺マスの数と配置が変化</b>！低レアでも変異⚡神個体が狙えます。
+            </div>
+          </div>
+          <div class="row-gap">
+            <button class="btn-gold" id="btnPull1" onclick="pullGacha(1)">🎰 1回引く (券1)</button>
+            <button class="btn-purple" id="btnPullMulti" onclick="pullGacha(5)">✨ 5連 (券5)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-between">
+        <strong>🗡️ 永続武器コレクション（Lv＆撃破数は型番で共有・回路2枠まで保存OK）</strong>
+        <span id="uiOwnedWepCount" class="badge">0/16種</span>
+      </div>
+      <div class="wep-grid" id="wepGrid"></div>
+    </div>
+
+    <!-- タブ3：必殺プレビュー＆ログ -->
+    <div class="tab-pane" id="tab-status">
+      <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:10px;" id="statusPreviewWrap"></div>
+      <strong style="font-size:12px;">📜 冒険ログ</strong>
+      <div class="log-box" id="fullLogBox" style="margin-top:5px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- モーダル1：拾い物・イベント3択 -->
+<div class="modal-bg" id="modalPick">
+  <div class="modal-box">
+    <h2 class="modal-title">
+      <span id="pickTitle">✨ 漂流パーツを発見！</span>
+      <button class="btn-sm" id="btnPickReroll" onclick="rerollPick()">🔄 引き直し</button>
+    </h2>
+    <p id="pickDesc" style="font-size:11.5px; color:var(--text-muted); margin:0 0 6px 0;"></p>
+    <div class="pick-grid" id="pickGrid"></div>
+    <div class="row-between" style="margin-top:10px;">
+      <span style="font-size:10.5px; color:var(--text-muted);" id="pickFootNote"></span>
+      <button class="btn-sm" onclick="skipPick()">🪙 パスしてコイン+15をもらう</button>
+    </div>
+  </div>
+</div>
+
+<!-- モーダル2：ガチャ結果＆回路比較 -->
+<div class="modal-bg" id="modalGachaRes">
+  <div class="modal-box">
+    <h2 class="modal-title">
+      <span id="gachaResTitle">🎰 ガチャ結果！</span>
+      <button class="btn-sm" onclick="finishGachaModal()">閉じる</button>
+    </h2>
+    <div id="gachaResBody"></div>
+  </div>
+</div>
+
+<!-- モーダル3：HP0 経験値精算リザルト -->
+<div class="modal-bg" id="modalResult">
+  <div class="modal-box" style="max-width:480px; border-color:var(--gold);">
+    <h2 class="modal-title" style="color:#fde68a;"><span>🏕️ 冒険精算＆武器レベルアップ！</span></h2>
+    <div id="resultBody" style="font-size:12px; line-height:1.6;"></div>
+    <div class="row-gap" style="justify-content:flex-end; margin-top:12px;">
+      <button class="btn-gold" onclick="startFreshRun()">🏝️ 育てた武器で次の冒険へ出発！</button>
+    </div>
+  </div>
+</div>
+
+<!-- モーダル4：遊び方 -->
+<div class="modal-bg" id="modalHelp">
+  <div class="modal-box">
+    <h2 class="modal-title"><span>？ 七花ループの遊び方</span><button class="btn-sm" onclick="closeModal('modalHelp')">閉じる</button></h2>
+    <div style="font-size:12px; line-height:1.65;">
+      <strong>🎲 1. ダイス1タップで無人島をぐるぐる周回</strong><br>
+      ミニゲーム一切なし！サイコロで進むだけで<b>歩数ガチャゲージ</b>が貯まり、12歩ごとにガチャ券がもらえます。<br><br>
+      <strong>🧩 2. 変な形のOPを「自分」と「バディ」の盤面に詰める</strong><br>
+      ・拾ったOPは回転して好きな盤面へ配置できます（置いたOPをタップすると回収）。<br>
+      ・<b>⚡必殺マス倍率</b>：OPが触れた⚡マスの数ぶん必殺時の威力がアップ！（1マス:×1.0 / 2マス:×1.5 / 3マス:×2.0 / 4マス:×2.5…）<br>
+      ・<b>✨ PERFECT FIT!!</b>：盤面の空きマスをすべて埋め切ると全OP効果<b>+25%</b>！<br>
+      ・<b>🔗 隣接シナジー</b>：同タグ（紅月＆円舞曲／バディ系／パチモン系 等）を辺でくっつけると共鳴ボーナス！<br>
+      ・<b>🎭 パチモン特化</b>：パチモン武器（ﾇﾇ剣・ﾎｳｷ・ｸﾞﾝｸﾞﾆﾙ等）を担ぐと<b>パチモン専用OPが出やすく＆効果2倍</b>！<br>
+      ・<b>🤝 バディキャリー型</b>：自分の盤面に「バディ救援+1回」「バディATK+40%」を敷き詰め、バディの消防車盤面に火力OPを詰める狂ったビルドも組めます！<br><br>
+      <strong>⚔️ 3. 基本オート戦闘＆ボス大技予兆の1タップ⚡点火</strong><br>
+      格下は完全オートでサクサク撃破！ボスが大技の予兆を出した時だけ<b>「自分の⚡回路」か「バディの⚡回路」</b>を1タップで割り込み点火できます。<br><br>
+      <strong>🏕️ 4. HP0でOPリセット＆装備中の武器2本へEXP精算！</strong><br>
+      力尽きても、その周回の活躍ぶんが装備していた武器2本の<b>永続EXP</b>に変わります。ガチャ武器・武器Lv・厳選した⚡回路（2枠保存）はずっと残ります！
+    </div>
+  </div>
+</div>
+
+<!-- モーダル5：設定 -->
+<div class="modal-bg" id="modalSettings">
+  <div class="modal-box" style="max-width:440px;">
+    <h2 class="modal-title"><span>⚙️ 名前・セーブ管理</span><button class="btn-sm" onclick="closeModal('modalSettings')">閉じる</button></h2>
+    <div style="display:flex; flex-direction:column; gap:8px; font-size:12px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label style="font-size:11px; color:var(--text-muted);">プレイヤー名</label>
+          <input type="text" id="inpPName" style="width:100%;">
+        </div>
+        <div>
+          <label style="font-size:11px; color:var(--text-muted);">バディ名</label>
+          <input type="text" id="inpBName" style="width:100%;">
+        </div>
+      </div>
+      <button class="btn-primary" onclick="saveProfileNames()">✅ 名前を保存</button>
+      <div style="border-top:1px solid var(--border); padding-top:8px;">
+        <strong>💾 セーブJSON バックアップ</strong>
+        <div class="row-gap" style="margin-top:5px;">
+          <button class="btn-sm btn-primary" onclick="exportJson()">📋 JSONコピー</button>
+          <button class="btn-sm btn-gold" onclick="importJson()">📥 JSON読込</button>
+          <button class="btn-sm btn-danger" onclick="askHardReset()">💥 全初期化</button>
+        </div>
+        <textarea id="txtJson" rows="3" style="width:100%; margin-top:6px; font-size:10.5px;" placeholder="バックアップJSONを貼り付け"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 汎用確認モーダル -->
+<div class="modal-bg" id="modalConfirm">
+  <div class="modal-box" style="max-width:390px;">
+    <h2 class="modal-title"><span id="cfmTitle">確認</span></h2>
+    <p id="cfmMsg" style="font-size:12px; white-space:pre-line;"></p>
+    <div class="row-gap" style="justify-content:flex-end; margin-top:10px;">
+      <button onclick="closeModal('modalConfirm')">やめておく</button>
+      <button class="btn-danger" id="btnCfmOk">実行する</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   1. 定数・ユーティリティ
+   ========================================================= */
+const SAVE_KEY = "nanahana_loop_v01_save";
+const STEPS_PER_TICKET = 12;
+const DEFAULT_P_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#1e3a8a'/><circle cx='50' cy='42' r='22' fill='#fde68a'/><circle cx='42' cy='38' r='3' fill='#1e293b'/><circle cx='58' cy='38' r='3' fill='#1e293b'/><path d='M43 49 Q50 55 57 49' stroke='#1e293b' stroke-width='3' fill='none'/><path d='M25 90 Q50 65 75 90' fill='#60a5fa'/></svg>`);
+const DEFAULT_B_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#831843'/><circle cx='50' cy='42' r='22' fill='#fbcfe8'/><circle cx='42' cy='38' r='3' fill='#1e293b'/><circle cx='58' cy='38' r='3' fill='#1e293b'/><path d='M42 48 Q50 56 58 48' stroke='#1e293b' stroke-width='3' fill='none'/><path d='M25 90 Q50 65 75 90' fill='#f472b6'/></svg>`);
+
+function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function clamp(v, mn, mx) { return Math.max(mn, Math.min(mx, v)); }
+
+let uidCounter = 1000;
+function genUid(prefix = "u") { return prefix + "_" + (++uidCounter) + "_" + Math.floor(Math.random() * 999); }
+
+function showToast(msg) {
+  const el = document.getElementById("toastEl");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function openConfirm(title, msg, onOk) {
+  document.getElementById("cfmTitle").textContent = title;
+  document.getElementById("cfmMsg").textContent = msg;
+  document.getElementById("btnCfmOk").onclick = () => { closeModal("modalConfirm"); onOk(); };
+  openModal("modalConfirm");
+}
+
+/* =========================================================
+   2. 武器マスター（2D盤面の器・日用品＆パチモン＆王道）
+   mask: 1=有効マス, 0=欠け(無効マス)
+   ========================================================= */
+const WEAPONS_DB = [
+  {
+    id:"w_stick", name:"棒", stars:1, cat:"日用品", patimon:false,
+    baseAtk:8, baseHp:10, hits:1, crit:5,
+    desc:"細長い1×6盤面。棒状OPが気持ちよく刺さる原点。",
+    mask: [
+      [1,1,1,1,1,1]
+    ]
+  },
+  {
+    id:"w_ladle", name:"おたま", stars:1, cat:"日用品", patimon:false,
+    baseAtk:9, baseHp:16, hits:1, crit:6,
+    desc:"おたま型の7マス盤面。序盤の回復・防御役にも便利。",
+    mask: [
+      [0,1,1],
+      [0,1,1],
+      [1,1,0],
+      [1,0,0]
+    ]
+  },
+  {
+    id:"w_pan", name:"フライパン", stars:2, cat:"日用品", patimon:false,
+    baseAtk:12, baseHp:22, hits:1, crit:8,
+    desc:"きれいな3×3の9マス盤面。どんな形のOPも素直に収まる優等生。",
+    mask: [
+      [1,1,1],
+      [1,1,1],
+      [1,1,1]
+    ]
+  },
+  {
+    id:"w_broom_h", name:"ﾎｳｷ", stars:2, cat:"パチモン日用品", patimon:true,
+    baseAtk:11, baseHp:14, hits:1, crit:12,
+    desc:"【パチモン】2×4の8マス盤面。パチモンOPが出やすく効果2倍！",
+    mask: [
+      [1,1,1,1],
+      [1,1,1,1]
+    ]
+  },
+  {
+    id:"w_box", name:"段ボール盾", stars:2, cat:"日用品", patimon:false,
+    baseAtk:9, baseHp:36, hits:1, crit:4,
+    desc:"最大HPが高い守りの9マス盤面。バディに持たせて鉄壁ガード役にも。",
+    mask: [
+      [1,1,1],
+      [1,1,1],
+      [1,1,1]
+    ]
+  },
+  {
+    id:"w_nunu", name:"ﾇﾇ剣", stars:3, cat:"パチモン刀剣", patimon:true,
+    baseAtk:14, baseHp:18, hits:2, crit:11,
+    desc:"【パチモン・2回攻撃】左右に分かれた10マス変則盤面！パチモンOP効果2倍！",
+    mask: [
+      [1,1,0,1,1],
+      [1,1,1,1,1],
+      [0,0,1,0,0]
+    ]
+  },
+  {
+    id:"w_mayor", name:"村長", stars:3, cat:"パチモン日用品", patimon:true,
+    baseAtk:13, baseHp:34, hits:1, crit:8, regen:6,
+    desc:"【パチモン・毎T回復+6】どっしり10マス。村の予算でじわじわ回復。",
+    mask: [
+      [0,1,1,0],
+      [1,1,1,1],
+      [1,1,1,1]
+    ]
+  },
+  {
+    id:"w_katana", name:"日本刀", stars:3, cat:"刀剣", patimon:false,
+    baseAtk:18, baseHp:16, hits:1, crit:18,
+    desc:"2×5の美しい10マス盤面。高会心＆細長いOPと相性抜群。",
+    mask: [
+      [1,1,1,1,1],
+      [1,1,1,1,1]
+    ]
+  },
+  {
+    id:"w_slipper", name:"実家のスリッパ", stars:3, cat:"日用品", patimon:false,
+    baseAtk:17, baseHp:20, hits:1, crit:16, critDmgBonus:0.45,
+    desc:"会心ダメージ+45%！靴型の10マス盤面で痛烈な一撃を叩き込む。",
+    mask: [
+      [1,1,1,0],
+      [1,1,1,1],
+      [1,1,1,0]
+    ]
+  },
+  {
+    id:"w_twins", name:"双剣", stars:4, cat:"刀剣", patimon:false,
+    baseAtk:19, baseHp:22, hits:2, crit:14,
+    desc:"【2回攻撃】3×4＝12マスの王道高速盤面。手数とコンボの鬼！",
+    mask: [
+      [1,1,1,1],
+      [1,1,1,1],
+      [1,1,1,1]
+    ]
+  },
+  {
+    id:"w_fire", name:"消防車", stars:4, cat:"乗物", patimon:false,
+    baseAtk:30, baseHp:40, hits:1, crit:8,
+    desc:"【超高ATK】四隅欠けの12マス！バディに担がせると救援火力がバグる。",
+    mask: [
+      [0,1,1,0],
+      [1,1,1,1],
+      [1,1,1,1],
+      [0,1,1,0]
+    ]
+  },
+  {
+    id:"w_gung_h", name:"ｸﾞﾝｸﾞﾆﾙ", stars:4, cat:"パチモン神話", patimon:true,
+    baseAtk:22, baseHp:24, hits:1, crit:15, pierce:true,
+    desc:"【パチモン・防御貫通】十字型12マス。半角圧縮でパチモンOP効果2倍！",
+    mask: [
+      [0,1,1,0,0],
+      [1,1,1,1,1],
+      [1,1,1,1,0],
+      [0,1,0,0,0]
+    ]
+  },
+  {
+    id:"w_staff", name:"賢者の杖", stars:4, cat:"神話", patimon:false,
+    baseAtk:17, baseHp:28, hits:1, crit:12, overdriveBonus:0.35,
+    desc:"【⚡必殺ダメ+35%】魔導結晶型の12マス。必殺回路ビルドの心臓部。",
+    mask: [
+      [0,1,1,0],
+      [1,1,1,1],
+      [1,1,1,1],
+      [0,1,1,0]
+    ]
+  },
+  {
+    id:"w_roto", name:"□トのつるぎ", stars:5, cat:"パチモン刀剣", patimon:true,
+    baseAtk:26, baseHp:32, hits:1, crit:16, coinBonus:0.4,
+    desc:"【伝説パチモン】14マスの広大盤面！パチモンOP効果2倍＆獲得コイン+40%！",
+    mask: [
+      [0,1,1,0],
+      [1,1,1,1],
+      [1,1,1,1],
+      [1,1,1,1]
+    ]
+  },
+  {
+    id:"w_excal_h", name:"ｴｸｽｶﾘﾊﾞｰ", stars:5, cat:"パチモン神話", patimon:true,
+    baseAtk:27, baseHp:35, hits:2, crit:15,
+    desc:"【伝説パチモン・2回攻撃】15マス！半角聖剣にパチモンOPを盛ると宇宙が見える。",
+    mask: [
+      [1,1,1,0],
+      [1,1,1,1],
+      [1,1,1,1],
+      [1,1,1,1]
+    ]
+  },
+  {
+    id:"w_excal", name:"エクスカリバー", stars:5, cat:"神話", patimon:false,
+    baseAtk:34, baseHp:45, hits:1, crit:16, bossBonus:0.35,
+    desc:"【4×4フル16マス】約束された王道最大盤面＆ボス特効+35%！",
+    mask: [
+      [1,1,1,1],
+      [1,1,1,1],
+      [1,1,1,1],
+      [1,1,1,1]
+    ]
+  }
+];
+
+function getWepDef(id) { return WEAPONS_DB.find(w => w.id === id) || WEAPONS_DB[0]; }
+function getValidCells(mask) {
+  const res = [];
+  for (let r = 0; r < mask.length; r++) {
+    for (let c = 0; c < mask[r].length; c++) {
+      if (mask[r][c]) res.push([r, c]);
+    }
+  }
+  return res;
+}
+
+/* =========================================================
+   3. 異形OPパーツマスター（形状・色・タグ・常時効果＆⚡必殺効果）
+   ========================================================= */
+const OPS_DB = [
+  // --- 1マス小粒（デッドスペース埋め＆⚡分散型に神） ---
+  {
+    id:"op_kiwami", name:"極", short:"極", stars:3, color:"#b45309", tags:["火力"],
+    cells:[[0,0]],
+    desc:"ATK+7 ＆ ⚡必殺倍率+20%",
+    odDesc:"単体大斬撃（ATK×1.1倍）",
+    stat:{ atk:7, odMult:0.20 },
+    odEffect:{ type:"dmg", mult:1.1 }
+  },
+  {
+    id:"op_retsu", name:"烈", short:"烈", stars:2, color:"#dc2626", tags:["火力"],
+    cells:[[0,0]],
+    desc:"ATK+9",
+    odDesc:"烈火の一閃（ATK×1.0倍）",
+    stat:{ atk:9 },
+    odEffect:{ type:"dmg", mult:1.0 }
+  },
+  {
+    id:"op_kai", name:"改", short:"改", stars:2, color:"#2563eb", tags:["火力","防御"],
+    cells:[[0,0]],
+    desc:"ATK+5 / シールド+8",
+    odDesc:"堅実な一撃（ATK×0.8倍）＆シールド+18",
+    stat:{ atk:5, shield:8 },
+    odEffect:{ type:"hybrid", mult:0.8, shield:18 }
+  },
+  {
+    id:"op_kizuna", name:"絆の種", short:"絆", stars:2, color:"#db2777", tags:["バディ"],
+    cells:[[0,0]],
+    desc:"バディ援護ATK+25%（バディタグ隣接でさらに+15%）",
+    odDesc:"バディ即座に援護攻撃（×1.2倍）＆HP+15回復",
+    stat:{ buddyAtkPct:0.25 },
+    odEffect:{ type:"buddyStrike", mult:1.2, heal:15 }
+  },
+  {
+    id:"op_hankaku", name:"ﾊﾝｶｸ片", short:"ﾊﾝ", stars:2, color:"#7c3aed", tags:["パチモン"], patimonOp:true,
+    cells:[[0,0]],
+    desc:"【パチモンOP】ATK+6・会心+8%（パチモン武器上では効果2倍！）",
+    odDesc:"半角バグ斬り（ATK×1.25倍・パチモン盤面なら×2倍！）",
+    stat:{ atk:6, crit:8 },
+    odEffect:{ type:"dmg", mult:1.25 }
+  },
+
+  // --- 2マス（1x2 ドミノ） ---
+  {
+    id:"op_redmoon", name:"紅月の欠片", short:"紅月", stars:3, color:"#be123c", tags:["紅月"],
+    cells:[[0,0],[0,1]],
+    desc:"ATK+10・攻撃時【裂傷】付与＆HP+6回復",
+    odDesc:"紅月斬り（ATK×1.4倍）＆与ダメの40%HP回復",
+    stat:{ atk:10, bleed:true, healOnHit:6 },
+    odEffect:{ type:"vampDmg", mult:1.4, vamp:0.40 }
+  },
+  {
+    id:"op_star", name:"星屑レンズ", short:"星屑", stars:3, color:"#0284c7", tags:["星屑"],
+    cells:[[0,0],[0,1]],
+    desc:"会心率+18%・会心ダメ+30%",
+    odDesc:"星屑の流星（ATK×1.55倍・確定会心！）",
+    stat:{ crit:18, critDmg:0.30 },
+    odEffect:{ type:"critDmg", mult:1.55 }
+  },
+  {
+    id:"op_order", name:"援護の号令", short:"号令", stars:3, color:"#be185d", tags:["バディ"],
+    cells:[[0,0],[0,1]],
+    desc:"【バディキャリー核】毎ターンバディ援護回数 +1回！",
+    odDesc:"バディ連続援護！（⚡2マス以上で威力+50%、3マス以上で回数+1！）",
+    stat:{ buddyHits:1 },
+    odEffect:{ type:"buddyBarrage", baseHits:1, mult:1.15 }
+  },
+  {
+    id:"op_onigiri", name:"おにぎり袋", short:"飯", stars:2, color:"#15803d", tags:["回復"],
+    cells:[[0,0],[0,1]],
+    desc:"最大HP+28・戦闘勝利時にHP+14回復",
+    odDesc:"あったかおにぎり補給（HP+42回復＆シールド+15）",
+    stat:{ maxHp:28, winHeal:14 },
+    odEffect:{ type:"healShield", heal:42, shield:15 }
+  },
+  {
+    id:"op_lid", name:"鉄の鍋蓋パーツ", short:"鍋蓋", stars:2, color:"#475569", tags:["防御"],
+    cells:[[0,0],[0,1]],
+    desc:"毎ターン開始時にシールド+18（ダメージ肩代わり）",
+    odDesc:"鉄壁の鍋蓋ガード（シールド+55＆敵の攻撃を大幅軽減）",
+    stat:{ shield:18 },
+    odEffect:{ type:"healShield", heal:10, shield:55 }
+  },
+
+  // --- 3マス（1x3 棒 / L字） ---
+  {
+    id:"op_gale", name:"連撃の風刃", short:"連撃", stars:4, color:"#0d9488", tags:["火力","星屑"],
+    cells:[[0,0],[0,1],[0,2]],
+    desc:"ATK+12・45%で追加ヒット！",
+    odDesc:"疾風3連斬り（ATK×0.65倍×3発！）",
+    stat:{ atk:12, extraHitChance:0.45 },
+    odEffect:{ type:"multiDmg", hits:3, mult:0.65 }
+  },
+  {
+    id:"op_buddy_boost", name:"相棒ブースト砲", short:"相棒", stars:4, color:"#c026d3", tags:["バディ"],
+    cells:[[0,0],[0,1],[0,2]],
+    desc:"バディ援護ATK+55%！（自分の盤面に置いてもバディを爆強化！）",
+    odDesc:"バディ超出力砲撃（バディATK×2.2倍の大連撃！）",
+    stat:{ buddyAtkPct:0.55 },
+    odEffect:{ type:"buddyStrike", mult:2.2, heal:12 }
+  },
+  {
+    id:"op_encore", name:"《真紅の円舞曲》", short:"円舞", stars:5, color:"#9f1239", tags:["紅月"],
+    cells:[[0,0],[1,0],[1,1]],
+    desc:"【L字奥義】敵が【裂傷】なら毎ターン紅の2連追撃＆35%回復！（紅月隣接で+30%）",
+    odDesc:"真紅のフィナーレ（ATK×2.2倍＆与ダメ45%HP回復！）",
+    stat:{ atk:10, encore:true },
+    odEffect:{ type:"vampDmg", mult:2.2, vamp:0.45 }
+  },
+  {
+    id:"op_symphony", name:"《絆の合奏曲》", short:"合奏", stars:5, color:"#db2777", tags:["バディ"],
+    cells:[[0,0],[1,0],[1,1]],
+    desc:"【L字奥義】毎ターン自分＆バディの連携追撃＆HP+14回復！（バディ隣接で+30%）",
+    odDesc:"二人の大合奏（自分ATK×1.2＋バディATK×1.8＆HP+35回復！）",
+    stat:{ atk:8, buddyAtkPct:0.25, symphony:true },
+    odEffect:{ type:"symphonyOd", pMult:1.2, bMult:1.8, heal:35 }
+  },
+  {
+    id:"op_mono_lens", name:"偽物鑑定レンズ", short:"鑑定", stars:4, color:"#6d28d9", tags:["パチモン"], patimonOp:true,
+    cells:[[0,0],[0,1],[1,1]],
+    desc:"【パチモンOP・L字】パチモン武器のATK+35%＆会心+15%（パチモン盤面で効果2倍！）",
+    odDesc:"パチモンの真贋解放（ATK×2.1倍＆コイン+18！）",
+    stat:{ atkPct:0.35, crit:15 },
+    odEffect:{ type:"patiBurst", mult:2.1, coins:18 }
+  },
+  {
+    id:"op_sneeze", name:"《雷神のくしゃみ》", short:"雷神", stars:5, color:"#ca8a04", tags:["火力","星屑"],
+    cells:[[0,0],[1,0],[1,1]],
+    desc:"【L字トンチキ奥義】毎ターン35%で落雷3連発！",
+    odDesc:"ハックショイ大落雷！（ATK×0.85倍×3連落雷！）",
+    stat:{ atk:12, thunderProc:true },
+    odEffect:{ type:"multiDmg", hits:3, mult:0.85 }
+  },
+
+  // --- 4マス（T字・2x2・Z字：⚡複数踏みの大本命！） ---
+  {
+    id:"op_meteor", name:"《星屑のメテオ》", short:"ﾒﾃｵ", stars:5, color:"#1d4ed8", tags:["星屑"],
+    cells:[[0,0],[0,1],[0,2],[1,1]],
+    desc:"【T字奥義】会心時または星屑隣接で流星2連撃！（⚡複数跨ぎで倍率爆伸び！）",
+    odDesc:"星屑の大流星群（ATK×2.6倍の超火力！）",
+    stat:{ atk:14, crit:10, meteor:true },
+    odEffect:{ type:"dmg", mult:2.6 }
+  },
+  {
+    id:"op_kotatsu", name:"実家のこたつバリア", short:"こたつ", stars:4, color:"#ea580c", tags:["防御","回復"],
+    cells:[[0,0],[0,1],[1,0],[1,1]],
+    desc:"【2×2】最大HP+55・毎ターンシールド+26・被弾時反撃！",
+    odDesc:"絶対こたつ要塞（シールド+90＆HP+35回復＆反撃ダメ！）",
+    stat:{ maxHp:55, shield:26, thorne:18 },
+    odEffect:{ type:"healShield", heal:35, shield:90, dmgMult:0.9 }
+  },
+  {
+    id:"op_heavy", name:"妙に重い鉄塊", short:"重い", stars:3, color:"#64748b", tags:["火力"],
+    cells:[[0,0],[0,1],[1,0],[1,1]],
+    desc:"【2×2】この盤面のATK+42%！（バディの消防車に積むと破壊神になる）",
+    odDesc:"質量粉砕スタンプ（ATK×2.3倍！）",
+    stat:{ atk:14, atkPct:0.42 },
+    odEffect:{ type:"dmg", mult:2.3 }
+  },
+  {
+    id:"op_pati_core", name:"ﾊﾞｲﾄ圧縮コア", short:"圧縮", stars:5, color:"#9333ea", tags:["パチモン"], patimonOp:true,
+    cells:[[0,0],[0,1],[1,1],[1,2]],
+    desc:"【Z字パチモンOP】ATK+18・⚡必殺+35%（パチモン盤面で効果2倍！パチモン隣接でさらに+25%）",
+    odDesc:"全角半角オーバーフロー（ATK×2.7倍の規格外砲撃！）",
+    stat:{ atk:18, odMult:0.35 },
+    odEffect:{ type:"patiBurst", mult:2.7, coins:25 }
+  },
+  {
+    id:"op_buddy_allout", name:"相棒全軍突撃", short:"突撃", stars:5, color:"#e11d48", tags:["バディ"],
+    cells:[[0,0],[0,1],[0,2],[1,1]],
+    desc:"【T字バディ奥義】バディ援護回数+1回＆バディATK+40%！",
+    odDesc:"相棒フルバースト！（バディが2連全力突撃＋⚡複数踏みに応じて回数＆威力爆増！）",
+    stat:{ buddyHits:1, buddyAtkPct:0.40 },
+    odEffect:{ type:"buddyBarrage", baseHits:2, mult:1.45 }
+  }
+];
+
+function getOpDef(id) { return OPS_DB.find(o => o.id === id); }
+
+/* 形状の回転＆正規化 */
+function rotateCells(cells, rot) {
+  let cur = cells.map(([r, c]) => [r, c]);
+  for (let i = 0; i < (rot % 4); i++) {
+    cur = cur.map(([r, c]) => [c, -r]);
+  }
+  const minR = Math.min(...cur.map(x => x[0]));
+  const minC = Math.min(...cur.map(x => x[1]));
+  return cur.map(([r, c]) => [r - minR, c - minC]);
+}
+
+/* =========================================================
+   4. ⚡必殺マス（回路）のランダム生成＆二つ名判定
+   ========================================================= */
+function generateCircuit(wepDef) {
+  const valid = getValidCells(wepDef.mask);
+  const total = valid.length;
+  // 基本は2〜4マス、低確率で変異上振れ(+1〜2マス)！低レアでも夢がある
+  let baseSparks = wepDef.stars <= 2 ? randInt(2, 3) : wepDef.stars <= 3 ? randInt(2, 4) : randInt(3, 4);
+  let mutant = false;
+  const r = Math.random();
+  if (r < 0.08) { baseSparks += 2; mutant = true; }
+  else if (r < 0.24) { baseSparks += 1; mutant = true; }
+  const count = clamp(baseSparks, 2, Math.min(total - 1, 6));
+
+  // 密集・直線・分散の傾向をランダムに選んで個性的な回路にする
+  const styleRoll = Math.random();
+  let chosen = [];
+  if (styleRoll < 0.45) {
+    // 密集寄りの生成（シードから隣接優先で広げる）
+    const start = pick(valid);
+    chosen.push(start);
+    const keySet = new Set([`${start[0]},${start[1]}`]);
+    while (chosen.length < count) {
+      const adj = valid.filter(([vr, vc]) => {
+        if (keySet.has(`${vr},${vc}`)) return false;
+        return chosen.some(([cr, cc]) => Math.abs(vr - cr) + Math.abs(vc - cc) === 1);
+      });
+      const next = adj.length ? pick(adj) : pick(valid.filter(([vr, vc]) => !keySet.has(`${vr},${vc}`)));
+      chosen.push(next);
+      keySet.add(`${next[0]},${next[1]}`);
+    }
+  } else {
+    // 完全ランダム（分散や変則になりやすい）
+    const pool = [...valid];
+    while (chosen.length < count && pool.length) {
+      const idx = randInt(0, pool.length - 1);
+      chosen.push(pool.splice(idx, 1)[0]);
+    }
+  }
+
+  const label = classifyCircuit(chosen, mutant);
+  return { id: genUid("cir"), sparks: chosen, label, mutant };
+}
+
+function classifyCircuit(sparks, mutant) {
+  const n = sparks.length;
+  const sameRow = sparks.every(s => s[0] === sparks[0][0]);
+  const sameCol = sparks.every(s => s[1] === sparks[0][1]);
+  let adjPairs = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (Math.abs(sparks[i][0] - sparks[j][0]) + Math.abs(sparks[i][1] - sparks[j][1]) === 1) adjPairs++;
+    }
+  }
+  let kind = "変則";
+  if ((sameRow || sameCol) && adjPairs >= n - 1) kind = "直線";
+  else if (adjPairs >= n) kind = "超密集";
+  else if (adjPairs >= n - 1) kind = "密集";
+  else if (adjPairs === 0) kind = "散開";
+  return `${mutant ? "🌟変異・" : ""}${kind}⚡${n}`;
+}
+
+/* =========================================================
+   5. ゲーム状態＆初期化
+   ========================================================= */
+let state = null;
+let editTarget = "player"; // "player" | "buddy"
+let selectedOpUid = null;
+let selectedOpRot = 0;
+let battle = null;
+let battleTimer = null;
+let battleFast = false;
+let currentPickCtx = null;
+let gachaQueue = [];
+
+function createWeaponRecord(wepId, forcedCircuit = null) {
+  const def = getWepDef(wepId);
+  const cir = forcedCircuit || generateCircuit(def);
+  return {
+    owned: true,
+    lv: 1,
+    exp: 0,
+    kills: 0,
+    bestLoop: 0,
+    circuits: [cir],
+    activeCircuitIdx: 0
+  };
+}
+
+function generateLoopTiles(loopNum) {
+  // 20マス：0=拠点、5=イベント/ショップ、10=中ボス、15=拾い物、19=周回ボス
+  const tiles = [];
+  for (let i = 0; i < 20; i++) {
+    if (i === 0) tiles.push({ type:"camp", icon:"🏕️", label:"拠点" });
+    else if (i === 10) tiles.push({ type:"elite", icon:"👹", label:"中ボス" });
+    else if (i === 19) tiles.push({ type:"boss", icon:"👑", label:"ヌシ" });
+    else if (i === 5 || i === 14) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
+    else if (i === 3 || i === 8 || i === 12 || i === 16) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+    else if (i === 6 || i === 17) tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
+    else {
+      const r = Math.random();
+      if (r < 0.65) tiles.push({ type:"battle", icon:"👾", label:"戦闘" });
+      else if (r < 0.85) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+      else tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
+    }
+  }
+  return tiles;
+}
+
+function createInitialState() {
+  const st = {
+    version: "0.1",
+    meta: {
+      playerName: "あなた",
+      buddyName: "じぇみー",
+      playerAvatar: DEFAULT_P_SVG,
+      buddyAvatar: DEFAULT_B_SVG,
+      tickets: 3,
+      stepGauge: 0,
+      totalSteps: 0,
+      totalRuns: 1,
+      bestLoop: 1,
+      equipped: { player: "w_pan", buddy: "w_broom_h" },
+      weapons: {
+        w_stick: createWeaponRecord("w_stick"),
+        w_pan: createWeaponRecord("w_pan"),
+        w_broom_h: createWeaponRecord("w_broom_h")
+      }
+    },
+    run: null,
+    logs: []
+  };
+  st.run = createFreshRunObj(st);
+  return st;
+}
+
+function createFreshRunObj(st) {
+  const pDef = getWepDef(st.meta.equipped.player);
+  const bDef = getWepDef(st.meta.equipped.buddy);
+  const pRec = st.meta.weapons[pDef.id];
+  const bRec = st.meta.weapons[bDef.id];
+  const startMaxHp = 110 + pDef.baseHp + (pRec.lv - 1) * 4 + Math.floor(bDef.baseHp * 0.5) + (bRec.lv - 1) * 2;
+
+  // 初期OPを2つ配って最初からパズルできる楽しさを演出！
+  const starterOps = [
+    { uid: genUid("op"), opId: "op_retsu" },
+    { uid: genUid("op"), opId: "op_kizuna" }
+  ];
+  if (pDef.patimon || bDef.patimon) {
+    starterOps.push({ uid: genUid("op"), opId: "op_hankaku" });
+  } else {
+    starterOps.push({ uid: genUid("op"), opId: "op_onigiri" });
+  }
+
+  return {
+    loop: 1,
+    pos: 0,
+    hp: startMaxHp,
+    maxHp: startMaxHp,
+    shield: 0,
+    coins: 20,
+    kills: 0,
+    bossKills: 0,
+    perfectWins: 0,
+    maxHitDmg: 0,
+    rerolls: 2 + (pRec.lv >= 5 ? 1 : 0) + (bRec.lv >= 5 ? 1 : 0),
+    playerBoard: { placed: [] },
+    buddyBoard: { placed: [] },
+    opBag: starterOps,
+    tiles: generateLoopTiles(1)
+  };
+}
+
+function getWeaponNextExp(lv) { return Math.round(60 + (lv - 1) * 45 + Math.pow(lv - 1, 1.35) * 15); }
+
+function isPatimonEquipped() {
+  const p = getWepDef(state.meta.equipped.player);
+  const b = getWepDef(state.meta.equipped.buddy);
+  return !!(p.patimon || b.patimon);
+}
+
+/* =========================================================
+   6. 2D盤面パズル評価エンジン（⚡倍率・PERFECT FIT・隣接シナジー）
+   ========================================================= */
+function getActiveCircuit(wepId) {
+  const rec = state.meta.weapons[wepId];
+  if (!rec || !rec.circuits.length) return { sparks: [], label: "【標準】" };
+  return rec.circuits[rec.activeCircuitIdx] || rec.circuits[0];
+}
+
+function getSparkMult(sparkCount) {
+  if (sparkCount <= 0) return 0;
+  return 1.0 + (sparkCount - 1) * 0.5; // 1:×1.0, 2:×1.5, 3:×2.0, 4:×2.5...
+}
+
+function canPlaceOp(wepDef, placedList, opId, anchorR, anchorC, rot) {
+  const op = getOpDef(opId);
+  if (!op) return { ok: false, absCells: [] };
+  const rel = rotateCells(op.cells, rot);
+  const absCells = rel.map(([dr, dc]) => [anchorR + dr, anchorC + dc]);
+  const occupied = new Set();
+  placedList.forEach(p => {
+    const o = getOpDef(p.opId);
+    if (!o) return;
+    rotateCells(o.cells, p.rot).forEach(([dr, dc]) => occupied.add(`${p.r + dr},${p.c + dc}`));
+  });
+  for (const [r, c] of absCells) {
+    if (r < 0 || r >= wepDef.mask.length || c < 0 || c >= wepDef.mask[0].length) return { ok: false, absCells };
+    if (!wepDef.mask[r][c]) return { ok: false, absCells };
+    if (occupied.has(`${r},${c}`)) return { ok: false, absCells };
+  }
+  return { ok: true, absCells };
+}
+
+function evaluateBoard(who) {
+  const wepId = state.meta.equipped[who];
+  const wepDef = getWepDef(wepId);
+  const rec = state.meta.weapons[wepId];
+  const cir = getActiveCircuit(wepId);
+  const board = who === "player" ? state.run.playerBoard : state.run.buddyBoard;
+
+  const validCells = getValidCells(wepDef.mask);
+  const sparkSet = new Set(cir.sparks.map(([r, c]) => `${r},${c}`));
+
+  // セルマップ構築（uid -> 占有マス一覧）
+  const cellToItem = {};
+  const items = board.placed.map(p => {
+    const def = getOpDef(p.opId);
+    const abs = rotateCells(def.cells, p.rot).map(([dr, dc]) => [p.r + dr, p.c + dc]);
+    let sparksHit = 0;
+    abs.forEach(([r, c]) => {
+      cellToItem[`${r},${c}`] = p.uid;
+      if (sparkSet.has(`${r},${c}`)) sparksHit++;
+    });
+    return { ...p, def, abs, sparksHit, sparkMult: getSparkMult(sparksHit), synBonus: 0, synPartners: [] };
+  });
+
+  // 隣接シナジー（辺で接している別OPとタグが一致したら共鳴！）
+  const byUid = {};
+  items.forEach(it => byUid[it.uid] = it);
+  items.forEach(it => {
+    const neighbors = new Set();
+    it.abs.forEach(([r, c]) => {
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
+        const nUid = cellToItem[`${r + dr},${c + dc}`];
+        if (nUid && nUid !== it.uid) neighbors.add(nUid);
+      });
+    });
+    neighbors.forEach(nUid => {
+      const other = byUid[nUid];
+      const shared = it.def.tags.filter(t => other.def.tags.includes(t));
+      if (shared.length > 0) {
+        it.synBonus += 0.25;
+        it.synPartners.push(other.def.name);
+      }
+    });
+  });
+
+  const filledCount = Object.keys(cellToItem).length;
+  const perfectFit = filledCount === validCells.length && validCells.length > 0;
+  const fitMult = perfectFit ? 1.25 : 1.0;
+
+  // 武器レベルによるふんわり基礎成長（Lv5/10ごとに+5%の器ボーナスも）
+  const lvAtk = (rec.lv - 1) * 1.5;
+  const lvHp = (rec.lv - 1) * 4;
+  const lvTierMult = 1 + Math.floor(rec.lv / 5) * 0.05;
+
+  let atkAdd = 0, atkPct = 1.0, critAdd = 0, critDmgAdd = 0, maxHpAdd = 0, shieldAdd = 0;
+  let odMultBonus = 1.0 + (wepDef.overdriveBonus || 0);
+  let buddyAtkPct = 0, buddyHits = 0, healOnHit = 0, winHeal = 0, extraHitChance = 0, thorne = 0;
+  let bleed = false, encore = false, symphony = false, meteor = false, thunderProc = false;
+
+  items.forEach(it => {
+    const s = it.def.stat || {};
+    // パチモンOPがパチモン武器盤面に乗っていたら効果2倍！
+    const patiMult = (it.def.patimonOp && wepDef.patimon) ? 2.0 : 1.0;
+    const effMult = fitMult * (1 + it.synBonus) * patiMult;
+    it.effMult = effMult;
+    it.patiBoosted = patiMult > 1.0;
+
+    if (s.atk) atkAdd += s.atk * effMult;
+    if (s.atkPct) atkPct += s.atkPct * effMult;
+    if (s.crit) critAdd += s.crit * effMult;
+    if (s.critDmg) critDmgAdd += s.critDmg * effMult;
+    if (s.maxHp) maxHpAdd += s.maxHp * effMult;
+    if (s.shield) shieldAdd += s.shield * effMult;
+    if (s.odMult) odMultBonus += s.odMult * effMult;
+    if (s.buddyAtkPct) buddyAtkPct += s.buddyAtkPct * effMult;
+    if (s.buddyHits) buddyHits += s.buddyHits;
+    if (s.healOnHit) healOnHit += s.healOnHit * effMult;
+    if (s.winHeal) winHeal += s.winHeal * effMult;
+    if (s.extraHitChance) extraHitChance = Math.min(0.85, extraHitChance + s.extraHitChance);
+    if (s.thorne) thorne += s.thorne * effMult;
+    if (s.bleed) bleed = true;
+    if (s.encore) encore = true;
+    if (s.symphony) symphony = true;
+    if (s.meteor) meteor = true;
+    if (s.thunderProc) thunderProc = true;
+  });
+
+  const finalAtk = Math.round((wepDef.baseAtk + lvAtk + atkAdd) * atkPct * lvTierMult);
+  const sparkItems = items.filter(it => it.sparksHit > 0);
+
+  return {
+    wepDef, rec, cir, items, sparkItems, cellToItem,
+    filledCount, totalCells: validCells.length, perfectFit, fitMult,
+    atk: finalAtk,
+    crit: clamp(Math.round(wepDef.crit + critAdd), 0, 95),
+    critDmg: 1.65 + (wepDef.critDmgBonus || 0) + critDmgAdd,
+    maxHpAdd: Math.round(wepDef.baseHp + lvHp + maxHpAdd),
+    shield: Math.round(shieldAdd),
+    odMultBonus,
+    buddyAtkPct, buddyHits,
+    healOnHit: Math.round(healOnHit),
+    winHeal: Math.round(winHeal),
+    extraHitChance,
+    thorne: Math.round(thorne),
+    bleed, encore, symphony, meteor, thunderProc,
+    synCount: items.filter(it => it.synBonus > 0).length
+  };
+}
+
+function getCombinedStats() {
+  const p = evaluateBoard("player");
+  const b = evaluateBoard("buddy");
+  const totalBuddyAtkPct = 1.0 + p.buddyAtkPct + b.buddyAtkPct;
+  const buddyFinalAtk = Math.round(b.atk * totalBuddyAtkPct);
+  const buddyTotalHits = (b.wepDef.hits || 1) + p.buddyHits + b.buddyHits;
+  const maxHp = 110 + p.maxHpAdd + Math.round(b.maxHpAdd * 0.6);
+  const turnShield = p.shield + b.shield;
+  const odMultTotal = p.odMultBonus + (b.odMultBonus - 1.0);
+  return { p, b, maxHp, buddyFinalAtk, buddyTotalHits, turnShield, odMultTotal };
+}
+
+/* =========================================================
+   7. ダイス周回・マスイベント・3択OP獲得
+   ========================================================= */
+function addLog(txt, cls = "") {
+  state.logs.unshift({ txt, cls });
+  if (state.logs.length > 70) state.logs.pop();
+  renderLogs();
+}
+
+function setBuddyQuip(txt) {
+  const el = document.getElementById("uiBuddyQuip");
+  if (el) el.textContent = `💬 ${state.meta.buddyName}「${txt}」`;
+}
+
+function gainSteps(n) {
+  state.meta.totalSteps += n;
+  state.meta.stepGauge += n;
+  let got = 0;
+  while (state.meta.stepGauge >= STEPS_PER_TICKET) {
+    state.meta.stepGauge -= STEPS_PER_TICKET;
+    state.meta.tickets++;
+    got++;
+  }
+  if (got > 0) {
+    addLog(`🎰 歩数ゲージ満タン！歩数ガチャ券 +${got}枚 ゲット！`, "gold");
+    showToast(`🎰 歩数ガチャ券 +${got}枚！`);
+  }
+}
+
+function rollDice() {
+  if (battle || document.querySelector(".modal-bg.open")) return;
+  const roll = randInt(1, 6);
+  const diceFaces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+  document.getElementById("diceIcon").textContent = diceFaces[roll - 1];
+
+  const prevPos = state.run.pos;
+  let nextPos = prevPos + roll;
+  let looped = false;
+  if (nextPos >= 20) {
+    nextPos -= 20;
+    looped = true;
+  }
+  state.run.pos = nextPos;
+  gainSteps(roll);
+  addLog(`🎲 ダイス【${roll}】が出た！ (${prevPos}→${nextPos}マス)`, "sys");
+
+  const cs = getCombinedStats();
+  state.run.maxHp = cs.maxHp;
+
+  if (looped) {
+    state.run.loop++;
+    if (state.run.loop > state.meta.bestLoop) state.meta.bestLoop = state.run.loop;
+    state.run.tiles = generateLoopTiles(state.run.loop);
+    const heal = Math.round(state.run.maxHp * 0.35);
+    state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
+    state.run.coins += 15;
+    state.run.rerolls = Math.min(5, state.run.rerolls + 1);
+    addLog(`🔄 ${state.run.loop}周目に突入！拠点通過ボーナス：HP+${heal} / 🪙+15 / 引き直し+1！`, "gold");
+    setBuddyQuip(`${state.run.loop}周目突入〜！敵も手強くなるから盤面いじっとこうね！`);
+  }
+
+  const tile = state.run.tiles[state.run.pos];
+  updateAllUI();
+  handleTileLanding(tile);
+  saveGame();
+}
+
+function handleTileLanding(tile) {
+  if (!tile) return;
+  if (tile.type === "camp") {
+    const heal = Math.round(state.run.maxHp * 0.5);
+    state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
+    addLog(`🏕️ 拠点にぴったり着地！HP+${heal}回復＆ガチャ券の歩数+3ボーナス！`, "good");
+    gainSteps(3);
+    setBuddyQuip("ちょうど拠点に止まったね！お茶飲んでひと休みしよ〜");
+    updateAllUI();
+  } else if (tile.type === "loot") {
+    openOpPickModal("📦 漂流コンテナから異形OPを発見！", "好きなOPパーツを1つ選んで受け取ろう（回転して盤面に詰めよう！）");
+  } else if (tile.type === "shop") {
+    openCampShopModal();
+  } else if (tile.type === "buddy") {
+    const heal = Math.round(state.run.maxHp * 0.25);
+    state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
+    const buddyLines = [
+      "この盤面パズル、なんかブロック玩具みたいで楽しいよね！",
+      isPatimonEquipped() ? "パチモン武器担いでると怪しいパーツばっか流れてくる気がするｗ" : "そろそろ歩数ガチャ回して⚡神回路の武器狙っちゃう？",
+      state.meta.equipped.buddy === "w_fire" ? "消防車、片手で振り回すと意外とバランスいいんだよな……" : "俺の盤面にも火力OP詰めてくれたら大暴れするよ！"
+    ];
+    setBuddyQuip(pick(buddyLines));
+    addLog(`🤝 ${state.meta.buddyName}と作戦会議！HP+${heal}回復 ＆ 歩数ゲージ+4！`, "buddy");
+    gainSteps(4);
+    updateAllUI();
+  } else if (tile.type === "battle" || tile.type === "elite" || tile.type === "boss") {
+    startBattle(tile.type);
+  }
+}
+
+function rollOpChoices(count = 3) {
+  const patiUp = isPatimonEquipped();
+  const pool = [];
+  OPS_DB.forEach(op => {
+    let weight = op.stars <= 2 ? 12 : op.stars === 3 ? 9 : op.stars === 4 ? 6 : 4;
+    if (op.patimonOp && patiUp) weight *= 2.8; // パチモン担いでたらパチモンOPが出やすい！
+    if (state.run.loop >= 3 && op.stars >= 4) weight *= 1.4;
+    for (let i = 0; i < Math.round(weight); i++) pool.push(op);
+  });
+  const picked = [];
+  const used = new Set();
+  let guard = 0;
+  while (picked.length < count && guard < 100) {
+    guard++;
+    const c = pick(pool);
+    if (!used.has(c.id)) { used.add(c.id); picked.push(c); }
+  }
+  return picked;
+}
+
+function openOpPickModal(title, desc) {
+  currentPickCtx = { mode: "op", title, desc, choices: rollOpChoices(3) };
+  renderPickModal();
+  openModal("modalPick");
+}
+
+function openCampShopModal() {
+  const choices = rollOpChoices(2);
+  currentPickCtx = { mode: "shop", title: "⚒️ 焚き火の行商人＆メンテナンス", desc: "拾ったコインでOPパーツを買うか、HPを回復できます。", choices };
+  renderPickModal();
+  openModal("modalPick");
+}
+
+function renderMiniShapeHtml(cells, color) {
+  const maxR = Math.max(...cells.map(x => x[0])) + 1;
+  const maxC = Math.max(...cells.map(x => x[1])) + 1;
+  const set = new Set(cells.map(([r, c]) => `${r},${c}`));
+  let html = `<div class="mini-grid" style="grid-template-columns:repeat(${maxC},10px);">`;
+  for (let r = 0; r < maxR; r++) {
+    for (let c = 0; c < maxC; c++) {
+      html += `<div class="mcell" style="${set.has(`${r},${c}`) ? `background:${color};` : ""}"></div>`;
+    }
+  }
+  return html + `</div>`;
+}
+
+function renderPickModal() {
+  if (!currentPickCtx) return;
+  document.getElementById("pickTitle").textContent = currentPickCtx.title;
+  document.getElementById("pickDesc").textContent = currentPickCtx.desc;
+  const btnRr = document.getElementById("btnPickReroll");
+  btnRr.style.display = currentPickCtx.mode === "op" ? "inline-block" : "none";
+  btnRr.textContent = `🔄 引き直し (残${state.run.rerolls})`;
+  btnRr.disabled = state.run.rerolls <= 0;
+  document.getElementById("pickFootNote").textContent = isPatimonEquipped() ? "🎭 パチモン装備中：パチモンOP出現率UP中！" : "";
+
+  const grid = document.getElementById("pickGrid");
+  if (currentPickCtx.mode === "op") {
+    grid.innerHTML = currentPickCtx.choices.map((op, i) => `
+      <div class="pick-card" onclick="chooseOp(${i})">
+        <div>${renderMiniShapeHtml(op.cells, op.color)}</div>
+        <div style="flex:1;">
+          <div class="row-between">
+            <strong class="r-${op.stars}">★${op.stars} ${op.name}</strong>
+            <span class="badge">${op.cells.length}マス / ${op.tags.join("・")}</span>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">常時：${op.desc}</div>
+          <div style="font-size:10.5px; color:#fde68a; margin-top:1px;">⚡必殺：${op.odDesc}</div>
+        </div>
+      </div>`).join("");
+  } else {
+    let html = currentPickCtx.choices.map((op, i) => {
+      const price = op.stars * 12;
+      const can = state.run.coins >= price;
+      return `
+        <div class="pick-card" style="${can ? "" : "opacity:0.5;"}" onclick="${can ? `buyShopOp(${i},${price})` : ""}">
+          <div>${renderMiniShapeHtml(op.cells, op.color)}</div>
+          <div style="flex:1;">
+            <div class="row-between">
+              <strong class="r-${op.stars}">★${op.stars} ${op.name}</strong>
+              <span class="badge badge-gold">🪙 ${price}</span>
+            </div>
+            <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">常時：${op.desc}</div>
+            <div style="font-size:10.5px; color:#fde68a; margin-top:1px;">⚡必殺：${op.odDesc}</div>
+          </div>
+        </div>`;
+    }).join("");
+    const healCost = 15;
+    html += `
+      <div class="pick-card" style="${state.run.coins >= healCost ? "" : "opacity:0.5;"}" onclick="${state.run.coins >= healCost ? `buyShopHeal(${healCost})` : ""}">
+        <div style="font-size:24px;">🍲</div>
+        <div style="flex:1;">
+          <div class="row-between">
+            <strong style="color:#86efac;">特製キャンプ鍋（HP60%回復）</strong>
+            <span class="badge badge-gold">🪙 ${healCost}</span>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1;">温まってHPを大幅回復！</div>
+        </div>
+      </div>`;
+    grid.innerHTML = html;
+  }
+}
+
+function rerollPick() {
+  if (!currentPickCtx || state.run.rerolls <= 0) return;
+  state.run.rerolls--;
+  currentPickCtx.choices = rollOpChoices(3);
+  renderPickModal();
+  saveGame();
+}
+
+function chooseOp(idx) {
+  const op = currentPickCtx?.choices?.[idx];
+  if (!op) return;
+  const item = { uid: genUid("op"), opId: op.id };
+  state.run.opBag.unshift(item);
+  selectedOpUid = item.uid;
+  selectedOpRot = 0;
+  closeModal("modalPick");
+  addLog(`🧩 OPパーツ『${op.name}』(${op.cells.length}マス) を手に入れた！`, "good");
+  showToast(`🧩 『${op.name}』をゲット！盤面に詰めよう`);
+  switchTab("puzzle");
+  updateAllUI(); saveGame();
+}
+
+function buyShopOp(idx, price) {
+  if (state.run.coins < price) return;
+  state.run.coins -= price;
+  chooseOp(idx);
+}
+function buyShopHeal(price) {
+  if (state.run.coins < price) return;
+  state.run.coins -= price;
+  const h = Math.round(state.run.maxHp * 0.6);
+  state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
+  addLog(`🍲 特製キャンプ鍋で HP+${h} 回復！`, "good");
+  closeModal("modalPick");
+  updateAllUI(); saveGame();
+}
+function skipPick() {
+  state.run.coins += 15;
+  addLog("🪙 今回は見送ってコイン +15 を手に入れた。", "sys");
+  closeModal("modalPick");
+  updateAllUI(); saveGame();
+}
+
+/* =========================================================
+   8. オート戦闘 ＋ ボス大技予兆時1タップ⚡必殺割り込み
+   ========================================================= */
+const MOB_NAMES = [
+  "暴走ショッピングカート", "毒キノコスライム", "砂漠の大サソリ",
+  "こたつを守る漂流者", "迷子のイノシシ", "17文字の亡霊", "湿った大カエル"
+];
+const BOSS_DEFS = [
+  { name:"砂漠の黄金ヌシ『ｶﾘﾊﾞｰｺﾞｰﾚﾑ』", skill:"黄金の大鉄槌" },
+  { name:"雪原のヌシ『こたつマンモス』", skill:"絶対零度こたつ落とし" },
+  { name:"汚染のヌシ『17文字の怪異』", skill:"禁断の18文字ブレイク" },
+  { name:"幻のヌシ『伝説のパチモン王』", skill:"真・□トのどんでん返し" }
+];
+
+function startBattle(kind) {
+  const lp = state.run.loop;
+  const scale = 1 + (lp - 1) * 0.62 + Math.pow(lp - 1, 1.35) * 0.14;
+  const isBoss = kind === "boss" || kind === "elite";
+  const multHp = kind === "boss" ? 3.2 : kind === "elite" ? 2.0 : 1.0;
+  const multAtk = kind === "boss" ? 1.55 : kind === "elite" ? 1.25 : 1.0;
+  const bDef = isBoss ? BOSS_DEFS[(lp + (kind === "boss" ? 1 : 0)) % BOSS_DEFS.length] : null;
+  const hp = Math.round(randInt(54, 72) * scale * multHp);
+  const atk = Math.round(randInt(13, 18) * scale * multAtk);
+
+  battle = {
+    kind, isBoss,
+    name: isBoss ? (kind === "boss" ? `👑 ${bDef.name}` : `👹 強敵・${pick(MOB_NAMES)}`) : `👾 ${pick(MOB_NAMES)}`,
+    skillName: bDef ? bDef.skill : "全力体当たり",
+    hp, maxHp: hp, atk,
+    def: Math.round((3 + lp * 2.2) * (isBoss ? 1.3 : 1.0)),
+    turn: 0,
+    bleed: false,
+    telegraph: false,
+    waitingOd: false,
+    logs: []
+  };
+
+  document.getElementById("exploreStage").classList.add("hidden");
+  document.getElementById("battleStage").classList.add("active");
+  document.getElementById("telegraphBox").classList.remove("show");
+  addBtLog(`⚔️ ${battle.name} が現れた！(HP:${battle.hp} / ATK:${battle.atk})`, "lg-warn");
+  renderBattleUI();
+  scheduleNextBattleTurn(battleFast ? 220 : 480);
+}
+
+function toggleBattleSpeed() {
+  battleFast = !battleFast;
+  document.getElementById("btnSpeed").textContent = battleFast ? "⏩ 速度: 爆速" : "⏩ 速度: 普通";
+}
+
+function addBtLog(txt, cls = "") {
+  if (!battle) return;
+  battle.logs.push({ txt, cls });
+  if (battle.logs.length > 40) battle.logs.shift();
+}
+
+function scheduleNextBattleTurn(delay) {
+  clearTimeout(battleTimer);
+  battleTimer = setTimeout(() => {
+    if (battle && !battle.waitingOd) runBattleTurn();
+  }, delay);
+}
+
+function runBattleTurn() {
+  if (!battle) return;
+  battle.turn++;
+  const cs = getCombinedStats();
+  const { p, b } = cs;
+  state.run.maxHp = cs.maxHp;
+  state.run.shield = cs.turnShield;
+  addBtLog(`--- TURN ${battle.turn} ---`, "lg-sys");
+
+  // ① プレイヤーの攻撃
+  let turnDmg = 0;
+  const pHits = (p.wepDef.hits || 1) + (p.extraHitChance > 0 && Math.random() < p.extraHitChance ? 1 : 0);
+  for (let h = 0; h < pHits && battle.hp > 0; h++) {
+    const isCrit = Math.random() * 100 < p.crit;
+    let d = Math.max(3, Math.round((p.atk - (p.wepDef.pierce ? 0 : battle.def * 0.45)) * (isCrit ? p.critDmg : 1.0)));
+    if (battle.isBoss && p.wepDef.bossBonus) d = Math.round(d * (1 + p.wepDef.bossBonus));
+    battle.hp = Math.max(0, battle.hp - d);
+    turnDmg += d;
+    addBtLog(`🗡️ ${state.meta.playerName}『${p.wepDef.name}』${h > 0 ? "連撃" : "攻撃"}！ ${d}ダメ${isCrit ? "💥" : ""}`, isCrit ? "lg-gold" : "");
+
+    if (p.healOnHit > 0) {
+      state.run.hp = Math.min(state.run.maxHp, state.run.hp + p.healOnHit);
+    }
+    // 円舞曲（裂傷消費2連撃＋35%回復）
+    if ((p.encore || b.encore) && battle.bleed && battle.hp > 0) {
+      battle.bleed = false;
+      const eDmg = Math.round(p.atk * 1.75);
+      battle.hp = Math.max(0, battle.hp - eDmg);
+      turnDmg += eDmg;
+      const eh = Math.max(4, Math.round(eDmg * 0.35));
+      state.run.hp = Math.min(state.run.maxHp, state.run.hp + eh);
+      addBtLog(`🌹 《真紅の円舞曲》裂傷起爆！ ${eDmg}ダメ＆HP+${eh}回復！`, "lg-gold");
+    }
+    // メテオ
+    if ((p.meteor || b.meteor) && (isCrit || p.items.some(x => x.def.tags.includes("星屑"))) && battle.hp > 0) {
+      const mDmg = Math.round(p.atk * 1.85);
+      battle.hp = Math.max(0, battle.hp - mDmg);
+      turnDmg += mDmg;
+      addBtLog(`🌠 《星屑のメテオ》流星追撃！ ${mDmg}ダメ！`, "lg-gold");
+    }
+    if (p.bleed || b.bleed) battle.bleed = true;
+  }
+
+  // 合奏曲・雷神（ターン1回）
+  if ((p.symphony || b.symphony) && battle.hp > 0) {
+    const syDmg = Math.round((p.atk * 0.9 + cs.buddyFinalAtk * 0.9));
+    battle.hp = Math.max(0, battle.hp - syDmg);
+    turnDmg += syDmg;
+    state.run.hp = Math.min(state.run.maxHp, state.run.hp + 14);
+    addBtLog(`🎶 《絆の合奏曲》二人連携 ${syDmg}ダメ＆HP+14回復！`, "lg-buddy");
+  }
+  if ((p.thunderProc || b.thunderProc) && battle.hp > 0 && Math.random() < 0.35) {
+    const tDmg = Math.round(p.atk * 1.9);
+    battle.hp = Math.max(0, battle.hp - tDmg);
+    turnDmg += tDmg;
+    addBtLog(`🤧 《雷神のくしゃみ》3連落雷！ ${tDmg}ダメ！`, "lg-gold");
+  }
+
+  // ② バディの救援攻撃（バディキャリービルドの見せ場！）
+  for (let bh = 0; bh < cs.buddyTotalHits && battle.hp > 0; bh++) {
+    const isCrit = Math.random() * 100 < b.crit;
+    const bd = Math.max(4, Math.round((cs.buddyFinalAtk - (b.wepDef.pierce ? 0 : battle.def * 0.35)) * (isCrit ? b.critDmg : 1.0)));
+    battle.hp = Math.max(0, battle.hp - bd);
+    turnDmg += bd;
+    addBtLog(`🤝 ${state.meta.buddyName}『${b.wepDef.name}』救援${cs.buddyTotalHits > 1 ? "#" + (bh + 1) : ""}！ ${bd}ダメ${isCrit ? "💥" : ""}`, "lg-buddy");
+    if (b.healOnHit > 0) state.run.hp = Math.min(state.run.maxHp, state.run.hp + b.healOnHit);
+  }
+
+  // 毎ターン自然回復（村長など）
+  const regen = (p.wepDef.regen || 0) + (b.wepDef.regen || 0);
+  if (regen > 0 && battle.hp > 0) {
+    state.run.hp = Math.min(state.run.maxHp, state.run.hp + regen);
+  }
+
+  if (turnDmg > state.run.maxHitDmg) state.run.maxHitDmg = turnDmg;
+
+  // 勝利チェック（1ターンキルできればボスの予兆も出ずサクサク終了！）
+  if (battle.hp <= 0) {
+    winBattle();
+    return;
+  }
+
+  // ③ ボス大技予兆チェック（2ターン目以降＆2ターンに1回、かつまだ予兆待機中でない）
+  if (battle.isBoss && !battle.telegraph && battle.turn % 2 === 1) {
+    battle.telegraph = true;
+    battle.waitingOd = true;
+    const pCnt = p.sparkItems.length;
+    const bCnt = b.sparkItems.length;
+    document.getElementById("telegraphMsg").textContent =
+      `⚠️ ${battle.name}が大技『${battle.skillName}』の構え！（次の一撃 威力2.2倍）⚡必殺回路で割り込め！`;
+    document.getElementById("btnOdPlayer").textContent = `⚡ 自分回路 (${pCnt}個点火)`;
+    document.getElementById("btnOdBuddy").textContent = `🤝 ${state.meta.buddyName}回路 (${bCnt}個点火)`;
+    document.getElementById("telegraphBox").classList.add("show");
+    document.getElementById("btAutoStatus").textContent = "⚡ 1タップ割り込み待機中！";
+    addBtLog(`⚠️ ${battle.name}が『${battle.skillName}』を溜めている！⚡回路を点火しよう！`, "lg-gold");
+    renderBattleUI();
+    updateAllUI();
+    return;
+  }
+
+  // ④ 敵の攻撃
+  executeEnemyAttack(false);
+}
+
+/* 1タップ⚡必殺回路の割り込み発動！ */
+function triggerOverdrive(who) {
+  if (!battle || !battle.waitingOd) return;
+  battle.waitingOd = false;
+  document.getElementById("telegraphBox").classList.remove("show");
+  document.getElementById("btAutoStatus").textContent = "⚔️ オート戦闘進行中…";
+
+  const cs = getCombinedStats();
+  const boardEval = who === "player" ? cs.p : cs.b;
+  const actorName = who === "player" ? state.meta.playerName : state.meta.buddyName;
+  const actorAtk = who === "player" ? cs.p.atk : cs.buddyFinalAtk;
+  const odGlobal = cs.odMultTotal;
+
+  addBtLog(`⚡⚡ ${actorName}の『${boardEval.wepDef.name}』必殺回路・全開点火!!`, "lg-gold");
+
+  if (boardEval.sparkItems.length === 0) {
+    const fb = Math.round(actorAtk * 1.2);
+    battle.hp = Math.max(0, battle.hp - fb);
+    addBtLog(`💨 ⚡マスにOPなし！気合いの体当たりで ${fb}ダメ！（⚡マスにOPを載せておこう）`, "lg-warn");
+  } else {
+    let odTotalDmg = 0;
+    boardEval.sparkItems.forEach(it => {
+      const ef = it.def.odEffect;
+      if (!ef) return;
+      // 触れた⚡マスの数で倍率が伸びる（1:×1.0, 2:×1.5, 3:×2.0, 4:×2.5...）
+      const mult = it.sparkMult * odGlobal * (it.patiBoosted ? 1.5 : 1.0) * (boardEval.perfectFit ? 1.25 : 1.0);
+      const tagTxt = `[⚡${it.sparksHit}踏み ×${it.sparkMult.toFixed(1)}]`;
+
+      if (ef.type === "dmg" || ef.type === "critDmg" || ef.type === "patiBurst") {
+        const cm = ef.type === "critDmg" ? boardEval.critDmg : 1.0;
+        const dmg = Math.round(actorAtk * ef.mult * mult * cm);
+        battle.hp = Math.max(0, battle.hp - dmg);
+        odTotalDmg += dmg;
+        if (ef.coins) state.run.coins += Math.round(ef.coins * it.sparkMult);
+        addBtLog(`⚡ ${it.def.name}${tagTxt}！ ${dmg}ダメ！${ef.coins ? `(+🪙${Math.round(ef.coins * it.sparkMult)})` : ""}`, "lg-gold");
+      } else if (ef.type === "multiDmg") {
+        let sum = 0;
+        for (let k = 0; k < ef.hits; k++) {
+          const dmg = Math.round(actorAtk * ef.mult * mult);
+          battle.hp = Math.max(0, battle.hp - dmg);
+          sum += dmg;
+        }
+        odTotalDmg += sum;
+        addBtLog(`⚡ ${it.def.name}${tagTxt} ${ef.hits}連発！計 ${sum}ダメ！`, "lg-gold");
+      } else if (ef.type === "vampDmg") {
+        const dmg = Math.round(actorAtk * ef.mult * mult);
+        battle.hp = Math.max(0, battle.hp - dmg);
+        odTotalDmg += dmg;
+        const h = Math.max(6, Math.round(dmg * ef.vamp));
+        state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
+        addBtLog(`🌹 ${it.def.name}${tagTxt}！ ${dmg}ダメ＆HP+${h}回復！`, "lg-gold");
+      } else if (ef.type === "hybrid") {
+        const dmg = Math.round(actorAtk * ef.mult * mult);
+        const sh = Math.round(ef.shield * mult);
+        battle.hp = Math.max(0, battle.hp - dmg);
+        state.run.shield += sh;
+        odTotalDmg += dmg;
+        addBtLog(`🛡️ ${it.def.name}${tagTxt}！ ${dmg}ダメ＆シールド+${sh}！`, "lg-good");
+      } else if (ef.type === "healShield") {
+        const h = Math.round((ef.heal || 0) * mult);
+        const sh = Math.round((ef.shield || 0) * mult);
+        state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
+        state.run.shield += sh;
+        let extra = "";
+        if (ef.dmgMult) {
+          const dmg = Math.round(actorAtk * ef.dmgMult * mult);
+          battle.hp = Math.max(0, battle.hp - dmg);
+          odTotalDmg += dmg;
+          extra = `＆反撃${dmg}ダメ`;
+        }
+        addBtLog(`💚 ${it.def.name}${tagTxt}！ HP+${h} / シールド+${sh}${extra}！`, "lg-good");
+      } else if (ef.type === "buddyStrike") {
+        const dmg = Math.round(cs.buddyFinalAtk * ef.mult * mult);
+        const h = Math.round((ef.heal || 0) * mult);
+        battle.hp = Math.max(0, battle.hp - dmg);
+        state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
+        odTotalDmg += dmg;
+        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${state.meta.buddyName}が ${dmg}ダメ＆HP+${h}回復！`, "lg-buddy");
+      } else if (ef.type === "buddyBarrage") {
+        // 回数系OPが⚡複数踏みしたとき：3マス以上で回数+1＆威力も伸びる！
+        const hits = ef.baseHits + (it.sparksHit >= 3 ? 1 : 0);
+        let sum = 0;
+        for (let k = 0; k < hits; k++) {
+          const dmg = Math.round(cs.buddyFinalAtk * ef.mult * mult);
+          battle.hp = Math.max(0, battle.hp - dmg);
+          sum += dmg;
+        }
+        odTotalDmg += sum;
+        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${state.meta.buddyName}が${hits}連フル突撃・計 ${sum}ダメ！`, "lg-buddy");
+      } else if (ef.type === "symphonyOd") {
+        const dmg = Math.round((cs.p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
+        const h = Math.round(ef.heal * mult);
+        battle.hp = Math.max(0, battle.hp - dmg);
+        state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
+        odTotalDmg += dmg;
+        addBtLog(`🎶 ${it.def.name}${tagTxt}！ 二人の大合奏 ${dmg}ダメ＆HP+${h}回復！`, "lg-buddy");
+      }
+    });
+    if (odTotalDmg > state.run.maxHitDmg) state.run.maxHitDmg = odTotalDmg;
+  }
+
+  // 必殺で敵を吹き飛ばしたら大技キャンセルで即勝利！
+  if (battle.hp <= 0) {
+    winBattle();
+    return;
+  }
+
+  // 生き残っていたらボスの大技が飛んでくる
+  executeEnemyAttack(true);
+}
+
+function executeEnemyAttack(isBigSkill) {
+  if (!battle) return;
+  const cs = getCombinedStats();
+  const raw = Math.round(battle.atk * (isBigSkill ? 2.15 : 1.0));
+  const blocked = Math.min(state.run.shield, raw);
+  state.run.shield = Math.max(0, state.run.shield - blocked);
+  const dmg = Math.max(0, raw - blocked);
+  state.run.hp = Math.max(0, state.run.hp - dmg);
+  battle.telegraph = false;
+
+  if (isBigSkill) {
+    addBtLog(`🔥 ${battle.name}の大技『${battle.skillName}』!! ${dmg}ダメ${blocked > 0 ? `(🛡️${blocked}軽減)` : ""}`, "lg-warn");
+  } else {
+    addBtLog(`💥 ${battle.name}の攻撃！ ${dmg}ダメ${blocked > 0 ? `(🛡️${blocked}軽減)` : ""}`, "lg-warn");
+  }
+
+  // 反撃（こたつ等）
+  const thorne = cs.p.thorne + cs.b.thorne;
+  if (thorne > 0 && state.run.hp > 0) {
+    battle.hp = Math.max(0, battle.hp - thorne);
+    addBtLog(`🔥 こたつ反撃！ ${thorne}ダメ！`, "lg-good");
+    if (battle.hp <= 0) { winBattle(); return; }
+  }
+
+  renderBattleUI();
+  updateAllUI();
+
+  if (state.run.hp <= 0) {
+    clearTimeout(battleTimer);
+    battle = null;
+    endRunAndSettleExp(false);
+    return;
+  }
+
+  scheduleNextBattleTurn(battleFast ? 260 : 580);
+}
+
+function winBattle() {
+  clearTimeout(battleTimer);
+  const b = battle;
+  const cs = getCombinedStats();
+  battle = null;
+
+  state.run.kills++;
+  if (b.isBoss) state.run.bossKills++;
+  if (cs.p.perfectFit || cs.b.perfectFit) state.run.perfectWins++;
+
+  const coinMult = 1 + (cs.p.wepDef.coinBonus || 0) + (cs.b.wepDef.coinBonus || 0);
+  const coins = Math.round((b.kind === "boss" ? 35 : b.kind === "elite" ? 22 : 10) * coinMult);
+  state.run.coins += coins;
+
+  // 勝利時回復（おにぎり袋など）
+  const wHeal = cs.p.winHeal + cs.b.winHeal;
+  if (wHeal > 0) state.run.hp = Math.min(state.run.maxHp, state.run.hp + wHeal);
+
+  // 撃破でも少し歩数ゲージが進む
+  gainSteps(b.kind === "boss" ? 5 : b.kind === "elite" ? 3 : 1);
+
+  document.getElementById("battleStage").classList.remove("active");
+  document.getElementById("exploreStage").classList.remove("hidden");
+  document.getElementById("telegraphBox").classList.remove("show");
+
+  addLog(`🏆 ${b.name}を撃破！ 🪙+${coins}${wHeal > 0 ? ` / HP+${wHeal}` : ""}`, "good");
+  if (b.isBoss || Math.random() < 0.55) {
+    openOpPickModal(b.isBoss ? `👑 ${b.name}撃破報酬！` : "🎁 戦利品OPパーツ！", "好きな異形OPを1つ選んで盤面に詰めよう！");
+  }
+  updateAllUI();
+  saveGame();
+}
+
+/* =========================================================
+   9. HP0 精算＆武器レベルアップ（永続成長の収穫タイム！）
+   ========================================================= */
+function confirmRetireRun() {
+  openConfirm("🏳️ 今回の冒険を精算しますか？", "今のOP盤面はリセットされますが、ここまでの周回成果が装備中の武器2本に永続EXPとして精算されます。", () => {
+    endRunAndSettleExp(true);
+  });
+}
+
+function endRunAndSettleExp(voluntary) {
+  document.getElementById("battleStage").classList.remove("active");
+  document.getElementById("exploreStage").classList.remove("hidden");
+  document.getElementById("telegraphBox").classList.remove("show");
+
+  const r = state.run;
+  const gainExp = 20 + (r.loop - 1) * 45 + r.kills * 12 + r.bossKills * 35 + r.perfectWins * 15;
+  const pId = state.meta.equipped.player;
+  const bId = state.meta.equipped.buddy;
+
+  const applyExp = (wId, label) => {
+    const rec = state.meta.weapons[wId];
+    const def = getWepDef(wId);
+    const oldLv = rec.lv;
+    rec.exp += gainExp;
+    rec.kills += r.kills;
+    if (r.loop > rec.bestLoop) rec.bestLoop = r.loop;
+    while (rec.exp >= getWeaponNextExp(rec.lv)) {
+      rec.exp -= getWeaponNextExp(rec.lv);
+      rec.lv++;
+    }
+    const lvUpTxt = rec.lv > oldLv ? `<span class="badge badge-gold">🎉 LV UP! ${oldLv} → ${rec.lv}</span>` : `<span class="badge">Lv.${rec.lv}</span>`;
+    const pct = Math.min(100, Math.round((rec.exp / getWeaponNextExp(rec.lv)) * 100));
+    return `
+      <div style="background:#172138; border:1px solid var(--border); border-radius:9px; padding:8px; margin-top:6px;">
+        <div class="row-between">
+          <strong>${label}：<span class="r-${def.stars}">★${def.stars} ${def.name}</span></strong>
+          ${lvUpTxt}
+        </div>
+        <div style="font-size:10.8px; color:#cbd5e1; margin-top:2px;">EXP +${gainExp} ／ 累計撃破 ${rec.kills}体 ／ 最高 ${rec.bestLoop}周</div>
+        <div class="bar-bg" style="margin-top:4px;"><div class="bar-fill bar-exp" style="width:${pct}%"></div></div>
+      </div>`;
+  };
+
+  let html = `
+    <div style="color:${voluntary ? "#93c5fd" : "#fca5a5"}; font-weight:700; margin-bottom:6px;">
+      ${voluntary ? "🏕️ 拠点へ帰還し、冒険の成果を武器へ刻んだ！" : "🥀 HPが0になった…OPは島へ還ったが、戦いの記憶が武器に刻まれた！"}
+    </div>
+    <div style="background:#0b1120; border:1px solid var(--border); border-radius:8px; padding:8px; font-size:11.5px;">
+      到達：<b>${r.loop}周目</b> ／ 撃破：<b>${r.kills}体</b>（ボス${r.bossKills}） ／ PERFECT FIT勝利：<b>${r.perfectWins}回</b> ／ 最高1Tダメ：<b>${r.maxHitDmg}</b><br>
+      獲得武器EXP：各 <strong style="color:#fde047;">+${gainExp} EXP</strong>
+    </div>`;
+
+  html += applyExp(pId, "🗡️ 自分武器");
+  if (bId !== pId) html += applyExp(bId, `🤝 ${state.meta.buddyName}武器`);
+  else html += `<div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">※同一武器を両枠に装備中のため合算表示</div>`;
+
+  // 参加賞として歩数ゲージ+6
+  gainSteps(6);
+  html += `<div style="font-size:11px; color:#fde68a; margin-top:8px;">✨ 帰還ボーナス：歩数ガチャゲージ +6歩！</div>`;
+
+  document.getElementById("resultBody").innerHTML = html;
+  openModal("modalResult");
+  saveGame();
+}
+
+function startFreshRun() {
+  closeModal("modalResult");
+  state.meta.totalRuns++;
+  state.run = createFreshRunObj(state);
+  selectedOpUid = null;
+  addLog(`🏝️ ${state.meta.totalRuns}回目の無人島ループへ出発！`, "gold");
+  setBuddyQuip("武器も育ったし、次はもっと奥の周回まで行けそうだね！");
+  updateAllUI();
+  saveGame();
+}
+
+/* =========================================================
+   10. 2D盤面パズル操作（タップ選択・回転・配置・回収・売却）
+   ========================================================= */
+function setEditTarget(who) {
+  editTarget = who;
+  renderPuzzle();
+}
+
+function selectOpFromBag(uid) {
+  if (selectedOpUid === uid) {
+    selectedOpUid = null;
+  } else {
+    selectedOpUid = uid;
+    selectedOpRot = 0;
+  }
+  renderPuzzle();
+}
+
+function rotateSelectedOp() {
+  if (!selectedOpUid) return;
+  selectedOpRot = (selectedOpRot + 1) % 4;
+  renderPuzzle();
+}
+
+function sellSelectedOp() {
+  if (!selectedOpUid) return;
+  const idx = state.run.opBag.findIndex(x => x.uid === selectedOpUid);
+  if (idx < 0) return;
+  const op = getOpDef(state.run.opBag[idx].opId);
+  state.run.opBag.splice(idx, 1);
+  selectedOpUid = null;
+  state.run.coins += 15;
+  showToast(`🪙 『${op.name}』をコイン+15に換金！`);
+  updateAllUI(); saveGame();
+}
+
+function clickBoardCell(r, c) {
+  if (battle) { showToast("戦闘終了後に盤面をいじろう！"); return; }
+  const board = editTarget === "player" ? state.run.playerBoard : state.run.buddyBoard;
+  const wepDef = getWepDef(state.meta.equipped[editTarget]);
+  const ev = evaluateBoard(editTarget);
+
+  // すでに置かれたOPをタップしたら外してトレイへ戻す
+  const hitUid = ev.cellToItem[`${r},${c}`];
+  if (hitUid) {
+    const idx = board.placed.findIndex(p => p.uid === hitUid);
+    if (idx >= 0) {
+      const removed = board.placed.splice(idx, 1)[0];
+      state.run.opBag.unshift({ uid: removed.uid, opId: removed.opId });
+      selectedOpUid = removed.uid;
+      selectedOpRot = removed.rot;
+      updateAllUI(); saveGame();
+    }
+    return;
+  }
+
+  // 未配置OPを選択中なら配置トライ
+  if (!selectedOpUid) {
+    showToast("右のトレイからOPパーツを選んでね");
+    return;
+  }
+  const bagIdx = state.run.opBag.findIndex(x => x.uid === selectedOpUid);
+  if (bagIdx < 0) return;
+  const bagItem = state.run.opBag[bagIdx];
+  const chk = canPlaceOp(wepDef, board.placed, bagItem.opId, r, c, selectedOpRot);
+  if (!chk.ok) {
+    showToast("そこには収まらないよ！（↻回転も試してみて）");
+    return;
+  }
+  state.run.opBag.splice(bagIdx, 1);
+  board.placed.push({ uid: bagItem.uid, opId: bagItem.opId, r, c, rot: selectedOpRot });
+  selectedOpUid = null;
+  selectedOpRot = 0;
+
+  const afterEv = evaluateBoard(editTarget);
+  const cs = getCombinedStats();
+  state.run.maxHp = cs.maxHp;
+  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  if (afterEv.perfectFit) {
+    showToast("✨ PERFECT FIT!! 全OP効果 +25% 発動！");
+    setBuddyQuip("うわっ、1マスも余らずピタッと埋まった！気持ちよすぎ！！");
+  }
+  updateAllUI(); saveGame();
+}
+
+/* =========================================================
+   11. 歩数ガチャ＆⚡回路厳選モーダル＆武器庫
+   ========================================================= */
+function rollGachaWeapon() {
+  const r = Math.random();
+  let stars = 1;
+  if (r < 0.08) stars = 5;
+  else if (r < 0.26) stars = 4;
+  else if (r < 0.54) stars = 3;
+  else if (r < 0.82) stars = 2;
+  else stars = 1;
+  const pool = WEAPONS_DB.filter(w => w.stars === stars);
+  return pick(pool);
+}
+
+function pullGacha(times) {
+  if (battle) { showToast("戦闘中はガチャを引けません"); return; }
+  if (state.meta.tickets < times) { showToast(`ガチャ券が足りません（${times}枚必要）`); return; }
+  state.meta.tickets -= times;
+  gachaQueue = [];
+  for (let i = 0; i < times; i++) {
+    const wDef = rollGachaWeapon();
+    const cir = generateCircuit(wDef);
+    const isNew = !state.meta.weapons[wDef.id];
+    if (isNew) {
+      state.meta.weapons[wDef.id] = createWeaponRecord(wDef.id, cir);
+    }
+    gachaQueue.push({ wDef, cir, isNew, resolved: isNew });
+  }
+  renderGachaModal();
+  openModal("modalGachaRes");
+  updateAllUI(); saveGame();
+}
+
+function renderMiniWeaponGrid(wepDef, sparks) {
+  const spSet = new Set(sparks.map(([r, c]) => `${r},${c}`));
+  const cols = wepDef.mask[0].length;
+  let html = `<div class="mini-grid" style="grid-template-columns:repeat(${cols},10px);">`;
+  for (let r = 0; r < wepDef.mask.length; r++) {
+    for (let c = 0; c < cols; c++) {
+      const k = `${r},${c}`;
+      const cls = !wepDef.mask[r][c] ? "mcell" : spSet.has(k) ? "mcell sp" : "mcell on";
+      html += `<div class="${cls}"></div>`;
+    }
+  }
+  return html + `</div>`;
+}
+
+function renderGachaModal() {
+  const body = document.getElementById("gachaResBody");
+  body.innerHTML = gachaQueue.map((g, idx) => {
+    const rec = state.meta.weapons[g.wDef.id];
+    if (g.isNew) {
+      return `
+        <div style="background:#172138; border:1px solid var(--gold); border-radius:10px; padding:9px; margin-bottom:8px;">
+          <div class="row-between">
+            <div><span class="badge badge-gold">NEW!!</span> <strong class="r-${g.wDef.stars}">★${g.wDef.stars} ${g.wDef.name}</strong> <span class="badge">${g.wDef.cat}</span></div>
+            <span class="badge badge-gold">${g.cir.label}</span>
+          </div>
+          <div class="row-gap" style="margin-top:6px;">
+            ${renderMiniWeaponGrid(g.wDef, g.cir.sparks)}
+            <div style="flex:1; font-size:11px; color:#cbd5e1;">${g.wDef.desc}</div>
+          </div>
+        </div>`;
+    }
+    if (g.resolved) {
+      return `
+        <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:8px; margin-bottom:6px; opacity:0.75; font-size:11px;">
+          ✅ <strong class="r-${g.wDef.stars}">★${g.wDef.stars} ${g.wDef.name}</strong>（${g.cir.label}）：${g.resolvedMsg}
+        </div>`;
+    }
+    const curCir = rec.circuits[rec.activeCircuitIdx];
+    const hasSubRoom = rec.circuits.length < 2;
+    const dupExp = g.wDef.stars * 35;
+    return `
+      <div style="background:#172138; border:1px solid #60a5fa; border-radius:10px; padding:9px; margin-bottom:8px;">
+        <div class="row-between">
+          <div><span class="badge badge-blue">被り厳選！</span> <strong class="r-${g.wDef.stars}">★${g.wDef.stars} ${g.wDef.name}</strong> <span class="badge">Lv.${rec.lv}</span></div>
+          <span class="badge badge-gold">新回路：${g.cir.label}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:7px; background:#0b1120; padding:7px; border-radius:8px;">
+          <div style="text-align:center;">
+            <div style="font-size:10px; color:var(--text-muted); margin-bottom:3px;">今の使用中：${curCir.label}</div>
+            ${renderMiniWeaponGrid(g.wDef, curCir.sparks)}
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10px; color:#fde047; margin-bottom:3px;">新しく出た：${g.cir.label}</div>
+            ${renderMiniWeaponGrid(g.wDef, g.cir.sparks)}
+          </div>
+        </div>
+        <div class="row-gap" style="margin-top:7px;">
+          <button class="btn-sm btn-gold" onclick="resolveGachaDup(${idx},'replace')">🔄 今の回路と入替(旧→EXP+${dupExp})</button>
+          ${hasSubRoom ? `<button class="btn-sm btn-purple" onclick="resolveGachaDup(${idx},'addSub')">💾 サブ回路(2枠目)に保存</button>` : ""}
+          <button class="btn-sm btn-primary" onclick="resolveGachaDup(${idx},'exp')">✨ そのままEXP+${dupExp}に砕く</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function addWeaponExpDirect(wepId, amount) {
+  const rec = state.meta.weapons[wepId];
+  rec.exp += amount;
+  let ups = 0;
+  while (rec.exp >= getWeaponNextExp(rec.lv)) {
+    rec.exp -= getWeaponNextExp(rec.lv);
+    rec.lv++;
+    ups++;
+  }
+  return ups;
+}
+
+function resolveGachaDup(idx, action) {
+  const g = gachaQueue[idx];
+  if (!g || g.resolved) return;
+  const rec = state.meta.weapons[g.wDef.id];
+  const dupExp = g.wDef.stars * 35;
+  if (action === "replace") {
+    rec.circuits[rec.activeCircuitIdx] = g.cir;
+    const ups = addWeaponExpDirect(g.wDef.id, dupExp);
+    g.resolvedMsg = `新回路へ入れ替え＆EXP+${dupExp}${ups ? `（Lv.${rec.lv}へUP!）` : ""}`;
+  } else if (action === "addSub" && rec.circuits.length < 2) {
+    rec.circuits.push(g.cir);
+    g.resolvedMsg = `サブ回路(2枠目)に保存！`;
+  } else {
+    const ups = addWeaponExpDirect(g.wDef.id, dupExp);
+    g.resolvedMsg = `EXP+${dupExp}へ変換${ups ? `（Lv.${rec.lv}へUP!）` : ""}`;
+  }
+  g.resolved = true;
+  renderGachaModal();
+  updateAllUI(); saveGame();
+}
+
+function finishGachaModal() {
+  // 未処理の被りは自動的にEXPへ砕く
+  gachaQueue.forEach((g, idx) => { if (!g.resolved) resolveGachaDup(idx, "exp"); });
+  closeModal("modalGachaRes");
+  updateAllUI(); saveGame();
+}
+
+function equipWeaponFromBox(who, wepId) {
+  if (battle) { showToast("戦闘中は武器を替えられません"); return; }
+  const prevId = state.meta.equipped[who];
+  if (prevId === wepId) return;
+  // 盤面に置かれていたOPは安全にトレイへ戻す
+  const board = who === "player" ? state.run.playerBoard : state.run.buddyBoard;
+  board.placed.forEach(p => state.run.opBag.unshift({ uid: p.uid, opId: p.opId }));
+  board.placed = [];
+  state.meta.equipped[who] = wepId;
+  const cs = getCombinedStats();
+  state.run.maxHp = cs.maxHp;
+  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  const wDef = getWepDef(wepId);
+  showToast(`${who === "player" ? "🗡️ 自分" : "🤝 バディ"}の武器を『${wDef.name}』に変更！（OPはトレイへ戻しました）`);
+  if (who === "buddy" && wepId === "w_fire") {
+    setBuddyQuip("おおっ、消防車！！任せて、片手でぶん回して全部ガードしてやるよｗ");
+  } else if (wDef.patimon) {
+    setBuddyQuip(`おっ、パチモン『${wDef.name}』担いでいくんだ！パチモンOP狙いモードだね〜`);
+  }
+  updateAllUI(); saveGame();
+}
+
+function switchWeaponCircuit(wepId, cIdx) {
+  const rec = state.meta.weapons[wepId];
+  if (!rec || !rec.circuits[cIdx]) return;
+  rec.activeCircuitIdx = cIdx;
+  showToast(`⚡ 回路を ${rec.circuits[cIdx].label} に切り替えました！`);
+  updateAllUI(); saveGame();
+}
+
+/* =========================================================
+   12. 描画系（ロの字盤面・パズル・武器庫・必殺プレビュー）
+   ========================================================= */
+// 外周20マスの6x6グリッド座標 (時計回り)
+const LOOP_COORDS = [
+  [1,1],[1,2],[1,3],[1,4],[1,5],[1,6],
+  [2,6],[3,6],[4,6],[5,6],
+  [6,6],[6,5],[6,4],[6,3],[6,2],[6,1],
+  [5,1],[4,1],[3,1],[2,1]
+];
+
+function renderLoopBoard() {
+  const wrap = document.getElementById("loopBoard");
+  wrap.querySelectorAll(".ltile").forEach(el => el.remove());
+  state.run.tiles.forEach((t, idx) => {
+    const [gr, gc] = LOOP_COORDS[idx];
+    const div = document.createElement("div");
+    div.className = `ltile t-${t.type}` + (state.run.pos === idx ? " cur" : "");
+    div.style.gridRow = gr;
+    div.style.gridColumn = gc;
+    div.innerHTML = `<div class="ltile-icon">${t.icon}</div><div class="ltile-lbl">${t.label}</div>` +
+      (state.run.pos === idx ? `<img src="${state.meta.playerAvatar}" class="player-pin">` : "");
+    wrap.appendChild(div);
+  });
+  const curT = state.run.tiles[state.run.pos];
+  document.getElementById("uiCurTileName").textContent = `${curT.icon} ${curT.label} (${state.run.pos}/19)`;
+  document.getElementById("uiPatiBonusBadge").style.display = isPatimonEquipped() ? "inline-block" : "none";
+}
+
+function renderBattleUI() {
+  if (!battle) return;
+  document.getElementById("btEnemyName").textContent = battle.name;
+  document.getElementById("btTurnBadge").textContent = `TURN ${battle.turn}`;
+  document.getElementById("btEnemySt").textContent = "敵HP" + (battle.bleed ? " ⚔️裂傷" : "");
+  document.getElementById("btEnemyHpTxt").textContent = `${battle.hp}/${battle.maxHp}`;
+  document.getElementById("btEnemyHpBar").style.width = (battle.hp / battle.maxHp * 100) + "%";
+  const box = document.getElementById("btMiniLog");
+  box.innerHTML = battle.logs.map(l => `<div class="${l.cls}">${l.txt}</div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderPuzzle() {
+  document.getElementById("btnEditP").className = "btn-sm " + (editTarget === "player" ? "btn-primary" : "");
+  document.getElementById("btnEditB").className = "btn-sm " + (editTarget === "buddy" ? "btn-pink" : "");
+
+  const ev = evaluateBoard(editTarget);
+  const wDef = ev.wepDef;
+  const wrap = document.getElementById("boardWrap");
+  wrap.classList.toggle("perfect", ev.perfectFit);
+
+  document.getElementById("pzWepName").innerHTML = `<span class="r-${wDef.stars}">★${wDef.stars} ${wDef.name}</span> Lv.${ev.rec.lv}`;
+  document.getElementById("pzCircuitBadge").textContent = ev.cir.label;
+  document.getElementById("pzFitBadge").className = "badge " + (ev.perfectFit ? "badge-gold" : "");
+  document.getElementById("pzFitBadge").textContent = ev.perfectFit ? "✨ PERFECT FIT!! (+25%)" : `${ev.filledCount}/${ev.totalCells}マス`;
+  document.getElementById("pzWepSub").textContent = `${wDef.cat} ／ ${wDef.desc}`;
+
+  const sparkSet = new Set(ev.cir.sparks.map(([r, c]) => `${r},${c}`));
+  const byUid = {};
+  ev.items.forEach(it => byUid[it.uid] = it);
+
+  const grid = document.getElementById("wgrid");
+  const cols = wDef.mask[0].length;
+  grid.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+  grid.innerHTML = "";
+
+  for (let r = 0; r < wDef.mask.length; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cell = document.createElement("div");
+      if (!wDef.mask[r][c]) {
+        cell.className = "wcell void";
+        grid.appendChild(cell);
+        continue;
+      }
+      const key = `${r},${c}`;
+      const isSpark = sparkSet.has(key);
+      const hitUid = ev.cellToItem[key];
+      cell.className = "wcell open" + (isSpark ? " spark" : "");
+
+      if (hitUid) {
+        const it = byUid[hitUid];
+        cell.classList.add("filled");
+        if (it.synBonus > 0) cell.classList.add("syn-glow");
+        cell.style.background = it.def.color;
+        const isOrigin = (it.r === r && it.c === c) || (it.abs[0][0] === r && it.abs[0][1] === c);
+        cell.innerHTML = isOrigin
+          ? `<span>${it.def.short}</span>${it.sparksHit > 0 ? `<span style="font-size:8.5px; color:#fef08a;">×${it.sparkMult.toFixed(1)}</span>` : ""}`
+          : `<span style="opacity:0.55; font-size:9px;">▪</span>`;
+      }
+      cell.onclick = () => clickBoardCell(r, c);
+      grid.appendChild(cell);
+    }
+  }
+
+  const spSummary = ev.sparkItems.length > 0
+    ? ev.sparkItems.map(it => `<span class="badge badge-gold">${it.def.name}(⚡${it.sparksHit}→×${it.sparkMult.toFixed(1)})</span>`).join(" ")
+    : `<span style="color:var(--text-muted);">⚡マスにまだOPが乗っていません</span>`;
+
+  document.getElementById("pzBoardSummary").innerHTML = `
+    <div>盤面ATK: <b>${ev.atk}</b> ／ 会心: <b>${ev.crit}%</b> ／ 毎Tシールド: <b>${ev.shield}</b> ／ 隣接共鳴: <b>${ev.synCount}個</b></div>
+    <div style="margin-top:3px;">⚡必殺点火予定：${spSummary}</div>`;
+
+  // OPトレイ
+  document.getElementById("opBagCount").textContent = state.run.opBag.length;
+  const selItem = state.run.opBag.find(x => x.uid === selectedOpUid);
+  document.getElementById("btnRotateOp").disabled = !selItem;
+  document.getElementById("btnSellOp").disabled = !selItem;
+
+  const detEl = document.getElementById("selOpDetail");
+  if (selItem) {
+    const def = getOpDef(selItem.opId);
+    const rotCells = rotateCells(def.cells, selectedOpRot);
+    detEl.innerHTML = `
+      <div class="row-gap">
+        ${renderMiniShapeHtml(rotCells, def.color)}
+        <div style="flex:1;">
+          <strong class="r-${def.stars}">★${def.stars} ${def.name}</strong> <span class="badge">${def.tags.join("・")}</span>
+          <div style="color:#cbd5e1; font-size:10.5px;">常時：${def.desc}</div>
+          <div style="color:#fde68a; font-size:10.3px;">⚡必殺：${def.odDesc}</div>
+        </div>
+      </div>`;
+  } else {
+    detEl.innerHTML = `下のパーツをタップして選ぶと、回転＆盤面への配置ができます。（配置済みOPをタップすると外せます）`;
+  }
+
+  const tray = document.getElementById("opTray");
+  if (state.run.opBag.length === 0) {
+    tray.innerHTML = `<div style="font-size:11px; color:var(--text-muted); padding:6px;">未配置のOPはありません。ダイスを振って拾おう！</div>`;
+  } else {
+    tray.innerHTML = state.run.opBag.map(item => {
+      const def = getOpDef(item.opId);
+      const sel = item.uid === selectedOpUid;
+      return `
+        <div class="op-card ${sel ? "selected" : ""}" onclick="selectOpFromBag('${item.uid}')">
+          <div class="row-between">
+            <strong class="r-${def.stars}">${def.name}</strong>
+            ${renderMiniShapeHtml(def.cells, def.color)}
+          </div>
+          <div style="font-size:10px; color:#cbd5e1;">${def.desc}</div>
+        </div>`;
+    }).join("");
+  }
+}
+
+function renderGachaAndWeapons() {
+  document.getElementById("btnPull1").disabled = state.meta.tickets < 1;
+  document.getElementById("btnPullMulti").disabled = state.meta.tickets < 5;
+
+  const ownedIds = Object.keys(state.meta.weapons);
+  document.getElementById("uiOwnedWepCount").textContent = `${ownedIds.length}/${WEAPONS_DB.length}種`;
+
+  const grid = document.getElementById("wepGrid");
+  const sorted = [...WEAPONS_DB].filter(w => state.meta.weapons[w.id]).sort((a, b) => b.stars - a.stars);
+  grid.innerHTML = sorted.map(w => {
+    const rec = state.meta.weapons[w.id];
+    const isP = state.meta.equipped.player === w.id;
+    const isB = state.meta.equipped.buddy === w.id;
+    const cir = getActiveCircuit(w.id);
+    const nextE = getWeaponNextExp(rec.lv);
+    const cirBtns = rec.circuits.length > 1
+      ? rec.circuits.map((c, ci) => `<button class="btn-sm ${ci === rec.activeCircuitIdx ? "btn-gold" : ""}" onclick="switchWeaponCircuit('${w.id}',${ci})">回路${ci+1}:${c.label}</button>`).join("")
+      : `<span class="badge badge-gold">${cir.label}</span>`;
+
+    return `
+      <div class="wep-card ${isP ? "eq-p" : ""} ${isB ? "eq-b" : ""}">
+        <div class="row-between">
+          <div><strong class="r-${w.stars}" style="font-size:12.5px;">★${w.stars} ${w.name}</strong> <span class="badge">Lv.${rec.lv}</span></div>
+          <div>${isP ? `<span class="badge badge-blue">自分装備</span> ` : ""}${isB ? `<span class="badge badge-purple">バディ</span>` : ""}</div>
+        </div>
+        <div class="row-gap">
+          ${renderMiniWeaponGrid(w, cir.sparks)}
+          <div style="flex:1; font-size:10.3px; color:#cbd5e1;">
+            <div>${w.cat} ／ ${getValidCells(w.mask).length}マス ／ 素ATK ${w.baseAtk}</div>
+            <div style="color:var(--text-muted);">EXP ${rec.exp}/${nextE} ／ 累計撃破 ${rec.kills}体</div>
+            <div style="margin-top:2px;">${w.desc}</div>
+          </div>
+        </div>
+        <div class="row-gap">${cirBtns}</div>
+        <div class="row-gap" style="margin-top:2px;">
+          <button class="btn-sm btn-primary" ${isP ? "disabled" : ""} onclick="equipWeaponFromBox('player','${w.id}')">🗡️ 自分が持つ</button>
+          <button class="btn-sm btn-pink" ${isB ? "disabled" : ""} onclick="equipWeaponFromBox('buddy','${w.id}')">🤝 バディへ</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderStatusPreview() {
+  const cs = getCombinedStats();
+  const buildCard = (title, ev, actorAtk) => {
+    const list = ev.sparkItems.length === 0
+      ? `<div style="color:var(--text-muted); font-size:11px;">⚡マスにOPが乗っていません（パズルタブで⚡の上に配置しよう！）</div>`
+      : ev.sparkItems.map(it => `
+          <div style="background:#172138; border:1px solid #2b3a60; border-radius:7px; padding:5px 8px; margin-top:4px; font-size:11px;">
+            <strong class="r-${it.def.stars}">${it.def.name}</strong>
+            <span class="badge badge-gold">⚡${it.sparksHit}マス踏み → ×${it.sparkMult.toFixed(1)}</span>
+            ${it.patiBoosted ? `<span class="badge badge-purple">🎭パチモン2倍!</span>` : ""}
+            <div style="color:#fde68a; font-size:10.5px;">${it.def.odDesc}</div>
+          </div>`).join("");
+    return `
+      <div style="background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:9px;">
+        <div class="row-between">
+          <strong>${title}：${ev.wepDef.name} Lv.${ev.rec.lv} (${ev.cir.label})</strong>
+          <span class="badge badge-blue">実効ATK ${actorAtk}${ev.perfectFit ? " ✨FIT+25%" : ""}</span>
+        </div>
+        <div style="margin-top:4px;">${list}</div>
+      </div>`;
+  };
+  document.getElementById("statusPreviewWrap").innerHTML =
+    buildCard(`🗡️ ${state.meta.playerName}の⚡必殺回路`, cs.p, cs.p.atk) +
+    buildCard(`🤝 ${state.meta.buddyName}の⚡必殺回路（援護${cs.buddyTotalHits}回/T）`, cs.b, cs.buddyFinalAtk);
+}
+
+function renderLogs() {
+  const html = state.logs.map(l => `<div class="${l.cls ? "lg-" + l.cls : ""}">${l.txt}</div>`).join("");
+  document.getElementById("fullLogBox").innerHTML = html;
+  document.getElementById("miniExploreLog").innerHTML = state.logs.slice(0, 8).map(l => `<div class="${l.cls ? "lg-" + l.cls : ""}">${l.txt}</div>`).join("");
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+  if (tab === "puzzle") renderPuzzle();
+  if (tab === "gacha") renderGachaAndWeapons();
+  if (tab === "status") renderStatusPreview();
+}
+
+function updateAllUI() {
+  const cs = getCombinedStats();
+  state.run.maxHp = cs.maxHp;
+  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+
+  document.getElementById("uiLoopBadge").textContent = `🔄 ${state.run.loop}周目`;
+  document.getElementById("uiCoinPill").textContent = `🪙 ${state.run.coins}`;
+  document.getElementById("uiTicketPill").textContent = `🎰 ガチャ券: ${state.meta.tickets}`;
+  document.getElementById("uiStepVal").textContent = `${state.meta.stepGauge} / ${STEPS_PER_TICKET}歩`;
+  document.getElementById("barStep").style.width = (state.meta.stepGauge / STEPS_PER_TICKET * 100) + "%";
+  document.getElementById("uiBestLoop").textContent = state.meta.bestLoop;
+
+  document.getElementById("uiPAv").src = state.meta.playerAvatar;
+  document.getElementById("uiBAv").src = state.meta.buddyAvatar;
+  document.getElementById("uiPName").textContent = state.meta.playerName;
+  document.getElementById("uiBName").textContent = state.meta.buddyName;
+  document.getElementById("uiPWepTag").textContent = `${cs.p.wepDef.name} Lv.${cs.p.rec.lv}`;
+  document.getElementById("uiBWepTag").textContent = `${cs.b.wepDef.name} Lv.${cs.b.rec.lv}`;
+  document.getElementById("uiPHpTxt").textContent = `${state.run.hp}/${state.run.maxHp}`;
+  document.getElementById("uiShieldTxt").textContent = state.run.shield > 0 ? `(🛡️+${state.run.shield})` : "";
+  document.getElementById("barPHp").style.width = (state.run.hp / state.run.maxHp * 100) + "%";
+  document.getElementById("uiPStatLine").textContent = `ATK ${cs.p.atk} / 会心 ${cs.p.crit}% / ⚡${cs.p.sparkItems.length}個点火${cs.p.perfectFit ? " ✨FIT" : ""}`;
+  document.getElementById("uiBStatLine").textContent = `援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回 / ⚡${cs.b.sparkItems.length}個点火${cs.b.perfectFit ? " ✨FIT" : ""}`;
+  document.getElementById("uiBSynLine").textContent = `毎ターン🛡️+${cs.turnShield} ／ 必殺総合倍率 ×${cs.odMultTotal.toFixed(2)}`;
+
+  renderLoopBoard();
+  renderPuzzle();
+  renderGachaAndWeapons();
+  renderStatusPreview();
+  renderLogs();
+}
+
+/* =========================================================
+   13. 設定・セーブ管理・起動
+   ========================================================= */
+function openSettings() {
+  document.getElementById("inpPName").value = state.meta.playerName;
+  document.getElementById("inpBName").value = state.meta.buddyName;
+  openModal("modalSettings");
+}
+function saveProfileNames() {
+  state.meta.playerName = document.getElementById("inpPName").value.trim() || "あなた";
+  state.meta.buddyName = document.getElementById("inpBName").value.trim() || "じぇみー";
+  closeModal("modalSettings");
+  showToast("✅ 名前を保存しました！");
+  updateAllUI(); saveGame();
+}
+function saveGame() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function exportJson() {
+  const box = document.getElementById("txtJson");
+  box.value = JSON.stringify(state);
+  box.select();
+  try { document.execCommand("copy"); showToast("📋 JSONをコピーしました！"); } catch (e) {}
+}
+function importJson() {
+  try {
+    const p = JSON.parse(document.getElementById("txtJson").value.trim());
+    if (!p || !p.meta || !p.run) throw new Error("形式が不正です");
+    state = p;
+    saveGame(); updateAllUI(); closeModal("modalSettings");
+    showToast("📥 セーブを読み込みました！");
+  } catch (e) { showToast("読込エラー: " + e.message); }
+}
+function askHardReset() {
+  openConfirm("💥 全データを初期化しますか？", "ガチャ武器やレベルも含めて最初からやり直します。", hardReset);
+}
+function hardReset() {
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  location.reload();
+}
+
+window.onload = function () {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.meta && parsed.run) state = parsed;
+      else state = createInitialState();
+    } else {
+      state = createInitialState();
+      addLog("🏝️ 『七花ループ』へようこそ！初期ガチャ券3枚を使って武器と⚡回路を引いてみよう！", "gold");
+    }
+    updateAllUI();
+    setInterval(saveGame, 25000);
+  } catch (err) {
+    document.getElementById("recoveryMsg").textContent = String(err);
+    document.getElementById("recoveryOverlay").style.display = "flex";
+  }
+};
+</script>
+</body>
+</html>
