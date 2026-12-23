@@ -1,5 +1,6 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.1
+  - v1.0.1：武器庫のソート機能（★レア度／⚡スパーク数／Lv・降順昇順切替）＆所持OPトレイを縦伸び2列グリッド化
   ---------------------------------------------------------------------------
   【v1.0.0 プロトタイプ完成版（Antigravity移行準備完了）】
   1. 🔧 盤面ダイレクト重ね凸＆同形エサ育成（＋値青天井！）
@@ -25,7 +26,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.1</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1072,42 +1073,49 @@
   .mcell.on { background: #3b5387; }
   .mcell.sp { background: #fbbf24; box-shadow: 0 0 4px #fbbf24; }
 
-  /* OPトレイ（横スワイプ＋上引き上げドラッグ） */
+  /* OPトレイ（縦に増える2列グリッド・見やすさ＆スマホ縦スクロール両立） */
   .op-tray {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     margin-top: 6px;
-    padding: 2px 2px 6px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-x;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-    scrollbar-color: #334873 transparent;
+    padding: 2px 0 4px;
+    touch-action: pan-y;
   }
-  .op-tray::-webkit-scrollbar { height: 4px; }
-  .op-tray::-webkit-scrollbar-track { background: transparent; }
-  .op-tray::-webkit-scrollbar-thumb { background: #334873; border-radius: 999px; }
   .op-card {
-    flex: 0 0 118px;
-    width: 118px;
-    min-width: 118px;
-    scroll-snap-align: start;
+    width: 100%;
+    min-width: 0;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 6px 7px;
+    padding: 7px 8px;
     cursor: grab;
     display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
     font-size: 10.5px;
-    touch-action: pan-x;
+    touch-action: pan-y;
     box-shadow: 0 2px 0 rgba(4, 8, 18, 0.65);
     transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s, opacity 0.12s, box-shadow 0.1s;
+  }
+  .op-grip {
+    touch-action: none;
+    cursor: grab;
+    flex-shrink: 0;
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 7px;
+    border: 1px dashed rgba(96, 165, 250, 0.38);
+    background: rgba(11, 17, 32, 0.55);
+  }
+  .op-grip:active { cursor: grabbing; }
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
   }
   .op-card-title {
     font-size: 11px;
@@ -2069,6 +2077,12 @@
           <div class="row-between">
             <strong style="font-size:12px;">🗡️ 永続武器コレクション（Lv＆勝利数共有）</strong>
             <span id="uiOwnedWepCount" class="badge">0/18種</span>
+          </div>
+          <div class="sort-bar" id="wepSortBar">
+            <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">並び替え：</span>
+            <button class="btn-sm btn-primary" id="btnWepSortRarity" onclick="setWepSort('rarity')">★ レア度 ↓</button>
+            <button class="btn-sm" id="btnWepSortSparks" onclick="setWepSort('sparks')">⚡ 数</button>
+            <button class="btn-sm" id="btnWepSortLv" onclick="setWepSort('lv')">Lv順</button>
           </div>
           <div class="wep-grid" id="wepGrid"></div>
         </div>
@@ -3589,6 +3603,8 @@ let stepInputMode = "add"; // "add" | "total"
 let statusSubTab = "circuit"; // "circuit" | "dex" | "mission" | "log"
 let gachaSubTab = "weapon"; // "weapon" | "char"
 let charFilter = "all"; // "all" | "player" | "buddy"
+let wepSortKey = "rarity"; // "rarity" | "sparks" | "lv"
+let wepSortDir = "desc";   // "desc" | "asc"
 
 function createWeaponRecord(wepId, forcedCircuit = null, safeStarter = false) {
   const def = getWepDef(wepId);
@@ -3758,7 +3774,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "1.0.0",
+    version: "1.0.1",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -3932,7 +3948,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "1.0.0";
+  st.version = "1.0.1";
   return st;
 }
 
@@ -4948,6 +4964,27 @@ function getBoardMetrics() {
   };
 }
 
+function beginDragFromCtx(ctx) {
+  if (!ctx || ctx.dragging) return;
+  if (ctx.holdTimer) { clearTimeout(ctx.holdTimer); ctx.holdTimer = null; }
+  ctx.dragging = true;
+  selectedOpUid = ctx.uid;
+  selectedOpRot = ctx.rot;
+  const mainEl = document.getElementById("appMain");
+  if (mainEl) mainEl.classList.add("is-dragging-op");
+  haptic(12);
+
+  if (ctx.source === "bag" && ctx.originEl) {
+    ctx.originEl.classList.add("is-dragging");
+  } else if (ctx.source === "board") {
+    document.querySelectorAll(`#wgrid .wcell[data-uid="${ctx.uid}"]`).forEach(el => {
+      el.classList.add("dragging-origin");
+    });
+  }
+  buildDragGhostDOM();
+  updateDragPositionAndSnap(ctx.curX, ctx.curY);
+}
+
 function startOpPointerDown(e, source, uid, opId, initialRot = 0, plusVal = 0) {
   if (e.pointerType === "mouse" && e.button !== 0) return;
   if (battle) { showToast("バトル終了後に盤面をいじろう！"); return; }
@@ -4956,19 +4993,33 @@ function startOpPointerDown(e, source, uid, opId, initialRot = 0, plusVal = 0) {
   const opDef = getOpDef(opId);
   if (!opDef) return;
 
+  const fromGrip = !!(e.target && e.target.closest && e.target.closest(".op-grip"));
+
   dragCtx = {
     pointerId: e.pointerId,
     pointerType: e.pointerType,
     source, uid, opId, opDef,
+    fromGrip,
     plus: plusVal || 0,
     rot: initialRot,
     startX: e.clientX, startY: e.clientY,
     curX: e.clientX, curY: e.clientY,
     dragging: false,
+    holdTimer: null,
     snap: null,
     lastSnapKey: "",
     originEl: e.currentTarget
   };
+
+  // スマホで縦スクロールを妨げないよう、カード本体タッチは170msホールドでドラッグ開始（ブロック図タッチは即ドラッグ）
+  if (source === "bag" && e.pointerType === "touch" && !fromGrip) {
+    const captured = dragCtx;
+    captured.holdTimer = setTimeout(() => {
+      if (dragCtx === captured && !captured.dragging) {
+        beginDragFromCtx(captured);
+      }
+    }, 170);
+  }
 
   window.addEventListener("pointermove", onOpPointerMove, { passive: false });
   window.addEventListener("pointerup", onOpPointerUp);
@@ -5345,39 +5396,24 @@ function updateDragPositionAndSnap(clientX, clientY) {
 function onOpPointerMove(e) {
   if (!dragCtx || e.pointerId !== dragCtx.pointerId) return;
 
+  dragCtx.curX = e.clientX;
+  dragCtx.curY = e.clientY;
   const dx = e.clientX - dragCtx.startX;
   const dy = e.clientY - dragCtx.startY;
   const dist = Math.hypot(dx, dy);
 
   if (!dragCtx.dragging) {
-    if (dragCtx.source === "bag" && dragCtx.pointerType === "touch") {
-      if (dy > -6) {
-        if (dist < 10) return;
-        if (Math.abs(dx) > Math.abs(dy) * 1.35) {
-          dragCtx = null;
-          cleanupDragListenersAndUI();
-          return;
-        }
+    // 縦スクロール可能なカード本体タッチは、ホールド完了前に大きく動いたらスクロールへ譲る
+    if (dragCtx.source === "bag" && dragCtx.pointerType === "touch" && !dragCtx.fromGrip) {
+      if (dist > 9) {
+        if (dragCtx.holdTimer) clearTimeout(dragCtx.holdTimer);
+        dragCtx = null;
+        cleanupDragListenersAndUI();
       }
-    } else if (dist < 6) {
       return;
     }
-
-    dragCtx.dragging = true;
-    selectedOpUid = dragCtx.uid;
-    selectedOpRot = dragCtx.rot;
-    const mainEl = document.getElementById("appMain");
-    if (mainEl) mainEl.classList.add("is-dragging-op");
-    haptic(10);
-
-    if (dragCtx.source === "bag" && dragCtx.originEl) {
-      dragCtx.originEl.classList.add("is-dragging");
-    } else if (dragCtx.source === "board") {
-      document.querySelectorAll(`#wgrid .wcell[data-uid="${dragCtx.uid}"]`).forEach(el => {
-        el.classList.add("dragging-origin");
-      });
-    }
-    buildDragGhostDOM();
+    if (dist < 6) return;
+    beginDragFromCtx(dragCtx);
   }
 
   e.preventDefault();
@@ -5385,6 +5421,7 @@ function onOpPointerMove(e) {
 }
 
 function cleanupDragListenersAndUI() {
+  if (dragCtx && dragCtx.holdTimer) { clearTimeout(dragCtx.holdTimer); dragCtx.holdTimer = null; }
   window.removeEventListener("pointermove", onOpPointerMove);
   window.removeEventListener("pointerup", onOpPointerUp);
   window.removeEventListener("pointercancel", onOpPointerCancel);
@@ -5399,6 +5436,7 @@ function cleanupDragListenersAndUI() {
 
 function onOpPointerUp(e) {
   if (!dragCtx || e.pointerId !== dragCtx.pointerId) return;
+  if (dragCtx.holdTimer) { clearTimeout(dragCtx.holdTimer); dragCtx.holdTimer = null; }
   const ctx = dragCtx;
   dragCtx = null;
   cleanupDragListenersAndUI();
@@ -5505,6 +5543,7 @@ function onOpPointerUp(e) {
 
 function onOpPointerCancel(e) {
   if (!dragCtx || e.pointerId !== dragCtx.pointerId) return;
+  if (dragCtx.holdTimer) { clearTimeout(dragCtx.holdTimer); dragCtx.holdTimer = null; }
   dragCtx = null;
   cleanupDragListenersAndUI();
   renderPuzzle();
@@ -7474,7 +7513,7 @@ function renderPuzzle() {
       });
     }
   } else {
-    detEl.innerHTML = `下のOPを指で掴んで盤面へドラッグ！<b>盤面上の同名(+2)／同形(+1)OPに直接重ねて青天井強化</b>もできるよ！`;
+    detEl.innerHTML = `下のブロック図を掴んで盤面へドラッグ！（スマホは長押しドラッグ／タップ選択もOK・<b>同名+2／同形+1の重ね凸</b>可）`;
   }
 
   // 盤面＋トレイ内のOP種・形状を集計（凸可能チップ表示用）
@@ -7492,7 +7531,7 @@ function renderPuzzle() {
   const tray = document.getElementById("opTray");
   tray.innerHTML = "";
   if (state.run.opBag.length === 0) {
-    tray.innerHTML = `<div style="font-size:11px; color:var(--text-muted); padding:6px;">未配置のOPはありません。ダイスを振って拾おう！</div>`;
+    tray.innerHTML = `<div style="grid-column:1/-1; font-size:11px; color:var(--text-muted); padding:6px;">未配置のOPはありません。ダイスを振って拾おう！</div>`;
   } else {
     state.run.opBag.forEach(item => {
       const def = getOpDef(item.opId);
@@ -7509,11 +7548,13 @@ function renderPuzzle() {
       card.className = `op-card ${sel ? "selected" : ""}`;
       card.innerHTML = `
         <div class="row-between" style="flex-wrap:nowrap; gap:4px; align-items:flex-start;">
-          <div style="min-width:0;">
+          <div style="min-width:0; flex:1;">
             <strong class="r-${def.stars} op-card-title" style="display:block;">${renderOpPosTag(def)}${def.name}${item.plus > 0 ? `<span class="op-plus-badge">+${item.plus}</span>` : ""}</strong>
             ${chipHtml}
           </div>
-          ${renderMiniShapeHtml(sel ? rotateCells(def.cells, selectedOpRot) : def.cells, def.color)}
+          <div class="op-grip" title="ここを掴んで盤面へドラッグ">
+            ${renderMiniShapeHtml(sel ? rotateCells(def.cells, selectedOpRot) : def.cells, def.color)}
+          </div>
         </div>
         <div class="op-card-desc">${def.desc}</div>`;
       card.addEventListener("pointerdown", (e) => {
@@ -7523,6 +7564,28 @@ function renderPuzzle() {
       tray.appendChild(card);
     });
   }
+}
+
+function getWeaponMaxSparks(wepId) {
+  const rec = state && state.meta && state.meta.weapons && state.meta.weapons[wepId];
+  if (!rec || !Array.isArray(rec.circuits) || rec.circuits.length === 0) return 0;
+  return Math.max(...rec.circuits.map(c => (c.sparks ? c.sparks.length : 0)));
+}
+
+function getWeaponActiveSparks(wepId) {
+  const cir = getActiveCircuit(wepId);
+  return (cir && cir.sparks) ? cir.sparks.length : 0;
+}
+
+function setWepSort(key) {
+  if (wepSortKey === key) {
+    wepSortDir = (wepSortDir === "desc") ? "asc" : "desc";
+  } else {
+    wepSortKey = key;
+    wepSortDir = "desc";
+  }
+  playSfx("snap");
+  renderGachaAndWeapons();
 }
 
 function renderGachaAndWeapons() {
@@ -7565,9 +7628,43 @@ function renderGachaAndWeapons() {
   const cntEl = document.getElementById("uiOwnedWepCount");
   if (cntEl) cntEl.textContent = `${ownedIds.length}/${WEAPONS_DB.length}種`;
 
+  // ソートボタンの見た目更新
+  const arrow = wepSortDir === "desc" ? " ↓" : " ↑";
+  const sBtns = [
+    ["btnWepSortRarity", "rarity", "★ レア度"],
+    ["btnWepSortSparks", "sparks", "⚡ 数"],
+    ["btnWepSortLv", "lv", "Lv順"]
+  ];
+  sBtns.forEach(([id, k, lbl]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const act = (wepSortKey === k);
+    el.className = "btn-sm " + (act ? (k === "sparks" ? "btn-gold" : "btn-primary") : "");
+    el.textContent = act ? (lbl + arrow) : lbl;
+  });
+
   const grid = document.getElementById("wepGrid");
   if (!grid) return;
-  const sorted = [...WEAPONS_DB].filter(w => state.meta.weapons[w.id]).sort((a, b) => b.stars - a.stars);
+  const dirSign = wepSortDir === "desc" ? 1 : -1;
+  const sorted = [...WEAPONS_DB].filter(w => state.meta.weapons[w.id]).sort((a, b) => {
+    const ra = state.meta.weapons[a.id];
+    const rb = state.meta.weapons[b.id];
+    let diff = 0;
+    if (wepSortKey === "sparks") {
+      // 全保存回路の最大⚡数を最優先（サブ枠の神個体も見逃さない）→同数なら使用中⚡数→★レア度
+      diff = getWeaponMaxSparks(b.id) - getWeaponMaxSparks(a.id);
+      if (diff === 0) diff = getWeaponActiveSparks(b.id) - getWeaponActiveSparks(a.id);
+      if (diff === 0) diff = b.stars - a.stars;
+    } else if (wepSortKey === "lv") {
+      diff = (rb.lv || 1) - (ra.lv || 1);
+      if (diff === 0) diff = b.stars - a.stars;
+    } else {
+      diff = b.stars - a.stars;
+      if (diff === 0) diff = getWeaponMaxSparks(b.id) - getWeaponMaxSparks(a.id);
+    }
+    if (diff === 0) diff = (rb.lv || 1) - (ra.lv || 1);
+    return diff * dirSign;
+  });
   grid.innerHTML = sorted.map(w => {
     const rec = state.meta.weapons[w.id];
     const isP = state.meta.equipped.player === w.id;
@@ -8059,11 +8156,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.1』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.1』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
