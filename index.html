@@ -1,23 +1,22 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.7.5
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.7.7
   ---------------------------------------------------------------------------
   【v0.7 の主なアップデート】
   1. 「🧑‍🤝‍🧑 キャラガチャ＆編成」を追加（レアリティなし全員同格＋被りで重ね強化！）
-     - メイン用6体・バディ用6体のダミーキャラを搭載（後で画像URLを入れるだけで立ち絵表示OK）
+     - メイン用6体・バディ用6体のサンプルキャラを搭載（後で画像URLを入れるだけで立ち絵表示OK）
      - キャラごとの「得意武器」装備でほんのりパワーアップ（ATK+12% / HP+10% / 会心+5%）
      - 装備中キャラのイラストが冒険画面・マップピンに反映＆バディ固有セリフあり
-  2. v0.7.2 デイリーボーナス整理（お仕事・ごはん・体操・お風呂・汎用ごほうび）＆内部コードクリーン化
-  3. v0.7.3 OPパーツ全24種をトンチキゆるかわ路線に大リニューアル＆内部ID・英字を無害クリーン化
-  4. v0.7.4 デイリーに『タイムスケジュール＆体操チェック（10枠・基準時刻からの自動計算＋カウントダウン）』を追加
-  5. v0.7.5 デイリー整理（お仕事ボーナス削除・基準時刻サブミットボタン追加・時間割常時ON）＆歩数デフォルトを「やさしい」に変更
-  6. v0.3〜v0.7 セーブデータからの自動引き継ぎ対応・完全オフライン単一HTML
+  2. v0.7.3 OPパーツ全24種をトンチキゆるかわ路線に大リニューアル＆内部ID・英字を無害クリーン化
+  3. v0.7.4〜v0.7.6 デイリーボーナスをゲーム表現（草・魚・豆／チェック／ぽかぽか）＆タイムスケジュール10枠へ刷新
+  4. v0.7.7 そっくり武器＆OPの全角トンチキ化（ヌヌ剣・□トの剣・エクスカリパー・グングニョル等）、歩数手入力一本化、バトル用語＆コード表現の全面クリーン化
+  5. 完全オフライン単一HTML
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.7.5</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.7.7</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -477,7 +476,7 @@
     100% { transform: scale(1) rotate(0deg); }
   }
 
-  /* 戦闘表示（センター内） */
+  /* バトル表示（センター内） */
   .battle-stage {
     display: none;
     flex-direction: column;
@@ -519,7 +518,7 @@
   }
 
   /* パーティミニバー */
-  .party-strip {
+  .party-bar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
@@ -1016,7 +1015,7 @@
     opacity: 0.58;
   }
 
-  /* ===== v0.6〜v0.7.2 デイリーボーナススタイル ===== */
+  /* ===== v0.6〜v0.7.6 デイリーボーナススタイル ===== */
   .daily-section {
     background: #10182b;
     border: 1px solid var(--border);
@@ -1027,15 +1026,15 @@
     flex-direction: column;
     gap: 7px;
   }
-  .daily-section.sec-meal {
+  .daily-section.sec-gather {
     background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), #10182b);
     border-color: rgba(16, 185, 129, 0.45);
   }
-  .daily-section.sec-exercise {
+  .daily-section.sec-schedule {
     background: linear-gradient(180deg, rgba(56, 189, 248, 0.12), #10182b);
     border-color: rgba(56, 189, 248, 0.45);
   }
-  .daily-section.sec-spa {
+  .daily-section.sec-warm {
     background: linear-gradient(180deg, rgba(6, 182, 212, 0.12), #10182b);
     border-color: rgba(34, 211, 238, 0.45);
   }
@@ -1056,12 +1055,12 @@
     border-color: #67e8f9;
     color: #ecfeff;
   }
-  .daily-meal-grid {
+  .daily-gather-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
   }
-  .daily-meal-btn {
+  .daily-gather-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1070,7 +1069,7 @@
     padding: 8px 4px;
     font-size: 11.5px;
   }
-  .daily-meal-btn small {
+  .daily-gather-btn small {
     font-size: 9.5px;
     opacity: 0.92;
   }
@@ -1445,7 +1444,7 @@
               </div>
             </div>
 
-            <!-- 戦闘時 -->
+            <!-- バトル時 -->
             <div class="battle-stage" id="battleStage">
               <div>
                 <div class="row-between">
@@ -1458,14 +1457,14 @@
                 </div>
               </div>
 
-              <!-- ボス大技予兆時だけ出現する1タップ⚡スパーク割り込み -->
+              <!-- BOSSスペシャル技予兆時だけ出現する1タップ⚡スパーク割り込み -->
               <div class="telegraph-box" id="telegraphBox">
                 <div style="font-size:10.5px; font-weight:800; color:#fde047; margin-bottom:5px;" id="telegraphMsg">
-                  ⚠️ ボスのスペシャル技の合図！どちらの⚡スパーク回路を点火する？
+                  ⚠️ BOSSのスペシャル技の合図！どちらの⚡スパーク回路を点火する？
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
-                  <button class="btn-sm btn-gold" onclick="triggerSparkCircuit('player')" id="btnSparkPlayer">⚡ 自分の回路</button>
-                  <button class="btn-sm btn-pink" onclick="triggerSparkCircuit('buddy')" id="btnSparkBuddy">🤝 バディ回路</button>
+                  <button class="btn-sm btn-gold" onclick="activateSparkCircuit('player')" id="btnSparkPlayer">⚡ 自分の回路</button>
+                  <button class="btn-sm btn-pink" onclick="activateSparkCircuit('buddy')" id="btnSparkBuddy">🤝 バディ回路</button>
                 </div>
               </div>
 
@@ -1480,7 +1479,7 @@
       </div>
 
       <!-- パーティミニステータス -->
-      <div class="party-strip">
+      <div class="party-bar">
         <div class="mini-char">
           <img id="uiMainIcon" class="icon-sm" alt="P">
           <div style="flex:1; min-width:0;">
@@ -1547,7 +1546,7 @@
               <div class="row-gap" style="gap:4px;">
                 <button class="btn-sm btn-purple" id="btnMergeOp" onclick="mergeSelectedOp()" disabled>✨ 合成(+1)</button>
                 <button class="btn-sm btn-gold" id="btnRotateOp" onclick="rotateSelectedOp()" disabled>↻ 回転</button>
-                <button class="btn-sm btn-coral" id="btnSellOp" onclick="sellSelectedOp()" disabled>🪙 売却</button>
+                <button class="btn-sm btn-coral" id="btnExchangeOp" onclick="exchangeSelectedOp()" disabled>🪙 交換</button>
               </div>
             </div>
             <div id="selOpDetail" style="margin-top:5px; padding:5px 7px; border-radius:8px; background:#141d33; border:1px solid var(--border); font-size:10.5px; min-height:40px; color:var(--text-muted);">
@@ -1584,7 +1583,7 @@
             <div class="bar-bg" style="height:8px;"><div id="barStepGacha" class="bar-fill bar-step" style="width:0%"></div></div>
           </div>
           <div class="row-between" style="margin-top:6px; font-size:10.5px;">
-            <span class="badge badge-cyan" id="gachaSensorChip">📡 センサー待機中</span>
+            <span class="badge badge-cyan">✏️ 手入力モード</span>
             <span id="gachaFreePullChip" class="badge badge-green" style="display:none;">♨️ 無料単発権：0回</span>
             <span style="color:var(--text-muted);">1回転 ＝ 💎50個</span>
           </div>
@@ -1763,7 +1762,7 @@
         </button>
       </div>
       <div id="stepRateExplain" style="font-size:10.5px; color:#bae6fd; margin-top:5px; background:rgba(14,165,233,0.09); border:1px solid rgba(56,189,248,0.28); border-radius:8px; padding:6px 8px;">
-        気分やペースに合わせて室内移動や体操ボーナス入力でも楽しく回ります。端数は自動繰越！
+        気分やペースに合わせて室内のおさんぽやおまけ入力でも楽しく回ります。端数は自動繰越！
       </div>
     </div>
 
@@ -1772,7 +1771,7 @@
       <strong style="font-size:12px;">✏️ 歩数を直接入力する（どの端末でも確実！）</strong>
       <div class="step-mode-tabs">
         <button class="step-mode-tab active" id="tabStepAdd" onclick="setStepInputMode('add')">＋ 歩いた分を追加</button>
-        <button class="step-mode-tab" id="tabStepTotal" onclick="setStepInputMode('total')">📱 万歩計の累計を入力</button>
+        <button class="step-mode-tab" id="tabStepTotal" onclick="setStepInputMode('total')">📱 今日の累計を入力</button>
       </div>
 
       <div id="stepInputHint" style="font-size:10.5px; color:#cbd5e1; margin-top:6px;">
@@ -1791,24 +1790,7 @@
         <button class="btn-sm" onclick="addQuickSteps(3000)">+3,000歩</button>
       </div>
 
-      <input type="text" id="inpStepMemo" maxlength="40" placeholder="ひとことメモ（任意：買い物、体操ボーナス等）" style="width:100%; margin-top:6px; font-size:11.5px;">
-    </div>
-
-    <!-- スマホ歩数センサー計測 -->
-    <div style="background:#0f172a; border:1px solid #2b3e66; border-radius:10px; padding:9px; margin-bottom:8px;">
-      <div class="row-between">
-        <div>
-          <strong style="font-size:11.5px;">📡 スマホ歩数センサー（おためし計測）</strong>
-          <div id="sensorStatusDesc" style="font-size:10px; color:var(--text-muted); margin-top:2px;">
-            画面を開いたまま歩くと加速度センサーで自動カウントします（非対応環境は直接入力をご利用ください）。
-          </div>
-        </div>
-        <button class="btn-sm btn-green" id="btnToggleSensor" onclick="toggleMotionPedometer()">▶️ 計測ON</button>
-      </div>
-      <div id="sensorLiveRow" style="display:none; margin-top:6px; padding-top:6px; border-top:1px solid #1e293b;" class="row-between">
-        <span style="font-size:11px; color:#86efac;">📡 計測中：<b id="sensorSessionVal">0</b>歩</span>
-        <button class="btn-sm btn-cyan" onclick="flushSensorSteps()">💎 この歩数を確定受取</button>
-      </div>
+      <input type="text" id="inpStepMemo" maxlength="40" placeholder="ひとことメモ（任意：おかいもの、おさんぽ等）" style="width:100%; margin-top:6px; font-size:11.5px;">
     </div>
 
     <!-- 最近の歩数ログ -->
@@ -1837,36 +1819,36 @@
       <span id="dailyGemChip" class="chip chip-cyan">💎 150</span>
     </div>
 
-    <!-- 1. 今日のおいしいごはんボーナス -->
-    <div class="daily-section sec-meal">
+    <!-- 1. 今日のあつめものボーナス（草・魚・豆） -->
+    <div class="daily-section sec-gather">
       <div class="row-between">
-        <strong style="color:#86efac; font-size:12.5px;">🍽️ 今日のおいしいごはんボーナス</strong>
-        <span style="font-size:10px; color:var(--text-muted);" id="dailyMealMeta">累計 0日 ／ 各1日1回・朝5:00リセット</span>
+        <strong style="color:#86efac; font-size:12.5px;">🧺 今日のあつめものボーナス</strong>
+        <span style="font-size:10px; color:var(--text-muted);" id="dailyGatherMeta">累計 0日 ／ 各1日1回・朝5:00リセット</span>
       </div>
       <div style="font-size:11px; color:#cbd5e1;">
-        野菜・魚・大豆製品（豆腐・納豆・豆乳など）を食べたらワンタップ！1つごとに <b>💎15 ＋ 🪙15</b> をプレゼント。
+        草・魚・豆の3種チェックでワンタップ！1つごとに <b>💎15 ＋ 🪙15</b> をプレゼント。
       </div>
-      <div class="daily-meal-grid">
-        <button class="daily-btn-emerald daily-meal-btn" id="btnMealVeg" onclick="claimMealBonus('veg')">
-          <span>🥗 野菜</span>
+      <div class="daily-gather-grid">
+        <button class="daily-btn-emerald daily-gather-btn" id="btnGatherGrass" onclick="claimGatherBonus('grass')">
+          <span>🌿 草</span>
           <small>💎+15 🪙+15</small>
         </button>
-        <button class="daily-btn-emerald daily-meal-btn" id="btnMealFish" onclick="claimMealBonus('fish')">
+        <button class="daily-btn-emerald daily-gather-btn" id="btnGatherFish" onclick="claimGatherBonus('fish')">
           <span>🐟 魚</span>
           <small>💎+15 🪙+15</small>
         </button>
-        <button class="daily-btn-emerald daily-meal-btn" id="btnMealSoy" onclick="claimMealBonus('soy')">
-          <span>🫘 大豆製品</span>
+        <button class="daily-btn-emerald daily-gather-btn" id="btnGatherBean" onclick="claimGatherBonus('bean')">
+          <span>🫘 豆</span>
           <small>💎+15 🪙+15</small>
         </button>
       </div>
     </div>
 
-    <!-- 2. タイムスケジュール＆体操デイリーチェック（全10枠） -->
-    <div class="daily-section sec-exercise">
+    <!-- 2. タイムスケジュール＆スタンプチェック（全10枠） -->
+    <div class="daily-section sec-schedule">
       <div class="row-between">
-        <strong style="color:#fde68a; font-size:12.5px;">🍵👀 タイムスケジュール＆体操チェック</strong>
-        <span style="font-size:10px; color:var(--text-muted);" id="dailyGymMeta">コンプ累計 0回・🔥連続 0日 ／ 朝5:00リセット</span>
+        <strong style="color:#fde68a; font-size:12.5px;">⏱️✨ タイムスケジュール＆スタンプチェック</strong>
+        <span style="font-size:10px; color:var(--text-muted);" id="dailySchedMeta">コンプ累計 0回・🔥連続 0日 ／ 朝5:00リセット</span>
       </div>
 
       <!-- 基準時刻入力バー -->
@@ -1875,11 +1857,11 @@
         <input type="text" id="inpBaseTime" class="sched-time-inp" maxlength="5" inputmode="numeric" placeholder="09:30"
                onkeydown="if(event.key==='Enter'){submitBaseTimeInput();}">
         <button class="btn-sm btn-cyan" onclick="submitBaseTimeInput()">✓ セット</button>
-        <button class="sched-now-btn" onclick="markBaseTimeNow()">✨ 今ごっくん！（①済）</button>
+        <button class="sched-now-btn" onclick="markBaseTimeNow()">✨ 今チェック！（①済）</button>
         <span style="font-size:9.8px; color:var(--text-muted);">930や09:30で入力OK</span>
       </div>
 
-      <!-- 全体進捗（5枠＋体操5回＝全10枠） -->
+      <!-- 全体進捗（5枠＋こまめチェック5回＝全10枠） -->
       <div class="row-between" style="font-size:10.8px;">
         <span id="schedProgTxt" style="color:#cbd5e1;">進捗：<b>0 / 10</b>（全達成で <b>💎50＋🪙30</b>！）</span>
         <span id="schedEarnedTxt" style="color:#fde047; font-weight:800;">受取済 💎0/50</span>
@@ -1888,33 +1870,33 @@
       <!-- 5枠タイムスケジュールリスト -->
       <div class="sched-list" id="schedSlotList"></div>
 
-      <!-- 体操5回カウント -->
+      <!-- こまめチェック5回カウント -->
       <div class="sched-divider">
         <div class="row-between">
           <div>
-            <strong style="color:#bae6fd; font-size:12px;">👀🗣️ あいうべ＆おめめぐーぱー体操</strong>
-            <div style="font-size:10px; color:var(--text-muted);">ちょいちょいこまめに挟むのが◎！1回ごとにボーナス（日5回まで）</div>
+            <strong style="color:#bae6fd; font-size:12px;">✨ こまめチェック（5回スタンプ）</strong>
+            <div style="font-size:10px; color:var(--text-muted);">すきま時間にちょこっと押せるスタンプ！1回ごとにボーナス（日5回まで）</div>
           </div>
-          <span class="badge badge-cyan" id="dailyGymBadge">本日 0 / 5回</span>
+          <span class="badge badge-cyan" id="dailyStampBadge">本日 0 / 5回</span>
         </div>
-        <div class="daily-prog-cells" id="dailyGymCells"></div>
-        <button class="daily-btn-cyan" id="btnDailyGym" onclick="addExerciseCount()">
-          👀🗣️ あいうべ＆ぐーぱーやった！（+1回ボーナス 💎+5 🪙+3）
+        <div class="daily-prog-cells" id="dailyStampCells"></div>
+        <button class="daily-btn-cyan" id="btnDailyStamp" onclick="addStampCount()">
+          ✨ チェック！（+1回ボーナス 💎+5 🪙+3）
         </button>
       </div>
     </div>
 
-    <!-- 3. 今日のお風呂リフレッシュボーナス -->
-    <div class="daily-section sec-spa">
+    <!-- 3. 今日のぽかぽかボーナス -->
+    <div class="daily-section sec-warm">
       <div class="row-between">
-        <strong style="color:#a5f3fc; font-size:12.5px;">♨️ 今日のほっこりお風呂ボーナス</strong>
-        <span style="font-size:10px; color:var(--text-muted);" id="dailySpaMeta">累計 0回 ／ 毎朝5:00リセット</span>
+        <strong style="color:#a5f3fc; font-size:12.5px;">♨️ 今日のぽかぽかボーナス</strong>
+        <span style="font-size:10px; color:var(--text-muted);" id="dailyWarmMeta">累計 0回 ／ 毎朝5:00リセット</span>
       </div>
       <div style="font-size:11px; color:#cbd5e1;">
-        湯船でもシャワーでもOK！ぽかぽかリフレッシュすると、<b>1日1回・無料単発ガチャ権</b>がもらえます。
+        今日ものんびりぽかぽかできたらワンタップ！<b>1日1回・無料単発ガチャ権</b>がもらえます。
       </div>
-      <button class="daily-btn-cyan" id="btnDailySpa" onclick="claimSpaBonus()">
-        ♨️ お風呂（シャワー）に入った！ → 🎰 無料単発権をGET
+      <button class="daily-btn-cyan" id="btnDailyWarm" onclick="claimWarmBonus()">
+        ♨️ ぽかぽかチェック！ → 🎰 無料単発権をGET
       </button>
     </div>
 
@@ -1992,16 +1974,16 @@
       ・<b>がっつり</b>：3,000歩で単発1回分（60歩ごとに💎+1）<br>
       ・端数歩数は<b>自動で次回へ繰越</b>され、ひとことメモも一緒に残せます！<br><br>
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
-      ヘッダーの「🎁 デイリー」から、おいしいごはん・タイムスケジュール＆体操チェック（基準時刻から自動計算＆カウントダウン付き全10枠）・お風呂（無料単発ガチャ権）・汎用ごほうびボタン（ノーマル／スペシャル）で毎日楽しくご褒美を受け取れます！<br><br>
+      ヘッダーの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆スタンプチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン（ノーマル／スペシャル）で毎日楽しくご褒美を受け取れます！<br><br>
       <strong>🎲 3. ダイス1タップで無人島をぐるぐる周回</strong><br>
       ・同じOPを2つ持っているときは<b>「✨ 合成(+1)」</b>で合体強化（+1ごとに効果+35%・最大+5）できます！<br>
       ・ドラッグ中に<b>もう片方の指で画面をタップ（PCはRキー／右クリック）</b>すると、掴んだまま90°回転できます！<br>
       ・<b>⚡スパークマス倍率</b>：OPが触れた⚡マスの数ぶん超ワザ時の威力がアップ！（1マス:×1.0 / 2マス:×1.5 / 3マス:×2.0…）<br>
       ・<b>✨ PERFECT FIT!!</b>：盤面の空きマスをすべて埋め切ると全OP効果<b>+25%</b>！<br>
       ・<b>🔗 隣接シナジー</b>：同タグ（いちご／なかよし／もふもふ／そっくり系 等）を辺でくっつけると共鳴ボーナス！<br>
-      ・<b>🎭 そっくり特化</b>：そっくり武器（ﾇﾇ剣・ﾎｳｷ・ｸﾞﾝｸﾞﾆﾙ等）を担ぐと<b>そっくり専用OPが出やすく＆効果2倍</b>！<br><br>
+      ・<b>🎭 そっくり特化</b>：そっくり武器（ヌヌ剣・ホウキ（？）・□トの剣・エクスカリパー等）を担ぐと<b>そっくり専用OPが出やすく＆効果2倍</b>！<br><br>
       <strong>⚔️ 4. オートバトル＆スペシャル技の合図で1タップ⚡点火</strong><br>
-      基本はオートでサクサク進行！ボスがスペシャル技の合図を出した時だけ<b>「自分の⚡回路」か「バディの⚡回路」</b>を1タップで割り込み点火できます。<br><br>
+      基本はオートでサクサク進行！BOSSがスペシャル技の合図を出した時だけ<b>「自分の⚡回路」か「バディの⚡回路」</b>を1タップで割り込み点火できます。<br><br>
       <strong>🏆 5. 図鑑＆冒険ミッション＆バディきずな</strong><br>
       「📊 図鑑・詳細」タブから全16種の武器コレクションや、達成すると<b>💎ガチャ石</b>がもらえるミッションをチェックできます。相棒マスや周回を重ねると<b>バディのきずなLv</b>も上がります！
     </div>
@@ -2057,7 +2039,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const SAVE_KEY = "nanahana_loop_v01_save"; // v0.3以前のセーブも自動引き継ぎできるよう同一キーを維持
+const SAVE_KEY = "nanahana_loop_v077_save"; // v0.7.7 クリーンセーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -2076,7 +2058,7 @@ const BIOMES_DB = [
     accent: "#38bdf8", bgTint: "rgba(56, 189, 248, 0.10)",
     bonusDesc: "さわやかな海辺（バランス◎）",
     coinMult: 1.0, healMult: 1.0, rareOpBoost: 1.0,
-    mobs: ["かけっこショッピングカート", "のんびり大カエル", "迷子のうりぼう", "しびれキノコスライム"]
+    mobs: ["かけっこショッピングカート", "のんびり大カエル", "迷子のうりぼう", "ぴょこぴょこキノコスライム"]
   },
   {
     id: "dune", name: "きらきら砂丘", icon: "🏜️",
@@ -2090,7 +2072,7 @@ const BIOMES_DB = [
     accent: "#93c5fd", bgTint: "rgba(147, 197, 253, 0.10)",
     bonusDesc: "休憩・相棒の回復量 +25%！",
     coinMult: 1.0, healMult: 1.25, rareOpBoost: 1.0,
-    mobs: ["こたつを守る旅人", "のんびり大カエル", "しびれキノコスライム"]
+    mobs: ["こたつを守る旅人", "のんびり大カエル", "ぴょこぴょこキノコスライム"]
   },
   {
     id: "ruins", name: "ほしぞら遺跡", icon: "🌌",
@@ -2308,7 +2290,7 @@ const WEAPONS_DB = [
     ]
   },
   {
-    id:"gear_04", name:"ﾎｳｷ", stars:2, cat:"そっくり日用品", mimic:true,
+    id:"gear_04", name:"ホウキ（？）", stars:2, cat:"そっくり日用品", mimic:true,
     baseAtk:11, baseHp:14, hits:1, crit:12,
     desc:"【そっくり】2×4の8マス盤面。そっくりOPが出やすく効果2倍！",
     mask: [
@@ -2327,9 +2309,9 @@ const WEAPONS_DB = [
     ]
   },
   {
-    id:"gear_06", name:"ﾇﾇ剣", stars:3, cat:"そっくり刀剣", mimic:true,
+    id:"gear_06", name:"ヌヌ剣", stars:3, cat:"そっくり刀剣", mimic:true,
     baseAtk:14, baseHp:18, hits:2, crit:11,
-    desc:"【そっくり・2回行動】左右に分かれた10マス変則盤面！そっくりOP効果2倍！",
+    desc:"【そっくり・二回攻撃】左右に分かれた10マス変則盤面！そっくりOP効果2倍！",
     mask: [
       [1,1,0,1,1],
       [1,1,1,1,1],
@@ -2358,7 +2340,7 @@ const WEAPONS_DB = [
   {
     id:"gear_09", name:"実家のスリッパ", stars:3, cat:"日用品", mimic:false,
     baseAtk:17, baseHp:20, hits:1, crit:16, luckyPowBonus:0.45,
-    desc:"会心パワー+45%！靴型の10マス盤面でビシッと一撃を決める。",
+    desc:"会心パワー+45%！靴型の10マス盤面でビシッとクリティカルを決める。",
     mask: [
       [1,1,1,0],
       [1,1,1,1],
@@ -2368,7 +2350,7 @@ const WEAPONS_DB = [
   {
     id:"gear_10", name:"双剣", stars:4, cat:"刀剣", mimic:false,
     baseAtk:19, baseHp:22, hits:2, crit:14,
-    desc:"【2回行動】3×4＝12マスの王道高速盤面。手数とコンボの達人！",
+    desc:"【二回攻撃】3×4＝12マスの王道高速盤面。ダブルアタックとコンボの達人！",
     mask: [
       [1,1,1,1],
       [1,1,1,1],
@@ -2387,9 +2369,9 @@ const WEAPONS_DB = [
     ]
   },
   {
-    id:"gear_12", name:"ｸﾞﾝｸﾞﾆﾙ", stars:4, cat:"そっくり神話", mimic:true,
+    id:"gear_12", name:"グングニョル", stars:4, cat:"そっくり神話", mimic:true,
     baseAtk:22, baseHp:24, hits:1, crit:15, slipThrough:true,
-    desc:"【そっくり・シールドすり抜け】十字型12マス。半角パワーでそっくりOP効果2倍！",
+    desc:"【そっくり・シールドすり抜け】十字型12マス。ふしぎパワーでそっくりOP効果2倍！",
     mask: [
       [0,1,1,0,0],
       [1,1,1,1,1],
@@ -2409,7 +2391,7 @@ const WEAPONS_DB = [
     ]
   },
   {
-    id:"gear_14", name:"ﾃﾞﾝｾﾂのつるぎ", stars:5, cat:"そっくり刀剣", mimic:true,
+    id:"gear_14", name:"□トの剣", stars:5, cat:"そっくり刀剣", mimic:true,
     baseAtk:26, baseHp:32, hits:1, crit:16, coinBonus:0.4,
     desc:"【伝説そっくり】14マスの広大盤面！そっくりOP効果2倍＆獲得コイン+40%！",
     mask: [
@@ -2420,9 +2402,9 @@ const WEAPONS_DB = [
     ]
   },
   {
-    id:"gear_15", name:"ｴｸｽｶﾘﾊﾞｰ", stars:5, cat:"そっくり神話", mimic:true,
+    id:"gear_15", name:"エクスカリパー", stars:5, cat:"そっくり神話", mimic:true,
     baseAtk:27, baseHp:35, hits:2, crit:15,
-    desc:"【伝説そっくり・2回行動】15マス！半角聖剣にそっくりOPを盛ると大迫力。",
+    desc:"【伝説そっくり・二回攻撃】15マス！そっくり聖剣にそっくりOPを盛ると大迫力。",
     mask: [
       [1,1,1,0],
       [1,1,1,1],
@@ -2433,7 +2415,7 @@ const WEAPONS_DB = [
   {
     id:"gear_16", name:"エクスカリバー", stars:5, cat:"神話", mimic:false,
     baseAtk:34, baseHp:45, hits:1, crit:16, bossBonus:0.35,
-    desc:"【4×4フル16マス】約束された王道最大盤面＆ボス特効+35%！",
+    desc:"【4×4フル16マス】約束された王道最大盤面＆BOSS特効+35%！",
     mask: [
       [1,1,1,1],
       [1,1,1,1],
@@ -2480,7 +2462,7 @@ const CHARACTERS_DB = [
     name: "モモ", title: "そっくり収集家", favTag: "そっくり",
     themeColor: "#a855f7", bgGrad: ["#581c87", "#0f172a"], emoji: "🎭",
     img: "",
-    desc: "味のあるそっくりグッズが大好き！半角武器を持つとテンションが爆上がりする。"
+    desc: "味のあるそっくりグッズが大好き！そっくり武器を持つとテンションがぐーんと上がる。"
   },
   {
     id: "hero_04", role: "player",
@@ -2501,7 +2483,7 @@ const CHARACTERS_DB = [
     name: "ハナ", title: "おにぎり名人", favTag: "日用品",
     themeColor: "#10b981", bgGrad: ["#065f46", "#0f172a"], emoji: "🍙",
     img: "",
-    desc: "みんなの元気はおいしいごはんから！キッチン用品を振るう姿はまさに職人。"
+    desc: "みんなの元気はとっておきのおにぎりから！キッチン用品を振るう姿はまさに職人。"
   },
 
   // --- バディキャラ用（role: "buddy"） ---
@@ -2526,7 +2508,7 @@ const CHARACTERS_DB = [
     quips: [
       "ぴよっ！今日もゆっくりひと息つきながら進もうね〜！",
       "フライパンやおたま、ぽんぽん叩くとなんだか楽しい気分になるね♪",
-      "おなかすいたら休憩しよっ！がんばりすぎないのがコツだよ〜"
+      "ひと息つきたくなったら休憩しよっ！がんばりすぎないのがコツだよ〜"
     ]
   },
   {
@@ -2555,7 +2537,7 @@ const CHARACTERS_DB = [
   },
   {
     id: "buddy_05", role: "buddy",
-    name: "ブンタ", title: "熱血ミニ整備士", favTag: "乗物",
+    name: "ブンタ", title: "元気ミニ整備士", favTag: "乗物",
     themeColor: "#ef4444", bgGrad: ["#7f1d1d", "#0f172a"], emoji: "🔧",
     img: "",
     desc: "エンジン音に目を輝かせる元気バディ！消防車を渡すと目をキラキラさせて大張り切り。",
@@ -2572,7 +2554,7 @@ const CHARACTERS_DB = [
     img: "",
     desc: "リュックにいつでもおやつを忍ばせている優しいバディ。ほっと一息の天才。",
     quips: [
-      "ほらほら、お茶と焼き栗どうぞ〜。ひと休みして体力つけよっ。",
+      "ほらほら、ほっこり焼き栗どうぞ〜。ひと休みしてパワー充電しよっ。",
       "日用品って身近だから、なんだか安心して戦えるんだよねぇ。",
       "キミのペースが一番だよ。あせらず楽しくまわっていこー！"
     ]
@@ -2591,9 +2573,9 @@ function isFavWeapon(charDef, wepDef) {
 
 /**
  * キャライラストURLを取得（charDef.img が設定されていればそれを優先、
- * 未設定ならAntigravity差し替え前の綺麗なダミー立ち絵SVGを自動生成）
+ * 未設定ならAntigravity差し替え前の綺麗なサンプル立ち絵SVGを自動生成）
  */
-function buildDummyCharSvg(charDef) {
+function buildSampleCharSvg(charDef) {
   if (_charSvgCache[charDef.id]) return _charSvgCache[charDef.id];
   const [c1, c2] = charDef.bgGrad || ["#1e3a8a", "#0f172a"];
   const accent = charDef.themeColor || "#60a5fa";
@@ -2628,7 +2610,7 @@ function buildDummyCharSvg(charDef) {
 
 function getCharPortraitSrc(charDef) {
   if (!charDef) return DEFAULT_P_SVG;
-  return (charDef.img && charDef.img.trim()) ? charDef.img.trim() : buildDummyCharSvg(charDef);
+  return (charDef.img && charDef.img.trim()) ? charDef.img.trim() : buildSampleCharSvg(charDef);
 }
 
 function getEquippedCharInfo(who) {
@@ -2667,7 +2649,7 @@ const OPS_DB = [
     id:"part_03", name:"ふわふわ毛玉ボール", short:"毛玉", stars:2, color:"#2563eb", tags:["パワフル","もふもふ"],
     cells:[[0,0]],
     desc:"ATK+5 / シールド+8",
-    sparkDesc:"もふっと体当たり（ATK×0.8倍）＆シールド+18",
+    sparkDesc:"もふっとアタック（ATK×0.8倍）＆シールド+18",
     stat:{ atk:5, shield:8 },
     sparkEffect:{ type:"hybrid", mult:0.8, shield:18 }
   },
@@ -2680,10 +2662,10 @@ const OPS_DB = [
     sparkEffect:{ type:"buddyCheer", mult:1.2, heal:15 }
   },
   {
-    id:"part_05", name:"ｲﾁｺﾞﾐﾙｸ味のﾊﾝｶｸ飴", short:"ﾊﾝ飴", stars:2, color:"#7c3aed", tags:["そっくり"], mimicOp:true,
+    id:"part_05", name:"いちごミルク味のそっくり飴", short:"そ飴", stars:2, color:"#7c3aed", tags:["そっくり"], mimicOp:true,
     cells:[[0,0]],
     desc:"【そっくりOP】ATK+6・会心+8%（そっくり武器上では効果2倍！）",
-    sparkDesc:"半角シュワシュワ泡（ATK×1.25倍・そっくり盤面なら×2倍！）",
+    sparkDesc:"そっくりシュワシュワ泡（ATK×1.25倍・そっくり盤面なら×2倍！）",
     stat:{ atk:6, crit:8 },
     sparkEffect:{ type:"pop", mult:1.25 }
   },
@@ -2725,7 +2707,7 @@ const OPS_DB = [
     id:"part_10", name:"ぷにぷに肉球クッション", short:"もふ", stars:2, color:"#475569", tags:["もふもふ"],
     cells:[[0,0],[0,1]],
     desc:"毎ターン開始時にシールド+18（ショックをふかふか吸収）",
-    sparkDesc:"ふかふか肉球バリア（シールド+55＆大技をぽよんとガード）",
+    sparkDesc:"ふかふか肉球バリア（シールド+55＆スペシャル技をぽよんとガード）",
     stat:{ shield:18 },
     sparkEffect:{ type:"healShield", heal:10, shield:55 }
   },
@@ -2743,7 +2725,7 @@ const OPS_DB = [
     id:"part_12", name:"ふわふわ肉球の応援ポンポン", short:"ポン", stars:4, color:"#c026d3", tags:["なかよし"],
     cells:[[0,0],[0,1],[0,2]],
     desc:"バディ援護ATK+55%！（自分の盤面に置いてもバディを大幅強化！）",
-    sparkDesc:"バディ超ごきげん応援（バディATK×2.2倍の大連撃！）",
+    sparkDesc:"バディ超ごきげん応援（バディATK×2.2倍のダブルアタック！）",
     stat:{ buddyAtkPct:0.55 },
     sparkEffect:{ type:"buddyCheer", mult:2.2, heal:12 }
   },
@@ -2764,7 +2746,7 @@ const OPS_DB = [
     sparkEffect:{ type:"symphonySpark", pMult:1.2, bMult:1.8, heal:35 }
   },
   {
-    id:"part_15", name:"くまさん模様のそっくりルーペ", short:"ﾙｰﾍﾟ", stars:4, color:"#6d28d9", tags:["そっくり"], mimicOp:true,
+    id:"part_15", name:"くまさん模様のそっくりルーペ", short:"ルーペ", stars:4, color:"#6d28d9", tags:["そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[1,1]],
     desc:"【そっくりOP・L字】そっくり武器のATK+35%＆会心+15%（そっくり盤面で効果2倍！）",
     sparkDesc:"そっくり大発見きらーん（ATK×2.1倍＆コイン+18！）",
@@ -2772,10 +2754,10 @@ const OPS_DB = [
     sparkEffect:{ type:"mimicPop", mult:2.1, coins:18 }
   },
   {
-    id:"part_16", name:"《パチパチわたあめくしゃみ》", short:"綿飴", stars:5, color:"#ca8a04", tags:["パワフル","きらきら"],
+    id:"part_16", name:"《パチパチわたあめボンボン》", short:"綿飴", stars:5, color:"#ca8a04", tags:["パワフル","きらきら"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字ゆかい奥義】毎ターン35%でパチパチわたあめ3連発！",
-    sparkDesc:"ハックショイ大わたあめ！（ATK×0.85倍×3連パチパチ！）",
+    desc:"【L字ゆかい奥義】毎ターン35%でパチパチわたあめ3連続アタック！",
+    sparkDesc:"パチパチ特大わたあめ！（ATK×0.85倍×3連続ヒット！）",
     stat:{ atk:12, cottonProc:true },
     sparkEffect:{ type:"multiPop", hits:3, mult:0.85 }
   },
@@ -2806,10 +2788,10 @@ const OPS_DB = [
     sparkEffect:{ type:"pop", mult:2.3 }
   },
   {
-    id:"part_20", name:"ﾌﾟﾆﾌﾟﾆ肉球のﾊﾝｶｸゼリー", short:"ｾﾞﾘｰ", stars:5, color:"#9333ea", tags:["そっくり"], mimicOp:true,
+    id:"part_20", name:"ぷにぷに肉球のそっくりゼリー", short:"ゼリー", stars:5, color:"#9333ea", tags:["そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[1,1],[1,2]],
     desc:"【Z字そっくりOP】ATK+18・⚡超ワザ+35%（そっくり盤面で効果2倍！隣接でさらに+25%）",
-    sparkDesc:"全角半角ぷるぷるフラッシュ（ATK×2.7倍のミラクル連打！）",
+    sparkDesc:"そっくりぷるぷるフラッシュ（ATK×2.7倍のミラクルコンボ！）",
     stat:{ atk:18, sparkBoost:0.35 },
     sparkEffect:{ type:"mimicPop", mult:2.7, coins:25 }
   },
@@ -2817,14 +2799,14 @@ const OPS_DB = [
     id:"part_21", name:"いちごミルク味の特製エール", short:"エール", stars:5, color:"#e11d48", tags:["なかよし"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
     desc:"【T字バディ奥義】バディ援護回数+1回＆バディATK+40%！",
-    sparkDesc:"相棒フルパレード！（バディが2連全力おうえん＋⚡複数踏みに応じて回数＆威力アップ！）",
+    sparkDesc:"相棒フルパレード！（バディがダブルアタック応援＋⚡複数踏みに応じて回数＆威力アップ！）",
     stat:{ buddyHits:1, buddyAtkPct:0.40 },
     sparkEffect:{ type:"buddyParade", baseHits:2, mult:1.45 }
   },
 
   // --- v0.5 追加：楽しいふしぎ形OPパーツ ---
   {
-    id:"part_22", name:"くまさん模様のティーセット", short:"お茶", stars:3, color:"#059669", tags:["おやつ","なかよし"],
+    id:"part_22", name:"くまさん模様のティーセット", short:"紅茶", stars:3, color:"#059669", tags:["おやつ","なかよし"],
     cells:[[0,1],[1,0],[1,1]],
     desc:"【逆L字】最大HP+32・毎Tシールド+12・バトル勝利時HP+16回復！",
     sparkDesc:"優雅なミルクティータイム（HP+55回復＆シールド+38！）",
@@ -2868,10 +2850,10 @@ function generateCircuit(wepDef) {
   const valid = getValidCells(wepDef.mask);
   const total = valid.length;
   let baseSparks = wepDef.stars <= 2 ? randInt(2, 3) : wepDef.stars <= 3 ? randInt(2, 4) : randInt(3, 4);
-  let mutant = false;
+  let special = false;
   const r = Math.random();
-  if (r < 0.08) { baseSparks += 2; mutant = true; }
-  else if (r < 0.24) { baseSparks += 1; mutant = true; }
+  if (r < 0.08) { baseSparks += 2; special = true; }
+  else if (r < 0.24) { baseSparks += 1; special = true; }
   const count = clamp(baseSparks, 2, Math.min(total - 1, 6));
 
   const styleRoll = Math.random();
@@ -2897,11 +2879,11 @@ function generateCircuit(wepDef) {
     }
   }
 
-  const label = classifyCircuit(chosen, mutant);
-  return { id: genUid("node"), sparks: chosen, label, mutant };
+  const label = classifyCircuit(chosen, special);
+  return { id: genUid("node"), sparks: chosen, label, special };
 }
 
-function classifyCircuit(sparks, mutant) {
+function classifyCircuit(sparks, special) {
   const n = sparks.length;
   const sameRow = sparks.every(s => s[0] === sparks[0][0]);
   const sameCol = sparks.every(s => s[1] === sparks[0][1]);
@@ -2916,7 +2898,7 @@ function classifyCircuit(sparks, mutant) {
   else if (adjPairs >= n) kind = "超密集";
   else if (adjPairs >= n - 1) kind = "密集";
   else if (adjPairs === 0) kind = "散開";
-  return `${mutant ? "🌟変異・" : ""}${kind}⚡${n}`;
+  return `${special ? "🌟レア・" : ""}${kind}⚡${n}`;
 }
 
 /* =========================================================
@@ -2955,8 +2937,8 @@ function generateLoopTiles(loopNum) {
   const tiles = [];
   for (let i = 0; i < 20; i++) {
     if (i === 0) tiles.push({ type:"camp", icon:"🏕️", label:"拠点" });
-    else if (i === 10) tiles.push({ type:"elite", icon:"👹", label:"中ボス" });
-    else if (i === 19) tiles.push({ type:"boss", icon:"👑", label:"ヌシ" });
+    else if (i === 10) tiles.push({ type:"elite", icon:"👹", label:"中BOSS" });
+    else if (i === 19) tiles.push({ type:"boss", icon:"👑", label:"BOSS" });
     else if (i === 5 || i === 14) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
     else if (i === 3 || i === 8 || i === 12 || i === 16) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
     else if (i === 6 || i === 17) tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
@@ -2973,19 +2955,19 @@ function generateLoopTiles(loopNum) {
 function createInitialDailyState() {
   return {
     resetKey: getDailyResetKey(),
-    meals: { veg: false, fish: false, soy: false },
-    mealDays: 0,
-    mealCountedToday: false,
+    gathers: { grass: false, fish: false, bean: false },
+    gatherDays: 0,
+    gatherCountedToday: false,
     scheduleBaseTime: "",
     scheduleDone: [false, false, false, false, false],
     scheduleRewarded: [false, false, false, false, false],
-    exerciseCount: 0,
-    exerciseCompToday: false,
-    exerciseCompTotal: 0,
-    exerciseStreak: 0,
-    exerciseLastCompKey: "",
-    spaDone: false,
-    spaTotal: 0,
+    stampCount: 0,
+    scheduleCompToday: false,
+    scheduleCompTotal: 0,
+    scheduleStreak: 0,
+    scheduleLastCompKey: "",
+    warmDone: false,
+    warmTotal: 0,
     customTodayCount: 0,
     customTotal: 0
   };
@@ -2993,14 +2975,14 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "0.7.5",
+    version: "0.7.7",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
       playerAvatar: DEFAULT_P_SVG,
       buddyAvatar: DEFAULT_B_SVG,
       gems: INITIAL_GEMS,           // ガチャ石（1回転50個）
-      freePulls: 0,                 // ♨️お風呂ボーナス等で手に入る無料単発ガチャ権
+      freePulls: 0,                 // ♨️ぽかぽかボーナス等で手に入る無料単発ガチャ権
       stepDifficulty: "easy",       // "easy" | "normal" | "hard"
       carrySteps: 0,                // 自動繰越される端数歩数
       realTotalSteps: 0,            // 累計リアル歩数
@@ -3035,39 +3017,29 @@ function createInitialState() {
   return st;
 }
 
-/** v0.3〜v0.7.2 のセーブデータをv0.7.3へ安全に自動移行 */
+/** セーブデータの安全正規化（v0.7.7 クリーン構成） */
 function migrateStateIfNeeded(st) {
   if (!st || !st.meta) return createInitialState();
   const m = st.meta;
-  if (typeof m.gems !== "number") {
-    const oldTickets = typeof m.tickets === "number" ? m.tickets : 3;
-    m.gems = oldTickets * GACHA_COST;
-  }
+  if (typeof m.gems !== "number") m.gems = INITIAL_GEMS;
   if (typeof m.freePulls !== "number" || m.freePulls < 0) m.freePulls = 0;
-  if (!m.stepDifficulty || !STEP_DIFFICULTIES[m.stepDifficulty]) {
-    m.stepDifficulty = "easy";
-  }
-  if (typeof m.carrySteps !== "number" || isNaN(m.carrySteps) || m.carrySteps < 0) {
-    m.carrySteps = 0;
-  }
-  if (typeof m.realTotalSteps !== "number" || isNaN(m.realTotalSteps)) {
-    m.realTotalSteps = 0;
-  }
-  if (!Array.isArray(m.stepHistory)) {
-    m.stepHistory = [];
-  }
+  if (!m.stepDifficulty || !STEP_DIFFICULTIES[m.stepDifficulty]) m.stepDifficulty = "easy";
+  if (typeof m.carrySteps !== "number" || isNaN(m.carrySteps) || m.carrySteps < 0) m.carrySteps = 0;
+  if (typeof m.realTotalSteps !== "number" || isNaN(m.realTotalSteps)) m.realTotalSteps = 0;
+  if (!Array.isArray(m.stepHistory)) m.stepHistory = [];
+
   const baseDaily = createInitialDailyState();
-  const prevDaily = (m.daily && typeof m.daily === "object") ? m.daily : ((m.care && typeof m.care === "object") ? m.care : null);
+  const prevDaily = (m.daily && typeof m.daily === "object") ? m.daily : null;
   if (!prevDaily) {
     m.daily = baseDaily;
   } else {
     m.daily = {
       resetKey: prevDaily.resetKey || baseDaily.resetKey,
-      meals: (prevDaily.meals && typeof prevDaily.meals === "object")
-        ? { veg: !!prevDaily.meals.veg, fish: !!prevDaily.meals.fish, soy: !!prevDaily.meals.soy }
-        : { veg: false, fish: false, soy: false },
-      mealDays: Number(prevDaily.mealDays) || 0,
-      mealCountedToday: !!prevDaily.mealCountedToday,
+      gathers: (prevDaily.gathers && typeof prevDaily.gathers === "object")
+        ? { grass: !!prevDaily.gathers.grass, fish: !!prevDaily.gathers.fish, bean: !!prevDaily.gathers.bean }
+        : { grass: false, fish: false, bean: false },
+      gatherDays: Number(prevDaily.gatherDays) || 0,
+      gatherCountedToday: !!prevDaily.gatherCountedToday,
       scheduleBaseTime: typeof prevDaily.scheduleBaseTime === "string" ? prevDaily.scheduleBaseTime : "",
       scheduleDone: Array.isArray(prevDaily.scheduleDone) && prevDaily.scheduleDone.length === 5
         ? prevDaily.scheduleDone.map(Boolean)
@@ -3075,18 +3047,17 @@ function migrateStateIfNeeded(st) {
       scheduleRewarded: Array.isArray(prevDaily.scheduleRewarded) && prevDaily.scheduleRewarded.length === 5
         ? prevDaily.scheduleRewarded.map(Boolean)
         : [false, false, false, false, false],
-      exerciseCount: Number(prevDaily.exerciseCount) || 0,
-      exerciseCompToday: !!(prevDaily.exerciseCompToday || prevDaily.routineFullClaimedToday),
-      exerciseCompTotal: Number(prevDaily.exerciseCompTotal ?? prevDaily.routineCompleteTotal) || 0,
-      exerciseStreak: Number(prevDaily.exerciseStreak ?? prevDaily.routineStreak) || 0,
-      exerciseLastCompKey: prevDaily.exerciseLastCompKey || prevDaily.routineLastCompKey || "",
-      spaDone: !!(prevDaily.spaDone ?? prevDaily.bathDone),
-      spaTotal: Number(prevDaily.spaTotal ?? prevDaily.bathTotal) || 0,
+      stampCount: Number(prevDaily.stampCount) || 0,
+      scheduleCompToday: !!prevDaily.scheduleCompToday,
+      scheduleCompTotal: Number(prevDaily.scheduleCompTotal) || 0,
+      scheduleStreak: Number(prevDaily.scheduleStreak) || 0,
+      scheduleLastCompKey: prevDaily.scheduleLastCompKey || "",
+      warmDone: !!prevDaily.warmDone,
+      warmTotal: Number(prevDaily.warmTotal) || 0,
       customTodayCount: Number(prevDaily.customTodayCount) || 0,
       customTotal: Number(prevDaily.customTotal) || 0
     };
   }
-  if (m.care !== undefined) delete m.care;
 
   if (m.weapons && typeof m.weapons === "object") {
     Object.values(m.weapons).forEach(rec => {
@@ -3103,33 +3074,7 @@ function migrateStateIfNeeded(st) {
   if (!m.claimedMissions || typeof m.claimedMissions !== "object") m.claimedMissions = {};
   if (typeof m.mergeCount !== "number") m.mergeCount = 0;
   if (typeof m.perfectFitTotal !== "number") m.perfectFitTotal = 0;
-  if (!m.chars || typeof m.chars !== "object") {
-    m.chars = { hero_01: { owned: true, dupes: 0 }, buddy_01: { owned: true, dupes: 0 } };
-  } else {
-    if (!m.chars.hero_01) m.chars.hero_01 = { owned: true, dupes: 0 };
-    if (!m.chars.buddy_01) m.chars.buddy_01 = { owned: true, dupes: 0 };
-  }
-  if (!m.equippedChar || typeof m.equippedChar !== "object") {
-    m.equippedChar = { player: "hero_01", buddy: "buddy_01" };
-  } else {
-    if (!m.chars[m.equippedChar.player]) m.equippedChar.player = "hero_01";
-    if (!m.chars[m.equippedChar.buddy]) m.equippedChar.buddy = "buddy_01";
-  }
-  const today = getTodayKey();
-  if (m.todayDate !== today) {
-    m.todayDate = today;
-    m.todaySteps = 0;
-  } else if (typeof m.todaySteps !== "number") {
-    m.todaySteps = 0;
-  }
-  // v0.6の細かい💎レートへ移行した際、繰越分がすでに新単位を超えていれば自動精算
-  const rule = STEP_DIFFICULTIES[m.stepDifficulty] || STEP_DIFFICULTIES.easy;
-  if (m.carrySteps >= rule.stepsPerUnit) {
-    const units = Math.floor(m.carrySteps / rule.stepsPerUnit);
-    m.carrySteps -= units * rule.stepsPerUnit;
-    m.gems += units * rule.gemsPerUnit;
-  }
-  // v0.7.3: ID番号クリーン化に伴うセーブデータ安全補正（未登録IDがあれば安全に初期値へ補正）
+
   const validWepIds = new Set(WEAPONS_DB.map(w => w.id));
   if (!m.weapons || typeof m.weapons !== "object") m.weapons = {};
   Object.keys(m.weapons).forEach(k => { if (!validWepIds.has(k)) delete m.weapons[k]; });
@@ -3140,11 +3085,31 @@ function migrateStateIfNeeded(st) {
   if (!m.weapons[m.equipped.buddy]) m.equipped.buddy = "gear_04";
 
   const validCharIds = new Set(CHARACTERS_DB.map(c => c.id));
+  if (!m.chars || typeof m.chars !== "object") m.chars = {};
   Object.keys(m.chars).forEach(k => { if (!validCharIds.has(k)) delete m.chars[k]; });
   if (!m.chars.hero_01) m.chars.hero_01 = { owned: true, dupes: 0 };
   if (!m.chars.buddy_01) m.chars.buddy_01 = { owned: true, dupes: 0 };
-  if (!m.chars[m.equippedChar.player]) m.equippedChar.player = "hero_01";
-  if (!m.chars[m.equippedChar.buddy]) m.equippedChar.buddy = "buddy_01";
+  if (!m.equippedChar || typeof m.equippedChar !== "object") {
+    m.equippedChar = { player: "hero_01", buddy: "buddy_01" };
+  } else {
+    if (!m.chars[m.equippedChar.player]) m.equippedChar.player = "hero_01";
+    if (!m.chars[m.equippedChar.buddy]) m.equippedChar.buddy = "buddy_01";
+  }
+
+  const today = getTodayKey();
+  if (m.todayDate !== today) {
+    m.todayDate = today;
+    m.todaySteps = 0;
+  } else if (typeof m.todaySteps !== "number") {
+    m.todaySteps = 0;
+  }
+
+  const rule = STEP_DIFFICULTIES[m.stepDifficulty] || STEP_DIFFICULTIES.easy;
+  if (m.carrySteps >= rule.stepsPerUnit) {
+    const units = Math.floor(m.carrySteps / rule.stepsPerUnit);
+    m.carrySteps -= units * rule.stepsPerUnit;
+    m.gems += units * rule.gemsPerUnit;
+  }
 
   const validOpIds = new Set(OPS_DB.map(o => o.id));
   if (st.run && typeof st.run === "object") {
@@ -3160,7 +3125,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "0.7.5";
+  st.version = "0.7.7";
   return st;
 }
 
@@ -3232,7 +3197,7 @@ function isMimicEquipped() {
 }
 
 /* =========================================================
-   5.5 リアル歩数 → 💎ガチャ石変換・端数自動繰越・センサー計測
+   5.5 リアル歩数 → 💎ガチャ石変換・端数自動繰越（手入力）
    ========================================================= */
 function syncTodayDate() {
   if (!state || !state.meta) return;
@@ -3406,7 +3371,7 @@ function renderStepModalUI() {
 
   const elRateExp = document.getElementById("stepRateExplain");
   if (elRateExp) {
-    elRateExp.innerHTML = `<b>${rule.icon} ${rule.name}レート</b>：${rule.stepsPerPull.toLocaleString()}歩 ＝ 💎${GACHA_COST}（単発1回） ／ <b>${rule.stepsPerUnit}歩ごとに💎+1</b><br><span style="color:var(--text-muted);">※ 気分やペースに合わせて室内移動や体操ボーナス入力でも楽しく回ります。端数は自動繰越！</span>`;
+    elRateExp.innerHTML = `<b>${rule.icon} ${rule.name}レート</b>：${rule.stepsPerPull.toLocaleString()}歩 ＝ 💎${GACHA_COST}（単発1回） ／ <b>${rule.stepsPerUnit}歩ごとに💎+1</b><br><span style="color:var(--text-muted);">※ 気分やペースに合わせて室内のおさんぽやおまけ入力でも楽しく回ります。端数は自動繰越！</span>`;
   }
 
   document.querySelectorAll("#diffGrid .diff-btn").forEach(btn => {
@@ -3429,7 +3394,7 @@ function renderStepModalUI() {
       inp.placeholder = "歩数を入力 (例: 500)";
       quick.style.display = "grid";
     } else {
-      hint.textContent = `スマホの万歩計アプリに出ている「今日の累計歩数」をそのまま入力すると、記録済み（${state.meta.todaySteps.toLocaleString()}歩）との差分だけを自動加算します！`;
+      hint.textContent = `スマホの歩数カウンターに出ている「今日の累計歩数」をそのまま入力すると、記録済み（${state.meta.todaySteps.toLocaleString()}歩）との差分だけを自動加算します！`;
       inp.placeholder = `例：${state.meta.todaySteps + 1500}`;
       quick.style.display = "none";
     }
@@ -3455,115 +3420,15 @@ function renderStepModalUI() {
   }
 }
 
-/* --- 簡易加速度センサー歩数計（Web対応端末向け）＆将来アプリ連携用フック --- */
-let sensorActive = false;
-let sensorSessionSteps = 0;
-let lastPeakTime = 0;
-let prevAccelMag = 9.8;
-
-function onDeviceMotionStep(ev) {
-  if (!sensorActive) return;
-  const acc = ev.accelerationIncludingGravity || ev.acceleration;
-  if (!acc) return;
-  const x = acc.x || 0, y = acc.y || 0, z = acc.z || 0;
-  const mag = Math.sqrt(x * x + y * y + z * z);
-  const delta = Math.abs(mag - prevAccelMag);
-  prevAccelMag = mag * 0.7 + prevAccelMag * 0.3;
-
-  const now = Date.now();
-  // 歩行のリズムに近い揺れピーク（間隔320ms以上・加速度変化2.3以上）を1歩として検知
-  if (delta > 2.3 && now - lastPeakTime > 320) {
-    lastPeakTime = now;
-    sensorSessionSteps++;
-    const elVal = document.getElementById("sensorSessionVal");
-    if (elVal) elVal.textContent = sensorSessionSteps;
-    const sensorChip = document.getElementById("gachaSensorChip");
-    if (sensorChip) sensorChip.textContent = `📡 計測中(${sensorSessionSteps}歩)`;
-  }
-}
-
-async function toggleMotionPedometer() {
-  const btn = document.getElementById("btnToggleSensor");
-  const desc = document.getElementById("sensorStatusDesc");
-  const liveRow = document.getElementById("sensorLiveRow");
-
-  if (sensorActive) {
-    sensorActive = false;
-    window.removeEventListener("devicemotion", onDeviceMotionStep);
-    if (sensorSessionSteps > 0) {
-      flushSensorSteps();
-    }
-    btn.textContent = "▶️ 計測ON";
-    btn.className = "btn-sm btn-green";
-    if (liveRow) liveRow.style.display = "none";
-    updateAllUI();
-    return;
-  }
-
-  // 環境チェック（PCや非対応ブラウザでも安全にフォールバック）
-  if (typeof window.DeviceMotionEvent === "undefined") {
-    if (desc) desc.textContent = "⚠️ この端末・ブラウザでは自動歩数センサーが利用できないため、上の「直接入力」をご利用ください。";
-    showToast("センサー非対応のため、直接入力を使ってね！");
-    return;
-  }
-
-  try {
-    // iOS 13+ のセンサー権限リクエスト対応
-    if (typeof DeviceMotionEvent.requestPermission === "function") {
-      const res = await DeviceMotionEvent.requestPermission();
-      if (res !== "granted") {
-        if (desc) desc.textContent = "⚠️ センサー権限が許可されませんでした。上の「直接入力」から歩数を記録できます。";
-        showToast("権限がオフのため、直接入力を使ってね！");
-        return;
-      }
-    }
-    sensorActive = true;
-    window.addEventListener("devicemotion", onDeviceMotionStep);
-    btn.textContent = "⏹️ 計測OFF";
-    btn.className = "btn-sm btn-coral";
-    if (liveRow) liveRow.style.display = "flex";
-    if (desc) desc.textContent = "📡 計測中！画面を開いたまま歩くとカウントされます。終わったら「確定受取」を押してね。";
-    showToast("📡 歩数センサー計測をスタートしました！");
-    updateAllUI();
-  } catch (err) {
-    if (desc) desc.textContent = "⚠️ 自動取得が利用できない環境です。上の「直接入力」からいつでも記録できます！";
-    showToast("センサー起動不可のため、直接入力を使ってね！");
-  }
-}
-
-function flushSensorSteps() {
-  if (sensorSessionSteps <= 0) {
-    showToast("まだ計測された歩数がありません");
-    return;
-  }
-  const steps = sensorSessionSteps;
-  sensorSessionSteps = 0;
-  const elVal = document.getElementById("sensorSessionVal");
-  if (elVal) elVal.textContent = "0";
-  recordRealSteps(steps, "センサー計測");
-}
-
-/**
- * 将来のスマホアプリ化（モバイルアプリ連携）用ブリッジ口
- * ネイティブ側から window.receiveNativeSteps(歩数, "歩数アプリ連携") を呼ぶだけでそのまま石へ変換可能！
- */
-window.receiveNativeSteps = function (steps, label = "歩数アプリ連携") {
-  try {
-    return recordRealSteps(steps, label);
-  } catch (e) {
-    return { added: 0, gemsEarned: 0, error: String(e) };
-  }
-};
-
 /* =========================================================
    5.6 🎁 デイリーごほうびボーナス（毎朝5:00自動リセット）
    ========================================================= */
 const TIMETABLE_SLOTS = [
-  { idx: 0, icon: "🍵", title: "① ごっくんタイム①（朝イチ）", sub: "1回目（基準時刻）", offsetMin: 0, fallbackTag: "基準" },
-  { idx: 1, icon: "🍵", title: "② ごっくんタイム②（+1時間）", sub: "1回目から1時間後", offsetMin: 60, fallbackTag: "+1h" },
-  { idx: 2, icon: "🍵", title: "③ ごっくんタイム③（+4時間）", sub: "1回目から4時間後", offsetMin: 240, fallbackTag: "+4h" },
-  { idx: 3, icon: "🍮", title: "④ おやつタイム④（15:00固定）", sub: "毎日15:00の固定枠", fixedMin: 15 * 60, fallbackTag: "15:00" },
-  { idx: 4, icon: "🌙", title: "⑤ ナイトタイム⑤（+8時間・夜）", sub: "1回目から8時間後目安", offsetMin: 480, fallbackTag: "+8h" }
+  { idx: 0, icon: "☑️", title: "① チェック①（スタート）", sub: "1回目（基準時刻）", offsetMin: 0, fallbackTag: "基準" },
+  { idx: 1, icon: "☑️", title: "② チェック②（+1時間）", sub: "1回目から1時間後", offsetMin: 60, fallbackTag: "+1h" },
+  { idx: 2, icon: "☑️", title: "③ チェック③（+4時間）", sub: "1回目から4時間後", offsetMin: 240, fallbackTag: "+4h" },
+  { idx: 3, icon: "🍮", title: "④ チェック④（15:00固定）", sub: "毎日15:00の固定枠", fixedMin: 15 * 60, fallbackTag: "15:00" },
+  { idx: 4, icon: "🌙", title: "⑤ チェック⑤（+8時間・夜）", sub: "1回目から8時間後目安", offsetMin: 480, fallbackTag: "+8h" }
 ];
 
 function parseSimpleTimeToMin(raw) {
@@ -3612,19 +3477,19 @@ function syncDailyBonus() {
   if (!Array.isArray(d.scheduleRewarded) || d.scheduleRewarded.length !== 5) d.scheduleRewarded = [false, false, false, false, false];
   const curKey = getDailyResetKey();
   if (d.resetKey !== curKey) {
-    if (d.exerciseLastCompKey) {
-      const gap = diffDateKeys(d.exerciseLastCompKey, curKey);
-      if (gap !== null && gap > 1) d.exerciseStreak = 0;
+    if (d.scheduleLastCompKey) {
+      const gap = diffDateKeys(d.scheduleLastCompKey, curKey);
+      if (gap !== null && gap > 1) d.scheduleStreak = 0;
     }
     d.resetKey = curKey;
-    d.meals = { veg: false, fish: false, soy: false };
-    d.mealCountedToday = false;
+    d.gathers = { grass: false, fish: false, bean: false };
+    d.gatherCountedToday = false;
     d.scheduleBaseTime = "";
     d.scheduleDone = [false, false, false, false, false];
     d.scheduleRewarded = [false, false, false, false, false];
-    d.exerciseCount = 0;
-    d.exerciseCompToday = false;
-    d.spaDone = false;
+    d.stampCount = 0;
+    d.scheduleCompToday = false;
+    d.warmDone = false;
     d.customTodayCount = 0;
   }
 }
@@ -3634,7 +3499,7 @@ function hasDailyTodoToday() {
   syncDailyBonus();
   const d = state.meta.daily;
   const schedAll = d.scheduleDone.every(Boolean);
-  return !d.spaDone || !d.meals.veg || !d.meals.fish || !d.meals.soy || !schedAll || !d.exerciseCompToday;
+  return !d.warmDone || !d.gathers.grass || !d.gathers.fish || !d.gathers.bean || !schedAll || !d.scheduleCompToday;
 }
 
 let dailyTickTimer = null;
@@ -3653,23 +3518,23 @@ function openDailyModal() {
   }, 30000);
 }
 
-function claimMealBonus(kind) {
+function claimGatherBonus(kind) {
   syncDailyBonus();
   const d = state.meta.daily;
-  if (d.meals[kind]) return;
-  const names = { veg: "🥗 野菜", fish: "🐟 魚", soy: "🫘 大豆製品" };
-  d.meals[kind] = true;
-  if (!d.mealCountedToday) {
-    d.mealCountedToday = true;
-    d.mealDays++;
+  if (d.gathers[kind]) return;
+  const names = { grass: "🌿 草", fish: "🐟 魚", bean: "🫘 豆" };
+  d.gathers[kind] = true;
+  if (!d.gatherCountedToday) {
+    d.gatherCountedToday = true;
+    d.gatherDays++;
   }
   state.meta.gems += 15;
   state.run.coins += 15;
   gainBuddyBond(3);
   haptic(14);
   playSfx("gem");
-  addLog(`🍽️ おいしいごはんボーナス（${names[kind]}）！💎+15 & 🪙+15 ゲット！`, "good");
-  showToast(`🍽️ ${names[kind]}えらい！💎+15 & 🪙+15`);
+  addLog(`🧺 あつめものボーナス（${names[kind]}）！💎+15 & 🪙+15 ゲット！`, "good");
+  showToast(`🧺 ${names[kind]}チェック完了！💎+15 & 🪙+15`);
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
@@ -3742,61 +3607,61 @@ function toggleScheduleSlot(idx, forceCheck = false) {
     playSfx("snap");
   }
 
-  checkRoutineTenComplete();
+  checkScheduleTenComplete();
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
-function checkRoutineTenComplete() {
+function checkScheduleTenComplete() {
   const d = state.meta.daily;
   const schedCnt = d.scheduleDone.filter(Boolean).length;
-  const totalDone = schedCnt + d.exerciseCount;
-  if (totalDone >= 10 && !d.exerciseCompToday) {
-    d.exerciseCompToday = true;
-    d.exerciseCompTotal++;
+  const totalDone = schedCnt + d.stampCount;
+  if (totalDone >= 10 && !d.scheduleCompToday) {
+    d.scheduleCompToday = true;
+    d.scheduleCompTotal++;
     const curKey = getDailyResetKey();
-    const gap = d.exerciseLastCompKey ? diffDateKeys(d.exerciseLastCompKey, curKey) : null;
-    d.exerciseStreak = (gap === 1) ? (d.exerciseStreak + 1) : 1;
-    d.exerciseLastCompKey = curKey;
+    const gap = d.scheduleLastCompKey ? diffDateKeys(d.scheduleLastCompKey, curKey) : null;
+    d.scheduleStreak = (gap === 1) ? (d.scheduleStreak + 1) : 1;
+    d.scheduleLastCompKey = curKey;
     gainBuddyBond(10);
     playSfx("perfect");
-    addLog(`🎉 タイムスケジュール＆体操 10/10 全達成!! 連続${d.exerciseStreak}日！`, "gold");
-    showToast(`🎉 10/10 全コンプリート!! 連続${d.exerciseStreak}日達成！`);
-    setBuddyQuip("すごいっ！今日のスケジュールも体操もぜんぶコンプリートだよ！えらすぎ〜！");
+    addLog(`🎉 タイムスケジュール＆スタンプ 10/10 全達成!! 連続${d.scheduleStreak}日！`, "gold");
+    showToast(`🎉 10/10 全コンプリート!! 連続${d.scheduleStreak}日達成！`);
+    setBuddyQuip("すごいっ！今日のスケジュールもスタンプもぜんぶコンプリートだよ！えらすぎ〜！");
   }
 }
 
-function addExerciseCount() {
+function addStampCount() {
   syncDailyBonus();
   const d = state.meta.daily;
-  if (d.exerciseCount >= 5) {
-    showToast("今日の体操5回コンプリート済み！えらい！");
+  if (d.stampCount >= 5) {
+    showToast("今日のスタンプ5回コンプリート済み！えらい！");
     return;
   }
-  d.exerciseCount++;
+  d.stampCount++;
   state.meta.gems += 5;
   state.run.coins += 3;
   gainBuddyBond(2);
   haptic(12);
   playSfx("gem");
-  addLog(`👀🗣️ あいうべ＆おめめぐーぱー体操 (${d.exerciseCount}/5)！💎+5 & 🪙+3！`, "good");
-  showToast(`👀🗣️ 体操 ${d.exerciseCount}/5回！💎+5 🪙+3`);
-  checkRoutineTenComplete();
+  addLog(`✨ こまめチェック (${d.stampCount}/5)！💎+5 & 🪙+3！`, "good");
+  showToast(`✨ チェック ${d.stampCount}/5回！💎+5 🪙+3`);
+  checkScheduleTenComplete();
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
-function claimSpaBonus() {
+function claimWarmBonus() {
   syncDailyBonus();
   const d = state.meta.daily;
-  if (d.spaDone) return;
-  d.spaDone = true;
-  d.spaTotal++;
+  if (d.warmDone) return;
+  d.warmDone = true;
+  d.warmTotal++;
   state.meta.freePulls = (state.meta.freePulls || 0) + 1;
   gainBuddyBond(5);
   haptic(18);
   playSfx("combo");
-  addLog("♨️ 今日のお風呂ボーナス！🎰 無料単発ガチャ権 +1 をゲット！", "gold");
-  showToast("♨️ お風呂えらい！🎰 無料単発ガチャ権をGET！");
-  setBuddyQuip("ぽかぽかリフレッシュお疲れさま！無料ガチャ1回引いちゃおう〜！");
+  addLog("♨️ 今日のぽかぽかボーナス！🎰 無料単発ガチャ権 +1 をゲット！", "gold");
+  showToast("♨️ ぽかぽかクリア！🎰 無料単発ガチャ権をGET！");
+  setBuddyQuip("ぽかぽかタイムお疲れさま！無料ガチャ1回引いちゃおう〜！");
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
@@ -3831,26 +3696,26 @@ function renderDailyModalUI() {
   const gemP = document.getElementById("dailyGemChip");
   if (gemP) gemP.textContent = `💎 ${state.meta.gems.toLocaleString()}` + (state.meta.freePulls > 0 ? ` / 🎁無料×${state.meta.freePulls}` : "");
 
-  // 1. おいしいごはん
-  const metaM = document.getElementById("dailyMealMeta");
-  if (metaM) metaM.textContent = `累計 ${d.mealDays}日 ／ 各1日1回・朝5:00リセット`;
-  const mealMap = [
-    ["btnMealVeg", "veg", "🥗 野菜"],
-    ["btnMealFish", "fish", "🐟 魚"],
-    ["btnMealSoy", "soy", "🫘 大豆製品"]
+  // 1. あつめもの（草・魚・豆）
+  const metaG = document.getElementById("dailyGatherMeta");
+  if (metaG) metaG.textContent = `累計 ${d.gatherDays}日 ／ 各1日1回・朝5:00リセット`;
+  const gatherMap = [
+    ["btnGatherGrass", "grass", "🌿 草"],
+    ["btnGatherFish", "fish", "🐟 魚"],
+    ["btnGatherBean", "bean", "🫘 豆"]
   ];
-  mealMap.forEach(([id, key, label]) => {
+  gatherMap.forEach(([id, key, label]) => {
     const b = document.getElementById(id);
     if (!b) return;
-    b.disabled = !!d.meals[key];
-    b.innerHTML = d.meals[key]
+    b.disabled = !!d.gathers[key];
+    b.innerHTML = d.gathers[key]
       ? `<span>✅ ${label}</span><small>受取済</small>`
       : `<span>${label}</span><small>💎+15 🪙+15</small>`;
   });
 
-  // 2. タイムスケジュール＆体操（全10枠）
-  const metaEx = document.getElementById("dailyGymMeta");
-  if (metaEx) metaEx.textContent = `コンプ累計 ${d.exerciseCompTotal}回・🔥連続 ${d.exerciseStreak}日 ／ 朝5:00リセット`;
+  // 2. タイムスケジュール＆スタンプ（全10枠）
+  const metaSc = document.getElementById("dailySchedMeta");
+  if (metaSc) metaSc.textContent = `コンプ累計 ${d.scheduleCompTotal}回・🔥連続 ${d.scheduleStreak}日 ／ 朝5:00リセット`;
 
   const inpBase = document.getElementById("inpBaseTime");
   if (inpBase && document.activeElement !== inpBase) {
@@ -3859,8 +3724,8 @@ function renderDailyModalUI() {
 
   const schedDoneCnt = d.scheduleDone.filter(Boolean).length;
   const schedRewardedCnt = d.scheduleRewarded.filter(Boolean).length;
-  const totalProg = schedDoneCnt + d.exerciseCount;
-  const earnedGems = (schedRewardedCnt + d.exerciseCount) * 5;
+  const totalProg = schedDoneCnt + d.stampCount;
+  const earnedGems = (schedRewardedCnt + d.stampCount) * 5;
 
   const progEl = document.getElementById("schedProgTxt");
   if (progEl) progEl.innerHTML = `進捗：<b>${totalProg} / 10</b>（全達成で <b>💎50＋🪙30</b>！）`;
@@ -3920,27 +3785,27 @@ function renderDailyModalUI() {
     }).join("");
   }
 
-  const exBadge = document.getElementById("dailyGymBadge");
-  if (exBadge) exBadge.textContent = `本日 ${d.exerciseCount} / 5回`;
-  const exCells = document.getElementById("dailyGymCells");
-  if (exCells) {
-    exCells.innerHTML = [1, 2, 3, 4, 5].map(n =>
-      `<div class="daily-prog-cell ${d.exerciseCount >= n ? "done" : ""}">${n}</div>`
+  const stBadge = document.getElementById("dailyStampBadge");
+  if (stBadge) stBadge.textContent = `本日 ${d.stampCount} / 5回`;
+  const stCells = document.getElementById("dailyStampCells");
+  if (stCells) {
+    stCells.innerHTML = [1, 2, 3, 4, 5].map(n =>
+      `<div class="daily-prog-cell ${d.stampCount >= n ? "done" : ""}">${n}</div>`
     ).join("");
   }
-  const btnEx = document.getElementById("btnDailyGym");
-  if (btnEx) {
-    btnEx.disabled = d.exerciseCount >= 5;
-    btnEx.textContent = d.exerciseCount >= 5 ? "✅ 今日の体操 5/5回 達成！" : "👀🗣️ あいうべ＆ぐーぱーやった！（+1回ボーナス 💎+5 🪙+3）";
+  const btnSt = document.getElementById("btnDailyStamp");
+  if (btnSt) {
+    btnSt.disabled = d.stampCount >= 5;
+    btnSt.textContent = d.stampCount >= 5 ? "✅ 今日のチェック 5/5回 達成！" : "✨ チェック！（+1回ボーナス 💎+5 🪙+3）";
   }
 
-  // 3. お風呂ボーナス
-  const metaSpa = document.getElementById("dailySpaMeta");
-  if (metaSpa) metaSpa.textContent = `累計 ${d.spaTotal}回 ／ 毎朝5:00リセット`;
-  const btnSpa = document.getElementById("btnDailySpa");
-  if (btnSpa) {
-    btnSpa.disabled = d.spaDone;
-    btnSpa.textContent = d.spaDone ? "✅ 本日のお風呂ボーナス受取済！ぽかぽか！" : "♨️ お風呂（シャワー）に入った！ → 🎰 無料単発権をGET";
+  // 3. ぽかぽかボーナス
+  const metaWarm = document.getElementById("dailyWarmMeta");
+  if (metaWarm) metaWarm.textContent = `累計 ${d.warmTotal}回 ／ 毎朝5:00リセット`;
+  const btnWarm = document.getElementById("btnDailyWarm");
+  if (btnWarm) {
+    btnWarm.disabled = d.warmDone;
+    btnWarm.textContent = d.warmDone ? "✅ 本日のぽかぽかボーナス受取済！" : "♨️ ぽかぽかチェック！ → 🎰 無料単発権をGET";
   }
 
   // 4. 汎用ごほうび
@@ -4280,14 +4145,14 @@ function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = 
     if (hasBoth("part_06", "part_13")) {
       pushName("🍓あま〜いいちごパフェコンボ");
     } else if (ids.includes("part_17") && shared.includes("きらきら")) {
-      pushName("🍬こんぺいとう大連撃コンボ");
+      pushName("🍬こんぺいとうコンボアタック");
     } else if (
       (ids.includes("part_08") || ids.includes("part_21")) &&
       (ids.includes("part_12") || ids.includes("part_04") || ids.includes("part_14"))
     ) {
       pushName("🤝なかよし応援パレード");
     } else if (ids.includes("part_20") && shared.includes("そっくり")) {
-      pushName("🍮ぷにぷに半角共鳴");
+      pushName("🍮ぷにぷにそっくり共鳴");
     } else if (ids.includes("part_18") && (ids.includes("part_10") || ids.includes("part_09"))) {
       pushName("🧸くまさんぬくぬくこたつ要塞");
     } else {
@@ -4711,7 +4576,7 @@ function handleTileLanding(tile) {
     state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
     state.run.coins += 12;
     addLog(`🏕️ 拠点にぴったり着地！HP+${heal}回復＆キャンプお小遣い🪙+12！`, "good");
-    setBuddyQuip("ちょうど拠点に止まったね！お茶飲んでひと休みしよ〜");
+    setBuddyQuip("ちょうど拠点に止まったね！のんびりひと休みしよ〜");
     updateAllUI();
   } else if (tile.type === "loot") {
     openOpPickModal("📦 漂流コンテナからふしぎOPを発見！", "好きなOPパーツを1つ選んで受け取ろう（同じOPが揃うと✨合成強化もできるよ！）");
@@ -4768,7 +4633,7 @@ function openOpPickModal(title, desc) {
 
 function openCampShopModal() {
   const choices = rollOpChoices(2);
-  currentPickCtx = { mode: "shop", title: "⚒️ 焚き火の行商人＆メンテナンス", desc: "拾ったコインでOPパーツを買うか、HPを回復できます。", choices };
+  currentPickCtx = { mode: "shop", title: "⚒️ 焚き火の交換所＆メンテナンス", desc: "拾ったコインでOPパーツと交換するか、HPを回復できます。", choices };
   renderPickModal();
   openModal("modalPick");
 }
@@ -4888,17 +4753,17 @@ function skipPick() {
 }
 
 /* =========================================================
-   9. オートバトル ＋ ボス大技予兆時1タップ⚡スパーク割り込み
+   9. オートバトル ＋ BOSSスペシャル技予兆時1タップ⚡スパーク割り込み
    ========================================================= */
 const MOB_NAMES = [
-  "かけっこショッピングカート", "しびれキノコスライム", "砂漠のジャンボサソリ",
+  "かけっこショッピングカート", "ぴょこぴょこキノコスライム", "砂漠のジャンボサソリ",
   "こたつを守る旅人", "迷子のうりぼう", "俳句ずきのてるてる坊主", "のんびり大カエル"
 ];
 const BOSS_DEFS = [
-  { name:"砂漠の黄金ヌシ『ｶﾘﾊﾞｰｺﾞｰﾚﾑ』", specialMove:"黄金のどっしりハンマー" },
-  { name:"雪原のヌシ『こたつマンモス』", specialMove:"ひんやりこたつドロップ" },
-  { name:"ほしぞらのヌシ『俳句のふしぎ像』", specialMove:"びっくり字余りアタック" },
-  { name:"幻のヌシ『伝説のそっくり大王』", specialMove:"真・そっくりどんでん返し" }
+  { name:"砂漠の黄金BOSS『カリパーゴーレム』", specialMove:"黄金のどっしりハンマー" },
+  { name:"雪原のBOSS『こたつマンモス』", specialMove:"ひんやりこたつドロップ" },
+  { name:"ほしぞらのBOSS『俳句のふしぎ像』", specialMove:"びっくり字余りアタック" },
+  { name:"幻のBOSS『伝説のそっくり大王』", specialMove:"真・そっくりどんでん返し" }
 ];
 
 function startBattle(kind) {
@@ -4916,8 +4781,8 @@ function startBattle(kind) {
 
   battle = {
     kind, isBoss,
-    name: isBoss ? (kind === "boss" ? `👑 ${bDef.name}` : `👹 強敵・${pick(mobPool)}`) : `👾 ${pick(mobPool)}`,
-    moveName: bDef ? bDef.specialMove : "全力体当たり",
+    name: isBoss ? (kind === "boss" ? `👑 ${bDef.name}` : `👹 中BOSS・${pick(mobPool)}`) : `👾 ${pick(mobPool)}`,
+    moveName: bDef ? bDef.specialMove : "全力ダッシュアタック",
     hp, maxHp: hp, atk,
     def: Math.round((3 + lp * 2.2) * (isBoss ? 1.3 : 1.0)),
     turn: 0,
@@ -4970,7 +4835,7 @@ function runBattleTurn() {
     if (battle.isBoss && p.wepDef.bossBonus) d = Math.round(d * (1 + p.wepDef.bossBonus));
     battle.hp = Math.max(0, battle.hp - d);
     turnPt += d;
-    addBtLog(`🗡️ ${state.meta.playerName}『${p.wepDef.name}』${h > 0 ? "連撃" : "アタック"}！ ${d}ダメ${isCrit ? "💥" : ""}`, isCrit ? "lg-gold" : "");
+    addBtLog(`🗡️ ${state.meta.playerName}『${p.wepDef.name}』${h > 0 ? "ダブルアタック" : "アタック"}！ ${d}ダメ${isCrit ? "💥" : ""}`, isCrit ? "lg-gold" : "");
 
     if (p.healOnHit > 0) {
       state.run.hp = Math.min(state.run.maxHp, state.run.hp + p.healOnHit);
@@ -5004,7 +4869,7 @@ function runBattleTurn() {
     const tPt = Math.round(p.atk * 1.9);
     battle.hp = Math.max(0, battle.hp - tPt);
     turnPt += tPt;
-    addBtLog(`☁️ 《パチパチわたあめくしゃみ》3連パチパチ！ ${tPt}ダメ！`, "lg-gold");
+    addBtLog(`☁️ 《パチパチわたあめボンボン》3連続ヒット！ ${tPt}ダメ！`, "lg-gold");
   }
 
   for (let bh = 0; bh < cs.buddyTotalHits && battle.hp > 0; bh++) {
@@ -5034,7 +4899,7 @@ function runBattleTurn() {
     const pCnt = p.sparkItems.length;
     const bCnt = b.sparkItems.length;
     document.getElementById("telegraphMsg").textContent =
-      `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次の一撃 パワー2.2倍）⚡回路で割り込め！`;
+      `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次のアタック パワー2.2倍）⚡回路で割り込め！`;
     document.getElementById("btnSparkPlayer").textContent = `⚡ 自分回路 (${pCnt}個点火)`;
     document.getElementById("btnSparkBuddy").textContent = `🤝 ${state.meta.buddyName}回路 (${bCnt}個点火)`;
     document.getElementById("telegraphBox").classList.add("show");
@@ -5049,7 +4914,7 @@ function runBattleTurn() {
   runRivalTurn(false);
 }
 
-function triggerSparkCircuit(who) {
+function activateSparkCircuit(who) {
   if (!battle || !battle.waitingSpark) return;
   battle.waitingSpark = false;
   haptic(20);
@@ -5069,7 +4934,7 @@ function triggerSparkCircuit(who) {
   if (boardEval.sparkItems.length === 0) {
     const fb = Math.round(actorAtk * 1.2);
     battle.hp = Math.max(0, battle.hp - fb);
-    addBtLog(`💨 ⚡マスにOPなし！気合いの体当たりで ${fb}ダメ！（⚡マスにOPを載せておこう）`, "lg-warn");
+    addBtLog(`💨 ⚡マスにOPなし！気合いのダッシュアタックで ${fb}ダメ！（⚡マスにOPを載せておこう）`, "lg-warn");
   } else {
     let sparkTotalPt = 0;
     boardEval.sparkItems.forEach(it => {
@@ -5138,7 +5003,7 @@ function triggerSparkCircuit(who) {
           sum += hitPt;
         }
         sparkTotalPt += sum;
-        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${state.meta.buddyName}が${hits}連フルアタック・計 ${sum}ダメ！`, "lg-buddy");
+        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${state.meta.buddyName}が${hits}回連続アタック・計 ${sum}ダメ！`, "lg-buddy");
       } else if (ef.type === "symphonySpark") {
         const hitPt = Math.round((cs.p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
         const h = Math.round(ef.heal * mult);
@@ -5170,7 +5035,7 @@ function runRivalTurn(isSpecialMove) {
   battle.telegraph = false;
 
   if (isSpecialMove) {
-    addBtLog(`🔥 ${battle.name}の大技『${battle.moveName}』!! ${takenPt}ダメ${blocked > 0 ? `(🛡️${blocked}軽減)` : ""}`, "lg-warn");
+    addBtLog(`🔥 ${battle.name}のスペシャル技『${battle.moveName}』!! ${takenPt}ダメ${blocked > 0 ? `(🛡️${blocked}軽減)` : ""}`, "lg-warn");
   } else {
     addBtLog(`💥 ${battle.name}のアタック！ ${takenPt}ダメ${blocked > 0 ? `(🛡️${blocked}軽減)` : ""}`, "lg-warn");
   }
@@ -5277,7 +5142,7 @@ function endRunAndSettleExp(voluntary) {
 
   let html = `
     <div style="color:${voluntary ? "#93c5fd" : "#fca5a5"}; font-weight:700; margin-bottom:6px;">
-      ${voluntary ? "🏕️ 拠点へ帰還し、冒険の成果を武器へ刻んだ！" : "🏕️ 体力が尽きてキャンプへ一時撤退！OPは島へ還ったが、冒険の経験が武器に刻まれた！"}
+      ${voluntary ? "🏕️ 拠点へ帰還し、冒険の成果を武器へ刻んだ！" : "🏕️ HPが0になってキャンプへ一時帰還！OPは島へ還ったが、冒険の経験が武器に刻まれた！"}
     </div>
     <div style="background:#0b1120; border:1px solid var(--border); border-radius:8px; padding:8px; font-size:11.5px;">
       到達：<b>${r.loop}周目</b> ／ 勝利：<b>${r.wins}回</b>（ボス${r.bossWins}） ／ PERFECT FIT勝利：<b>${r.perfectWins}回</b> ／ 最高1Tダメ：<b>${r.maxHitPt}</b><br>
@@ -5330,18 +5195,18 @@ function rotateSelectedOp() {
   renderPuzzle();
 }
 
-function sellSelectedOp() {
+function exchangeSelectedOp() {
   if (!selectedOpUid) return;
   const idx = state.run.opBag.findIndex(x => x.uid === selectedOpUid);
   if (idx < 0) return;
   const bagItem = state.run.opBag[idx];
   const op = getOpDef(bagItem.opId);
-  const sellCoins = 15 + (bagItem.plus || 0) * 10;
+  const rewardCoins = 15 + (bagItem.plus || 0) * 10;
   state.run.opBag.splice(idx, 1);
   selectedOpUid = null;
-  state.run.coins += sellCoins;
+  state.run.coins += rewardCoins;
   playSfx("gem");
-  showToast(`🪙 『${op.name}${bagItem.plus ? `+${bagItem.plus}` : ""}』をコイン+${sellCoins}に換金！`);
+  showToast(`🪙 『${op.name}${bagItem.plus ? `+${bagItem.plus}` : ""}』をコイン+${rewardCoins}と交換！`);
   updateAllUI(); saveGame();
 }
 
@@ -5562,7 +5427,7 @@ function pullGacha(times) {
   }
   if (useFree) {
     state.meta.freePulls--;
-    addLog("♨️ お風呂の無料単発ガチャ権でガチャを引いた！", "gold");
+    addLog("♨️ ぽかぽか無料単発ガチャ権でガチャを引いた！", "gold");
   } else {
     state.meta.gems -= cost;
   }
@@ -5718,7 +5583,7 @@ function pullCharGacha(times) {
   }
   if (useFree) {
     state.meta.freePulls--;
-    addLog("♨️ お風呂の無料単発ガチャ権でキャラガチャを引いた！", "gold");
+    addLog("♨️ ぽかぽか無料単発ガチャ権でキャラガチャを引いた！", "gold");
   } else {
     state.meta.gems -= cost;
   }
@@ -5771,7 +5636,7 @@ function renderCharGachaResultModal(results) {
     const c = r.charDef;
     const roleTxt = c.role === "player" ? "🗡️ メイン用" : "🤝 バディ用";
     const src = getCharPortraitSrc(c);
-    const fallback = buildDummyCharSvg(c);
+    const fallback = buildSampleCharSvg(c);
     return `
       <div style="background:#172138; border:1px solid ${r.isNew ? "#fbbf24" : "#f472b6"}; border-radius:11px; padding:9px; margin-bottom:8px;">
         <div class="row-gap" style="flex-wrap:nowrap; align-items:flex-start;">
@@ -5863,7 +5728,7 @@ function renderCharGachaSection() {
     const rec = state.meta.chars[c.id];
     const roleTxt = c.role === "player" ? "🗡️ メイン" : "🤝 バディ";
     const src = getCharPortraitSrc(c);
-    const fallback = buildDummyCharSvg(c);
+    const fallback = buildSampleCharSvg(c);
 
     if (!rec) {
       return `
@@ -6069,7 +5934,7 @@ function renderPuzzle() {
   const btnMerge = document.getElementById("btnMergeOp");
   if (btnMerge) btnMerge.disabled = !canMergeSel;
   document.getElementById("btnRotateOp").disabled = !selItem;
-  document.getElementById("btnSellOp").disabled = !selItem;
+  document.getElementById("btnExchangeOp").disabled = !selItem;
 
   const detEl = document.getElementById("selOpDetail");
   if (selItem) {
@@ -6144,8 +6009,6 @@ function renderGachaAndWeapons() {
   if (todayEl) todayEl.textContent = `今日：${state.meta.todaySteps.toLocaleString()}歩`;
   const barEl = document.getElementById("barStepGacha");
   if (barEl) barEl.style.width = pct + "%";
-  const sensorChip = document.getElementById("gachaSensorChip");
-  if (sensorChip) sensorChip.textContent = sensorActive ? `📡 計測中(${sensorSessionSteps}歩)` : "📡 センサー待機中";
 
   const freeChip = document.getElementById("gachaFreePullChip");
   if (freeChip) {
@@ -6427,11 +6290,11 @@ function updateAllUI() {
   const buddyIconEl = document.getElementById("uiBuddyIcon");
   if (mainIconEl) {
     mainIconEl.src = pChar.imgSrc;
-    mainIconEl.onerror = () => { mainIconEl.onerror = null; mainIconEl.src = buildDummyCharSvg(pChar.def); };
+    mainIconEl.onerror = () => { mainIconEl.onerror = null; mainIconEl.src = buildSampleCharSvg(pChar.def); };
   }
   if (buddyIconEl) {
     buddyIconEl.src = bChar.imgSrc;
-    buddyIconEl.onerror = () => { buddyIconEl.onerror = null; buddyIconEl.src = buildDummyCharSvg(bChar.def); };
+    buddyIconEl.onerror = () => { buddyIconEl.onerror = null; buddyIconEl.src = buildSampleCharSvg(bChar.def); };
   }
   document.getElementById("uiPName").textContent = pChar.displayName + (pChar.rec.dupes > 0 ? ` +${pChar.rec.dupes}` : "");
   document.getElementById("uiBName").textContent = bChar.displayName + (bChar.rec.dupes > 0 ? ` +${bChar.rec.dupes}` : "");
@@ -6472,9 +6335,16 @@ function saveGame() {
 }
 function exportJson() {
   const box = document.getElementById("txtJson");
-  box.value = JSON.stringify(state);
+  const jsonText = JSON.stringify(state);
+  box.value = jsonText;
   box.select();
-  try { document.execCommand("copy"); showToast("📋 JSONをコピーしました！"); } catch (e) {}
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(jsonText)
+      .then(() => showToast("📋 JSONをコピーしました！"))
+      .catch(() => showToast("📋 JSONを表示しました（長押しでコピーOK）"));
+  } else {
+    showToast("📋 JSONを表示しました（選択してコピーOK）");
+  }
 }
 function importJson() {
   try {
@@ -6505,11 +6375,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog("🏝️ 『七花ループ v0.7.5』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+        addLog("🏝️ 『七花ループ v0.7.7』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     } else {
       state = createInitialState();
-      addLog("🏝️ 『七花ループ v0.7.5』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+      addLog("🏝️ 『七花ループ v0.7.7』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
