@@ -1,24 +1,22 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.9.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.9.1
   ---------------------------------------------------------------------------
   【v0.9 の主なアップデート】
   1. 🗺️ 縦長ロの字26マス（7×8外周）＋ 🚩スタート＆🏁ゴールBOSS（ビタ止まり）＋ 無限マップ生成！
-     - ゴールBOSS撃破で青天井の次ステージ（STAGE 2, 3, ...）を自動生成！
-     - 特殊マップ6種を抽選：通常島／✨メタル島（精算EXP爆盛り）／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️ほっこり温泉島
-     - ミニゲームなしの即テンポネタマス：🌀追い風ワープ／🛠️謎の改造おじさん／💰自販機の下／❓はてなマス
-  2. 🏃 アニメーション原型（将来のドット絵化用フック搭載）
-     - ダイス回転 → 仮キャラピンが1マスずつポンッ・ポンッと跳ねて歩く非同期移動シーケンス
-     - バトルミニステージ（左：メイン＆バディ vs 右：相手）＋踏み込み・揺れ・ダメージ数字ポップ・⚡点火フラッシュ
-  3. ♾️ キャラLv＆武器Lv＆潜れるステージ数すべて青天井！帰還精算で武器2本＋キャラ2人が一気にレベルアップ！
-  4. v0.8系 2Dパズル×トンチキ合成武器名・編成ガチャキャラ名統一・プレイヤー名設定・デイリー＆歩数手入力
-  5. 完全オフライン単一HTML
+     - 特殊マップ6種（通常／✨メタル島／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️ほっこり温泉島）＆ネタマス4種
+     - ダイス回転・1マス跳ね歩き・バトルミニステージ原型・キャラ＆武器の青天井Lv成長
+  2. v0.9.1 スマホアプリ向けUI最適化＆コンボドロップマーク搭載！
+     - OPドロップ3択＆焚き火交換所で、手持ちOPとコンボ／共鳴／そっくり2倍／合成(+1)が成立するパーツを光るマーク＆ハイライト表示！
+     - 上部ヘッダーを超スリム1行ステータスバー化し、デイリー・歩数・図鑑・音量・遊び方・設定をすべて下部5ボタン＆ボトムシートへ集約！
+  3. v0.8系 2Dパズル×トンチキ合成武器名・編成ガチャキャラ名統一・プレイヤー名設定・デイリー＆歩数手入力
+  4. 完全オフライン単一HTML
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.9.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.9.1</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -160,23 +158,40 @@
   }
   .app-header {
     flex-shrink: 0;
-    background: linear-gradient(180deg, #131c31, #0f1628);
+    background: linear-gradient(180deg, #131c31, #0d1424);
     border-bottom: 1px solid var(--border);
-    padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 7px;
+    padding: calc(5px + env(safe-area-inset-top, 0px)) 8px 6px;
     z-index: 20;
   }
-  .header-step-tap {
-    margin-top: 5px;
-    padding: 4px 7px;
-    border-radius: 8px;
-    background: rgba(14, 165, 233, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    cursor: pointer;
+  .slim-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: nowrap;
   }
-  .header-step-tap:hover {
-    border-color: rgba(56, 189, 248, 0.6);
-    background: rgba(14, 165, 233, 0.14);
+  .slim-status-left, .slim-status-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
   }
+  .slim-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #172138;
+    border: 1px solid var(--border);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .slim-chip.gold { border-color: var(--gold); color: #fde68a; background: rgba(251,191,36,0.12); }
+  .slim-chip.cyan { border-color: var(--cyan); color: #e0f2fe; background: rgba(56,189,248,0.14); }
+  .slim-chip.purple { border-color: var(--purple); color: #f3e8ff; background: rgba(192,132,252,0.14); }
   .app-main {
     flex: 1;
     min-height: 0;
@@ -199,13 +214,13 @@
     display: flex;
   }
 
-  /* 下部常時表示フッターナビ */
+  /* 下部常時表示フッターナビ（スマホアプリ風5ボタン） */
   .bottom-nav {
     flex-shrink: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-    padding: 6px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 6px 6px calc(7px + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(180deg, #10182b, #090e1a);
     border-top: 1px solid #2e406b;
     box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.45);
@@ -218,15 +233,69 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 6px 4px;
+    padding: 6px 2px;
     border-radius: 10px;
     background: #151f36;
     border: 1px solid #253457;
     color: var(--text-muted);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     box-shadow: 0 2px 0 rgba(4, 8, 18, 0.7);
   }
+  .nav-badge.green { background: #16a34a; color: #ecfdf5; }
+
+  /* スマホアプリ風ボトムシートメニュー */
+  .sheet-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.72);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 95;
+  }
+  .sheet-bg.open { display: flex; }
+  .sheet-box {
+    width: 100%;
+    max-width: 560px;
+    background: linear-gradient(180deg, #151f36, #0d1424);
+    border-top: 2px solid #3b5387;
+    border-radius: 18px 18px 0 0;
+    padding: 10px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.75);
+    animation: sheetRise 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes sheetRise {
+    from { transform: translateY(28px); opacity: 0.4; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: #334873;
+    margin: 0 auto 9px;
+  }
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .sheet-tile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px;
+    border-radius: 11px;
+    text-align: left;
+    background: #1a243d;
+    border: 1px solid #2b3e66;
+    color: var(--text);
+  }
+  .sheet-tile .st-ico { font-size: 20px; line-height: 1; flex-shrink: 0; }
+  .sheet-tile .st-ttl { font-size: 12px; font-weight: 800; display: block; }
+  .sheet-tile .st-sub { font-size: 9.8px; color: var(--text-muted); font-weight: 600; display: block; margin-top: 1px; }
   .nav-btn .nav-ico {
     font-size: 17px;
     line-height: 1;
@@ -1114,6 +1183,71 @@
     box-shadow: 0 2px 0 rgba(4, 8, 18, 0.65);
     transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s, background 0.15s;
   }
+  .pick-card.combo-hot {
+    border: 1.5px solid #f472b6;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.16), rgba(139, 92, 246, 0.14), rgba(26, 36, 61, 0.96));
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.32), 0 2px 0 rgba(4, 8, 18, 0.65);
+  }
+  .pick-card.syn-hot {
+    border: 1.5px solid #fbbf24;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(26, 36, 61, 0.96));
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.22), 0 2px 0 rgba(4, 8, 18, 0.65);
+  }
+  .pick-synergy-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .drop-combo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 9.8px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #be185d, #7c3aed);
+    border: 1px solid #f9a8d4;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(236, 72, 153, 0.35);
+  }
+  .drop-syn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 9.6px;
+    font-weight: 800;
+    background: rgba(251, 191, 36, 0.2);
+    border: 1px solid #fbbf24;
+    color: #fde68a;
+  }
+  .drop-merge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 9.6px;
+    font-weight: 800;
+    background: rgba(168, 85, 247, 0.25);
+    border: 1px solid #c084fc;
+    color: #f3e8ff;
+  }
+  .drop-mimic-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 9.6px;
+    font-weight: 800;
+    background: rgba(56, 189, 248, 0.22);
+    border: 1px solid #38bdf8;
+    color: #e0f2fe;
+  }
   .pick-card:hover { border-color: var(--gold); background: var(--bg-hover); }
   .pick-card:active,
   .pick-card.is-pressed { transform: translateY(2px) scale(0.97); }
@@ -1630,33 +1764,18 @@
 </div>
 
 <div class="app-shell">
-  <!-- 上部固定ヘッダー -->
+  <!-- 上部スリムステータスバー（ボタン類はすべて下部メニューへ集約） -->
   <header class="app-header">
-    <div class="row-between" style="gap:4px;">
-      <div class="row-gap" style="gap:5px; min-width:0;">
-        <strong style="font-size:14px; white-space:nowrap;">🏝️ 七花ループ</strong>
-        <span id="uiOwnerChip" class="chip chip-purple pressable" style="cursor:pointer; max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた ✏️</span>
+    <div class="slim-status-bar">
+      <div class="slim-status-left">
+        <span id="uiLoopBadge" class="slim-chip gold">🗺️ ST.1</span>
+        <span id="uiCoinChip" class="slim-chip">🪙 0</span>
+        <span id="uiGemChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="switchTab('gacha')">💎 150</span>
       </div>
-      <div class="row-gap" style="gap:3px;">
-        <button class="btn-sm btn-green daily-btn-dot" id="btnOpenDaily" onclick="openDailyModal()">🎁 デイリー</button>
-        <button class="btn-sm btn-cyan" onclick="openStepModal()">👣 歩数</button>
-        <button class="btn-sm" id="btnSoundToggle" onclick="toggleSound()" title="効果音ON/OFF">🔊</button>
-        <button class="btn-sm btn-primary" onclick="openModal('modalHelp')">？</button>
-        <button class="btn-sm" onclick="openSettings()">⚙️</button>
+      <div class="slim-status-right">
+        <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと6歩</span>
+        <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:92px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
       </div>
-    </div>
-    <div class="row-gap" style="gap:4px; margin-top:4px;">
-      <span id="uiLoopBadge" class="chip chip-gold">🔄 1周目</span>
-      <span id="uiCoinChip" class="chip">🪙 0</span>
-      <span id="uiGemChip" class="chip chip-cyan pressable" style="cursor:pointer;" onclick="switchTab('gacha')">💎 150</span>
-    </div>
-    <!-- リアル歩数ゲージ（タップですぐ歩数入力モーダルが開く） -->
-    <div class="header-step-tap pressable" onclick="openStepModal()" title="タップして歩数を入力・難易度変更">
-      <div class="bar-lbl" style="font-size:10px; margin-bottom:2px;">
-        <span id="uiStepLbl">👣 歩数【やさしい】(300歩＝1回／6歩で💎+1)</span>
-        <span id="uiStepVal" style="color:#bae6fd; font-weight:700;">次の💎+1まであと6歩</span>
-      </div>
-      <div class="bar-bg" style="height:6px;"><div id="barStep" class="bar-fill bar-step" style="width:0%"></div></div>
     </div>
   </header>
 
@@ -1977,7 +2096,7 @@
 
   </main>
 
-  <!-- 下部常時表示フッターナビ -->
+  <!-- 下部常時表示フッターナビ（親指完結5ボタン） -->
   <nav class="bottom-nav" aria-label="メインメニュー">
     <button class="nav-btn active" data-tab="explore" onclick="switchTab('explore')">
       <span class="nav-ico">🎲</span>
@@ -1991,15 +2110,84 @@
     </button>
     <button class="nav-btn" data-tab="gacha" onclick="switchTab('gacha')">
       <span class="nav-ico">🎰</span>
-      <span>ガチャ・武器</span>
+      <span>ガチャ</span>
       <span class="nav-badge gold" id="badgeGacha">0</span>
     </button>
-    <button class="nav-btn" data-tab="status" onclick="switchTab('status')">
-      <span class="nav-ico">📊</span>
-      <span>図鑑・詳細</span>
+    <button class="nav-btn" id="btnNavDaily" onclick="openDailyModal()">
+      <span class="nav-ico">🎁</span>
+      <span>デイリー</span>
+      <span class="nav-badge green" id="badgeDaily">!</span>
+    </button>
+    <button class="nav-btn" data-tab="status" id="btnNavMenu" onclick="openMenuSheet()">
+      <span class="nav-ico">☰</span>
+      <span>メニュー</span>
       <span class="nav-badge gold" id="badgeStatus">!</span>
     </button>
   </nav>
+</div>
+
+<!-- スマホアプリ風ボトムシートメニュー（歩数・図鑑・音量・遊び方・設定） -->
+<div class="sheet-bg" id="sheetMenu" onclick="if(event.target===this) closeMenuSheet();">
+  <div class="sheet-box">
+    <div class="sheet-handle"></div>
+    <div class="row-between" style="margin-bottom:8px;">
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー</strong>
+      <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
+    </div>
+
+    <!-- 歩数ゲージカード（メニューからワンタップで歩数入力へ） -->
+    <div class="step-card pressable" style="margin-bottom:8px; cursor:pointer;" onclick="closeMenuSheet(); openStepModal();">
+      <div class="row-between" style="font-size:11.5px;">
+        <strong style="color:#e0f2fe;" id="sheetStepLbl">👣 歩数【やさしい】(300歩＝1回)</strong>
+        <span class="badge badge-cyan">✏️ 入力する</span>
+      </div>
+      <div class="bar-wrap" style="margin-top:5px;">
+        <div class="bar-lbl" style="font-size:10px;">
+          <span id="sheetStepVal" style="color:#bae6fd; font-weight:700;">次の💎+1まであと6歩</span>
+          <span id="sheetStepToday" style="color:#93c5fd;">今日：0歩</span>
+        </div>
+        <div class="bar-bg" style="height:7px;"><div id="barStep" class="bar-fill bar-step" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="sheet-grid">
+      <button class="sheet-tile" onclick="closeMenuSheet(); switchTab('status');">
+        <span class="st-ico">📊</span>
+        <span>
+          <span class="st-ttl">図鑑・詳細</span>
+          <span class="st-sub" id="sheetMissionSub">回路・図鑑・ミッション・ログ</span>
+        </span>
+      </button>
+      <button class="sheet-tile" onclick="closeMenuSheet(); openDailyModal();">
+        <span class="st-ico">🎁</span>
+        <span>
+          <span class="st-ttl">デイリー</span>
+          <span class="st-sub" id="sheetDailySub">あつめもの・スケジュール等</span>
+        </span>
+      </button>
+      <button class="sheet-tile" onclick="toggleSound();">
+        <span class="st-ico" id="sheetSoundIco">🔊</span>
+        <span>
+          <span class="st-ttl" id="sheetSoundTxt">効果音：ON</span>
+          <span class="st-sub">タップでON/OFF切替</span>
+        </span>
+      </button>
+      <button class="sheet-tile" onclick="closeMenuSheet(); openModal('modalHelp');">
+        <span class="st-ico">❓</span>
+        <span>
+          <span class="st-ttl">遊び方</span>
+          <span class="st-sub">ルール・コンボ・歩数レート</span>
+        </span>
+      </button>
+      <button class="sheet-tile" style="grid-column: 1 / -1;" onclick="closeMenuSheet(); openSettings();">
+        <span class="st-ico">⚙️</span>
+        <span>
+          <span class="st-ttl" id="sheetSettingsTtl">プレイヤー名・セーブ管理</span>
+          <span class="st-sub">名前の変更・JSONバックアップ・初期化</span>
+        </span>
+      </button>
+    </div>
+  </div>
 </div>
 
 <!-- モーダル0：リアル歩数入力＆難易度設定 -->
@@ -2277,13 +2465,13 @@
     <h2 class="modal-title"><span>？ 七花ループの遊び方</span><button class="btn-sm" onclick="closeModal('modalHelp')">閉じる</button></h2>
     <div style="font-size:12px; line-height:1.65;">
       <strong>👣 1. 実際に歩いた歩数で💎ガチャ石をゲット！</strong><br>
-      ヘッダーの歩数バーや「👣 歩数」から歩数を記録すると<b>💎ガチャ石</b>が貯まります（1回転＝💎50個）。<br>
+      上部バーの「👣」や下部「☰ メニュー → 👣 歩数」から歩数を記録すると<b>💎ガチャ石</b>が貯まります（1回転＝💎50個）。<br>
       ・<b>やさしい</b>：300歩で単発1回分（6歩ごとに💎+1）<br>
       ・<b>ふつう</b>：1,000歩で単発1回分（20歩ごとに💎+1）<br>
       ・<b>がっつり</b>：3,000歩で単発1回分（60歩ごとに💎+1）<br>
       ・端数歩数は<b>自動で次回へ繰越</b>され、ひとことメモも一緒に残せます！<br><br>
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
-      ヘッダーの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①（回数無制限）＆②（初回のみごほうび・2回目以降は記録のみ＋前回からの経過時間表示）で毎日楽しく記録＆ご褒美を受け取れます！<br><br>
+      下部メニューの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①（回数無制限）＆②（初回のみごほうび・2回目以降は記録のみ＋前回からの経過時間表示）で毎日楽しく記録＆ご褒美を受け取れます！<br><br>
       <strong>🎲 3. 縦長26マスをトコトコ進んでゴールBOSS撃破！（青天井無限ステージ）</strong><br>
       ・🚩スタート(0)から🏁ゴールBOSS(25)を目指し、ゴールを超えたら必ずBOSS前でビタ止まり！倒すと次の新マップが無限に生成されます。<br>
       ・ステージ突入時に<b>✨メタル島（精算EXP爆盛り！）／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️ほっこり温泉島</b>などの特殊マップや、<b>🌀追い風・🛠️改造おじさん・💰自販機・❓はてな</b>のネタマスが出現！<br>
@@ -2298,7 +2486,7 @@
       <strong>⚔️ 4. オートバトル＆スペシャル技の合図で1タップ⚡点火</strong><br>
       基本はオートでサクサク進行！BOSSがスペシャル技の合図を出した時だけ<b>「自分の⚡回路」か「バディの⚡回路」</b>を1タップで割り込み点火できます。<br><br>
       <strong>🏆 5. 図鑑＆冒険ミッション＆バディきずな</strong><br>
-      「📊 図鑑・詳細」タブから全18種の武器コレクションや、達成すると<b>💎ガチャ石</b>がもらえるミッションをチェックできます。相棒マスや周回を重ねると<b>バディのきずなLv</b>も上がります！
+      下部「☰ メニュー → 📊 図鑑・詳細」から全18種の武器コレクションや、達成すると<b>💎ガチャ石</b>がもらえるミッションをチェックできます。相棒マスや周回を重ねると<b>バディのきずなLv</b>も上がります！
     </div>
   </div>
 </div>
@@ -2352,7 +2540,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const SAVE_KEY = "nanahana_loop_v090_save"; // v0.9.0 クリーンセーブキー
+const SAVE_KEY = "nanahana_loop_v091_save"; // v0.9.1 クリーンセーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -3445,7 +3633,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "0.9.0",
+    version: "0.9.1",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -3487,7 +3675,7 @@ function createInitialState() {
   return st;
 }
 
-/** セーブデータの安全正規化（v0.9.0 クリーン構成） */
+/** セーブデータの安全正規化（v0.9.1 クリーン構成） */
 function migrateStateIfNeeded(st) {
   if (!st || !st.meta) return createInitialState();
   const m = st.meta;
@@ -3617,7 +3805,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "0.9.0";
+  st.version = "0.9.1";
   return st;
 }
 
@@ -5220,7 +5408,7 @@ function animateMoveSteps(steps, mode = "walk", onDone = null) {
 }
 
 function rollDice() {
-  if (battle || isMoving || document.querySelector(".modal-bg.open")) return;
+  if (battle || isMoving || document.querySelector(".modal-bg.open, .sheet-bg.open")) return;
   isMoving = true;
   const btn = document.getElementById("btnDice");
   if (btn) btn.disabled = true;
@@ -5454,6 +5642,76 @@ function renderMiniShapeHtml(cells, color) {
   return html + `</div>`;
 }
 
+/** 手持ちの全OP（両盤面＋トレイ）と組み合わせて作れるコンボ／共鳴／そっくり2倍／合成(+1)を判定 */
+function analyzeOpDropSynergy(opDef) {
+  if (!opDef || !state || !state.run) {
+    return { specialCombos: [], tagCombos: [], canMerge: false, mimicBoost: false };
+  }
+  const ownedMap = new Map(); // opId -> { def, loc }
+  const register = (opId, loc) => {
+    const d = getOpDef(opId);
+    if (d && !ownedMap.has(opId)) ownedMap.set(opId, { def: d, loc });
+  };
+  (state.run.playerBoard?.placed || []).forEach(p => register(p.opId, "盤面"));
+  (state.run.buddyBoard?.placed || []).forEach(p => register(p.opId, "バディ"));
+  (state.run.opBag || []).forEach(p => register(p.opId, "トレイ"));
+
+  const specialCombos = [];
+  const tagCombos = [];
+  const pushUnique = (arr, v) => { if (v && !arr.includes(v)) arr.push(v); };
+
+  const canMerge = ownedMap.has(opDef.id);
+  const mimicBoost = !!(opDef.mimicOp && isMimicEquipped());
+
+  ownedMap.forEach(({ def: other }) => {
+    if (other.id === opDef.id) return;
+    const shared = opDef.tags.filter(t => other.tags.includes(t));
+    if (shared.length === 0) return;
+
+    const ids = [opDef.id, other.id];
+    const hasBoth = (a, b) => ids.includes(a) && ids.includes(b);
+
+    if (hasBoth("part_06", "part_13")) {
+      pushUnique(specialCombos, "🍓山盛り苺パフェコンボ");
+    } else if (ids.includes("part_17") && shared.includes("きらきら")) {
+      pushUnique(specialCombos, "✨きらきら謎ビームコンボ");
+    } else if (
+      (ids.includes("part_08") || ids.includes("part_21")) &&
+      (ids.includes("part_12") || ids.includes("part_04") || ids.includes("part_14"))
+    ) {
+      pushUnique(specialCombos, "🤝なかよし応援パレード");
+    } else if (ids.includes("part_20") && shared.includes("そっくり")) {
+      pushUnique(specialCombos, "🍮ぷにぷにそっくり共鳴");
+    } else if (ids.includes("part_18") && (ids.includes("part_10") || ids.includes("part_09"))) {
+      pushUnique(specialCombos, "🧸くまさんぬくぬくこたつ要塞");
+    } else {
+      const tag = shared[0];
+      pushUnique(tagCombos, TAG_COMBO_NAMES[tag] || `🔗${tag}共鳴`);
+    }
+  });
+
+  return { specialCombos, tagCombos, canMerge, mimicBoost };
+}
+
+function renderOpDropSynergyBadges(syn) {
+  const pills = [];
+  syn.specialCombos.slice(0, 2).forEach(name => {
+    pills.push(`<span class="drop-combo-pill">🔥 コンボ成立! ${name}</span>`);
+  });
+  if (syn.mimicBoost) {
+    pills.push(`<span class="drop-mimic-pill">🎭 そっくり2倍!</span>`);
+  }
+  if (syn.canMerge) {
+    pills.push(`<span class="drop-merge-pill">✨ 合成(+1)OK!</span>`);
+  }
+  if (syn.specialCombos.length === 0 && syn.tagCombos.length > 0) {
+    syn.tagCombos.slice(0, 2).forEach(name => {
+      pills.push(`<span class="drop-syn-pill">🔗 ${name}</span>`);
+    });
+  }
+  return pills.length ? `<div class="pick-synergy-row">${pills.join("")}</div>` : "";
+}
+
 function renderPickModal() {
   if (!currentPickCtx) return;
   document.getElementById("pickTitle").textContent = currentPickCtx.title;
@@ -5490,10 +5748,14 @@ function renderPickModal() {
     return;
   }
   if (currentPickCtx.mode === "op") {
-    grid.innerHTML = currentPickCtx.choices.map((op, i) => `
-      <div class="pick-card" onclick="chooseOp(${i})">
+    grid.innerHTML = currentPickCtx.choices.map((op, i) => {
+      const syn = analyzeOpDropSynergy(op);
+      const cardCls = syn.specialCombos.length > 0 ? "pick-card combo-hot" : (syn.tagCombos.length > 0 || syn.canMerge || syn.mimicBoost) ? "pick-card syn-hot" : "pick-card";
+      return `
+      <div class="${cardCls}" onclick="chooseOp(${i})">
         <div>${renderMiniShapeHtml(op.cells, op.color)}</div>
-        <div style="flex:1;">
+        <div style="flex:1; min-width:0;">
+          ${renderOpDropSynergyBadges(syn)}
           <div class="row-between">
             <strong class="r-${op.stars}">${renderOpPosTag(op)}★${op.stars} ${op.name}</strong>
             <span class="badge">${op.cells.length}マス / ${op.tags.join("・")}</span>
@@ -5501,15 +5763,19 @@ function renderPickModal() {
           <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">常時：${op.desc}</div>
           <div style="font-size:10.5px; color:#fde68a; margin-top:1px;">⚡超ワザ：${op.sparkDesc}</div>
         </div>
-      </div>`).join("");
+      </div>`;
+    }).join("");
   } else {
     let html = currentPickCtx.choices.map((op, i) => {
       const price = op.stars * 12;
       const can = state.run.coins >= price;
+      const syn = analyzeOpDropSynergy(op);
+      const cardCls = syn.specialCombos.length > 0 ? "pick-card combo-hot" : (syn.tagCombos.length > 0 || syn.canMerge || syn.mimicBoost) ? "pick-card syn-hot" : "pick-card";
       return `
-        <div class="pick-card" style="${can ? "" : "opacity:0.5;"}" onclick="${can ? `buyShopOp(${i},${price})` : ""}">
+        <div class="${cardCls}" style="${can ? "" : "opacity:0.5;"}" onclick="${can ? `buyShopOp(${i},${price})` : ""}">
           <div>${renderMiniShapeHtml(op.cells, op.color)}</div>
-          <div style="flex:1;">
+          <div style="flex:1; min-width:0;">
+            ${renderOpDropSynergyBadges(syn)}
             <div class="row-between">
               <strong class="r-${op.stars}">${renderOpPosTag(op)}★${op.stars} ${op.name}</strong>
               <span class="badge badge-gold">🪙 ${price}</span>
@@ -7219,7 +7485,17 @@ function renderLogs() {
   if (mini) mini.innerHTML = state.logs.slice(0, 8).map(l => `<div class="${l.cls ? "lg-" + l.cls : ""}">${l.txt}</div>`).join("");
 }
 
+function openMenuSheet() {
+  const el = document.getElementById("sheetMenu");
+  if (el) el.classList.add("open");
+}
+function closeMenuSheet() {
+  const el = document.getElementById("sheetMenu");
+  if (el) el.classList.remove("open");
+}
+
 function switchTab(tab) {
+  closeMenuSheet();
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".view-screen").forEach(p => p.classList.toggle("active", p.id === "view-" + tab));
   const mainEl = document.getElementById("appMain");
@@ -7247,6 +7523,9 @@ function updateNavBadges() {
     bGa.classList.toggle("show", pulls > 0);
   }
 
+  const bDa = document.getElementById("badgeDaily");
+  if (bDa) bDa.classList.toggle("show", hasDailyTodoToday());
+
   const claimable = getClaimableMissionCount();
   const bSt = document.getElementById("badgeStatus");
   if (bSt) {
@@ -7268,20 +7547,38 @@ function updateAllUI() {
   const stepPct = clamp((state.meta.carrySteps / rule.stepsPerUnit) * 100, 0, 100);
   const remainStep = Math.max(0, rule.stepsPerUnit - state.meta.carrySteps);
 
-  const sndBtn = document.getElementById("btnSoundToggle");
-  if (sndBtn) sndBtn.textContent = state.meta.soundOn ? "🔊" : "🔇";
+  const sIco = document.getElementById("sheetSoundIco");
+  const sTxt = document.getElementById("sheetSoundTxt");
+  if (sIco) sIco.textContent = state.meta.soundOn ? "🔊" : "🔇";
+  if (sTxt) sTxt.textContent = state.meta.soundOn ? "効果音：ON" : "効果音：OFF";
 
-  const dailyBtn = document.getElementById("btnOpenDaily");
-  if (dailyBtn) dailyBtn.classList.toggle("has-todo", hasDailyTodoToday());
+  const claimableM = getClaimableMissionCount();
+  const sMSub = document.getElementById("sheetMissionSub");
+  if (sMSub) sMSub.textContent = claimableM > 0 ? `🏆 受取可能ミッション ${claimableM}件!` : "回路・図鑑・ミッション・ログ";
+
+  const sDSub = document.getElementById("sheetDailySub");
+  if (sDSub) sDSub.textContent = hasDailyTodoToday() ? "✨ 本日の未チェックあり！" : "本日のチェックは順調◎";
+
+  const sSetTtl = document.getElementById("sheetSettingsTtl");
+  if (sSetTtl) sSetTtl.textContent = `設定（👤 ${state.meta.playerName || "あなた"}）`;
 
   const ownerChip = document.getElementById("uiOwnerChip");
-  if (ownerChip) ownerChip.textContent = `👤 ${state.meta.playerName || "あなた"} ✏️`;
-  document.getElementById("uiLoopBadge").textContent = `🗺️ STAGE ${state.run.loop}`;
+  if (ownerChip) ownerChip.textContent = `👤 ${state.meta.playerName || "あなた"}`;
+  document.getElementById("uiLoopBadge").textContent = `🗺️ ST.${state.run.loop}`;
   document.getElementById("uiCoinChip").textContent = `🪙 ${state.run.coins}`;
-  document.getElementById("uiGemChip").textContent = `💎 ${state.meta.gems.toLocaleString()}` + ((state.meta.freePulls || 0) > 0 ? ` +🎁${state.meta.freePulls}` : "");
-  document.getElementById("uiStepLbl").textContent = `👣 歩数【${rule.name}】(${rule.stepsPerPull.toLocaleString()}歩＝1回／${rule.stepsPerUnit}歩で💎+1)`;
-  document.getElementById("uiStepVal").textContent = `次の💎+1まであと${remainStep}歩`;
-  document.getElementById("barStep").style.width = stepPct + "%";
+  document.getElementById("uiGemChip").textContent = `💎 ${state.meta.gems.toLocaleString()}` + ((state.meta.freePulls || 0) > 0 ? `+🎁${state.meta.freePulls}` : "");
+
+  const stepChip = document.getElementById("uiStepChip");
+  if (stepChip) stepChip.textContent = `👣 あと${remainStep}歩`;
+
+  const sStepLbl = document.getElementById("sheetStepLbl");
+  const sStepVal = document.getElementById("sheetStepVal");
+  const sStepToday = document.getElementById("sheetStepToday");
+  if (sStepLbl) sStepLbl.textContent = `👣 歩数【${rule.name}】(${rule.stepsPerPull.toLocaleString()}歩＝1回)`;
+  if (sStepVal) sStepVal.textContent = `次の💎+1まであと${remainStep}歩（${rule.stepsPerUnit}歩ごと）`;
+  if (sStepToday) sStepToday.textContent = `今日：${state.meta.todaySteps.toLocaleString()}歩`;
+  const barStepEl = document.getElementById("barStep");
+  if (barStepEl) barStepEl.style.width = stepPct + "%";
   document.getElementById("uiBestLoop").textContent = state.meta.bestLoop;
   const bExpHint = document.getElementById("uiBonusExpHint");
   if (bExpHint) bExpHint.textContent = (state.run.bonusExp || 0) > 0 ? `／ ✨EXP貯金+${state.run.bonusExp}` : "";
@@ -7385,11 +7682,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v0.9.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v0.9.1』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v0.9.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v0.9.1』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
