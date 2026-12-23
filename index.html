@@ -1,5 +1,6 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.2
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.3
+  - v1.0.3：歩数報酬を各モード💎20個へ調整（長く遊べるバランス）＋新武器4種（パンジャンドラム・ガードレール・カニほじるやつ・あずきバー）＋新OP6種（とちゅ・ぱちゅ・♡・あずける・ほどける・実質無料の）を追加！
   - v1.0.2：ガチャ快適化（虹レア上書き確認／全面⚡神個体の自動ロック＆同名自動EXP化／レアリティ別・⚡数少ない被りの自動EXP砕き）
   - v1.0.1：武器庫のソート機能（★レア度／⚡スパーク数／Lv・降順昇順切替）＆所持OPトレイを縦伸び2列グリッド化
   ---------------------------------------------------------------------------
@@ -27,7 +28,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.2</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.3</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1879,7 +1880,7 @@
         <span id="uiGemChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="switchTab('gacha')">💎 150</span>
       </div>
       <div class="slim-status-right">
-        <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと6歩</span>
+        <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:92px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
       </div>
     </div>
@@ -2077,7 +2078,7 @@
             <div>
               <strong style="font-size:13px; color:#e0f2fe;">👣 リアル歩数＆🎁デイリーで石ゲット</strong>
               <div id="gachaStepSub" style="font-size:10.5px; color:#bae6fd; margin-top:2px;">
-                現在の難易度：<b>🌱 やさしい</b>（300歩＝単発1回💎50／6歩ごとに💎+1）
+                現在の難易度：<b>🌱 やさしい</b>（300歩＝💎20／15歩ごとに💎+1）
               </div>
             </div>
             <div class="row-gap" style="gap:4px;">
@@ -2087,7 +2088,7 @@
           </div>
           <div style="margin-top:7px;">
             <div class="bar-lbl" style="font-size:10.5px;">
-              <span id="gachaCarryTxt">次の💎+1まであと6歩（端数は自動繰越）</span>
+              <span id="gachaCarryTxt">次の💎+1まであと15歩（端数は自動繰越）</span>
               <span id="gachaTodayTxt" style="color:#93c5fd;">今日：0歩</span>
             </div>
             <div class="bar-bg" style="height:8px;"><div id="barStepGacha" class="bar-fill bar-step" style="width:0%"></div></div>
@@ -2146,7 +2147,7 @@
 
           <div class="row-between">
             <strong style="font-size:12px;">🗡️ 永続武器コレクション（Lv＆勝利数共有）</strong>
-            <span id="uiOwnedWepCount" class="badge">0/18種</span>
+            <span id="uiOwnedWepCount" class="badge">0/22種</span>
           </div>
           <div class="sort-bar" id="wepSortBar">
             <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">並び替え：</span>
@@ -2221,7 +2222,7 @@
         <div id="subView-dex" style="display:none;">
           <div class="row-between" style="margin-bottom:7px;">
             <strong style="font-size:12px;">📖 漂流武器コレクション図鑑</strong>
-            <span id="dexCountBadge" class="badge badge-gold">0 / 18種</span>
+            <span id="dexCountBadge" class="badge badge-gold">0 / 22種</span>
           </div>
           <div class="dex-grid" id="dexGrid"></div>
         </div>
@@ -2285,12 +2286,12 @@
     <!-- 歩数ゲージカード（メニューからワンタップで歩数入力へ） -->
     <div class="step-card pressable" style="margin-bottom:8px; cursor:pointer;" onclick="closeMenuSheet(); openStepModal();">
       <div class="row-between" style="font-size:11.5px;">
-        <strong style="color:#e0f2fe;" id="sheetStepLbl">👣 歩数【やさしい】(300歩＝1回)</strong>
+        <strong style="color:#e0f2fe;" id="sheetStepLbl">👣 歩数【やさしい】(300歩＝💎20)</strong>
         <span class="badge badge-cyan">✏️ 入力する</span>
       </div>
       <div class="bar-wrap" style="margin-top:5px;">
         <div class="bar-lbl" style="font-size:10px;">
-          <span id="sheetStepVal" style="color:#bae6fd; font-weight:700;">次の💎+1まであと6歩</span>
+          <span id="sheetStepVal" style="color:#bae6fd; font-weight:700;">次の💎+1まであと15歩</span>
           <span id="sheetStepToday" style="color:#93c5fd;">今日：0歩</span>
         </div>
         <div class="bar-bg" style="height:7px;"><div id="barStep" class="bar-fill bar-step" style="width:0%"></div></div>
@@ -2356,8 +2357,8 @@
       </div>
       <div style="margin-top:7px;">
         <div class="bar-lbl" style="font-size:10.5px;">
-          <span id="mdlCarryLabel">繰越歩数：0 / 6歩</span>
-          <span id="mdlRemainLabel" style="color:#fde047;">次の💎+1まであと6歩</span>
+          <span id="mdlCarryLabel">繰越歩数：0 / 15歩</span>
+          <span id="mdlRemainLabel" style="color:#fde047;">次の💎+1まであと15歩</span>
         </div>
         <div class="bar-bg" style="height:8px;"><div id="mdlStepBar" class="bar-fill bar-step" style="width:0%"></div></div>
       </div>
@@ -2369,15 +2370,15 @@
       <div class="diff-grid" id="diffGrid">
         <button class="diff-btn" data-diff="easy" onclick="setStepDifficulty('easy')">
           <span>🌱 やさしい</span>
-          <small>300歩 ＝ 1回(💎50)</small>
+          <small>300歩 ＝ 💎20</small>
         </button>
         <button class="diff-btn" data-diff="normal" onclick="setStepDifficulty('normal')">
           <span>🚶 ふつう</span>
-          <small>1,000歩 ＝ 1回(💎50)</small>
+          <small>1,000歩 ＝ 💎20</small>
         </button>
         <button class="diff-btn" data-diff="hard" onclick="setStepDifficulty('hard')">
           <span>🏃 がっつり</span>
-          <small>3,000歩 ＝ 1回(💎50)</small>
+          <small>3,000歩 ＝ 💎20</small>
         </button>
       </div>
       <div id="stepRateExplain" style="font-size:10.5px; color:#bae6fd; margin-top:5px; background:rgba(14,165,233,0.09); border:1px solid rgba(56,189,248,0.28); border-radius:8px; padding:6px 8px;">
@@ -2613,9 +2614,9 @@
     <div style="font-size:12px; line-height:1.65;">
       <strong>👣 1. 実際に歩いた歩数で💎ガチャ石をゲット！</strong><br>
       上部バーの「👣」や下部「☰ メニュー → 👣 歩数」から歩数を記録すると<b>💎ガチャ石</b>が貯まります（1回転＝💎50個）。<br>
-      ・<b>やさしい</b>：300歩で単発1回分（6歩ごとに💎+1）<br>
-      ・<b>ふつう</b>：1,000歩で単発1回分（20歩ごとに💎+1）<br>
-      ・<b>がっつり</b>：3,000歩で単発1回分（60歩ごとに💎+1）<br>
+      ・<b>やさしい</b>：300歩で💎20個（15歩ごとに💎+1）<br>
+      ・<b>ふつう</b>：1,000歩で💎20個（50歩ごとに💎+1）<br>
+      ・<b>がっつり</b>：3,000歩で💎20個（150歩ごとに💎+1）<br>
       ・端数歩数は<b>自動で次回へ繰越</b>され、ひとことメモも一緒に残せます！<br><br>
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
       下部メニューの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①（回数無制限）＆②（初回のみごほうび・2回目以降は記録のみ＋前回からの経過時間表示）で毎日楽しく記録＆ご褒美を受け取れます！<br><br>
@@ -2634,7 +2635,7 @@
       <strong>⚔️ 4. オートバトル＆スペシャル技の合図で1タップ⚡点火</strong><br>
       基本はオートでサクサク進行！BOSSがスペシャル技の合図を出した時だけ<b>「自分の⚡回路」か「バディの⚡回路」</b>を1タップで割り込み点火できます。<br><br>
       <strong>🏆 5. 図鑑＆冒険ミッション＆バディきずな</strong><br>
-      下部「☰ メニュー → 📊 図鑑・詳細」から全18種の武器コレクションや、達成すると<b>💎ガチャ石</b>がもらえるミッションをチェックできます。相棒マスや周回を重ねると<b>バディのきずなLv</b>も上がります！
+      下部「☰ メニュー → 📊 図鑑・詳細」から全22種の武器コレクションや、達成すると<b>💎ガチャ石</b>がもらえるミッションをチェックできます。相棒マスや周回を重ねると<b>バディのきずなLv</b>も上がります！
     </div>
   </div>
 </div>
@@ -2693,11 +2694,11 @@ const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
 
-// リアル歩数の難易度3段階設定（単発1回分＝💎50を基準に細かく💎+1を付与）
+// リアル歩数の難易度3段階設定（各モード目標歩数＝💎20個を基準に細かく💎+1を付与）
 const STEP_DIFFICULTIES = {
-  easy:   { id: "easy",   name: "やさしい", stepsPerPull: 300,  stepsPerUnit: 6,  gemsPerUnit: 1, icon: "🌱" },
-  normal: { id: "normal", name: "ふつう",   stepsPerPull: 1000, stepsPerUnit: 20, gemsPerUnit: 1, icon: "🚶" },
-  hard:   { id: "hard",   name: "がっつり", stepsPerPull: 3000, stepsPerUnit: 60, gemsPerUnit: 1, icon: "🏃" }
+  easy:   { id: "easy",   name: "やさしい", stepsPerPull: 300,  gemsPerTarget: 20, stepsPerUnit: 15,  gemsPerUnit: 1, icon: "🌱" },
+  normal: { id: "normal", name: "ふつう",   stepsPerPull: 1000, gemsPerTarget: 20, stepsPerUnit: 50,  gemsPerUnit: 1, icon: "🚶" },
+  hard:   { id: "hard",   name: "がっつり", stepsPerPull: 3000, gemsPerTarget: 20, stepsPerUnit: 150, gemsPerUnit: 1, icon: "🏃" }
 };
 
 // 周回ごとにめぐる4つの島バイオーム
@@ -3091,6 +3092,48 @@ const WEAPONS_DB = [
       [0,1,1,1],
       [1,1,1,1],
       [1,1,1,0]
+    ]
+  },
+  {
+    id:"gear_19", name:"パンジャンドラム", stars:4, cat:"乗物", mimic:false,
+    baseAtk:32, baseHp:26, hits:1, crit:22, luckyPowBonus:0.50,
+    desc:"【大回転14マス輪っか】どこへ転がるか誰も知らないロケット大車輪！超高ATK＆会心パワー+50%！",
+    mask: [
+      [0,1,1,1,0],
+      [1,1,0,1,1],
+      [1,1,0,1,1],
+      [0,1,1,1,0]
+    ]
+  },
+  {
+    id:"gear_20", name:"ガードレール", stars:3, cat:"日用品", mimic:false,
+    baseAtk:14, baseHp:44, hits:1, crit:6, baseShield:12,
+    desc:"【鉄壁12マス・毎T🛡️+12】道路を守るガチガチの波板と支柱。なぜか『すり抜け』系OPを乗せると意味深になる。",
+    mask: [
+      [1,1,1,1,1],
+      [1,1,1,1,1],
+      [0,1,0,1,0]
+    ]
+  },
+  {
+    id:"gear_21", name:"カニほじるやつ", stars:2, cat:"日用品", mimic:false,
+    baseAtk:12, baseHp:12, hits:1, crit:18, slipThrough:true,
+    desc:"【防御すり抜け・8マス】殻のすき間から身を根こそぎほじくる二股フォーク！硬い相手やメタルに刺さる。",
+    mask: [
+      [1,0,1,0,0],
+      [1,1,1,1,1],
+      [0,0,0,0,1]
+    ]
+  },
+  {
+    id:"gear_22", name:"あずきバー", stars:5, cat:"日用品", mimic:false,
+    baseAtk:33, baseHp:52, hits:1, crit:14, slipThrough:true, bossBonus:0.30,
+    desc:"【伝説の硬度・14マス】歯が負けることで有名な究極の日用品！防御すり抜け＆BOSS特効+30%！",
+    mask: [
+      [1,1,1,1],
+      [1,1,1,1],
+      [1,1,1,1],
+      [0,1,1,0]
     ]
   }
 ];
@@ -3501,6 +3544,55 @@ const OPS_DB = [
     sparkDesc:"ここで急にエンディング演出！（ATK×2.9倍の特大フィニッシュ！）",
     stat:{ atk:24, crit:15, sparkBoost:0.30 },
     sparkEffect:{ type:"pop", mult:2.9 }
+  },
+  // --- v1.0.3 追加：幻のすり抜け構文＆実質無料 ---
+  {
+    id:"part_25", name:"とちゅ", namePos:"pre", short:"とちゅ", stars:2, color:"#e879f9", tags:["すり抜け"],
+    cells:[[0,0]],
+    desc:"【1Tだけ激輝き】1ターン目だけATK+24＆防御すり抜け！2ターン目以降はなぜかATK+2にしぼむ幻の1マス構文",
+    sparkDesc:"一瞬だけ輝いた『とちゅ』アタック（ATK×1.35倍＆防御すり抜け！）",
+    stat:{ atk:2, firstTurnAtk:22, slipThroughOp:true },
+    sparkEffect:{ type:"pop", mult:1.35 }
+  },
+  {
+    id:"part_26", name:"ぱちゅ", namePos:"suf", short:"ぱちゅ", stars:2, color:"#f43f5e", tags:["すり抜け"],
+    cells:[[0,0]],
+    desc:"【1Tだけ激輝き】1ターン目だけ会心+45%＆会心パワー+35%！2T目以降は急に正気に戻って会心+3%",
+    sparkDesc:"謎の『ぱちゅ』フラッシュ（ATK×1.45倍・確定会心！）",
+    stat:{ crit:3, firstTurnCrit:42, luckyPow:0.35 },
+    sparkEffect:{ type:"luckyPop", mult:1.45 }
+  },
+  {
+    id:"part_27", name:"♡", namePos:"suf", short:"♡", stars:3, color:"#ec4899", tags:["すり抜け","なかよし"],
+    cells:[[0,0]],
+    desc:"末尾に♡が付くだけで急に怪しくなる1マスパーツ！バディ援護ATK+22%＆1ターン目だけHP+14回復",
+    sparkDesc:"意味深ハート投げ♡（バディATK×1.4倍＆HP+22回復！）",
+    stat:{ buddyAtkPct:0.22, firstTurnHeal:14 },
+    sparkEffect:{ type:"buddyCheer", mult:1.4, heal:22 }
+  },
+  {
+    id:"part_28", name:"あずける", namePos:"pre", short:"あず", stars:3, color:"#a855f7", tags:["すり抜け","もふもふ"],
+    cells:[[0,0],[0,1]],
+    desc:"【防御すり抜け】ATK+8＆毎Tシールド+14（身をゆだねたのかと思いきや意外とガードが固い）",
+    sparkDesc:"ふわっと身をゆだねる構文（ATK×1.35倍＆シールド+42！）",
+    stat:{ atk:8, shield:14, slipThroughOp:true },
+    sparkEffect:{ type:"hybrid", mult:1.35, shield:42 }
+  },
+  {
+    id:"part_29", name:"ほどける", namePos:"suf", short:"ほど", stars:4, color:"#d946ef", tags:["すり抜け","きらきら"],
+    cells:[[0,0],[1,0],[1,1]],
+    desc:"【L字・1Tだけ奥義】1ターン目だけ防御すり抜け追撃どーん！2T目以降は「なんだったんだろう…」とATK+8",
+    sparkDesc:"夏の終わりに一瞬だけ輝いた幻の閃光（ATK×2.35倍＆コイン+12！）",
+    stat:{ atk:8, slipThroughOp:true, firstTurnEncore:true },
+    sparkEffect:{ type:"mimicPop", mult:2.35, coins:12 }
+  },
+  {
+    id:"part_30", name:"実質無料の", namePos:"pre", short:"無料", stars:3, color:"#10b981", tags:["そっくり","おやつ"], mimicOp:true,
+    cells:[[0,0],[0,1]],
+    desc:"【そっくりOP】ATK+8・バトル勝利時コイン+12！（そっくり盤面で効果2倍！お金を使ってないと言い張る魔法）",
+    sparkDesc:"実質タダの大盤振る舞い（ATK×1.6倍＆コイン+24！）",
+    stat:{ atk:8, winCoins:12 },
+    sparkEffect:{ type:"mimicPop", mult:1.6, coins:24 }
   }
 ];
 
@@ -3862,7 +3954,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "1.0.2",
+    version: "1.0.3",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -4048,7 +4140,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "1.0.2";
+  st.version = "1.0.3";
   return st;
 }
 
@@ -4300,7 +4392,7 @@ function renderStepModalUI() {
 
   const elRateExp = document.getElementById("stepRateExplain");
   if (elRateExp) {
-    elRateExp.innerHTML = `<b>${rule.icon} ${rule.name}レート</b>：${rule.stepsPerPull.toLocaleString()}歩 ＝ 💎${GACHA_COST}（単発1回） ／ <b>${rule.stepsPerUnit}歩ごとに💎+1</b><br><span style="color:var(--text-muted);">※ 気分やペースに合わせて室内のおさんぽやおまけ入力でも楽しく回ります。端数は自動繰越！</span>`;
+    elRateExp.innerHTML = `<b>${rule.icon} ${rule.name}レート</b>：${rule.stepsPerPull.toLocaleString()}歩 ＝ 💎${rule.gemsPerTarget || 20} ／ <b>${rule.stepsPerUnit}歩ごとに💎+1</b><br><span style="color:var(--text-muted);">※ 気分やペースに合わせて室内のおさんぽやおまけ入力でも楽しく回ります。端数は自動繰越！</span>`;
   }
 
   document.querySelectorAll("#diffGrid .diff-btn").forEach(btn => {
@@ -4953,10 +5045,12 @@ function evaluateBoard(who) {
   const charHpMult = (favMatch ? 1.10 : 1.0) * (1 + dupes * 0.03) * charLvMult;
   const charCritAdd = favMatch ? 5 : 0;
 
-  let atkAdd = 0, atkPct = 1.0, critAdd = 0, luckyPowAdd = 0, maxHpAdd = 0, shieldAdd = 0;
+  let atkAdd = 0, atkPct = 1.0, critAdd = 0, luckyPowAdd = 0, maxHpAdd = 0, shieldAdd = (wepDef.baseShield || 0);
   let sparkMultBonus = 1.0 + (wepDef.sparkCircuitBonus || 0);
-  let buddyAtkPct = 0, buddyHits = 0, healOnHit = 0, winHeal = 0, extraHitChance = 0, mikanCounter = 0;
+  let buddyAtkPct = 0, buddyHits = 0, healOnHit = 0, winHeal = 0, winCoins = 0, extraHitChance = 0, mikanCounter = 0;
+  let firstTurnAtk = 0, firstTurnCrit = 0, firstTurnHeal = 0;
   let berryMark = false, parfaitEncore = false, symphony = false, candyShower = false, cottonProc = false;
+  let slipThroughOp = false, firstTurnEncore = false;
 
   items.forEach(it => {
     const s = it.def.stat || {};
@@ -4977,6 +5071,10 @@ function evaluateBoard(who) {
     if (s.buddyHits) buddyHits += s.buddyHits;
     if (s.healOnHit) healOnHit += s.healOnHit * effMult;
     if (s.winHeal) winHeal += s.winHeal * effMult;
+    if (s.winCoins) winCoins += s.winCoins * effMult;
+    if (s.firstTurnAtk) firstTurnAtk += s.firstTurnAtk * effMult;
+    if (s.firstTurnCrit) firstTurnCrit += s.firstTurnCrit * effMult;
+    if (s.firstTurnHeal) firstTurnHeal += s.firstTurnHeal * effMult;
     if (s.extraHitChance) extraHitChance = Math.min(0.85, extraHitChance + s.extraHitChance);
     if (s.mikanCounter) mikanCounter += s.mikanCounter * effMult;
     if (s.berryMark) berryMark = true;
@@ -4984,6 +5082,8 @@ function evaluateBoard(who) {
     if (s.symphony) symphony = true;
     if (s.candyShower) candyShower = true;
     if (s.cottonProc) cottonProc = true;
+    if (s.slipThroughOp) slipThroughOp = true;
+    if (s.firstTurnEncore) firstTurnEncore = true;
   });
 
   const finalAtk = Math.round((wepDef.baseAtk + lvAtk + atkAdd) * atkPct * lvTierMult * charAtkMult);
@@ -5003,9 +5103,14 @@ function evaluateBoard(who) {
     buddyAtkPct, buddyHits,
     healOnHit: Math.round(healOnHit),
     winHeal: Math.round(winHeal),
+    winCoins: Math.round(winCoins),
+    firstTurnAtk: Math.round(firstTurnAtk),
+    firstTurnCrit: Math.round(firstTurnCrit),
+    firstTurnHeal: Math.round(firstTurnHeal),
     extraHitChance,
     mikanCounter: Math.round(mikanCounter),
     berryMark, parfaitEncore, symphony, candyShower, cottonProc,
+    slipThroughOp, firstTurnEncore,
     synCount: items.filter(it => it.synBonus > 0).length
   };
 }
@@ -5184,7 +5289,8 @@ const TAG_COMBO_NAMES = {
   "きらきら": "🍬きらきら共鳴",
   "パワフル": "🐾ぷにぷにパワフル共鳴",
   "もふもふ": "🧸もふもふ共鳴",
-  "おやつ": "🍈おやつタイム共鳴"
+  "おやつ": "🍈おやつタイム共鳴",
+  "すり抜け": "🚧ガードレールすり抜け共鳴"
 };
 
 function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = null) {
@@ -5240,6 +5346,12 @@ function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = 
       pushName("🍮ぷにぷにそっくり共鳴");
     } else if (ids.includes("part_18") && (ids.includes("part_10") || ids.includes("part_09"))) {
       pushName("🧸くまさんぬくぬくこたつ要塞");
+    } else if (hasBoth("part_25", "part_26")) {
+      pushName("💋とちゅぱちゅ幻の構文");
+    } else if (hasBoth("part_28", "part_29")) {
+      pushName("🫧あずけてほどける幻の構文");
+    } else if (ids.includes("part_27") && shared.includes("すり抜け")) {
+      pushName("💕語尾♡すり抜けコンボ");
     } else {
       const firstTag = shared[0];
       pushName(TAG_COMBO_NAMES[firstTag] || `🔗${firstTag}共鳴`);
@@ -6047,6 +6159,12 @@ function analyzeOpDropSynergy(opDef) {
       pushUnique(specialCombos, "🍮ぷにぷにそっくり共鳴");
     } else if (ids.includes("part_18") && (ids.includes("part_10") || ids.includes("part_09"))) {
       pushUnique(specialCombos, "🧸くまさんぬくぬくこたつ要塞");
+    } else if (hasBoth("part_25", "part_26")) {
+      pushUnique(specialCombos, "💋とちゅぱちゅ幻の構文");
+    } else if (hasBoth("part_28", "part_29")) {
+      pushUnique(specialCombos, "🫧あずけてほどける幻の構文");
+    } else if (ids.includes("part_27") && shared.includes("すり抜け")) {
+      pushUnique(specialCombos, "💕語尾♡すり抜けコンボ");
     } else {
       const tag = shared[0];
       pushUnique(tagCombos, TAG_COMBO_NAMES[tag] || `🔗${tag}共鳴`);
@@ -6341,16 +6459,30 @@ function runBattleTurn() {
   state.run.shield = cs.turnShield;
   addBtLog(`--- TURN ${battle.turn} ---`, "lg-sys");
 
+  const isT1 = (battle.turn === 1);
+  const hasEphemeral = (p.firstTurnAtk > 0 || p.firstTurnCrit > 0 || p.firstTurnHeal > 0 || p.firstTurnEncore ||
+                        b.firstTurnAtk > 0 || b.firstTurnCrit > 0 || b.firstTurnHeal > 0 || b.firstTurnEncore);
+  if (isT1 && hasEphemeral) {
+    const t1Heal = p.firstTurnHeal + b.firstTurnHeal;
+    if (t1Heal > 0) state.run.hp = Math.min(state.run.maxHp, state.run.hp + t1Heal);
+    addBtLog(`🚧✨ 幻のすり抜け構文が1ターン目だけ激しく輝いた！${t1Heal > 0 ? `(HP+${t1Heal}♡)` : ""}`, "lg-buddy");
+  } else if (battle.turn === 2 && hasEphemeral) {
+    addBtLog(`💨 幻の構文の輝きが早くもしぼんだ……（なんだったんだろう…）`, "lg-sys");
+  }
+
   let turnPt = 0;
   triggerActorAnim("player", "attack");
+  const pEffAtk = p.atk + (isT1 ? p.firstTurnAtk : 0);
+  const pEffCrit = clamp(p.crit + (isT1 ? p.firstTurnCrit : 0), 0, 100);
+  const pSlip = !!(p.wepDef.slipThrough || p.slipThroughOp);
   const pHits = (p.wepDef.hits || 1) + (p.extraHitChance > 0 && Math.random() < p.extraHitChance ? 1 : 0);
   for (let h = 0; h < pHits && battle.hp > 0; h++) {
-    const isCrit = Math.random() * 100 < p.crit;
+    const isCrit = Math.random() * 100 < pEffCrit;
     let d;
     if (battle.isMetal) {
-      d = isCrit ? randInt(6, 10) : (p.wepDef.slipThrough ? randInt(3, 5) : randInt(1, 2));
+      d = isCrit ? randInt(6, 10) : (pSlip ? randInt(3, 5) : randInt(1, 2));
     } else {
-      d = Math.max(3, Math.round((p.atk - (p.wepDef.slipThrough ? 0 : battle.def * 0.45)) * (isCrit ? p.luckyPow : 1.0)));
+      d = Math.max(3, Math.round((pEffAtk - (pSlip ? 0 : battle.def * 0.45)) * (isCrit ? p.luckyPow : 1.0)));
       if (battle.isBoss && p.wepDef.bossBonus) d = Math.round(d * (1 + p.wepDef.bossBonus));
     }
     battle.hp = Math.max(0, battle.hp - d);
@@ -6394,12 +6526,23 @@ function runBattleTurn() {
     addBtLog(`👏 《三本締め》パンパンパン3連続ヒット！ ${tPt}ダメ！`, "lg-gold");
   }
 
+  if (isT1 && (p.firstTurnEncore || b.firstTurnEncore) && battle.hp > 0) {
+    const fPt = battle.isMetal ? randInt(4, 6) : Math.round((pEffAtk + cs.buddyFinalAtk) * 0.95);
+    battle.hp = Math.max(0, battle.hp - fPt);
+    turnPt += fPt;
+    spawnBattlePop("right", `${fPt}🫧`, "crit");
+    addBtLog(`🫧 『ほどける』1ターン目限定すり抜け追撃！ ${fPt}ダメ！`, "lg-gold");
+  }
+
   if (cs.buddyTotalHits > 0 && battle.hp > 0) triggerActorAnim("buddy", "attack");
+  const bEffAtk = cs.buddyFinalAtk + (isT1 ? b.firstTurnAtk : 0);
+  const bEffCrit = clamp(b.crit + (isT1 ? b.firstTurnCrit : 0), 0, 100);
+  const bSlip = !!(b.wepDef.slipThrough || b.slipThroughOp);
   for (let bh = 0; bh < cs.buddyTotalHits && battle.hp > 0; bh++) {
-    const isCrit = Math.random() * 100 < b.crit;
+    const isCrit = Math.random() * 100 < bEffCrit;
     const bd = battle.isMetal
-      ? (isCrit ? randInt(5, 9) : (b.wepDef.slipThrough ? randInt(3, 5) : randInt(1, 2)))
-      : Math.max(4, Math.round((cs.buddyFinalAtk - (b.wepDef.slipThrough ? 0 : battle.def * 0.35)) * (isCrit ? b.luckyPow : 1.0)));
+      ? (isCrit ? randInt(5, 9) : (bSlip ? randInt(3, 5) : randInt(1, 2)))
+      : Math.max(4, Math.round((bEffAtk - (bSlip ? 0 : battle.def * 0.35)) * (isCrit ? b.luckyPow : 1.0)));
     battle.hp = Math.max(0, battle.hp - bd);
     turnPt += bd;
     triggerActorAnim("rival", "hit");
@@ -6640,7 +6783,8 @@ function winBattle() {
 
   const coinMult = (1 + (cs.p.wepDef.coinBonus || 0) + (cs.b.wepDef.coinBonus || 0)) * (bio.coinMult || 1.0) * (theme.coinMult || 1.0);
   const baseCoins = b.kind === "boss" ? 38 : (b.kind === "elite" || b.kind === "metal_elite") ? 24 : b.isMetal ? 18 : 11;
-  const coins = Math.round(baseCoins * coinMult);
+  const freeBonusCoins = (cs.p.winCoins || 0) + (cs.b.winCoins || 0);
+  const coins = Math.round(baseCoins * coinMult) + freeBonusCoins;
   state.run.coins += coins;
 
   const wHeal = cs.p.winHeal + cs.b.winHeal;
@@ -7841,7 +7985,7 @@ function renderGachaAndWeapons() {
   const freePulls = state.meta.freePulls || 0;
 
   const subEl = document.getElementById("gachaStepSub");
-  if (subEl) subEl.innerHTML = `現在の難易度：<b>${rule.icon} ${rule.name}</b>（${rule.stepsPerPull.toLocaleString()}歩＝単発1回💎${GACHA_COST}／${rule.stepsPerUnit}歩ごとに💎+1）`;
+  if (subEl) subEl.innerHTML = `現在の難易度：<b>${rule.icon} ${rule.name}</b>（${rule.stepsPerPull.toLocaleString()}歩＝💎${rule.gemsPerTarget || 20}／${rule.stepsPerUnit}歩ごとに💎+1）`;
   const carryEl = document.getElementById("gachaCarryTxt");
   if (carryEl) carryEl.textContent = `次の💎+1まであと${remain.toLocaleString()}歩（繰越 ${state.meta.carrySteps}/${rule.stepsPerUnit}歩）`;
   const todayEl = document.getElementById("gachaTodayTxt");
@@ -8302,7 +8446,7 @@ function updateAllUI() {
   const sStepLbl = document.getElementById("sheetStepLbl");
   const sStepVal = document.getElementById("sheetStepVal");
   const sStepToday = document.getElementById("sheetStepToday");
-  if (sStepLbl) sStepLbl.textContent = `👣 歩数【${rule.name}】(${rule.stepsPerPull.toLocaleString()}歩＝1回)`;
+  if (sStepLbl) sStepLbl.textContent = `👣 歩数【${rule.name}】(${rule.stepsPerPull.toLocaleString()}歩＝💎${rule.gemsPerTarget || 20})`;
   if (sStepVal) sStepVal.textContent = `次の💎+1まであと${remainStep}歩（${rule.stepsPerUnit}歩ごと）`;
   if (sStepToday) sStepToday.textContent = `今日：${state.meta.todaySteps.toLocaleString()}歩`;
   const barStepEl = document.getElementById("barStep");
@@ -8414,11 +8558,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.2』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.3』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.2』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.3』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
