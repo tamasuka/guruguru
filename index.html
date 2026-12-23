@@ -1,5 +1,5 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.7.3
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.7.4
   ---------------------------------------------------------------------------
   【v0.7 の主なアップデート】
   1. 「🧑‍🤝‍🧑 キャラガチャ＆編成」を追加（レアリティなし全員同格＋被りで重ね強化！）
@@ -8,14 +8,15 @@
      - 装備中キャラのイラストが冒険画面・マップピンに反映＆バディ固有セリフあり
   2. v0.7.2 デイリーボーナス整理（お仕事・ごはん・体操・お風呂・汎用ごほうび）＆内部コードクリーン化
   3. v0.7.3 OPパーツ全24種をトンチキゆるかわ路線に大リニューアル＆内部ID・英字を無害クリーン化
-  4. v0.3〜v0.7 セーブデータからの自動引き継ぎ対応・完全オフライン単一HTML
+  4. v0.7.4 デイリーに『タイムスケジュール＆体操チェック（10枠・基準時刻からの自動計算＋カウントダウン）』を追加
+  5. v0.3〜v0.7 セーブデータからの自動引き継ぎ対応・完全オフライン単一HTML
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.7.3</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.7.4</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1123,6 +1124,135 @@
     display: block;
   }
 
+  /* ===== v0.7.4 タイムスケジュールチェックUI ===== */
+  .sched-mode-btn {
+    padding: 4px 9px;
+    font-size: 10.5px;
+    border-radius: 999px;
+    background: #131c31;
+    border: 1px solid #334873;
+    color: var(--text-muted);
+    box-shadow: none;
+  }
+  .sched-mode-btn.on {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: var(--gold);
+    color: #fde68a;
+  }
+  .sched-base-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #0a101f;
+    border: 1px solid #263554;
+    border-radius: 9px;
+    padding: 6px 8px;
+  }
+  .sched-time-inp {
+    width: 72px;
+    padding: 5px 7px !important;
+    font-size: 13px !important;
+    font-weight: 800;
+    text-align: center;
+    border-radius: 7px !important;
+    background: #131c31 !important;
+    border: 1px solid #38bdf8 !important;
+    color: #f8fafc !important;
+  }
+  .sched-now-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #d97706, #f59e0b);
+    border-color: #fde047;
+    color: #1c1003;
+  }
+  .sched-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .sched-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: #0b1120;
+    border: 1px solid #263554;
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s, transform 0.08s;
+  }
+  .sched-row:hover {
+    border-color: #38bdf8;
+    background: #111b31;
+  }
+  .sched-row:active {
+    transform: scale(0.985);
+  }
+  .sched-row.done {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(52, 211, 153, 0.55);
+  }
+  .sched-chk {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid #475569;
+    background: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 900;
+    color: transparent;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .sched-row.done .sched-chk {
+    background: #10b981;
+    border-color: #34d399;
+    color: #052e16;
+  }
+  .sched-badge {
+    flex-shrink: 0;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    background: #172138;
+    border: 1px solid #334873;
+    color: #93c5fd;
+    white-space: nowrap;
+  }
+  .sched-badge.due {
+    background: rgba(251, 191, 36, 0.2);
+    border-color: #fbbf24;
+    color: #fde047;
+  }
+  .sched-badge.done {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: #4ade80;
+    color: #bbf7d0;
+  }
+  .sched-badge.past {
+    background: rgba(248, 113, 113, 0.15);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+  }
+  .sched-divider {
+    border-top: 1px dashed #263554;
+    margin: 4px 0 2px;
+    padding-top: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+
   /* ===== v0.7 追加スタイル（キャラガチャ・立ち絵ポートレート枠・得意武器） ===== */
   .gacha-sub-tabs {
     display: grid;
@@ -1771,20 +1901,50 @@
       </div>
     </div>
 
-    <!-- 3. あいうべ＆おめめぐーぱー体操 -->
+    <!-- 3. タイムスケジュール＆体操デイリーチェック（全10枠） -->
     <div class="daily-section sec-exercise">
       <div class="row-between">
-        <strong style="color:#bae6fd; font-size:12.5px;">👀🗣️ あいうべ＆おめめぐーぱー体操</strong>
+        <strong style="color:#fde68a; font-size:12.5px;">🍵👀 タイムスケジュール＆体操チェック</strong>
         <span style="font-size:10px; color:var(--text-muted);" id="dailyGymMeta">コンプ累計 0回・🔥連続 0日 ／ 朝5:00リセット</span>
       </div>
-      <div class="row-between">
-        <span style="font-size:10.5px; color:#cbd5e1;">ちょいちょいこまめに挟むのが◎！1回ごとに <b>💎10 ＋ 🪙5</b>、5回コンプで <b>🪙+30</b>！</span>
-        <span class="badge badge-cyan" id="dailyGymBadge">本日 0 / 5回</span>
+
+      <div class="row-between" style="gap:6px;">
+        <span id="schedModeLabel" style="font-size:10.5px; color:#fde68a; font-weight:700;">🐣 オーダーメイド時間割モード稼働中</span>
+        <button class="sched-mode-btn on" id="btnSchedMode" onclick="toggleCustomScheduleMode()">🐣 たまちゃんモード ON</button>
       </div>
-      <div class="daily-prog-cells" id="dailyGymCells"></div>
-      <button class="daily-btn-cyan" id="btnDailyGym" onclick="addExerciseCount()">
-        👀🗣️ あいうべ＆ぐーぱーやった！（+1回ボーナス 💎+10）
-      </button>
+
+      <!-- 基準時刻入力バー（オーダーメイド時間割モード時） -->
+      <div class="sched-base-bar" id="schedBaseBar">
+        <span style="font-size:11px; color:#bae6fd; font-weight:700;">⏱️ 1回目：</span>
+        <input type="text" id="inpBaseTime" class="sched-time-inp" maxlength="5" inputmode="numeric" placeholder="09:30"
+               onchange="applyBaseTimeInput(this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">
+        <button class="sched-now-btn" onclick="markBaseTimeNow()">✨ 今ごっくん！（①済）</button>
+        <span style="font-size:9.8px; color:var(--text-muted);">930や09:30で入力OK</span>
+      </div>
+
+      <!-- 全体進捗（5枠＋体操5回＝全10枠） -->
+      <div class="row-between" style="font-size:10.8px;">
+        <span id="schedProgTxt" style="color:#cbd5e1;">進捗：<b>0 / 10</b>（全達成でお仕事と同じ <b>💎50＋🪙30</b>！）</span>
+        <span id="schedEarnedTxt" style="color:#fde047; font-weight:800;">受取済 💎0/50</span>
+      </div>
+
+      <!-- 5枠タイムスケジュールリスト -->
+      <div class="sched-list" id="schedSlotList"></div>
+
+      <!-- 体操5回カウント -->
+      <div class="sched-divider">
+        <div class="row-between">
+          <div>
+            <strong style="color:#bae6fd; font-size:12px;">👀🗣️ あいうべ＆おめめぐーぱー体操</strong>
+            <div style="font-size:10px; color:var(--text-muted);">ちょいちょいこまめに挟むのが◎！1回ごとにボーナス（日5回まで）</div>
+          </div>
+          <span class="badge badge-cyan" id="dailyGymBadge">本日 0 / 5回</span>
+        </div>
+        <div class="daily-prog-cells" id="dailyGymCells"></div>
+        <button class="daily-btn-cyan" id="btnDailyGym" onclick="addExerciseCount()">
+          👀🗣️ あいうべ＆ぐーぱーやった！（+1回ボーナス 💎+5 🪙+3）
+        </button>
+      </div>
     </div>
 
     <!-- 4. 今日のお風呂リフレッシュボーナス -->
@@ -1875,7 +2035,7 @@
       ・<b>がっつり</b>：3,000歩で単発1回分（60歩ごとに💎+1）<br>
       ・端数歩数は<b>自動で次回へ繰越</b>され、ひとことメモも一緒に残せます！<br><br>
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
-      ヘッダーの「🎁 デイリー」から、お仕事着手・おいしいごはん・あいうべ＆おめめぐーぱー体操・お風呂（無料単発ガチャ権）・汎用ごほうびボタン（ノーマル／スペシャル）で毎日楽しくご褒美を受け取れます！<br><br>
+      ヘッダーの「🎁 デイリー」から、お仕事着手・おいしいごはん・タイムスケジュール＆体操チェック（基準時刻から自動計算＆カウントダウン付き全10枠）・お風呂（無料単発ガチャ権）・汎用ごほうびボタン（ノーマル／スペシャル）で毎日楽しくご褒美を受け取れます！<br><br>
       <strong>🎲 3. ダイス1タップで無人島をぐるぐる周回</strong><br>
       ・同じOPを2つ持っているときは<b>「✨ 合成(+1)」</b>で合体強化（+1ごとに効果+35%・最大+5）できます！<br>
       ・ドラッグ中に<b>もう片方の指で画面をタップ（PCはRキー／右クリック）</b>すると、掴んだまま90°回転できます！<br>
@@ -2861,6 +3021,10 @@ function createInitialDailyState() {
     meals: { veg: false, fish: false, soy: false },
     mealDays: 0,
     mealCountedToday: false,
+    customScheduleMode: true,
+    scheduleBaseTime: "",
+    scheduleDone: [false, false, false, false, false],
+    scheduleRewarded: [false, false, false, false, false],
     exerciseCount: 0,
     exerciseCompToday: false,
     exerciseCompTotal: 0,
@@ -2875,7 +3039,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "0.7.3",
+    version: "0.7.4",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -2952,6 +3116,14 @@ function migrateStateIfNeeded(st) {
         : { veg: false, fish: false, soy: false },
       mealDays: Number(prevDaily.mealDays) || 0,
       mealCountedToday: !!prevDaily.mealCountedToday,
+      customScheduleMode: typeof prevDaily.customScheduleMode === "boolean" ? prevDaily.customScheduleMode : true,
+      scheduleBaseTime: typeof prevDaily.scheduleBaseTime === "string" ? prevDaily.scheduleBaseTime : "",
+      scheduleDone: Array.isArray(prevDaily.scheduleDone) && prevDaily.scheduleDone.length === 5
+        ? prevDaily.scheduleDone.map(Boolean)
+        : [false, false, false, false, false],
+      scheduleRewarded: Array.isArray(prevDaily.scheduleRewarded) && prevDaily.scheduleRewarded.length === 5
+        ? prevDaily.scheduleRewarded.map(Boolean)
+        : [false, false, false, false, false],
       exerciseCount: Number(prevDaily.exerciseCount) || 0,
       exerciseCompToday: !!(prevDaily.exerciseCompToday || prevDaily.routineFullClaimedToday),
       exerciseCompTotal: Number(prevDaily.exerciseCompTotal ?? prevDaily.routineCompleteTotal) || 0,
@@ -3037,7 +3209,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "0.7.3";
+  st.version = "0.7.4";
   return st;
 }
 
@@ -3435,9 +3607,65 @@ window.receiveNativeSteps = function (steps, label = "歩数アプリ連携") {
 /* =========================================================
    5.6 🎁 デイリーごほうびボーナス（毎朝5:00自動リセット）
    ========================================================= */
+const TIMETABLE_SLOTS_CUSTOM = [
+  { idx: 0, icon: "🍵", title: "① ごっくんタイム①（朝イチ）", sub: "1回目（基準時刻）", offsetMin: 0, fallbackTag: "基準" },
+  { idx: 1, icon: "🍵", title: "② ごっくんタイム②（+1時間）", sub: "1回目から1時間後", offsetMin: 60, fallbackTag: "+1h" },
+  { idx: 2, icon: "🍵", title: "③ ごっくんタイム③（+4時間）", sub: "1回目から4時間後", offsetMin: 240, fallbackTag: "+4h" },
+  { idx: 3, icon: "🍮", title: "④ おやつタイム④（15:00固定）", sub: "毎日15:00の固定枠", fixedMin: 15 * 60, fallbackTag: "15:00" },
+  { idx: 4, icon: "🌙", title: "⑤ ナイトタイム⑤（+8時間・夜）", sub: "1回目から8時間後目安", offsetMin: 480, fallbackTag: "+8h" }
+];
+const TIMETABLE_SLOTS_SIMPLE = [
+  { idx: 0, icon: "🍵", title: "① タイムチェック①（朝）", sub: "1日のスタートにひと口！", fallbackTag: "朝" },
+  { idx: 1, icon: "🍵", title: "② タイムチェック②（午前）", sub: "ひと息いれてリフレッシュ", fallbackTag: "午前" },
+  { idx: 2, icon: "🍵", title: "③ タイムチェック③（お昼）", sub: "お昼のひと休みタイム", fallbackTag: "昼" },
+  { idx: 3, icon: "🍮", title: "④ タイムチェック④（午後）", sub: "午後のおやつ・お茶タイム", fallbackTag: "午後" },
+  { idx: 4, icon: "🌙", title: "⑤ タイムチェック⑤（夜）", sub: "夜のゆったりリラックス", fallbackTag: "夜" }
+];
+
+function parseSimpleTimeToMin(raw) {
+  const s = String(raw || "").trim().replace(/[：]/g, ":");
+  if (!s) return null;
+  let hh = 0, mm = 0;
+  if (/^\d{3,4}$/.test(s)) {
+    const padded = s.padStart(4, "0");
+    hh = parseInt(padded.slice(0, 2), 10);
+    mm = parseInt(padded.slice(2, 4), 10);
+  } else {
+    const m = s.match(/^(\d{1,2}):(\d{1,2})$/);
+    if (!m) return null;
+    hh = parseInt(m[1], 10);
+    mm = parseInt(m[2], 10);
+  }
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+  return hh * 60 + mm;
+}
+
+function formatMinToHHMM(totalMin) {
+  const m = ((totalMin % 1440) + 1440) % 1440;
+  const hh = String(Math.floor(m / 60)).padStart(2, "0");
+  const mm = String(m % 60).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+/** 朝5:00リセット基準の論理分（05:00=300 〜 翌04:59=1739）へ変換 */
+function toLogicalDayMin(minOfDay) {
+  const m = ((minOfDay % 1440) + 1440) % 1440;
+  return m < 300 ? m + 1440 : m;
+}
+
+function formatRemainJp(diffMin) {
+  const h = Math.floor(diffMin / 60);
+  const m = diffMin % 60;
+  if (h > 0 && m > 0) return `あと${h}時間${m}分`;
+  if (h > 0) return `あと${h}時間`;
+  return `あと${m}分`;
+}
+
 function syncDailyBonus() {
   if (!state || !state.meta || !state.meta.daily) return;
   const d = state.meta.daily;
+  if (!Array.isArray(d.scheduleDone) || d.scheduleDone.length !== 5) d.scheduleDone = [false, false, false, false, false];
+  if (!Array.isArray(d.scheduleRewarded) || d.scheduleRewarded.length !== 5) d.scheduleRewarded = [false, false, false, false, false];
   const curKey = getDailyResetKey();
   if (d.resetKey !== curKey) {
     if (d.exerciseLastCompKey) {
@@ -3448,6 +3676,9 @@ function syncDailyBonus() {
     d.workDone = false;
     d.meals = { veg: false, fish: false, soy: false };
     d.mealCountedToday = false;
+    d.scheduleBaseTime = "";
+    d.scheduleDone = [false, false, false, false, false];
+    d.scheduleRewarded = [false, false, false, false, false];
     d.exerciseCount = 0;
     d.exerciseCompToday = false;
     d.spaDone = false;
@@ -3459,13 +3690,24 @@ function hasDailyTodoToday() {
   if (!state || !state.meta || !state.meta.daily) return false;
   syncDailyBonus();
   const d = state.meta.daily;
-  return !d.workDone || !d.spaDone || !d.meals.veg || !d.meals.fish || !d.meals.soy || !d.exerciseCompToday;
+  const schedAll = d.scheduleDone.every(Boolean);
+  return !d.workDone || !d.spaDone || !d.meals.veg || !d.meals.fish || !d.meals.soy || !schedAll || !d.exerciseCompToday;
 }
 
+let dailyTickTimer = null;
 function openDailyModal() {
   syncDailyBonus();
   renderDailyModalUI();
   openModal("modalDaily");
+  clearInterval(dailyTickTimer);
+  dailyTickTimer = setInterval(() => {
+    const mdl = document.getElementById("modalDaily");
+    if (mdl && mdl.classList.contains("open")) {
+      renderDailyModalUI();
+    } else {
+      clearInterval(dailyTickTimer);
+    }
+  }, 30000);
 }
 
 function claimWorkBonus() {
@@ -3505,21 +3747,97 @@ function claimMealBonus(kind) {
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
-function checkExerciseFullComplete() {
+function toggleCustomScheduleMode() {
+  syncDailyBonus();
   const d = state.meta.daily;
-  if (d.exerciseCount >= 5 && !d.exerciseCompToday) {
+  d.customScheduleMode = !d.customScheduleMode;
+  haptic(10);
+  playSfx("snap");
+  showToast(d.customScheduleMode ? "🐣 オーダーメイド時間割モード ON！" : "🕒 シンプル5枠モードへ切替");
+  renderDailyModalUI();
+  saveGame();
+}
+
+function applyBaseTimeInput(rawVal) {
+  syncDailyBonus();
+  const d = state.meta.daily;
+  const trimmed = String(rawVal || "").trim();
+  if (!trimmed) {
+    d.scheduleBaseTime = "";
+    renderDailyModalUI(); saveGame();
+    return;
+  }
+  const mins = parseSimpleTimeToMin(trimmed);
+  if (mins === null) {
+    showToast("時刻は 930 や 09:30 の形式で入力してね！");
+    renderDailyModalUI();
+    return;
+  }
+  d.scheduleBaseTime = formatMinToHHMM(mins);
+  playSfx("snap");
+  showToast(`⏱️ 1回目の基準時刻を ${d.scheduleBaseTime} にセット！`);
+  renderDailyModalUI(); saveGame();
+}
+
+function markBaseTimeNow() {
+  syncDailyBonus();
+  const d = state.meta.daily;
+  const now = new Date();
+  d.scheduleBaseTime = formatMinToHHMM(now.getHours() * 60 + now.getMinutes());
+  if (!d.scheduleDone[0]) {
+    toggleScheduleSlot(0, true);
+  } else {
+    haptic(12);
+    playSfx("snap");
+    showToast(`⏱️ 基準時刻を ${d.scheduleBaseTime} に更新したよ！`);
+    renderDailyModalUI(); saveGame();
+  }
+}
+
+function toggleScheduleSlot(idx, forceCheck = false) {
+  syncDailyBonus();
+  const d = state.meta.daily;
+  if (idx < 0 || idx >= 5) return;
+  const nextVal = forceCheck ? true : !d.scheduleDone[idx];
+  d.scheduleDone[idx] = nextVal;
+
+  const slots = d.customScheduleMode ? TIMETABLE_SLOTS_CUSTOM : TIMETABLE_SLOTS_SIMPLE;
+  const slot = slots[idx];
+
+  if (nextVal && !d.scheduleRewarded[idx]) {
+    d.scheduleRewarded[idx] = true;
+    state.meta.gems += 5;
+    state.run.coins += 3;
+    gainBuddyBond(2);
+    haptic(14);
+    playSfx("gem");
+    addLog(`${slot.icon} ${slot.title} チェック！💎+5 & 🪙+3！`, "good");
+    showToast(`${slot.icon} 枠${idx + 1}クリア！💎+5 🪙+3`);
+  } else {
+    haptic(8);
+    playSfx("snap");
+  }
+
+  checkRoutineTenComplete();
+  updateAllUI(); renderDailyModalUI(); saveGame();
+}
+
+function checkRoutineTenComplete() {
+  const d = state.meta.daily;
+  const schedCnt = d.scheduleDone.filter(Boolean).length;
+  const totalDone = schedCnt + d.exerciseCount;
+  if (totalDone >= 10 && !d.exerciseCompToday) {
     d.exerciseCompToday = true;
     d.exerciseCompTotal++;
     const curKey = getDailyResetKey();
     const gap = d.exerciseLastCompKey ? diffDateKeys(d.exerciseLastCompKey, curKey) : null;
     d.exerciseStreak = (gap === 1) ? (d.exerciseStreak + 1) : 1;
     d.exerciseLastCompKey = curKey;
-    state.run.coins += 30;
     gainBuddyBond(10);
     playSfx("perfect");
-    addLog(`🎉 あいうべ＆おめめぐーぱー体操 5/5回達成！コンプボーナス 🪙+30 ＆ 連続${d.exerciseStreak}日！`, "gold");
-    showToast(`🎉 体操 5/5 コンプリート!! 連続${d.exerciseStreak}日達成！`);
-    setBuddyQuip("すごいっ！今日の体操ぜんぶコンプリートだよ！えらすぎ〜！");
+    addLog(`🎉 タイムスケジュール＆体操 10/10 全達成!! 連続${d.exerciseStreak}日！`, "gold");
+    showToast(`🎉 10/10 全コンプリート!! 連続${d.exerciseStreak}日達成！`);
+    setBuddyQuip("すごいっ！今日のスケジュールも体操もぜんぶコンプリートだよ！えらすぎ〜！");
   }
 }
 
@@ -3531,14 +3849,14 @@ function addExerciseCount() {
     return;
   }
   d.exerciseCount++;
-  state.meta.gems += 10;
-  state.run.coins += 5;
+  state.meta.gems += 5;
+  state.run.coins += 3;
   gainBuddyBond(2);
   haptic(12);
   playSfx("gem");
-  addLog(`👀🗣️ あいうべ＆おめめぐーぱー体操 (${d.exerciseCount}/5)！💎+10 & 🪙+5！`, "good");
-  showToast(`👀🗣️ 体操 ${d.exerciseCount}/5回！💎+10`);
-  checkExerciseFullComplete();
+  addLog(`👀🗣️ あいうべ＆おめめぐーぱー体操 (${d.exerciseCount}/5)！💎+5 & 🪙+3！`, "good");
+  showToast(`👀🗣️ 体操 ${d.exerciseCount}/5回！💎+5 🪙+3`);
+  checkRoutineTenComplete();
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
@@ -3615,9 +3933,91 @@ function renderDailyModalUI() {
       : `<span>${label}</span><small>💎+15 🪙+15</small>`;
   });
 
-  // 3. 体操
+  // 3. タイムスケジュール＆体操（全10枠）
   const metaEx = document.getElementById("dailyGymMeta");
   if (metaEx) metaEx.textContent = `コンプ累計 ${d.exerciseCompTotal}回・🔥連続 ${d.exerciseStreak}日 ／ 朝5:00リセット`;
+
+  const modeLbl = document.getElementById("schedModeLabel");
+  const modeBtn = document.getElementById("btnSchedMode");
+  const baseBar = document.getElementById("schedBaseBar");
+  if (modeLbl) modeLbl.textContent = d.customScheduleMode ? "🐣 オーダーメイド時間割モード稼働中" : "🕒 シンプル5枠モード稼働中";
+  if (modeBtn) {
+    modeBtn.classList.toggle("on", !!d.customScheduleMode);
+    modeBtn.textContent = d.customScheduleMode ? "🐣 たまちゃんモード ON" : "🐣 たまちゃんモード OFF";
+  }
+  if (baseBar) baseBar.style.display = d.customScheduleMode ? "flex" : "none";
+
+  const inpBase = document.getElementById("inpBaseTime");
+  if (inpBase && document.activeElement !== inpBase) {
+    inpBase.value = d.scheduleBaseTime || "";
+  }
+
+  const schedDoneCnt = d.scheduleDone.filter(Boolean).length;
+  const schedRewardedCnt = d.scheduleRewarded.filter(Boolean).length;
+  const totalProg = schedDoneCnt + d.exerciseCount;
+  const earnedGems = (schedRewardedCnt + d.exerciseCount) * 5;
+
+  const progEl = document.getElementById("schedProgTxt");
+  if (progEl) progEl.innerHTML = `進捗：<b>${totalProg} / 10</b>（全達成でお仕事と同じ <b>💎50＋🪙30</b>！）`;
+  const earnedEl = document.getElementById("schedEarnedTxt");
+  if (earnedEl) earnedEl.textContent = `受取済 💎${earnedGems}/50`;
+
+  const slotList = document.getElementById("schedSlotList");
+  if (slotList) {
+    const slots = d.customScheduleMode ? TIMETABLE_SLOTS_CUSTOM : TIMETABLE_SLOTS_SIMPLE;
+    const baseMin = parseSimpleTimeToMin(d.scheduleBaseTime);
+    const nowObj = new Date();
+    const nowLogical = toLogicalDayMin(nowObj.getHours() * 60 + nowObj.getMinutes());
+
+    slotList.innerHTML = slots.map(s => {
+      const done = !!d.scheduleDone[s.idx];
+      let targetMin = null;
+      if (d.customScheduleMode) {
+        if (typeof s.fixedMin === "number") {
+          targetMin = s.fixedMin;
+        } else if (baseMin !== null && typeof s.offsetMin === "number") {
+          targetMin = (baseMin + s.offsetMin) % 1440;
+        }
+      }
+
+      let badgeTxt = s.fallbackTag;
+      let badgeCls = "";
+      if (done) {
+        badgeTxt = targetMin !== null ? `✅ ${formatMinToHHMM(targetMin)} 済` : "✅ 済";
+        badgeCls = "done";
+      } else if (targetMin !== null) {
+        const hhmm = formatMinToHHMM(targetMin);
+        if (s.idx === 0) {
+          badgeTxt = `基準 ${hhmm}`;
+        } else {
+          const targetLogical = toLogicalDayMin(targetMin);
+          const diff = targetLogical - nowLogical;
+          if (diff > 0) {
+            badgeTxt = `⏰ ${hhmm} (${formatRemainJp(diff)})`;
+          } else if (diff >= -60) {
+            badgeTxt = `🔔 ${hhmm} (いま時間!)`;
+            badgeCls = "due";
+          } else {
+            badgeTxt = `⏰ ${hhmm} (目安すぎ)`;
+            badgeCls = "past";
+          }
+        }
+      }
+
+      return `
+        <div class="sched-row ${done ? "done" : ""}" onclick="toggleScheduleSlot(${s.idx})">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <span class="sched-chk">${done ? "✓" : ""}</span>
+            <div style="min-width:0;">
+              <div style="font-size:11.5px; font-weight:800; color:${done ? "#bbf7d0" : "#f8fafc"};">${s.icon} ${s.title}</div>
+              <div style="font-size:9.8px; color:var(--text-muted);">${s.sub}</div>
+            </div>
+          </div>
+          <span class="sched-badge ${badgeCls}">${badgeTxt}</span>
+        </div>`;
+    }).join("");
+  }
+
   const exBadge = document.getElementById("dailyGymBadge");
   if (exBadge) exBadge.textContent = `本日 ${d.exerciseCount} / 5回`;
   const exCells = document.getElementById("dailyGymCells");
@@ -3629,7 +4029,7 @@ function renderDailyModalUI() {
   const btnEx = document.getElementById("btnDailyGym");
   if (btnEx) {
     btnEx.disabled = d.exerciseCount >= 5;
-    btnEx.textContent = d.exerciseCount >= 5 ? "✅ 今日の体操 5/5回 達成！" : "👀🗣️ あいうべ＆ぐーぱーやった！（+1回ボーナス 💎+10）";
+    btnEx.textContent = d.exerciseCount >= 5 ? "✅ 今日の体操 5/5回 達成！" : "👀🗣️ あいうべ＆ぐーぱーやった！（+1回ボーナス 💎+5 🪙+3）";
   }
 
   // 4. お風呂ボーナス
@@ -6203,11 +6603,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog("🏝️ 『七花ループ v0.7.3』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+        addLog("🏝️ 『七花ループ v0.7.4』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     } else {
       state = createInitialState();
-      addLog("🏝️ 『七花ループ v0.7.3』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+      addLog("🏝️ 『七花ループ v0.7.4』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
