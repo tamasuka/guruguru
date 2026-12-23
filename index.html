@@ -1,5 +1,6 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.1
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.2
+  - v1.0.2：ガチャ快適化（虹レア上書き確認／全面⚡神個体の自動ロック＆同名自動EXP化／レアリティ別・⚡数少ない被りの自動EXP砕き）
   - v1.0.1：武器庫のソート機能（★レア度／⚡スパーク数／Lv・降順昇順切替）＆所持OPトレイを縦伸び2列グリッド化
   ---------------------------------------------------------------------------
   【v1.0.0 プロトタイプ完成版（Antigravity移行準備完了）】
@@ -26,7 +27,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.1</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.2</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1194,6 +1195,53 @@
     padding: 12px; z-index: 100;
   }
   .modal-bg.open { display: flex; }
+  #modalConfirm { z-index: 160; }
+  .auto-crush-box {
+    margin-top: 8px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid #2b3e66;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .crush-btn-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .crush-star-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 7px;
+    background: #131c31;
+    border: 1px solid #334873;
+    color: var(--text-muted);
+    box-shadow: 0 2px 0 rgba(4, 8, 18, 0.65);
+  }
+  .crush-star-btn.on {
+    background: linear-gradient(135deg, #065f46, #047857);
+    border-color: #34d399;
+    color: #ecfdf5;
+    box-shadow: 0 2px 0 #022c22, 0 0 8px rgba(52, 211, 153, 0.35);
+  }
+  .crush-preset-btn {
+    padding: 3px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 6px;
+    background: #1a243d;
+    border: 1px solid #334873;
+    color: #cbd5e1;
+  }
+  .badge-lock {
+    background: linear-gradient(90deg, #92400e, #b45309);
+    border-color: #fde047;
+    color: #fef3c7;
+  }
   .modal-box {
     background: var(--bg-panel); border: 1px solid #3b4f7d; border-radius: 14px;
     width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
@@ -2070,6 +2118,28 @@
               <div class="row-gap" style="width:100%; justify-content:flex-end; margin-top:4px;">
                 <button class="btn-gold" id="btnPull1" onclick="pullGacha(1)">🎰 1回引く (💎50)</button>
                 <button class="btn-purple" id="btnPullMulti" onclick="pullGacha(5)">✨ 5連 (💎250)</button>
+              </div>
+            </div>
+
+            <!-- 同名被りの自動EXP砕き設定（レアリティ別ON/OFF） -->
+            <div class="auto-crush-box">
+              <div class="row-between" style="gap:4px;">
+                <span style="font-size:10.5px; font-weight:800; color:#a7f3d0;">♻️ 自動EXP砕き（同名＆採用中より⚡少）</span>
+                <div class="row-gap" style="gap:3px;">
+                  <button class="crush-preset-btn" onclick="setAutoCrushUpTo(2)">★2まで</button>
+                  <button class="crush-preset-btn" onclick="setAutoCrushUpTo(3)">★3まで</button>
+                  <button class="crush-preset-btn" onclick="setAutoCrushUpTo(0)">全OFF</button>
+                </div>
+              </div>
+              <div class="crush-btn-row" id="autoCrushRow">
+                <button class="crush-star-btn" data-star="1" onclick="toggleAutoCrushStar(1)">★1 OFF</button>
+                <button class="crush-star-btn" data-star="2" onclick="toggleAutoCrushStar(2)">★2 OFF</button>
+                <button class="crush-star-btn" data-star="3" onclick="toggleAutoCrushStar(3)">★3 OFF</button>
+                <button class="crush-star-btn" data-star="4" onclick="toggleAutoCrushStar(4)">★4 OFF</button>
+                <button class="crush-star-btn" data-star="5" onclick="toggleAutoCrushStar(5)">★5 OFF</button>
+              </div>
+              <div style="font-size:9.6px; color:var(--text-muted);">
+                ※ 全面⚡（🌟神個体）を獲得すると自動ロックされ、以後の同名武器は設定に関わらず自動でEXP化されます。虹レア上書き時は確認あり！
               </div>
             </div>
           </div>
@@ -3563,6 +3633,23 @@ function generateCircuit(wepDef, opts = {}) {
   return { id: genUid("node"), sparks: chosen, label, special, tier };
 }
 
+/** 全面⚡（神個体）かどうか判定 */
+function isFullSparkCircuit(wepDef, cir) {
+  if (!wepDef || !cir) return false;
+  if (cir.tier === "god") return true;
+  const total = getValidCells(wepDef.mask).length;
+  return Array.isArray(cir.sparks) && total > 0 && cir.sparks.length >= total;
+}
+
+/** 虹レア（🌈超レア または 🌟神個体・全⚡）かどうか判定 */
+function isRainbowCircuit(wepDef, cir) {
+  if (!cir) return false;
+  if (cir.tier === "ultra" || cir.tier === "god") return true;
+  if (wepDef && isFullSparkCircuit(wepDef, cir)) return true;
+  const lbl = String(cir.label || "");
+  return lbl.includes("🌈") || lbl.includes("🌟神個体");
+}
+
 function classifyCircuit(sparks, tier, totalCells = 0) {
   const n = sparks.length;
   if (tier === "god" || (totalCells > 0 && n >= totalCells)) return `🌟神個体・全⚡${n}`;
@@ -3616,7 +3703,8 @@ function createWeaponRecord(wepId, forcedCircuit = null, safeStarter = false) {
     wins: 0,
     bestLoop: 0,
     circuits: [cir],
-    activeCircuitIdx: 0
+    activeCircuitIdx: 0,
+    godLocked: isFullSparkCircuit(def, cir)
   };
 }
 
@@ -3774,7 +3862,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "1.0.1",
+    version: "1.0.2",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -3803,6 +3891,7 @@ function createInitialState() {
         hero_01: { owned: true, dupes: 0, lv: 1, exp: 0 },
         buddy_01: { owned: true, dupes: 0, lv: 1, exp: 0 }
       },
+      gachaAutoCrush: { 1: false, 2: false, 3: false, 4: false, 5: false }, // ♻️ レアリティ別自動EXP砕き
       album: [],                    // 🏛️ 殿堂入りトンチキ武器アルバム（最大30枠）
       weapons: {
         gear_01: createWeaponRecord("gear_01", null, true),
@@ -3865,9 +3954,20 @@ function migrateStateIfNeeded(st) {
     };
   }
 
+  if (!m.gachaAutoCrush || typeof m.gachaAutoCrush !== "object") {
+    m.gachaAutoCrush = { 1: false, 2: false, 3: false, 4: false, 5: false };
+  } else {
+    [1, 2, 3, 4, 5].forEach(s => { m.gachaAutoCrush[s] = !!m.gachaAutoCrush[s]; });
+  }
   if (m.weapons && typeof m.weapons === "object") {
-    Object.values(m.weapons).forEach(rec => {
-      if (rec && typeof rec === "object" && typeof rec.wins !== "number") rec.wins = 0;
+    Object.entries(m.weapons).forEach(([wid, rec]) => {
+      if (rec && typeof rec === "object") {
+        if (typeof rec.wins !== "number") rec.wins = 0;
+        if (typeof rec.godLocked !== "boolean") {
+          const wDef = getWepDef(wid);
+          rec.godLocked = Array.isArray(rec.circuits) && rec.circuits.some(c => isFullSparkCircuit(wDef, c));
+        }
+      }
     });
   }
   if (st.run && typeof st.run === "object") {
@@ -3948,7 +4048,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "1.0.1";
+  st.version = "1.0.2";
   return st;
 }
 
@@ -6920,6 +7020,35 @@ function rollGachaWeapon() {
   return pick(pool);
 }
 
+function toggleAutoCrushStar(star) {
+  if (!state.meta.gachaAutoCrush) state.meta.gachaAutoCrush = { 1: false, 2: false, 3: false, 4: false, 5: false };
+  state.meta.gachaAutoCrush[star] = !state.meta.gachaAutoCrush[star];
+  playSfx("snap");
+  renderGachaAndWeapons();
+  saveGame();
+}
+
+function setAutoCrushUpTo(maxStar) {
+  if (!state.meta.gachaAutoCrush) state.meta.gachaAutoCrush = { 1: false, 2: false, 3: false, 4: false, 5: false };
+  [1, 2, 3, 4, 5].forEach(s => { state.meta.gachaAutoCrush[s] = (maxStar > 0 && s <= maxStar); });
+  playSfx("snap");
+  showToast(maxStar > 0 ? `♻️ ★${maxStar}まで（⚡少）を自動EXP砕きONにしました` : "♻️ 自動EXP砕きをすべてOFFにしました");
+  renderGachaAndWeapons();
+  saveGame();
+}
+
+function toggleWeaponGodLock(wepId) {
+  const rec = state.meta.weapons[wepId];
+  if (!rec) return;
+  rec.godLocked = !rec.godLocked;
+  const wDef = getWepDef(wepId);
+  playSfx("snap");
+  showToast(rec.godLocked
+    ? `🔒 『${wDef.name}』を全面⚡ロックON（以後の同名は自動EXP化）`
+    : `🔓 『${wDef.name}』のロックを解除しました`);
+  updateAllUI(); saveGame();
+}
+
 function pullGacha(times) {
   if (battle) { showToast("バトル中はガチャを引けません"); return; }
   const useFree = (times === 1 && (state.meta.freePulls || 0) > 0);
@@ -6937,15 +7066,83 @@ function pullGacha(times) {
   haptic(16);
   playSfx("gacha");
   gachaQueue = [];
+  let gotGodThisPull = false;
+
   for (let i = 0; i < times; i++) {
     const wDef = rollGachaWeapon();
     const cir = generateCircuit(wDef);
     const isNew = !state.meta.weapons[wDef.id];
+    const isGod = isFullSparkCircuit(wDef, cir);
+    const dupExp = wDef.stars * 35;
+
     if (isNew) {
       state.meta.weapons[wDef.id] = createWeaponRecord(wDef.id, cir);
+      if (isGod) {
+        gotGodThisPull = true;
+        addLog(`🌟 神個体!! NEW『${wDef.name}』が全面⚡で降臨＆自動ロック！（以後の同名は自動EXP化）`, "gold");
+      }
+      gachaQueue.push({ wDef, cir, isNew: true, isGod, resolved: true });
+      continue;
     }
-    gachaQueue.push({ wDef, cir, isNew, resolved: isNew });
+
+    const rec = state.meta.weapons[wDef.id];
+
+    // ① すでに全面⚡ロック済み → 同名ガチャ産を自動でEXPに砕く！
+    if (rec.godLocked) {
+      const ups = addWeaponExpDirect(wDef.id, dupExp);
+      gachaQueue.push({
+        wDef, cir, isNew: false, resolved: true, autoKind: "godLock",
+        resolvedMsg: `🔒 全面⚡ロック済 → 自動EXP+${dupExp}${ups ? `（Lv.${rec.lv}へUP!）` : ""}`
+      });
+      continue;
+    }
+
+    // ② 被りから全面⚡（神個体）が降臨！ → 自動採用＆ロック保護（既存回路は枠があれば温存）
+    if (isGod) {
+      gotGodThisPull = true;
+      if (rec.circuits.length < 3) {
+        rec.circuits.push(cir);
+        rec.activeCircuitIdx = rec.circuits.length - 1;
+      } else {
+        // 3枠満杯なら⚡数が最も少ない回路を置き換えて全面⚡を採用
+        let minIdx = 0;
+        let minSp = Infinity;
+        rec.circuits.forEach((c, ci) => {
+          const sp = c.sparks ? c.sparks.length : 0;
+          if (sp < minSp) { minSp = sp; minIdx = ci; }
+        });
+        rec.circuits[minIdx] = cir;
+        rec.activeCircuitIdx = minIdx;
+      }
+      rec.godLocked = true;
+      const ups = addWeaponExpDirect(wDef.id, dupExp);
+      addLog(`🌟 神個体降臨!! 『${wDef.name}』全面⚡を自動採用＆ロック！（以後の同名は自動EXP化）`, "gold");
+      gachaQueue.push({
+        wDef, cir, isNew: false, isGod: true, resolved: true, autoKind: "godAchieved",
+        resolvedMsg: `🌟 全面⚡を自動採用＆ロック！＋EXP+${dupExp}${ups ? `（Lv.${rec.lv}へUP!）` : ""}`
+      });
+      continue;
+    }
+
+    // ③ レアリティ別・自動EXP砕き（採用中より⚡が少ない場合のみ・虹レアは砕かない）
+    const curCir = rec.circuits[rec.activeCircuitIdx] || rec.circuits[0];
+    const curSparks = (curCir && curCir.sparks) ? curCir.sparks.length : 0;
+    const newSparks = cir.sparks ? cir.sparks.length : 0;
+    const autoOn = !!(state.meta.gachaAutoCrush && state.meta.gachaAutoCrush[wDef.stars]);
+
+    if (autoOn && newSparks < curSparks && !isRainbowCircuit(wDef, cir)) {
+      const ups = addWeaponExpDirect(wDef.id, dupExp);
+      gachaQueue.push({
+        wDef, cir, isNew: false, resolved: true, autoKind: "autoCrush",
+        resolvedMsg: `♻️ ⚡${newSparks}＜採用⚡${curSparks} → 自動EXP+${dupExp}${ups ? `（Lv.${rec.lv}へUP!）` : ""}`
+      });
+      continue;
+    }
+
+    gachaQueue.push({ wDef, cir, isNew: false, resolved: false });
   }
+
+  if (gotGodThisPull) playSfx("perfect");
   renderGachaModal();
   openModal("modalGachaRes");
   updateAllUI(); saveGame();
@@ -6974,24 +7171,45 @@ function renderGachaModal() {
     const cirBadgeCls = (g.cir.tier === "god" || g.cir.tier === "ultra") ? "badge badge-god" : "badge badge-gold";
     if (g.isNew) {
       return `
-        <div style="background:#172138; border:1px solid var(--gold); border-radius:10px; padding:9px; margin-bottom:8px;">
+        <div style="background:#172138; border:1.5px solid ${g.isGod ? "#fde047" : "var(--gold)"}; border-radius:10px; padding:9px; margin-bottom:8px; ${g.isGod ? "box-shadow:0 0 14px rgba(251,191,36,0.45);" : ""}">
           <div class="row-between">
             <div><span class="badge badge-gold">NEW!!</span> <strong class="r-${g.wDef.stars}">★${g.wDef.stars} ${g.wDef.name}</strong> <span class="badge">${g.wDef.cat}</span></div>
             <span class="${cirBadgeCls}">${g.cir.label}</span>
           </div>
           <div class="row-gap" style="margin-top:6px;">
             ${renderMiniWeaponGrid(g.wDef, g.cir.sparks)}
-            <div style="flex:1; font-size:11px; color:#cbd5e1;">${g.wDef.desc}</div>
+            <div style="flex:1; font-size:11px; color:#cbd5e1;">
+              ${g.wDef.desc}
+              ${g.isGod ? `<div style="color:#fde047; font-weight:800; margin-top:3px;">🔒 全面⚡を自動ロックしました！（以後の同名武器は自動EXP化）</div>` : ""}
+            </div>
           </div>
         </div>`;
     }
     if (g.resolved) {
+      if (g.autoKind === "godAchieved") {
+        return `
+          <div style="background:linear-gradient(135deg, rgba(251,191,36,0.18), #172138); border:1.5px solid #fde047; border-radius:10px; padding:9px; margin-bottom:8px; box-shadow:0 0 14px rgba(251,191,36,0.45);">
+            <div class="row-between">
+              <div><span class="badge badge-god">🌟神個体降臨!!</span> <strong class="r-${g.wDef.stars}">★${g.wDef.stars} ${g.wDef.name}</strong> <span class="badge">Lv.${rec.lv}</span></div>
+              <span class="badge badge-lock">🔒 自動ロック済</span>
+            </div>
+            <div class="row-gap" style="margin-top:6px;">
+              ${renderMiniWeaponGrid(g.wDef, g.cir.sparks)}
+              <div style="flex:1; font-size:11px; color:#fef08a; font-weight:700;">
+                ${g.resolvedMsg}<br>
+                <span style="font-size:10px; color:#cbd5e1; font-weight:400;">以後の同名ガチャ武器は自動でEXPに砕かれます！</span>
+              </div>
+            </div>
+          </div>`;
+      }
+      const isAuto = (g.autoKind === "godLock" || g.autoKind === "autoCrush");
       return `
-        <div style="background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:8px; margin-bottom:6px; opacity:0.75; font-size:11px;">
-          ✅ <strong class="r-${g.wDef.stars}">★${g.wDef.stars} ${g.wDef.name}</strong>（${g.cir.label}）：${g.resolvedMsg}
+        <div style="background:#0f172a; border:1px solid ${g.autoKind === "godLock" ? "rgba(251,191,36,0.45)" : "var(--border)"}; border-radius:10px; padding:8px; margin-bottom:6px; opacity:${isAuto ? "0.9" : "0.75"}; font-size:11px;">
+          ${isAuto ? "" : "✅ "}<strong class="r-${g.wDef.stars}">★${g.wDef.stars} ${g.wDef.name}</strong>（${g.cir.label}）：${g.resolvedMsg}
         </div>`;
     }
     const curCir = rec.circuits[rec.activeCircuitIdx];
+    const curIsRainbow = isRainbowCircuit(g.wDef, curCir);
     const hasSubRoom = rec.circuits.length < 3;
     const dupExp = g.wDef.stars * 35;
     return `
@@ -7002,7 +7220,7 @@ function renderGachaModal() {
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:7px; background:#0b1120; padding:7px; border-radius:8px;">
           <div style="text-align:center;">
-            <div style="font-size:10px; color:var(--text-muted); margin-bottom:3px;">今の使用中：${curCir.label}</div>
+            <div style="font-size:10px; color:${curIsRainbow ? "#f0abfc" : "var(--text-muted)"}; font-weight:${curIsRainbow ? "800" : "400"}; margin-bottom:3px;">今の使用中：${curCir.label}</div>
             ${renderMiniWeaponGrid(g.wDef, curCir.sparks)}
           </div>
           <div style="text-align:center;">
@@ -7011,7 +7229,7 @@ function renderGachaModal() {
           </div>
         </div>
         <div class="row-gap" style="margin-top:7px;">
-          <button class="btn-sm btn-gold" onclick="resolveGachaDup(${idx},'replace')">🔄 今の回路と入替(旧→EXP+${dupExp})</button>
+          <button class="btn-sm btn-gold" onclick="resolveGachaDup(${idx},'replace')">${curIsRainbow ? "⚠️ " : "🔄 "}今の回路と入替(旧→EXP+${dupExp})</button>
           ${hasSubRoom ? `<button class="btn-sm btn-purple" onclick="resolveGachaDup(${idx},'addSub')">💾 サブ回路(${rec.circuits.length + 1}/3枠目)に保存</button>` : ""}
           <button class="btn-sm btn-primary" onclick="resolveGachaDup(${idx},'exp')">✨ そのままEXP+${dupExp}へ変換</button>
         </div>
@@ -7031,17 +7249,34 @@ function addWeaponExpDirect(wepId, amount) {
   return ups;
 }
 
-function resolveGachaDup(idx, action) {
+function resolveGachaDup(idx, action, confirmedOverwrite = false) {
   const g = gachaQueue[idx];
   if (!g || g.resolved) return;
   const rec = state.meta.weapons[g.wDef.id];
+  const curCir = rec.circuits[rec.activeCircuitIdx];
   const dupExp = g.wDef.stars * 35;
+
   if (action === "replace") {
+    // 虹レア（🌈超レア / 🌟神個体）を上書きしようとした時は1回確認を挟む！
+    if (!confirmedOverwrite && isRainbowCircuit(g.wDef, curCir)) {
+      openConfirm(
+        "⚠️ 虹レア回路の上書き確認",
+        `『${g.wDef.name}』の現在使用中回路は
+【${curCir.label}】（希少な虹レア）です！
+
+新しい【${g.cir.label}】で上書きしても本当によろしいですか？
+（※元の回路は消えてEXP+${dupExp}になります）`,
+        () => resolveGachaDup(idx, "replace", true)
+      );
+      return;
+    }
     rec.circuits[rec.activeCircuitIdx] = g.cir;
+    if (isFullSparkCircuit(g.wDef, g.cir)) rec.godLocked = true;
     const ups = addWeaponExpDirect(g.wDef.id, dupExp);
     g.resolvedMsg = `新回路へ入れ替え＆EXP+${dupExp}${ups ? `（Lv.${rec.lv}へUP!）` : ""}`;
   } else if (action === "addSub" && rec.circuits.length < 3) {
     rec.circuits.push(g.cir);
+    if (isFullSparkCircuit(g.wDef, g.cir)) rec.godLocked = true;
     g.resolvedMsg = `サブ回路(${rec.circuits.length}/3枠目)に保存！`;
   } else {
     const ups = addWeaponExpDirect(g.wDef.id, dupExp);
@@ -7310,8 +7545,19 @@ function switchWeaponCircuit(wepId, cIdx) {
 function dismantleWeaponCircuit(wepId, cIdx) {
   const rec = state.meta.weapons[wepId];
   if (!rec || rec.circuits.length <= 1 || !rec.circuits[cIdx]) return;
+  const wDef = getWepDef(wepId);
   const target = rec.circuits[cIdx];
-  openConfirm("⚡ この回路を整理しますか？", `回路『${target.label}』を分解して武器EXP +25に変換します。`, () => {
+  if (rec.godLocked && isFullSparkCircuit(wDef, target)) {
+    showToast("🔒 全面⚡ロック中の回路は分解できません！");
+    return;
+  }
+  const isRb = isRainbowCircuit(wDef, target);
+  const title = isRb ? "⚠️ 虹レア回路の分解確認" : "⚡ この回路を整理しますか？";
+  const msg = isRb
+    ? `【${target.label}】は希少な虹レア回路です！
+本当に分解して武器EXP +25に変換してもよろしいですか？`
+    : `回路『${target.label}』を分解して武器EXP +25に変換します。`;
+  openConfirm(title, msg, () => {
     rec.circuits.splice(cIdx, 1);
     if (rec.activeCircuitIdx >= rec.circuits.length) rec.activeCircuitIdx = rec.circuits.length - 1;
     addWeaponExpDirect(wepId, 25);
@@ -7624,6 +7870,15 @@ function renderGachaAndWeapons() {
   }
   if (btn5) btn5.disabled = state.meta.gems < GACHA_COST * 5;
 
+  // レアリティ別 自動EXP砕きトグルの見た目同期
+  const ac = state.meta.gachaAutoCrush || {};
+  document.querySelectorAll("#autoCrushRow .crush-star-btn").forEach(btn => {
+    const s = Number(btn.dataset.star);
+    const on = !!ac[s];
+    btn.classList.toggle("on", on);
+    btn.textContent = `★${s} ${on ? "ON" : "OFF"}`;
+  });
+
   const ownedIds = Object.keys(state.meta.weapons);
   const cntEl = document.getElementById("uiOwnedWepCount");
   if (cntEl) cntEl.textContent = `${ownedIds.length}/${WEAPONS_DB.length}種`;
@@ -7679,7 +7934,10 @@ function renderGachaAndWeapons() {
       <div class="wep-card ${isP ? "eq-p" : ""} ${isB ? "eq-b" : ""}">
         <div class="row-between">
           <div><strong class="r-${w.stars}" style="font-size:12.5px;">★${w.stars} ${w.name}</strong> <span class="badge">Lv.${rec.lv}</span></div>
-          <div>${isP ? `<span class="badge badge-blue">自分装備</span> ` : ""}${isB ? `<span class="badge badge-purple">バディ</span>` : ""}</div>
+          <div class="row-gap" style="gap:3px;">
+            ${rec.godLocked ? `<span class="badge badge-lock pressable" style="cursor:pointer;" onclick="toggleWeaponGodLock('${w.id}')" title="全面⚡ロック中（以後の同名は自動EXP化／タップで解除可）">🔒全⚡済</span>` : (rec.circuits.some(c => isFullSparkCircuit(w, c)) ? `<span class="badge pressable" style="cursor:pointer;" onclick="toggleWeaponGodLock('${w.id}')" title="タップで全面⚡ロックをONにする">🔓全⚡</span>` : "")}
+            ${isP ? `<span class="badge badge-blue">自分装備</span>` : ""}${isB ? `<span class="badge badge-purple">バディ</span>` : ""}
+          </div>
         </div>
         <div class="row-gap">
           ${renderMiniWeaponGrid(w, cir.sparks)}
@@ -8156,11 +8414,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.1』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.2』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.1』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.2』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
