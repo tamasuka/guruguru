@@ -1,5 +1,5 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.7.7
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.7.8
   ---------------------------------------------------------------------------
   【v0.7 の主なアップデート】
   1. 「🧑‍🤝‍🧑 キャラガチャ＆編成」を追加（レアリティなし全員同格＋被りで重ね強化！）
@@ -7,8 +7,8 @@
      - キャラごとの「得意武器」装備でほんのりパワーアップ（ATK+12% / HP+10% / 会心+5%）
      - 装備中キャラのイラストが冒険画面・マップピンに反映＆バディ固有セリフあり
   2. v0.7.3 OPパーツ全24種をトンチキゆるかわ路線に大リニューアル＆内部ID・英字を無害クリーン化
-  3. v0.7.4〜v0.7.6 デイリーボーナスをゲーム表現（草・魚・豆／チェック／ぽかぽか）＆タイムスケジュール10枠へ刷新
-  4. v0.7.7 そっくり武器＆OPの全角トンチキ化（ヌヌ剣・□トの剣・エクスカリパー・グングニョル等）、歩数手入力一本化、バトル用語＆コード表現の全面クリーン化
+  3. v0.7.4〜v0.7.7 そっくり武器の全角トンチキ化・歩数手入力一本化・デイリー全面クリーン化
+  4. v0.7.8 デイリーに『あいうべチェック』＆『汎用ごほうびボタン①・②（2ライン独立カウント＋最終時刻表示）』を追加
   5. 完全オフライン単一HTML
 ========================================================================= -->
 <!DOCTYPE html>
@@ -16,7 +16,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.7.7</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.7.8</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1042,6 +1042,10 @@
     background: linear-gradient(180deg, rgba(192, 132, 252, 0.12), #10182b);
     border-color: rgba(192, 132, 252, 0.45);
   }
+  .daily-section.sec-free2 {
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.12), #10182b);
+    border-color: rgba(251, 191, 36, 0.45);
+  }
   .daily-btn-emerald {
     background: linear-gradient(180deg, #059669, #047857);
     border-color: #34d399;
@@ -1861,7 +1865,7 @@
         <span style="font-size:9.8px; color:var(--text-muted);">930や09:30で入力OK</span>
       </div>
 
-      <!-- 全体進捗（5枠＋こまめチェック5回＝全10枠） -->
+      <!-- 全体進捗（5枠＋あいうべチェック5回＝全10枠） -->
       <div class="row-between" style="font-size:10.8px;">
         <span id="schedProgTxt" style="color:#cbd5e1;">進捗：<b>0 / 10</b>（全達成で <b>💎50＋🪙30</b>！）</span>
         <span id="schedEarnedTxt" style="color:#fde047; font-weight:800;">受取済 💎0/50</span>
@@ -1870,18 +1874,18 @@
       <!-- 5枠タイムスケジュールリスト -->
       <div class="sched-list" id="schedSlotList"></div>
 
-      <!-- こまめチェック5回カウント -->
+      <!-- あいうべチェック5回カウント -->
       <div class="sched-divider">
         <div class="row-between">
           <div>
-            <strong style="color:#bae6fd; font-size:12px;">✨ こまめチェック（5回スタンプ）</strong>
+            <strong style="color:#bae6fd; font-size:12px;">✨ あいうべチェック（5回スタンプ）</strong>
             <div style="font-size:10px; color:var(--text-muted);">すきま時間にちょこっと押せるスタンプ！1回ごとにボーナス（日5回まで）</div>
           </div>
           <span class="badge badge-cyan" id="dailyStampBadge">本日 0 / 5回</span>
         </div>
         <div class="daily-prog-cells" id="dailyStampCells"></div>
         <button class="daily-btn-cyan" id="btnDailyStamp" onclick="addStampCount()">
-          ✨ チェック！（+1回ボーナス 💎+5 🪙+3）
+          ✨ あいうべチェック！（+1回ボーナス 💎+5 🪙+3）
         </button>
       </div>
     </div>
@@ -1900,22 +1904,43 @@
       </button>
     </div>
 
-    <!-- 4. 汎用ごほうび（回数無制限） -->
+    <!-- 4. 汎用ごほうび①（回数無制限） -->
     <div class="daily-section sec-free">
       <div class="row-between">
-        <strong style="color:#e9d5ff; font-size:12.5px;">🌟 汎用ごほうびボタン（回数無制限）</strong>
-        <span style="font-size:10px; color:var(--text-muted);" id="dailyFreeMeta">今日の回数：0回</span>
+        <strong style="color:#e9d5ff; font-size:12.5px;">🌟 汎用ごほうびボタン①（回数無制限）</strong>
+        <span style="font-size:10px; color:var(--text-muted);" id="dailyFreeMeta">今日：0回 ／ 累計：0回</span>
       </div>
       <div style="font-size:10.5px; color:#cbd5e1;">
-        自分なりの「今日これできた！えらい！」にいつでも使えるご褒美ボタンです。
+        自分なりの「今日これできた！えらい！」にいつでも使えるご褒美ライン①です。
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-        <button class="btn-primary" onclick="claimCustomReward('normal')" style="padding:9px 6px;">
-          <div>🌸 汎用ごほうび・ノーマル</div>
+        <button class="btn-primary" onclick="claimCustomReward('normal', 1)" style="padding:9px 6px;">
+          <div>🌸 ごほうび①・ノーマル</div>
           <small>💎+15 🪙+15</small>
         </button>
-        <button class="btn-purple" onclick="claimCustomReward('special')" style="padding:9px 6px;">
-          <div>🌟 汎用ごほうび・スペシャル</div>
+        <button class="btn-purple" onclick="claimCustomReward('special', 1)" style="padding:9px 6px;">
+          <div>🌟 ごほうび①・スペシャル</div>
+          <small>💎+50 🪙+30</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5. 汎用ごほうび②（回数無制限・別カウント） -->
+    <div class="daily-section sec-free2">
+      <div class="row-between">
+        <strong style="color:#fde68a; font-size:12.5px;">🍀 汎用ごほうびボタン②（回数無制限）</strong>
+        <span style="font-size:10px; color:var(--text-muted);" id="dailyFreeMeta2">今日：0回 ／ 累計：0回</span>
+      </div>
+      <div style="font-size:10.5px; color:#cbd5e1;">
+        ①とは別カウントで記録できるご褒美ライン②です（好きなチェッカー用途にも◎）。
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button class="btn-green" onclick="claimCustomReward('normal', 2)" style="padding:9px 6px;">
+          <div>🍀 ごほうび②・ノーマル</div>
+          <small>💎+15 🪙+15</small>
+        </button>
+        <button class="btn-gold" onclick="claimCustomReward('special', 2)" style="padding:9px 6px;">
+          <div>✨ ごほうび②・スペシャル</div>
           <small>💎+50 🪙+30</small>
         </button>
       </div>
@@ -1974,7 +1999,7 @@
       ・<b>がっつり</b>：3,000歩で単発1回分（60歩ごとに💎+1）<br>
       ・端数歩数は<b>自動で次回へ繰越</b>され、ひとことメモも一緒に残せます！<br><br>
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
-      ヘッダーの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆スタンプチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン（ノーマル／スペシャル）で毎日楽しくご褒美を受け取れます！<br><br>
+      ヘッダーの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①＆②（別カウント・回数無制限）で毎日楽しくご褒美を受け取れます！<br><br>
       <strong>🎲 3. ダイス1タップで無人島をぐるぐる周回</strong><br>
       ・同じOPを2つ持っているときは<b>「✨ 合成(+1)」</b>で合体強化（+1ごとに効果+35%・最大+5）できます！<br>
       ・ドラッグ中に<b>もう片方の指で画面をタップ（PCはRキー／右クリック）</b>すると、掴んだまま90°回転できます！<br>
@@ -2039,7 +2064,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const SAVE_KEY = "nanahana_loop_v077_save"; // v0.7.7 クリーンセーブキー
+const SAVE_KEY = "nanahana_loop_v078_save"; // v0.7.8 クリーンセーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -2969,13 +2994,17 @@ function createInitialDailyState() {
     warmDone: false,
     warmTotal: 0,
     customTodayCount: 0,
-    customTotal: 0
+    customTotal: 0,
+    customLastTime: "",
+    custom2TodayCount: 0,
+    custom2Total: 0,
+    custom2LastTime: ""
   };
 }
 
 function createInitialState() {
   const st = {
-    version: "0.7.7",
+    version: "0.7.8",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -3017,7 +3046,7 @@ function createInitialState() {
   return st;
 }
 
-/** セーブデータの安全正規化（v0.7.7 クリーン構成） */
+/** セーブデータの安全正規化（v0.7.8 クリーン構成） */
 function migrateStateIfNeeded(st) {
   if (!st || !st.meta) return createInitialState();
   const m = st.meta;
@@ -3055,7 +3084,11 @@ function migrateStateIfNeeded(st) {
       warmDone: !!prevDaily.warmDone,
       warmTotal: Number(prevDaily.warmTotal) || 0,
       customTodayCount: Number(prevDaily.customTodayCount) || 0,
-      customTotal: Number(prevDaily.customTotal) || 0
+      customTotal: Number(prevDaily.customTotal) || 0,
+      customLastTime: typeof prevDaily.customLastTime === "string" ? prevDaily.customLastTime : "",
+      custom2TodayCount: Number(prevDaily.custom2TodayCount) || 0,
+      custom2Total: Number(prevDaily.custom2Total) || 0,
+      custom2LastTime: typeof prevDaily.custom2LastTime === "string" ? prevDaily.custom2LastTime : ""
     };
   }
 
@@ -3125,7 +3158,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "0.7.7";
+  st.version = "0.7.8";
   return st;
 }
 
@@ -3491,6 +3524,9 @@ function syncDailyBonus() {
     d.scheduleCompToday = false;
     d.warmDone = false;
     d.customTodayCount = 0;
+    d.customLastTime = "";
+    d.custom2TodayCount = 0;
+    d.custom2LastTime = "";
   }
 }
 
@@ -3634,7 +3670,7 @@ function addStampCount() {
   syncDailyBonus();
   const d = state.meta.daily;
   if (d.stampCount >= 5) {
-    showToast("今日のスタンプ5回コンプリート済み！えらい！");
+    showToast("今日のあいうべチェック5回コンプリート済み！えらい！");
     return;
   }
   d.stampCount++;
@@ -3643,8 +3679,8 @@ function addStampCount() {
   gainBuddyBond(2);
   haptic(12);
   playSfx("gem");
-  addLog(`✨ こまめチェック (${d.stampCount}/5)！💎+5 & 🪙+3！`, "good");
-  showToast(`✨ チェック ${d.stampCount}/5回！💎+5 🪙+3`);
+  addLog(`✨ あいうべチェック (${d.stampCount}/5)！💎+5 & 🪙+3！`, "good");
+  showToast(`✨ あいうべチェック ${d.stampCount}/5回！💎+5 🪙+3`);
   checkScheduleTenComplete();
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
@@ -3665,22 +3701,39 @@ function claimWarmBonus() {
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
-function claimCustomReward(kind) {
+function claimCustomReward(kind, slot = 1) {
   syncDailyBonus();
   const d = state.meta.daily;
-  d.customTodayCount++;
-  d.customTotal++;
-  const table = {
-    normal:  { name: "🌸 汎用ごほうび・ノーマル",   gems: 15, coins: 15, bond: 2 },
-    special: { name: "🌟 汎用ごほうび・スペシャル", gems: 50, coins: 30, bond: 5 }
+  const now = new Date();
+  const nowHHMM = formatMinToHHMM(now.getHours() * 60 + now.getMinutes());
+  const isSlot2 = (slot === 2);
+
+  if (isSlot2) {
+    d.custom2TodayCount = (d.custom2TodayCount || 0) + 1;
+    d.custom2Total = (d.custom2Total || 0) + 1;
+    d.custom2LastTime = nowHHMM;
+  } else {
+    d.customTodayCount = (d.customTodayCount || 0) + 1;
+    d.customTotal = (d.customTotal || 0) + 1;
+    d.customLastTime = nowHHMM;
+  }
+
+  const table1 = {
+    normal:  { name: "🌸 汎用ごほうび①・ノーマル",   gems: 15, coins: 15, bond: 2 },
+    special: { name: "🌟 汎用ごほうび①・スペシャル", gems: 50, coins: 30, bond: 5 }
   };
-  const r = table[kind] || table.normal;
+  const table2 = {
+    normal:  { name: "🍀 汎用ごほうび②・ノーマル",   gems: 15, coins: 15, bond: 2 },
+    special: { name: "✨ 汎用ごほうび②・スペシャル", gems: 50, coins: 30, bond: 5 }
+  };
+  const tbl = isSlot2 ? table2 : table1;
+  const r = tbl[kind] || tbl.normal;
   state.meta.gems += r.gems;
   state.run.coins += r.coins;
   gainBuddyBond(r.bond);
   haptic(16);
   playSfx("gem");
-  addLog(`${r.name}！💎+${r.gems} & 🪙+${r.coins} ゲット！`, "gold");
+  addLog(`${r.name}（${nowHHMM}）！💎+${r.gems} & 🪙+${r.coins} ゲット！`, "gold");
   showToast(`${r.name}！💎+${r.gems} & 🪙+${r.coins}`);
   if (kind === "special") {
     setBuddyQuip("スペシャルごほうびだー！すっごくがんばったね！！");
@@ -3796,7 +3849,7 @@ function renderDailyModalUI() {
   const btnSt = document.getElementById("btnDailyStamp");
   if (btnSt) {
     btnSt.disabled = d.stampCount >= 5;
-    btnSt.textContent = d.stampCount >= 5 ? "✅ 今日のチェック 5/5回 達成！" : "✨ チェック！（+1回ボーナス 💎+5 🪙+3）";
+    btnSt.textContent = d.stampCount >= 5 ? "✅ 今日のあいうべチェック 5/5回 達成！" : "✨ あいうべチェック！（+1回ボーナス 💎+5 🪙+3）";
   }
 
   // 3. ぽかぽかボーナス
@@ -3808,9 +3861,19 @@ function renderDailyModalUI() {
     btnWarm.textContent = d.warmDone ? "✅ 本日のぽかぽかボーナス受取済！" : "♨️ ぽかぽかチェック！ → 🎰 無料単発権をGET";
   }
 
-  // 4. 汎用ごほうび
+  // 4. 汎用ごほうび①
   const metaFree = document.getElementById("dailyFreeMeta");
-  if (metaFree) metaFree.textContent = `今日の回数：${d.customTodayCount}回 ／ 累計：${d.customTotal}回`;
+  if (metaFree) {
+    const t1 = d.customLastTime ? `（最終 ${d.customLastTime}）` : "";
+    metaFree.textContent = `今日：${d.customTodayCount || 0}回${t1} ／ 累計：${d.customTotal || 0}回`;
+  }
+
+  // 5. 汎用ごほうび②
+  const metaFree2 = document.getElementById("dailyFreeMeta2");
+  if (metaFree2) {
+    const t2 = d.custom2LastTime ? `（最終 ${d.custom2LastTime}）` : "";
+    metaFree2.textContent = `今日：${d.custom2TodayCount || 0}回${t2} ／ 累計：${d.custom2Total || 0}回`;
+  }
 }
 
 /* =========================================================
@@ -6375,11 +6438,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog("🏝️ 『七花ループ v0.7.7』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+        addLog("🏝️ 『七花ループ v0.7.8』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     } else {
       state = createInitialState();
-      addLog("🏝️ 『七花ループ v0.7.7』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+      addLog("🏝️ 『七花ループ v0.7.8』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
