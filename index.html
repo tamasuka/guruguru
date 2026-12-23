@@ -1,22 +1,21 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.7.8
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.8.0
   ---------------------------------------------------------------------------
-  【v0.7 の主なアップデート】
-  1. 「🧑‍🤝‍🧑 キャラガチャ＆編成」を追加（レアリティなし全員同格＋被りで重ね強化！）
-     - メイン用6体・バディ用6体のサンプルキャラを搭載（後で画像URLを入れるだけで立ち絵表示OK）
-     - キャラごとの「得意武器」装備でほんのりパワーアップ（ATK+12% / HP+10% / 会心+5%）
-     - 装備中キャラのイラストが冒険画面・マップピンに反映＆バディ固有セリフあり
-  2. v0.7.3 OPパーツ全24種をトンチキゆるかわ路線に大リニューアル＆内部ID・英字を無害クリーン化
-  3. v0.7.4〜v0.7.7 そっくり武器の全角トンチキ化・歩数手入力一本化・デイリー全面クリーン化
-  4. v0.7.8 デイリーに『あいうべチェック』＆『汎用ごほうびボタン①・②（2ライン独立カウント＋最終時刻表示）』を追加
-  5. 完全オフライン単一HTML
+  【v0.8 の主なアップデート】
+  1. 🧩 2Dパズル×トンチキ合成武器名システムを搭載！（前身『七花』の魂を継承！）
+     - OPパーツ全24種に［接頭］／［接尾］を設定（くまさん模様の・やや湿った・半額の・実家から届いた・草・（笑）・114514 等）
+     - 盤面にOPをハメるたびに武器名がリアルタイムで合体＆進化！（例：くまさん模様のカラドボルグ114514（笑））
+     - 組み上がったトンチキ武器のフルネームを冒険タブのキャラ欄・パズル・バトルログ・回路詳細へ反映
+     - 新武器『カラドボルグ』『マサムネ（鶏むね肉）』を追加（全18種）
+  2. v0.7系 キャラガチャ＆編成・歩数手入力一本化・デイリー（草/魚/豆・タイムスケジュール・あいうべ・ぽかぽか・汎用①②）
+  3. 完全オフライン単一HTML
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.7.8</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.8.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -525,9 +524,55 @@
     width: 100%;
   }
   .mini-char {
-    display: flex; gap: 6px; align-items: center;
+    display: flex; flex-direction: column; gap: 5px;
     background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 6px 7px;
     min-width: 0;
+  }
+  .mini-char-top {
+    display: flex; gap: 6px; align-items: center; min-width: 0;
+  }
+  .char-wep-plate {
+    background: #0b1120;
+    border: 1px solid #2b3c66;
+    border-radius: 7px;
+    padding: 4px 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.32;
+    word-break: break-all;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .char-wep-plate:hover {
+    border-color: var(--accent);
+    background: #121c34;
+  }
+  .char-wep-plate.buddy-plate {
+    border-color: rgba(244, 114, 182, 0.35);
+  }
+  .char-wep-plate.perfect {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), #0b1120);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.25);
+  }
+  .pos-tag {
+    display: inline-block;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 8.8px;
+    font-weight: 800;
+    margin-right: 3px;
+    vertical-align: middle;
+  }
+  .pos-pre {
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #bae6fd;
+  }
+  .pos-suf {
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fde68a;
   }
   .icon-sm {
     width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
@@ -1046,6 +1091,19 @@
     background: linear-gradient(180deg, rgba(251, 191, 36, 0.12), #10182b);
     border-color: rgba(251, 191, 36, 0.45);
   }
+  .daily-elapsed-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #0a101f;
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 10.8px;
+    color: #fde68a;
+  }
   .daily-btn-emerald {
     background: linear-gradient(180deg, #059669, #047857);
     border-color: #34d399;
@@ -1485,32 +1543,42 @@
       <!-- パーティミニステータス -->
       <div class="party-bar">
         <div class="mini-char">
-          <img id="uiMainIcon" class="icon-sm" alt="P">
-          <div style="flex:1; min-width:0;">
-            <div class="row-between" style="gap:3px;">
-              <strong id="uiPName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">あなた</strong>
-              <span id="uiPWepTag" class="badge badge-blue">武器</span>
-            </div>
-            <div class="bar-wrap" style="margin-top:3px;">
-              <div class="bar-lbl" style="font-size:9.5px;">
-                <span>❤️<b id="uiShieldTxt" style="color:#7dd3fc;"></b></span>
-                <span id="uiPHpTxt">120/120</span>
+          <div class="mini-char-top">
+            <img id="uiMainIcon" class="icon-sm" alt="P">
+            <div style="flex:1; min-width:0;">
+              <div class="row-between" style="gap:3px;">
+                <strong id="uiPName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">あなた</strong>
+                <span id="uiPWepTag" class="badge badge-blue">Lv.1</span>
               </div>
-              <div class="bar-bg" style="height:6px;"><div id="barPHp" class="bar-fill bar-hp" style="width:100%"></div></div>
+              <div class="bar-wrap" style="margin-top:3px;">
+                <div class="bar-lbl" style="font-size:9.5px;">
+                  <span>❤️<b id="uiShieldTxt" style="color:#7dd3fc;"></b></span>
+                  <span id="uiPHpTxt">120/120</span>
+                </div>
+                <div class="bar-bg" style="height:6px;"><div id="barPHp" class="bar-fill bar-hp" style="width:100%"></div></div>
+              </div>
+              <div id="uiPStatLine" style="font-size:9.8px; color:#cbd5e1; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ATK 10 / 会心 5%</div>
             </div>
-            <div id="uiPStatLine" style="font-size:9.8px; color:#cbd5e1; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ATK 10 / 会心 5%</div>
+          </div>
+          <div id="uiPWepFull" class="char-wep-plate pressable" onclick="setEditTarget('player'); switchTab('puzzle');" title="タップして自分の盤面パズルを編集">
+            🗡️ フライパン
           </div>
         </div>
 
         <div class="mini-char">
-          <img id="uiBuddyIcon" class="icon-sm buddy" alt="B">
-          <div style="flex:1; min-width:0;">
-            <div class="row-between" style="gap:3px;">
-              <strong id="uiBName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">じぇみー</strong>
-              <span id="uiBWepTag" class="badge badge-purple">バディ</span>
+          <div class="mini-char-top">
+            <img id="uiBuddyIcon" class="icon-sm buddy" alt="B">
+            <div style="flex:1; min-width:0;">
+              <div class="row-between" style="gap:3px;">
+                <strong id="uiBName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">じぇみー</strong>
+                <span id="uiBWepTag" class="badge badge-purple">Lv.1</span>
+              </div>
+              <div id="uiBStatLine" style="font-size:9.8px; color:#fbcfe8; margin-top:4px; line-height:1.3;">援護ATK 12 × 1回</div>
+              <div id="uiBSynLine" style="font-size:9.5px; color:var(--text-muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">きずなLv.1 ／ 毎T🛡️+0</div>
             </div>
-            <div id="uiBStatLine" style="font-size:9.8px; color:#fbcfe8; margin-top:4px; line-height:1.3;">援護ATK 12 × 1回</div>
-            <div id="uiBSynLine" style="font-size:9.5px; color:var(--text-muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">きずなLv.1 ／ 毎T🛡️+0</div>
+          </div>
+          <div id="uiBWepFull" class="char-wep-plate buddy-plate pressable" onclick="setEditTarget('buddy'); switchTab('puzzle');" title="タップしてバディの盤面パズルを編集">
+            🤝 ホウキ（？）
           </div>
         </div>
       </div>
@@ -1618,7 +1686,7 @@
 
           <div class="row-between">
             <strong style="font-size:12px;">🗡️ 永続武器コレクション（Lv＆勝利数共有）</strong>
-            <span id="uiOwnedWepCount" class="badge">0/16種</span>
+            <span id="uiOwnedWepCount" class="badge">0/18種</span>
           </div>
           <div class="wep-grid" id="wepGrid"></div>
         </div>
@@ -1675,7 +1743,7 @@
         <div id="subView-dex" style="display:none;">
           <div class="row-between" style="margin-bottom:7px;">
             <strong style="font-size:12px;">📖 漂流武器コレクション図鑑</strong>
-            <span id="dexCountBadge" class="badge badge-gold">0 / 16種</span>
+            <span id="dexCountBadge" class="badge badge-gold">0 / 18種</span>
           </div>
           <div class="dex-grid" id="dexGrid"></div>
         </div>
@@ -1925,23 +1993,27 @@
       </div>
     </div>
 
-    <!-- 5. 汎用ごほうび②（回数無制限・別カウント） -->
+    <!-- 5. 汎用ごほうび②（ごほうび日1回／2回目以降は記録のみ＋経過時間表示） -->
     <div class="daily-section sec-free2">
       <div class="row-between">
-        <strong style="color:#fde68a; font-size:12.5px;">🍀 汎用ごほうびボタン②（回数無制限）</strong>
+        <strong style="color:#fde68a; font-size:12.5px;">🍀 汎用ごほうびボタン②（ごほうび日1回・記録無制限）</strong>
         <span style="font-size:10px; color:var(--text-muted);" id="dailyFreeMeta2">今日：0回 ／ 累計：0回</span>
       </div>
       <div style="font-size:10.5px; color:#cbd5e1;">
-        ①とは別カウントで記録できるご褒美ライン②です（好きなチェッカー用途にも◎）。
+        その日初回に押した方だけごほうび適用！2回目以降は記録のみ残ります（前回からの経過時間も自動表示）。
+      </div>
+      <div class="daily-elapsed-bar">
+        <span id="dailyFreeElapsed2">⏱️ 前回：まだ記録がありません</span>
+        <span id="dailyFreeRewardBadge2" class="badge badge-gold">本日ごほうび未受取</span>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-        <button class="btn-green" onclick="claimCustomReward('normal', 2)" style="padding:9px 6px;">
+        <button class="btn-green" id="btnCustom2Normal" onclick="claimCustomReward('normal', 2)" style="padding:9px 6px;">
           <div>🍀 ごほうび②・ノーマル</div>
-          <small>💎+15 🪙+15</small>
+          <small>💎+15 🪙+15（日1回）</small>
         </button>
-        <button class="btn-gold" onclick="claimCustomReward('special', 2)" style="padding:9px 6px;">
+        <button class="btn-gold" id="btnCustom2Special" onclick="claimCustomReward('special', 2)" style="padding:9px 6px;">
           <div>✨ ごほうび②・スペシャル</div>
-          <small>💎+50 🪙+30</small>
+          <small>💎+50 🪙+30（日1回）</small>
         </button>
       </div>
     </div>
@@ -1999,18 +2071,19 @@
       ・<b>がっつり</b>：3,000歩で単発1回分（60歩ごとに💎+1）<br>
       ・端数歩数は<b>自動で次回へ繰越</b>され、ひとことメモも一緒に残せます！<br><br>
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
-      ヘッダーの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①＆②（別カウント・回数無制限）で毎日楽しくご褒美を受け取れます！<br><br>
+      ヘッダーの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①（回数無制限）＆②（初回のみごほうび・2回目以降は記録のみ＋前回からの経過時間表示）で毎日楽しく記録＆ご褒美を受け取れます！<br><br>
       <strong>🎲 3. ダイス1タップで無人島をぐるぐる周回</strong><br>
       ・同じOPを2つ持っているときは<b>「✨ 合成(+1)」</b>で合体強化（+1ごとに効果+35%・最大+5）できます！<br>
       ・ドラッグ中に<b>もう片方の指で画面をタップ（PCはRキー／右クリック）</b>すると、掴んだまま90°回転できます！<br>
       ・<b>⚡スパークマス倍率</b>：OPが触れた⚡マスの数ぶん超ワザ時の威力がアップ！（1マス:×1.0 / 2マス:×1.5 / 3マス:×2.0…）<br>
+      ・<b>✨ トンチキ合成武器名</b>：盤面に［接頭］［接尾］OPをハメるほど武器名がどんどん合体進化！（例：くまさん模様のカラドボルグ114514（笑））<br>
       ・<b>✨ PERFECT FIT!!</b>：盤面の空きマスをすべて埋め切ると全OP効果<b>+25%</b>！<br>
       ・<b>🔗 隣接シナジー</b>：同タグ（いちご／なかよし／もふもふ／そっくり系 等）を辺でくっつけると共鳴ボーナス！<br>
       ・<b>🎭 そっくり特化</b>：そっくり武器（ヌヌ剣・ホウキ（？）・□トの剣・エクスカリパー等）を担ぐと<b>そっくり専用OPが出やすく＆効果2倍</b>！<br><br>
       <strong>⚔️ 4. オートバトル＆スペシャル技の合図で1タップ⚡点火</strong><br>
       基本はオートでサクサク進行！BOSSがスペシャル技の合図を出した時だけ<b>「自分の⚡回路」か「バディの⚡回路」</b>を1タップで割り込み点火できます。<br><br>
       <strong>🏆 5. 図鑑＆冒険ミッション＆バディきずな</strong><br>
-      「📊 図鑑・詳細」タブから全16種の武器コレクションや、達成すると<b>💎ガチャ石</b>がもらえるミッションをチェックできます。相棒マスや周回を重ねると<b>バディのきずなLv</b>も上がります！
+      「📊 図鑑・詳細」タブから全18種の武器コレクションや、達成すると<b>💎ガチャ石</b>がもらえるミッションをチェックできます。相棒マスや周回を重ねると<b>バディのきずなLv</b>も上がります！
     </div>
   </div>
 </div>
@@ -2064,7 +2137,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const SAVE_KEY = "nanahana_loop_v078_save"; // v0.7.8 クリーンセーブキー
+const SAVE_KEY = "nanahana_loop_v080_save"; // v0.8.0 クリーンセーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -2447,6 +2520,27 @@ const WEAPONS_DB = [
       [1,1,1,1],
       [1,1,1,1]
     ]
+  },
+  {
+    id:"gear_17", name:"カラドボルグ", stars:4, cat:"神話", mimic:false,
+    baseAtk:28, baseHp:30, hits:1, crit:14, luckyPowBonus:0.35,
+    desc:"【螺旋13マス】丘ごと吹き飛ばす伝説の螺旋剣！会心パワー+35%！",
+    mask: [
+      [1,1,1,0],
+      [1,1,1,1],
+      [0,1,1,1],
+      [0,1,1,1]
+    ]
+  },
+  {
+    id:"gear_18", name:"マサムネ（鶏むね肉）", stars:3, cat:"そっくり日用品", mimic:true,
+    baseAtk:15, baseHp:32, hits:1, crit:10, regen:7,
+    desc:"【そっくり・毎T回復+7】高タンパクの10マス盤面！そっくりOP効果2倍！",
+    mask: [
+      [0,1,1,1],
+      [1,1,1,1],
+      [1,1,1,0]
+    ]
   }
 ];
 
@@ -2655,7 +2749,7 @@ function getEquippedCharInfo(who) {
 const OPS_DB = [
   // --- 1マス小粒 ---
   {
-    id:"part_01", name:"くまさん模様のボタン", short:"くま", stars:3, color:"#b45309", tags:["パワフル"],
+    id:"part_01", name:"くまさん模様の", namePos:"pre", short:"くま", stars:3, color:"#b45309", tags:["パワフル"],
     cells:[[0,0]],
     desc:"ATK+7 ＆ ⚡超ワザ倍率+20%",
     sparkDesc:"くまさん全力ぽんぽん（ATK×1.1倍）",
@@ -2663,41 +2757,41 @@ const OPS_DB = [
     sparkEffect:{ type:"pop", mult:1.1 }
   },
   {
-    id:"part_02", name:"ぷにぷに肉球スタンプ", short:"肉球", stars:2, color:"#dc2626", tags:["パワフル"],
+    id:"part_02", name:"草", namePos:"suf", short:"草", stars:2, color:"#16a34a", tags:["パワフル"],
     cells:[[0,0]],
-    desc:"ATK+9",
-    sparkDesc:"ぷにぷに肉球ぺちっ（ATK×1.0倍）",
+    desc:"ATK+9（末尾に「草」が生える1マス定番パーツ！）",
+    sparkDesc:"大草原アタック（ATK×1.05倍）",
     stat:{ atk:9 },
-    sparkEffect:{ type:"pop", mult:1.0 }
+    sparkEffect:{ type:"pop", mult:1.05 }
   },
   {
-    id:"part_03", name:"ふわふわ毛玉ボール", short:"毛玉", stars:2, color:"#2563eb", tags:["パワフル","もふもふ"],
+    id:"part_03", name:"やや湿った", namePos:"pre", short:"湿り", stars:2, color:"#2563eb", tags:["パワフル","もふもふ"],
     cells:[[0,0]],
-    desc:"ATK+5 / シールド+8",
-    sparkDesc:"もふっとアタック（ATK×0.8倍）＆シールド+18",
+    desc:"ATK+5 / シールド+8（絶妙な手触りの1マス接頭辞）",
+    sparkDesc:"しっとり水しぶき（ATK×0.8倍）＆シールド+18",
     stat:{ atk:5, shield:8 },
     sparkEffect:{ type:"hybrid", mult:0.8, shield:18 }
   },
   {
-    id:"part_04", name:"おそろい肉球キーホルダー", short:"お揃", stars:2, color:"#db2777", tags:["なかよし"],
+    id:"part_04", name:"（笑）", namePos:"suf", short:"(笑)", stars:2, color:"#db2777", tags:["なかよし"],
     cells:[[0,0]],
-    desc:"バディ援護ATK+25%（なかよしタグ隣接でさらに+15%）",
-    sparkDesc:"バディ即座に応援タッチ（×1.2倍）＆HP+15回復",
+    desc:"バディ援護ATK+25%（なかよし隣接でさらに+15%！）",
+    sparkDesc:"バディと笑顔タッチ（×1.2倍）＆HP+15回復",
     stat:{ buddyAtkPct:0.25 },
     sparkEffect:{ type:"buddyCheer", mult:1.2, heal:15 }
   },
   {
-    id:"part_05", name:"いちごミルク味のそっくり飴", short:"そ飴", stars:2, color:"#7c3aed", tags:["そっくり"], mimicOp:true,
+    id:"part_05", name:"半額の", namePos:"pre", short:"半額", stars:2, color:"#7c3aed", tags:["そっくり"], mimicOp:true,
     cells:[[0,0]],
     desc:"【そっくりOP】ATK+6・会心+8%（そっくり武器上では効果2倍！）",
-    sparkDesc:"そっくりシュワシュワ泡（ATK×1.25倍・そっくり盤面なら×2倍！）",
+    sparkDesc:"夕方タイムセール（ATK×1.25倍・そっくり盤面なら×2倍！）",
     stat:{ atk:6, crit:8 },
     sparkEffect:{ type:"pop", mult:1.25 }
   },
 
   // --- 2マス ---
   {
-    id:"part_06", name:"いちごミルク味のクッキー", short:"苺味", stars:3, color:"#be123c", tags:["いちご"],
+    id:"part_06", name:"いちごミルク味の", namePos:"pre", short:"苺味", stars:3, color:"#be123c", tags:["いちご"],
     cells:[[0,0],[0,1]],
     desc:"ATK+10・ヒット時【🍓いちご印】付与＆HP+6回復",
     sparkDesc:"いちごミルクシャワー（ATK×1.4倍）＆与えた分の40%HP回復",
@@ -2705,7 +2799,7 @@ const OPS_DB = [
     sparkEffect:{ type:"sweetPop", mult:1.4, sweetRatio:0.40 }
   },
   {
-    id:"part_07", name:"きらきら金平糖の虫めがね", short:"金平", stars:3, color:"#0284c7", tags:["きらきら"],
+    id:"part_07", name:"星屑の", namePos:"pre", short:"星屑", stars:3, color:"#0284c7", tags:["きらきら"],
     cells:[[0,0],[0,1]],
     desc:"会心率+18%・会心パワー+30%",
     sparkDesc:"こんぺいとう流星（ATK×1.55倍・確定会心！）",
@@ -2713,7 +2807,7 @@ const OPS_DB = [
     sparkEffect:{ type:"luckyPop", mult:1.55 }
   },
   {
-    id:"part_08", name:"くまさん模様のメガホン", short:"応援", stars:3, color:"#be185d", tags:["なかよし"],
+    id:"part_08", name:"114514", namePos:"suf", short:"1145", stars:3, color:"#be185d", tags:["なかよし"],
     cells:[[0,0],[0,1]],
     desc:"【バディ活躍の核】毎ターンバディ援護回数 +1回！",
     sparkDesc:"バディ連続おうえん！（⚡2マス以上で威力+50%、3マス以上で回数+1！）",
@@ -2721,7 +2815,7 @@ const OPS_DB = [
     sparkEffect:{ type:"buddyParade", baseHits:1, mult:1.15 }
   },
   {
-    id:"part_09", name:"ほかほかメロンパン袋", short:"パン", stars:2, color:"#15803d", tags:["おやつ"],
+    id:"part_09", name:"昨日拾った", namePos:"pre", short:"拾い", stars:2, color:"#15803d", tags:["おやつ"],
     cells:[[0,0],[0,1]],
     desc:"最大HP+28・バトル勝利時にHP+14回復",
     sparkDesc:"焼きたておやつタイム（HP+42回復＆シールド+15）",
@@ -2729,7 +2823,7 @@ const OPS_DB = [
     sparkEffect:{ type:"healShield", heal:42, shield:15 }
   },
   {
-    id:"part_10", name:"ぷにぷに肉球クッション", short:"もふ", stars:2, color:"#475569", tags:["もふもふ"],
+    id:"part_10", name:"ぷにぷに肉球の", namePos:"pre", short:"肉球", stars:2, color:"#475569", tags:["もふもふ"],
     cells:[[0,0],[0,1]],
     desc:"毎ターン開始時にシールド+18（ショックをふかふか吸収）",
     sparkDesc:"ふかふか肉球バリア（シールド+55＆スペシャル技をぽよんとガード）",
@@ -2739,7 +2833,7 @@ const OPS_DB = [
 
   // --- 3マス ---
   {
-    id:"part_11", name:"そよ風シャボン玉メーカー", short:"泡玉", stars:4, color:"#0d9488", tags:["パワフル","きらきら"],
+    id:"part_11", name:"そよ風の", namePos:"pre", short:"そよ", stars:4, color:"#0d9488", tags:["パワフル","きらきら"],
     cells:[[0,0],[0,1],[0,2]],
     desc:"ATK+12・45%で追加ヒット！",
     sparkDesc:"ぷくぷく3連シャボン（ATK×0.65倍×3発！）",
@@ -2747,7 +2841,7 @@ const OPS_DB = [
     sparkEffect:{ type:"multiPop", hits:3, mult:0.65 }
   },
   {
-    id:"part_12", name:"ふわふわ肉球の応援ポンポン", short:"ポン", stars:4, color:"#c026d3", tags:["なかよし"],
+    id:"part_12", name:"共鳴する", namePos:"pre", short:"共鳴", stars:4, color:"#c026d3", tags:["なかよし"],
     cells:[[0,0],[0,1],[0,2]],
     desc:"バディ援護ATK+55%！（自分の盤面に置いてもバディを大幅強化！）",
     sparkDesc:"バディ超ごきげん応援（バディATK×2.2倍のダブルアタック！）",
@@ -2755,7 +2849,7 @@ const OPS_DB = [
     sparkEffect:{ type:"buddyCheer", mult:2.2, heal:12 }
   },
   {
-    id:"part_13", name:"《いちごミルクパフェの舞》", short:"パフェ", stars:5, color:"#9f1239", tags:["いちご"],
+    id:"part_13", name:"《いちごミルクパフェの舞》", namePos:"suf", short:"パフェ", stars:5, color:"#9f1239", tags:["いちご"],
     cells:[[0,0],[1,0],[1,1]],
     desc:"【L字奥義】相手に【🍓いちご印】があるなら毎ターン甘〜い追撃＆35%回復！（いちご隣接で+30%）",
     sparkDesc:"特盛りいちごミルクパフェ（ATK×2.2倍＆与えた分の45%HP回復！）",
@@ -2763,7 +2857,7 @@ const OPS_DB = [
     sparkEffect:{ type:"sweetPop", mult:2.2, sweetRatio:0.45 }
   },
   {
-    id:"part_14", name:"《くまさんタンバリン合奏》", short:"合奏", stars:5, color:"#db2777", tags:["なかよし"],
+    id:"part_14", name:"《くまさんタンバリン合奏》", namePos:"suf", short:"合奏", stars:5, color:"#db2777", tags:["なかよし"],
     cells:[[0,0],[1,0],[1,1]],
     desc:"【L字奥義】毎ターン自分＆バディの連携ステップ＆HP+14回復！（なかよし隣接で+30%）",
     sparkDesc:"二人のしゃんしゃん大合奏（自分ATK×1.2＋バディATK×1.8＆HP+35回復！）",
@@ -2771,7 +2865,7 @@ const OPS_DB = [
     sparkEffect:{ type:"symphonySpark", pMult:1.2, bMult:1.8, heal:35 }
   },
   {
-    id:"part_15", name:"くまさん模様のそっくりルーペ", short:"ルーペ", stars:4, color:"#6d28d9", tags:["そっくり"], mimicOp:true,
+    id:"part_15", name:"そっくりすぎる", namePos:"pre", short:"そく", stars:4, color:"#6d28d9", tags:["そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[1,1]],
     desc:"【そっくりOP・L字】そっくり武器のATK+35%＆会心+15%（そっくり盤面で効果2倍！）",
     sparkDesc:"そっくり大発見きらーん（ATK×2.1倍＆コイン+18！）",
@@ -2779,7 +2873,7 @@ const OPS_DB = [
     sparkEffect:{ type:"mimicPop", mult:2.1, coins:18 }
   },
   {
-    id:"part_16", name:"《パチパチわたあめボンボン》", short:"綿飴", stars:5, color:"#ca8a04", tags:["パワフル","きらきら"],
+    id:"part_16", name:"《パチパチわたあめボンボン》", namePos:"suf", short:"綿飴", stars:5, color:"#ca8a04", tags:["パワフル","きらきら"],
     cells:[[0,0],[1,0],[1,1]],
     desc:"【L字ゆかい奥義】毎ターン35%でパチパチわたあめ3連続アタック！",
     sparkDesc:"パチパチ特大わたあめ！（ATK×0.85倍×3連続ヒット！）",
@@ -2789,7 +2883,7 @@ const OPS_DB = [
 
   // --- 4マス ---
   {
-    id:"part_17", name:"《こんぺいとう大シャワー》", short:"流星", stars:5, color:"#1d4ed8", tags:["きらきら"],
+    id:"part_17", name:"《こんぺいとう大シャワー》", namePos:"suf", short:"流星", stars:5, color:"#1d4ed8", tags:["きらきら"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
     desc:"【T字奥義】会心時またはきらきら隣接でこんぺいとう追撃！（⚡複数跨ぎで倍率アップ！）",
     sparkDesc:"きらきら星くずキャンディ雨（ATK×2.6倍の大パワー！）",
@@ -2797,31 +2891,31 @@ const OPS_DB = [
     sparkEffect:{ type:"pop", mult:2.6 }
   },
   {
-    id:"part_18", name:"くまさん模様のぬくぬくこたつ", short:"こたつ", stars:4, color:"#ea580c", tags:["もふもふ","おやつ"],
+    id:"part_18", name:"実家から届いた", namePos:"pre", short:"実家", stars:4, color:"#ea580c", tags:["もふもふ","おやつ"],
     cells:[[0,0],[0,1],[1,0],[1,1]],
     desc:"【2×2】最大HP+55・毎ターンシールド+26・ガード時にみかんお返し！",
-    sparkDesc:"絶対ぬくぬくこたつ要塞（シールド+90＆HP+35回復＆みかんお返し！）",
+    sparkDesc:"実家のぬくぬくこたつ要塞（シールド+90＆HP+35回復＆みかんお返し！）",
     stat:{ maxHp:55, shield:26, mikanCounter:18 },
     sparkEffect:{ type:"healShield", heal:35, shield:90, ptMult:0.9 }
   },
   {
-    id:"part_19", name:"妙にずっしり巨大プリン", short:"プリン", stars:3, color:"#64748b", tags:["パワフル"],
+    id:"part_19", name:"妙に重い", namePos:"pre", short:"重い", stars:3, color:"#64748b", tags:["パワフル"],
     cells:[[0,0],[0,1],[1,0],[1,1]],
     desc:"【2×2】この盤面のATK+42%！（バディの消防車に積むと超エースに）",
-    sparkDesc:"ぷるんっ重量プリンスタンプ（ATK×2.3倍！）",
+    sparkDesc:"ずっしり重量スタンプ（ATK×2.3倍！）",
     stat:{ atk:14, atkPct:0.42 },
     sparkEffect:{ type:"pop", mult:2.3 }
   },
   {
-    id:"part_20", name:"ぷにぷに肉球のそっくりゼリー", short:"ゼリー", stars:5, color:"#9333ea", tags:["そっくり"], mimicOp:true,
+    id:"part_20", name:"異世界転生した", namePos:"pre", short:"転生", stars:5, color:"#9333ea", tags:["そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[1,1],[1,2]],
     desc:"【Z字そっくりOP】ATK+18・⚡超ワザ+35%（そっくり盤面で効果2倍！隣接でさらに+25%）",
-    sparkDesc:"そっくりぷるぷるフラッシュ（ATK×2.7倍のミラクルコンボ！）",
+    sparkDesc:"異世界チートフラッシュ（ATK×2.7倍のミラクルコンボ！）",
     stat:{ atk:18, sparkBoost:0.35 },
     sparkEffect:{ type:"mimicPop", mult:2.7, coins:25 }
   },
   {
-    id:"part_21", name:"いちごミルク味の特製エール", short:"エール", stars:5, color:"#e11d48", tags:["なかよし"],
+    id:"part_21", name:"改・完全体（仮）", namePos:"suf", short:"完全", stars:5, color:"#e11d48", tags:["なかよし"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
     desc:"【T字バディ奥義】バディ援護回数+1回＆バディATK+40%！",
     sparkDesc:"相棒フルパレード！（バディがダブルアタック応援＋⚡複数踏みに応じて回数＆威力アップ！）",
@@ -2831,23 +2925,23 @@ const OPS_DB = [
 
   // --- v0.5 追加：楽しいふしぎ形OPパーツ ---
   {
-    id:"part_22", name:"くまさん模様のティーセット", short:"紅茶", stars:3, color:"#059669", tags:["おやつ","なかよし"],
+    id:"part_22", name:"デラックス", namePos:"suf", short:"DX", stars:3, color:"#059669", tags:["おやつ","なかよし"],
     cells:[[0,1],[1,0],[1,1]],
     desc:"【逆L字】最大HP+32・毎Tシールド+12・バトル勝利時HP+16回復！",
-    sparkDesc:"優雅なミルクティータイム（HP+55回復＆シールド+38！）",
+    sparkDesc:"優雅なデラックスタイム（HP+55回復＆シールド+38！）",
     stat:{ maxHp:32, shield:12, winHeal:16 },
     sparkEffect:{ type:"healShield", heal:55, shield:38 }
   },
   {
-    id:"part_23", name:"ふわふわ肉球のそっくり判子", short:"判子", stars:3, color:"#7e22ce", tags:["そっくり","きらきら"], mimicOp:true,
+    id:"part_23", name:"ゴールド", namePos:"suf", short:"金", stars:3, color:"#7e22ce", tags:["そっくり","きらきら"], mimicOp:true,
     cells:[[0,0],[1,0]],
     desc:"【縦2マス・そっくりOP】ATK+9・会心+10%（そっくり武器上では効果2倍！）",
-    sparkDesc:"そっくり肉球はなまる判子（ATK×1.7倍＆コイン+14！）",
+    sparkDesc:"まばゆいゴールドはなまる（ATK×1.7倍＆コイン+14！）",
     stat:{ atk:9, crit:10 },
     sparkEffect:{ type:"mimicPop", mult:1.7, coins:14 }
   },
   {
-    id:"part_24", name:"《くるくるキャンディ風車》", short:"風車", stars:5, color:"#0369a1", tags:["きらきら","パワフル"],
+    id:"part_24", name:"《くるくるキャンディ風車》", namePos:"suf", short:"風車", stars:5, color:"#0369a1", tags:["きらきら","パワフル"],
     cells:[[0,1],[1,0],[1,1],[1,2],[2,1]],
     desc:"【十字5マス大ロマン】ATK+24・会心+15%・⚡超ワザ+30%！（⚡を大量に踏める！）",
     sparkDesc:"全方位いちごキャンディ旋風（ATK×2.9倍の特大フィニッシュ！）",
@@ -2855,6 +2949,27 @@ const OPS_DB = [
     sparkEffect:{ type:"pop", mult:2.9 }
   }
 ];
+
+function renderOpPosTag(opDef) {
+  if (!opDef) return "";
+  return opDef.namePos === "suf"
+    ? `<span class="pos-tag pos-suf">接尾</span>`
+    : `<span class="pos-tag pos-pre">接頭</span>`;
+}
+
+function composeWeaponName(wepDef, placedItems) {
+  const baseName = (wepDef && wepDef.name) ? wepDef.name : "武器";
+  if (!Array.isArray(placedItems) || placedItems.length === 0) return baseName;
+  let pre = "";
+  let suf = "";
+  placedItems.forEach(it => {
+    const def = it.def || getOpDef(it.opId);
+    if (!def) return;
+    if (def.namePos === "suf") suf += def.name;
+    else pre += def.name;
+  });
+  return pre + baseName + suf;
+}
 
 function getOpDef(id) { return OPS_DB.find(o => o.id === id) || OPS_DB[0]; }
 
@@ -2998,13 +3113,15 @@ function createInitialDailyState() {
     customLastTime: "",
     custom2TodayCount: 0,
     custom2Total: 0,
-    custom2LastTime: ""
+    custom2RewardedToday: false,
+    custom2LastTime: "",
+    custom2LastTs: 0
   };
 }
 
 function createInitialState() {
   const st = {
-    version: "0.7.8",
+    version: "0.8.0",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -3046,7 +3163,7 @@ function createInitialState() {
   return st;
 }
 
-/** セーブデータの安全正規化（v0.7.8 クリーン構成） */
+/** セーブデータの安全正規化（v0.8.0 クリーン構成） */
 function migrateStateIfNeeded(st) {
   if (!st || !st.meta) return createInitialState();
   const m = st.meta;
@@ -3088,7 +3205,9 @@ function migrateStateIfNeeded(st) {
       customLastTime: typeof prevDaily.customLastTime === "string" ? prevDaily.customLastTime : "",
       custom2TodayCount: Number(prevDaily.custom2TodayCount) || 0,
       custom2Total: Number(prevDaily.custom2Total) || 0,
-      custom2LastTime: typeof prevDaily.custom2LastTime === "string" ? prevDaily.custom2LastTime : ""
+      custom2RewardedToday: !!prevDaily.custom2RewardedToday,
+      custom2LastTime: typeof prevDaily.custom2LastTime === "string" ? prevDaily.custom2LastTime : "",
+      custom2LastTs: Number(prevDaily.custom2LastTs) || 0
     };
   }
 
@@ -3158,7 +3277,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "0.7.8";
+  st.version = "0.8.0";
   return st;
 }
 
@@ -3193,6 +3312,7 @@ function createFreshRunObj(st) {
   const startMaxHp = 110 + pDef.baseHp + (pRec.lv - 1) * 4 + Math.floor(bDef.baseHp * 0.5) + (bRec.lv - 1) * 2;
 
   const starterOps = [
+    { uid: genUid("part"), opId: "part_01" },
     { uid: genUid("part"), opId: "part_02" },
     { uid: genUid("part"), opId: "part_04" }
   ];
@@ -3503,6 +3623,31 @@ function formatRemainJp(diffMin) {
   return `あと${m}分`;
 }
 
+function formatElapsedJp(diffMs) {
+  const totalMin = Math.max(0, Math.floor(diffMs / 60000));
+  if (totalMin < 1) return "1分未満";
+  const days = Math.floor(totalMin / 1440);
+  const hours = Math.floor((totalMin % 1440) / 60);
+  const mins = totalMin % 60;
+  if (days > 0) {
+    if (hours > 0 && mins > 0) return `${days}日${hours}時間${mins}分`;
+    if (hours > 0) return `${days}日${hours}時間`;
+    if (mins > 0) return `${days}日${mins}分`;
+    return `${days}日`;
+  }
+  if (hours > 0 && mins > 0) return `${hours}時間${mins}分`;
+  if (hours > 0) return `${hours}時間`;
+  return `${mins}分`;
+}
+
+function formatDateTimeShort(dateObj) {
+  const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const dd = String(dateObj.getDate()).padStart(2, "0");
+  const hh = String(dateObj.getHours()).padStart(2, "0");
+  const mi = String(dateObj.getMinutes()).padStart(2, "0");
+  return `${mm}/${dd} ${hh}:${mi}`;
+}
+
 function syncDailyBonus() {
   if (!state || !state.meta || !state.meta.daily) return;
   const d = state.meta.daily;
@@ -3526,7 +3671,7 @@ function syncDailyBonus() {
     d.customTodayCount = 0;
     d.customLastTime = "";
     d.custom2TodayCount = 0;
-    d.custom2LastTime = "";
+    d.custom2RewardedToday = false;
   }
 }
 
@@ -3705,18 +3850,10 @@ function claimCustomReward(kind, slot = 1) {
   syncDailyBonus();
   const d = state.meta.daily;
   const now = new Date();
+  const nowMs = now.getTime();
   const nowHHMM = formatMinToHHMM(now.getHours() * 60 + now.getMinutes());
+  const nowShort = formatDateTimeShort(now);
   const isSlot2 = (slot === 2);
-
-  if (isSlot2) {
-    d.custom2TodayCount = (d.custom2TodayCount || 0) + 1;
-    d.custom2Total = (d.custom2Total || 0) + 1;
-    d.custom2LastTime = nowHHMM;
-  } else {
-    d.customTodayCount = (d.customTodayCount || 0) + 1;
-    d.customTotal = (d.customTotal || 0) + 1;
-    d.customLastTime = nowHHMM;
-  }
 
   const table1 = {
     normal:  { name: "🌸 汎用ごほうび①・ノーマル",   gems: 15, coins: 15, bond: 2 },
@@ -3728,16 +3865,53 @@ function claimCustomReward(kind, slot = 1) {
   };
   const tbl = isSlot2 ? table2 : table1;
   const r = tbl[kind] || tbl.normal;
-  state.meta.gems += r.gems;
-  state.run.coins += r.coins;
-  gainBuddyBond(r.bond);
-  haptic(16);
-  playSfx("gem");
-  addLog(`${r.name}（${nowHHMM}）！💎+${r.gems} & 🪙+${r.coins} ゲット！`, "gold");
-  showToast(`${r.name}！💎+${r.gems} & 🪙+${r.coins}`);
-  if (kind === "special") {
-    setBuddyQuip("スペシャルごほうびだー！すっごくがんばったね！！");
+
+  if (isSlot2) {
+    const prevTs = Number(d.custom2LastTs) || 0;
+    const gapText = prevTs > 0 ? `前回から ${formatElapsedJp(nowMs - prevTs)}` : "";
+    const grantReward = !d.custom2RewardedToday;
+
+    d.custom2TodayCount = (d.custom2TodayCount || 0) + 1;
+    d.custom2Total = (d.custom2Total || 0) + 1;
+    d.custom2LastTime = nowShort;
+    d.custom2LastTs = nowMs;
+
+    if (grantReward) {
+      d.custom2RewardedToday = true;
+      state.meta.gems += r.gems;
+      state.run.coins += r.coins;
+      gainBuddyBond(r.bond);
+      haptic(16);
+      playSfx("gem");
+      const gapNote = gapText ? `・${gapText}` : "";
+      addLog(`${r.name}（${nowHHMM}${gapNote}）！💎+${r.gems} & 🪙+${r.coins} ゲット！`, "gold");
+      showToast(`${r.name}！💎+${r.gems} & 🪙+${r.coins}${gapText ? `（${gapText}）` : ""}`);
+      if (kind === "special") {
+        setBuddyQuip("スペシャルごほうびだー！すっごくがんばったね！！");
+      }
+    } else {
+      haptic(10);
+      playSfx("snap");
+      const gapNote = gapText ? `・${gapText}` : "";
+      addLog(`📝 ${r.name} 記録（${nowHHMM}${gapNote}／本日${d.custom2TodayCount}回目）`, "sys");
+      showToast(`📝 記録したよ！（本日${d.custom2TodayCount}回目${gapText ? `／${gapText}` : ""}）`);
+    }
+  } else {
+    d.customTodayCount = (d.customTodayCount || 0) + 1;
+    d.customTotal = (d.customTotal || 0) + 1;
+    d.customLastTime = nowHHMM;
+    state.meta.gems += r.gems;
+    state.run.coins += r.coins;
+    gainBuddyBond(r.bond);
+    haptic(16);
+    playSfx("gem");
+    addLog(`${r.name}（${nowHHMM}）！💎+${r.gems} & 🪙+${r.coins} ゲット！`, "gold");
+    showToast(`${r.name}！💎+${r.gems} & 🪙+${r.coins}`);
+    if (kind === "special") {
+      setBuddyQuip("スペシャルごほうびだー！すっごくがんばったね！！");
+    }
   }
+
   updateAllUI(); renderDailyModalUI(); saveGame();
 }
 
@@ -3868,11 +4042,44 @@ function renderDailyModalUI() {
     metaFree.textContent = `今日：${d.customTodayCount || 0}回${t1} ／ 累計：${d.customTotal || 0}回`;
   }
 
-  // 5. 汎用ごほうび②
+  // 5. 汎用ごほうび②（初回のみごほうび／2回目以降は記録のみ＋経過時間表示）
   const metaFree2 = document.getElementById("dailyFreeMeta2");
   if (metaFree2) {
-    const t2 = d.custom2LastTime ? `（最終 ${d.custom2LastTime}）` : "";
-    metaFree2.textContent = `今日：${d.custom2TodayCount || 0}回${t2} ／ 累計：${d.custom2Total || 0}回`;
+    metaFree2.textContent = `今日：${d.custom2TodayCount || 0}回 ／ 累計：${d.custom2Total || 0}回`;
+  }
+  const elElapsed2 = document.getElementById("dailyFreeElapsed2");
+  if (elElapsed2) {
+    const lastTs = Number(d.custom2LastTs) || 0;
+    if (lastTs > 0) {
+      const diffMs = Math.max(0, Date.now() - lastTs);
+      const elapsedTxt = formatElapsedJp(diffMs);
+      const lastLabel = d.custom2LastTime || formatDateTimeShort(new Date(lastTs));
+      elElapsed2.innerHTML = `⏱️ 前回：<b>${lastLabel}</b>（現在 <b>${elapsedTxt}</b> 経過）`;
+    } else {
+      elElapsed2.textContent = "⏱️ 前回：まだ記録がありません";
+    }
+  }
+  const badgeRew2 = document.getElementById("dailyFreeRewardBadge2");
+  if (badgeRew2) {
+    if (d.custom2RewardedToday) {
+      badgeRew2.textContent = "✅ 本日ごほうび済（記録のみ）";
+      badgeRew2.className = "badge badge-green";
+    } else {
+      badgeRew2.textContent = "🎁 本日初回ごほうびあり";
+      badgeRew2.className = "badge badge-gold";
+    }
+  }
+  const btnC2N = document.getElementById("btnCustom2Normal");
+  if (btnC2N) {
+    btnC2N.innerHTML = d.custom2RewardedToday
+      ? `<div>🍀 ごほうび②・ノーマル</div><small>📝 記録のみ（本日ごほうび済）</small>`
+      : `<div>🍀 ごほうび②・ノーマル</div><small>💎+15 🪙+15（日1回）</small>`;
+  }
+  const btnC2S = document.getElementById("btnCustom2Special");
+  if (btnC2S) {
+    btnC2S.innerHTML = d.custom2RewardedToday
+      ? `<div>✨ ごほうび②・スペシャル</div><small>📝 記録のみ（本日ごほうび済）</small>`
+      : `<div>✨ ごほうび②・スペシャル</div><small>💎+50 🪙+30（日1回）</small>`;
   }
 }
 
@@ -4003,9 +4210,10 @@ function evaluateBoard(who) {
 
   const finalAtk = Math.round((wepDef.baseAtk + lvAtk + atkAdd) * atkPct * lvTierMult * charAtkMult);
   const sparkItems = items.filter(it => it.sparksHit > 0);
+  const composedName = composeWeaponName(wepDef, items);
 
   return {
-    wepDef, rec, cir, items, sparkItems, cellToItem,
+    wepDef, rec, cir, items, sparkItems, cellToItem, composedName,
     charInfo, favMatch, dupes,
     filledCount, totalCells: validCells.length, perfectFit, fitMult,
     atk: finalAtk,
@@ -4731,7 +4939,7 @@ function renderPickModal() {
         <div>${renderMiniShapeHtml(op.cells, op.color)}</div>
         <div style="flex:1;">
           <div class="row-between">
-            <strong class="r-${op.stars}">★${op.stars} ${op.name}</strong>
+            <strong class="r-${op.stars}">${renderOpPosTag(op)}★${op.stars} ${op.name}</strong>
             <span class="badge">${op.cells.length}マス / ${op.tags.join("・")}</span>
           </div>
           <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">常時：${op.desc}</div>
@@ -4747,7 +4955,7 @@ function renderPickModal() {
           <div>${renderMiniShapeHtml(op.cells, op.color)}</div>
           <div style="flex:1;">
             <div class="row-between">
-              <strong class="r-${op.stars}">★${op.stars} ${op.name}</strong>
+              <strong class="r-${op.stars}">${renderOpPosTag(op)}★${op.stars} ${op.name}</strong>
               <span class="badge badge-gold">🪙 ${price}</span>
             </div>
             <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">常時：${op.desc}</div>
@@ -4898,7 +5106,7 @@ function runBattleTurn() {
     if (battle.isBoss && p.wepDef.bossBonus) d = Math.round(d * (1 + p.wepDef.bossBonus));
     battle.hp = Math.max(0, battle.hp - d);
     turnPt += d;
-    addBtLog(`🗡️ ${state.meta.playerName}『${p.wepDef.name}』${h > 0 ? "ダブルアタック" : "アタック"}！ ${d}ダメ${isCrit ? "💥" : ""}`, isCrit ? "lg-gold" : "");
+    addBtLog(`🗡️ ${state.meta.playerName}『${p.composedName}』${h > 0 ? "ダブルアタック" : "アタック"}！ ${d}ダメ${isCrit ? "💥" : ""}`, isCrit ? "lg-gold" : "");
 
     if (p.healOnHit > 0) {
       state.run.hp = Math.min(state.run.maxHp, state.run.hp + p.healOnHit);
@@ -4940,7 +5148,7 @@ function runBattleTurn() {
     const bd = Math.max(4, Math.round((cs.buddyFinalAtk - (b.wepDef.slipThrough ? 0 : battle.def * 0.35)) * (isCrit ? b.luckyPow : 1.0)));
     battle.hp = Math.max(0, battle.hp - bd);
     turnPt += bd;
-    addBtLog(`🤝 ${state.meta.buddyName}『${b.wepDef.name}』救援${cs.buddyTotalHits > 1 ? "#" + (bh + 1) : ""}！ ${bd}ダメ${isCrit ? "💥" : ""}`, "lg-buddy");
+    addBtLog(`🤝 ${state.meta.buddyName}『${b.composedName}』救援${cs.buddyTotalHits > 1 ? "#" + (bh + 1) : ""}！ ${bd}ダメ${isCrit ? "💥" : ""}`, "lg-buddy");
     if (b.healOnHit > 0) state.run.hp = Math.min(state.run.maxHp, state.run.hp + b.healOnHit);
   }
 
@@ -4992,7 +5200,7 @@ function activateSparkCircuit(who) {
   const actorAtk = who === "player" ? cs.p.atk : cs.buddyFinalAtk;
   const sparkGlobal = cs.sparkMultTotal;
 
-  addBtLog(`⚡⚡ ${actorName}の『${boardEval.wepDef.name}』スパーク回路・全開点火!!`, "lg-gold");
+  addBtLog(`⚡⚡ ${actorName}の『${boardEval.composedName}』スパーク回路・全開点火!!`, "lg-gold");
 
   if (boardEval.sparkItems.length === 0) {
     const fb = Math.round(actorAtk * 1.2);
@@ -5928,7 +6136,7 @@ function renderPuzzle() {
   const wrap = document.getElementById("boardWrap");
   wrap.classList.toggle("perfect", ev.perfectFit);
 
-  document.getElementById("pzWepName").innerHTML = `<span class="r-${wDef.stars}">★${wDef.stars} ${wDef.name}</span> Lv.${ev.rec.lv}`;
+  document.getElementById("pzWepName").innerHTML = `<span class="r-${wDef.stars}">★${wDef.stars} ${ev.composedName}</span> Lv.${ev.rec.lv}`;
   document.getElementById("pzCircuitBadge").textContent = ev.cir.label;
   document.getElementById("pzFitBadge").className = "badge " + (ev.perfectFit ? "badge-gold" : "");
   document.getElementById("pzFitBadge").textContent = ev.perfectFit ? "✨ PERFECT FIT!! (+25%)" : `${ev.filledCount}/${ev.totalCells}マス`;
@@ -6010,7 +6218,7 @@ function renderPuzzle() {
           ${renderMiniShapeHtml(rotCells, def.color)}
         </div>
         <div style="flex:1;">
-          <strong class="r-${def.stars}">★${def.stars} ${def.name}</strong>${plusBadge} <span class="badge">${def.tags.join("・")}</span>
+          <strong class="r-${def.stars}">${renderOpPosTag(def)}★${def.stars} ${def.name}</strong>${plusBadge} <span class="badge">${def.tags.join("・")}</span>
           <div style="color:#cbd5e1; font-size:10.5px;">常時：${def.desc}</div>
           <div style="color:#fde68a; font-size:10.3px;">⚡超ワザ：${def.sparkDesc}</div>
         </div>
@@ -6043,7 +6251,7 @@ function renderPuzzle() {
       card.innerHTML = `
         <div class="row-between" style="flex-wrap:nowrap; gap:4px; align-items:flex-start;">
           <div style="min-width:0;">
-            <strong class="r-${def.stars} op-card-title" style="display:block;">${def.name}${item.plus > 0 ? `<span class="op-plus-badge">+${item.plus}</span>` : ""}</strong>
+            <strong class="r-${def.stars} op-card-title" style="display:block;">${renderOpPosTag(def)}${def.name}${item.plus > 0 ? `<span class="op-plus-badge">+${item.plus}</span>` : ""}</strong>
             ${canMerge ? `<span class="op-merge-chip">✨合成OK</span>` : ""}
           </div>
           ${renderMiniShapeHtml(sel ? rotateCells(def.cells, selectedOpRot) : def.cells, def.color)}
@@ -6200,7 +6408,7 @@ function renderStatusPreview() {
     return `
       <div style="background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:9px;">
         <div class="row-between">
-          <strong>${title}：${ev.wepDef.name} Lv.${ev.rec.lv} (${ev.cir.label})</strong>
+          <strong>${title}：${ev.composedName} Lv.${ev.rec.lv} (${ev.cir.label})</strong>
           <span class="badge badge-blue">実効ATK ${actorAtk}${ev.perfectFit ? " ✨FIT+25%" : ""}</span>
         </div>
         <div style="margin-top:4px;">${list}</div>
@@ -6361,8 +6569,18 @@ function updateAllUI() {
   }
   document.getElementById("uiPName").textContent = pChar.displayName + (pChar.rec.dupes > 0 ? ` +${pChar.rec.dupes}` : "");
   document.getElementById("uiBName").textContent = bChar.displayName + (bChar.rec.dupes > 0 ? ` +${bChar.rec.dupes}` : "");
-  document.getElementById("uiPWepTag").textContent = `${cs.p.favMatch ? "✨" : ""}${cs.p.wepDef.name} Lv.${cs.p.rec.lv}`;
-  document.getElementById("uiBWepTag").textContent = `${cs.b.favMatch ? "✨" : ""}${cs.b.wepDef.name} Lv.${cs.b.rec.lv}`;
+  document.getElementById("uiPWepTag").textContent = `${cs.p.favMatch ? "✨得意 " : ""}Lv.${cs.p.rec.lv}`;
+  document.getElementById("uiBWepTag").textContent = `${cs.b.favMatch ? "✨得意 " : ""}Lv.${cs.b.rec.lv}`;
+  const pFullEl = document.getElementById("uiPWepFull");
+  if (pFullEl) {
+    pFullEl.classList.toggle("perfect", !!cs.p.perfectFit);
+    pFullEl.innerHTML = `<span class="r-${cs.p.wepDef.stars}">🗡️ ${cs.p.composedName}</span>` + (cs.p.perfectFit ? ` <span class="badge badge-gold" style="font-size:8.5px;">FIT!</span>` : "");
+  }
+  const bFullEl = document.getElementById("uiBWepFull");
+  if (bFullEl) {
+    bFullEl.classList.toggle("perfect", !!cs.b.perfectFit);
+    bFullEl.innerHTML = `<span class="r-${cs.b.wepDef.stars}">🤝 ${cs.b.composedName}</span>` + (cs.b.perfectFit ? ` <span class="badge badge-gold" style="font-size:8.5px;">FIT!</span>` : "");
+  }
   document.getElementById("uiPHpTxt").textContent = `${state.run.hp}/${state.run.maxHp}`;
   document.getElementById("uiShieldTxt").textContent = state.run.shield > 0 ? `(🛡️+${state.run.shield})` : "";
   document.getElementById("barPHp").style.width = (state.run.hp / state.run.maxHp * 100) + "%";
@@ -6438,11 +6656,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog("🏝️ 『七花ループ v0.7.8』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+        addLog("🏝️ 『七花ループ v0.8.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     } else {
       state = createInitialState();
-      addLog("🏝️ 『七花ループ v0.7.8』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+      addLog("🏝️ 『七花ループ v0.8.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
