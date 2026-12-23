@@ -1,21 +1,24 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.8.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v0.9.0
   ---------------------------------------------------------------------------
-  【v0.8 の主なアップデート】
-  1. 🧩 2Dパズル×トンチキ合成武器名システムを搭載！（前身『七花』の魂を継承！）
-     - OPパーツ全24種に［接頭］／［接尾］を設定（くまさん模様の・やや湿った・半額の・実家から届いた・草・（笑）・114514 等）
-     - 盤面にOPをハメるたびに武器名がリアルタイムで合体＆進化！（例：くまさん模様のカラドボルグ114514（笑））
-     - 組み上がったトンチキ武器のフルネームを冒険タブのキャラ欄・パズル・バトルログ・回路詳細へ反映
-     - 新武器『カラドボルグ』『マサムネ（鶏むね肉）』を追加（全18種）
-  2. v0.7系 キャラガチャ＆編成・歩数手入力一本化・デイリー（草/魚/豆・タイムスケジュール・あいうべ・ぽかぽか・汎用①②）
-  3. 完全オフライン単一HTML
+  【v0.9 の主なアップデート】
+  1. 🗺️ 縦長ロの字26マス（7×8外周）＋ 🚩スタート＆🏁ゴールBOSS（ビタ止まり）＋ 無限マップ生成！
+     - ゴールBOSS撃破で青天井の次ステージ（STAGE 2, 3, ...）を自動生成！
+     - 特殊マップ6種を抽選：通常島／✨メタル島（精算EXP爆盛り）／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️ほっこり温泉島
+     - ミニゲームなしの即テンポネタマス：🌀追い風ワープ／🛠️謎の改造おじさん／💰自販機の下／❓はてなマス
+  2. 🏃 アニメーション原型（将来のドット絵化用フック搭載）
+     - ダイス回転 → 仮キャラピンが1マスずつポンッ・ポンッと跳ねて歩く非同期移動シーケンス
+     - バトルミニステージ（左：メイン＆バディ vs 右：相手）＋踏み込み・揺れ・ダメージ数字ポップ・⚡点火フラッシュ
+  3. ♾️ キャラLv＆武器Lv＆潜れるステージ数すべて青天井！帰還精算で武器2本＋キャラ2人が一気にレベルアップ！
+  4. v0.8系 2Dパズル×トンチキ合成武器名・編成ガチャキャラ名統一・プレイヤー名設定・デイリー＆歩数手入力
+  5. 完全オフライン単一HTML
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.8.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v0.9.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -387,11 +390,11 @@
     gap: 3px;
   }
 
-  /* ロの字ループ盤面 (6x6外周 = 20マス) */
+  /* ロの字ループ盤面 (7x8外周 = 26マス・スタート＆ゴール制) */
   .loop-board {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-rows: repeat(6, minmax(42px, auto));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(38px, auto));
     gap: 3px;
     width: 100%;
     max-width: 520px;
@@ -400,40 +403,64 @@
   }
   .ltile {
     position: relative;
-    border-radius: 8px;
+    border-radius: 7px;
     border: 1px solid var(--border);
     background: #141e36;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 3px 2px;
+    padding: 2px 1px;
     text-align: center;
-    font-size: 10px;
-    min-height: 44px;
-    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    font-size: 9.5px;
+    min-height: 40px;
+    transition: transform 0.12s, box-shadow 0.14s, border-color 0.14s, opacity 0.14s;
   }
-  .ltile-icon { font-size: 15px; line-height: 1.1; }
-  .ltile-lbl { font-size: 8.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; max-width: 100%; }
-  .ltile.t-camp { background: linear-gradient(135deg, #13384c, #1e3a5f); border-color: #38bdf8; }
+  .ltile-icon { font-size: 14px; line-height: 1.08; }
+  .ltile-lbl { font-size: 7.8px; color: var(--text-muted); white-space: nowrap; overflow: hidden; max-width: 100%; }
+  .ltile.t-start, .ltile.t-camp { background: linear-gradient(135deg, #0c4a6e, #1e3a5f); border-color: #38bdf8; }
   .ltile.t-battle { background: #26172a; border-color: #6b21a8; }
+  .ltile.t-metal { background: linear-gradient(135deg, #334155, #64748b); border-color: #e2e8f0; box-shadow: inset 0 0 8px rgba(255,255,255,0.28); }
   .ltile.t-elite { background: #361722; border-color: #e11d48; }
-  .ltile.t-boss { background: linear-gradient(135deg, #4c1120, #7f1d1d); border-color: #f87171; }
+  .ltile.t-boss { background: linear-gradient(135deg, #5c1022, #991b1b); border-color: #fbbf24; box-shadow: inset 0 0 8px rgba(251,191,36,0.35); }
   .ltile.t-loot { background: #142e29; border-color: #10b981; }
+  .ltile.t-treasure { background: linear-gradient(135deg, #422006, #78350f); border-color: #fbbf24; }
   .ltile.t-shop { background: #2b2314; border-color: #d97706; }
   .ltile.t-buddy { background: #331830; border-color: #ec4899; }
+  .ltile.t-warp { background: linear-gradient(135deg, #0c4a6e, #155e75); border-color: #22d3ee; }
+  .ltile.t-mod { background: linear-gradient(135deg, #3b0764, #581c87); border-color: #c084fc; }
+  .ltile.t-vending { background: linear-gradient(135deg, #1e293b, #365314); border-color: #84cc16; }
+  .ltile.t-mystery { background: linear-gradient(135deg, #1e1b4b, #312e81); border-color: #818cf8; }
+  .ltile.passed { opacity: 0.62; }
   .ltile.cur {
+    opacity: 1;
     border: 2px solid var(--gold);
-    box-shadow: 0 0 12px rgba(251,191,36,0.75);
-    transform: scale(1.04);
+    box-shadow: 0 0 12px rgba(251,191,36,0.82);
+    transform: scale(1.05);
     z-index: 3;
   }
   .player-pin {
-    position: absolute; top: -5px; right: -4px;
-    width: 20px; height: 20px; border-radius: 50%;
+    position: absolute; top: -6px; right: -4px;
+    width: 22px; height: 22px; border-radius: 50%;
     border: 2px solid var(--gold); background: #0f172a;
-    object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.75);
+    z-index: 5;
+  }
+  .player-pin[data-anim="walk"] {
+    animation: pinHop 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .player-pin[data-anim="warp"] {
+    animation: pinWarp 0.14s ease-out;
+  }
+  @keyframes pinHop {
+    0% { transform: translateY(0) scale(0.92); }
+    45% { transform: translateY(-7px) scale(1.16); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes pinWarp {
+    0% { transform: scale(1.3) rotate(-14deg); filter: brightness(1.5); }
+    100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
   }
   .loop-center {
-    grid-column: 2 / 6;
-    grid-row: 2 / 6;
+    grid-column: 2 / 7;
+    grid-row: 2 / 8;
     background: #0b1120;
     border: 1px solid #2b3c66;
     border-radius: 12px;
@@ -443,6 +470,165 @@
     justify-content: space-between;
     gap: 5px;
     min-width: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  /* 特殊マップ突入フラッシュバナー */
+  .stage-banner {
+    display: none;
+    position: absolute;
+    left: 6px; right: 6px; top: 8px;
+    z-index: 12;
+    padding: 7px 9px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(90deg, #b45309, #d97706);
+    border: 2px solid #fde047;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.72);
+    animation: stageBannerPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .stage-banner.show { display: block; }
+  @keyframes stageBannerPop {
+    0% { transform: translateY(-10px) scale(0.9); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  /* ダイス回転アニメ */
+  .dice-anim.rolling {
+    animation: diceRollSpin 0.11s linear infinite;
+  }
+  @keyframes diceRollSpin {
+    0% { transform: rotate(-18deg) scale(1.12); }
+    50% { transform: rotate(18deg) scale(0.92); }
+    100% { transform: rotate(-18deg) scale(1.12); }
+  }
+  /* バトル用ミニドット絵ステージ原型（Antigravity差し替えフック） */
+  .bt-arena {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 8px 12px 6px;
+    min-height: 76px;
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 20%, rgba(96, 165, 250, 0.16), #070c18 75%);
+    border: 1px solid #263554;
+    overflow: hidden;
+  }
+  .bt-arena.spark-flash {
+    animation: arenaFlash 0.34s ease-out;
+  }
+  @keyframes arenaFlash {
+    0% { box-shadow: inset 0 0 36px rgba(251, 191, 36, 0.95); border-color: #fde047; }
+    100% { box-shadow: none; border-color: #263554; }
+  }
+  .bt-side {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    position: relative;
+  }
+  .sprite-actor {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sprite-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 2px solid #60a5fa;
+    background: #0f172a;
+    object-fit: cover;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.65);
+  }
+  .sprite-avatar.buddy {
+    width: 30px;
+    height: 30px;
+    border-color: #f472b6;
+  }
+  .sprite-rival-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    border: 2px solid #f87171;
+    background: linear-gradient(135deg, #3b1020, #1e1024);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+  }
+  .sprite-rival-box.is-metal {
+    border-color: #f8fafc;
+    background: linear-gradient(135deg, #64748b, #e2e8f0, #475569);
+    box-shadow: 0 0 14px rgba(226, 232, 240, 0.7);
+  }
+  .sprite-rival-box.is-boss {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    border-color: #fbbf24;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+  }
+  .sprite-lbl {
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #cbd5e1;
+    max-width: 56px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sprite-actor[data-anim="idle"] { animation: actorIdle 1.6s ease-in-out infinite; }
+  .sprite-actor[data-anim="attack"] { animation: actorAtkRight 0.22s ease-out; }
+  .sprite-actor[data-anim="attack-left"] { animation: actorAtkLeft 0.22s ease-out; }
+  .sprite-actor[data-anim="hit"] { animation: actorHitShake 0.24s ease-out; }
+  .sprite-actor[data-anim="win"] { animation: pinHop 0.35s ease-out infinite; }
+  @keyframes actorIdle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes actorAtkRight {
+    0% { transform: translateX(0); }
+    45% { transform: translateX(18px) scale(1.1); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes actorAtkLeft {
+    0% { transform: translateX(0); }
+    45% { transform: translateX(-18px) scale(1.1); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes actorHitShake {
+    0%, 100% { transform: translateX(0); filter: brightness(1); }
+    25% { transform: translateX(-5px); filter: brightness(1.8); }
+    65% { transform: translateX(5px); filter: brightness(1.5); }
+  }
+  .dmg-pop {
+    position: absolute;
+    top: 4px;
+    font-size: 13px;
+    font-weight: 900;
+    pointer-events: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+    animation: dmgFloat 0.65s ease-out forwards;
+    z-index: 8;
+    white-space: nowrap;
+  }
+  .dmg-pop.crit { color: #fde047; font-size: 15px; }
+  .dmg-pop.normal { color: #ffffff; }
+  .dmg-pop.buddy { color: #f9a8d4; }
+  .dmg-pop.taken { color: #fca5a5; }
+  .dmg-pop.heal { color: #86efac; }
+  @keyframes dmgFloat {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    35% { transform: translateY(-10px) scale(1.15); opacity: 1; }
+    100% { transform: translateY(-24px) scale(0.95); opacity: 0; }
   }
   .dice-btn {
     width: 100%;
@@ -1446,12 +1632,10 @@
 <div class="app-shell">
   <!-- 上部固定ヘッダー -->
   <header class="app-header">
-    <div class="row-between">
-      <div class="row-gap" style="gap:4px;">
-        <strong style="font-size:14px;">🏝️ 七花ループ</strong>
-        <span id="uiLoopBadge" class="chip chip-gold">🔄 1周目</span>
-        <span id="uiCoinChip" class="chip">🪙 0</span>
-        <span id="uiGemChip" class="chip chip-cyan pressable" style="cursor:pointer;" onclick="switchTab('gacha')">💎 150</span>
+    <div class="row-between" style="gap:4px;">
+      <div class="row-gap" style="gap:5px; min-width:0;">
+        <strong style="font-size:14px; white-space:nowrap;">🏝️ 七花ループ</strong>
+        <span id="uiOwnerChip" class="chip chip-purple pressable" style="cursor:pointer; max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた ✏️</span>
       </div>
       <div class="row-gap" style="gap:3px;">
         <button class="btn-sm btn-green daily-btn-dot" id="btnOpenDaily" onclick="openDailyModal()">🎁 デイリー</button>
@@ -1460,6 +1644,11 @@
         <button class="btn-sm btn-primary" onclick="openModal('modalHelp')">？</button>
         <button class="btn-sm" onclick="openSettings()">⚙️</button>
       </div>
+    </div>
+    <div class="row-gap" style="gap:4px; margin-top:4px;">
+      <span id="uiLoopBadge" class="chip chip-gold">🔄 1周目</span>
+      <span id="uiCoinChip" class="chip">🪙 0</span>
+      <span id="uiGemChip" class="chip chip-cyan pressable" style="cursor:pointer;" onclick="switchTab('gacha')">💎 150</span>
     </div>
     <!-- リアル歩数ゲージ（タップですぐ歩数入力モーダルが開く） -->
     <div class="header-step-tap pressable" onclick="openStepModal()" title="タップして歩数を入力・難易度変更">
@@ -1483,45 +1672,68 @@
         </div>
         <div class="loop-board" id="loopBoard">
           <div class="loop-center" id="loopCenter">
+            <!-- 特殊マップ突入フラッシュバナー -->
+            <div class="stage-banner" id="stageBanner"></div>
+
             <!-- 探索時 -->
             <div class="explore-stage" id="exploreStage">
               <div>
                 <div class="row-between" style="font-size:11px;">
-                  <strong id="uiCurTileName" style="color:#7dd3fc;">🏕️ 無人島の拠点</strong>
+                  <strong id="uiCurTileName" style="color:#7dd3fc;">🚩 スタート (0/25)</strong>
                   <span id="uiMimicBonusBadge" class="badge badge-purple" style="display:none;">🎭 そっくり率UP</span>
                 </div>
                 <div id="uiBuddyQuip" style="font-size:10.5px; color:#f9a8d4; margin-top:3px; min-height:28px;">
-                  💬 バディ「よし、サイコロ振って島をぐるっと回ろう！」
+                  💬 じぇみー「よし、サイコロ振ってゴールBOSSを目指そう！」
                 </div>
               </div>
-              <div class="bt-mini-log" id="miniExploreLog"></div>
+              <div class="bt-mini-log" id="miniExploreLog" style="height:88px;"></div>
               <div style="display:flex; flex-direction:column; gap:5px;">
                 <button class="dice-btn" id="btnDice" onclick="rollDice()">
                   <span class="dice-anim" id="diceIcon">🎲</span>ダイスを振る (1〜6マス)
                 </button>
                 <div class="row-between" style="font-size:10px; color:var(--text-muted);">
-                  <span>最高：<b id="uiBestLoop">1</b>周目</span>
+                  <span>最高：STAGE <b id="uiBestLoop">1</b><span id="uiBonusExpHint" style="color:#fde047; margin-left:4px;"></span></span>
                   <button class="btn-sm btn-coral" onclick="confirmRetireRun()">🏳️ 精算して帰還</button>
                 </div>
               </div>
             </div>
 
-            <!-- バトル時 -->
+            <!-- バトル時（ミニドット絵ステージ原型つき） -->
             <div class="battle-stage" id="battleStage">
               <div>
                 <div class="row-between">
-                  <strong id="btRivalName" style="font-size:12.5px; color:#fecaca;">相手の名前</strong>
+                  <strong id="btRivalName" style="font-size:12px; color:#fecaca;">相手の名前</strong>
                   <span id="btTurnBadge" class="badge badge-red">TURN 1</span>
                 </div>
-                <div class="bar-wrap" style="margin-top:4px;">
+                <div class="bar-wrap" style="margin-top:3px;">
                   <div class="bar-lbl"><span id="btRivalSt">相手HP</span><span id="btRivalHpTxt">50/50</span></div>
                   <div class="bar-bg"><div id="btRivalHpBar" class="bar-fill bar-rival" style="width:100%"></div></div>
                 </div>
               </div>
 
+              <!-- ミニドット絵ステージ原型（将来ドット絵スプライト差し替え先） -->
+              <div class="bt-arena" id="btArena">
+                <div class="bt-side" id="btLeftSide">
+                  <div class="sprite-actor" id="btActorPlayer" data-sprite-role="player" data-anim="idle">
+                    <img id="btSpritePlayerImg" class="sprite-avatar" alt="P">
+                    <span class="sprite-lbl" id="btSpritePlayerName">ナナカ</span>
+                  </div>
+                  <div class="sprite-actor" id="btActorBuddy" data-sprite-role="buddy" data-anim="idle">
+                    <img id="btSpriteBuddyImg" class="sprite-avatar buddy" alt="B">
+                    <span class="sprite-lbl" id="btSpriteBuddyName">じぇみー</span>
+                  </div>
+                </div>
+                <div class="bt-side" id="btRightSide">
+                  <div class="sprite-actor" id="btActorRival" data-sprite-role="rival" data-anim="idle">
+                    <div class="sprite-rival-box" id="btSpriteRivalBox">👾</div>
+                    <span class="sprite-lbl" id="btSpriteRivalName">相手</span>
+                  </div>
+                </div>
+              </div>
+
               <!-- BOSSスペシャル技予兆時だけ出現する1タップ⚡スパーク割り込み -->
               <div class="telegraph-box" id="telegraphBox">
-                <div style="font-size:10.5px; font-weight:800; color:#fde047; margin-bottom:5px;" id="telegraphMsg">
+                <div style="font-size:10px; font-weight:800; color:#fde047; margin-bottom:4px;" id="telegraphMsg">
                   ⚠️ BOSSのスペシャル技の合図！どちらの⚡スパーク回路を点火する？
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
@@ -1540,14 +1752,14 @@
         </div>
       </div>
 
-      <!-- パーティミニステータス -->
+      <!-- パーティミニステータス（編成中ガチャキャラを表示） -->
       <div class="party-bar">
         <div class="mini-char">
-          <div class="mini-char-top">
+          <div class="mini-char-top pressable" style="cursor:pointer;" onclick="openCharRoster('player')" title="タップしてメインキャラを編成変更">
             <img id="uiMainIcon" class="icon-sm" alt="P">
             <div style="flex:1; min-width:0;">
               <div class="row-between" style="gap:3px;">
-                <strong id="uiPName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">あなた</strong>
+                <strong id="uiPName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">ナナカ</strong>
                 <span id="uiPWepTag" class="badge badge-blue">Lv.1</span>
               </div>
               <div class="bar-wrap" style="margin-top:3px;">
@@ -1560,13 +1772,13 @@
               <div id="uiPStatLine" style="font-size:9.8px; color:#cbd5e1; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ATK 10 / 会心 5%</div>
             </div>
           </div>
-          <div id="uiPWepFull" class="char-wep-plate pressable" onclick="setEditTarget('player'); switchTab('puzzle');" title="タップして自分の盤面パズルを編集">
+          <div id="uiPWepFull" class="char-wep-plate pressable" onclick="setEditTarget('player'); switchTab('puzzle');" title="タップしてメインの盤面パズルを編集">
             🗡️ フライパン
           </div>
         </div>
 
         <div class="mini-char">
-          <div class="mini-char-top">
+          <div class="mini-char-top pressable" style="cursor:pointer;" onclick="openCharRoster('buddy')" title="タップしてバディキャラを編成変更">
             <img id="uiBuddyIcon" class="icon-sm buddy" alt="B">
             <div style="flex:1; min-width:0;">
               <div class="row-between" style="gap:3px;">
@@ -2072,7 +2284,10 @@
       ・端数歩数は<b>自動で次回へ繰越</b>され、ひとことメモも一緒に残せます！<br><br>
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
       ヘッダーの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①（回数無制限）＆②（初回のみごほうび・2回目以降は記録のみ＋前回からの経過時間表示）で毎日楽しく記録＆ご褒美を受け取れます！<br><br>
-      <strong>🎲 3. ダイス1タップで無人島をぐるぐる周回</strong><br>
+      <strong>🎲 3. 縦長26マスをトコトコ進んでゴールBOSS撃破！（青天井無限ステージ）</strong><br>
+      ・🚩スタート(0)から🏁ゴールBOSS(25)を目指し、ゴールを超えたら必ずBOSS前でビタ止まり！倒すと次の新マップが無限に生成されます。<br>
+      ・ステージ突入時に<b>✨メタル島（精算EXP爆盛り！）／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️ほっこり温泉島</b>などの特殊マップや、<b>🌀追い風・🛠️改造おじさん・💰自販機・❓はてな</b>のネタマスが出現！<br>
+      ・帰還精算では装備武器2本だけでなく<b>編成中のキャラLvも青天井で成長</b>します！<br>
       ・同じOPを2つ持っているときは<b>「✨ 合成(+1)」</b>で合体強化（+1ごとに効果+35%・最大+5）できます！<br>
       ・ドラッグ中に<b>もう片方の指で画面をタップ（PCはRキー／右クリック）</b>すると、掴んだまま90°回転できます！<br>
       ・<b>⚡スパークマス倍率</b>：OPが触れた⚡マスの数ぶん超ワザ時の威力がアップ！（1マス:×1.0 / 2マス:×1.5 / 3マス:×2.0…）<br>
@@ -2091,19 +2306,19 @@
 <!-- モーダル5：設定 -->
 <div class="modal-bg" id="modalSettings">
   <div class="modal-box" style="max-width:440px;">
-    <h2 class="modal-title"><span>⚙️ 名前・セーブ管理</span><button class="btn-sm" onclick="closeModal('modalSettings')">閉じる</button></h2>
+    <h2 class="modal-title"><span>⚙️ プレイヤー名・セーブ管理</span><button class="btn-sm" onclick="closeModal('modalSettings')">閉じる</button></h2>
     <div style="display:flex; flex-direction:column; gap:8px; font-size:12px;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div>
-          <label style="font-size:11px; color:var(--text-muted);">プレイヤー名</label>
-          <input type="text" id="inpPName" style="width:100%;">
+      <div>
+        <label style="font-size:11px; color:var(--text-muted);">👤 プレイヤー名（あなたの名前）</label>
+        <div class="row-gap" style="margin-top:4px; flex-wrap:nowrap;">
+          <input type="text" id="inpPName" maxlength="20" placeholder="好きなプレイヤー名を入力" style="flex:1; min-width:0;"
+                 onkeydown="if(event.key==='Enter'){saveProfileNames();}">
+          <button class="btn-primary" onclick="saveProfileNames()" style="white-space:nowrap;">✅ 保存</button>
         </div>
-        <div>
-          <label style="font-size:11px; color:var(--text-muted);">バディ名</label>
-          <input type="text" id="inpBName" style="width:100%;">
+        <div style="font-size:10.3px; color:var(--text-muted); margin-top:4px;">
+          ※ 冒険に出るキャラの名前は「🎰 ガチャ・武器 → 🧑‍🤝‍🧑 キャラガチャ・編成」で選んだキャラ名がそのまま表示されます！
         </div>
       </div>
-      <button class="btn-primary" onclick="saveProfileNames()">✅ 名前を保存</button>
       <div style="border-top:1px solid var(--border); padding-top:8px;">
         <strong>💾 セーブJSON バックアップ</strong>
         <div class="row-gap" style="margin-top:5px;">
@@ -2137,7 +2352,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const SAVE_KEY = "nanahana_loop_v080_save"; // v0.8.0 クリーンセーブキー
+const SAVE_KEY = "nanahana_loop_v090_save"; // v0.9.0 クリーンセーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -2737,10 +2952,13 @@ function getEquippedCharInfo(who) {
   const cid = (state && state.meta && state.meta.equippedChar && state.meta.equippedChar[who]) || defaultId;
   const def = getCharDef(cid);
   const rec = (state && state.meta && state.meta.chars && state.meta.chars[def.id]) || { owned: true, dupes: 0 };
-  const displayName = def.isStarter
-    ? (who === "player" ? state.meta.playerName : state.meta.buddyName)
-    : def.name;
-  return { def, rec, displayName, imgSrc: getCharPortraitSrc(def) };
+  return { def, rec, displayName: def.name, imgSrc: getCharPortraitSrc(def) };
+}
+
+function openCharRoster(roleFilter = "all") {
+  switchTab("gacha");
+  switchGachaSub("char");
+  setCharFilter(roleFilter);
 }
 
 /* =========================================================
@@ -2802,7 +3020,7 @@ const OPS_DB = [
     id:"part_07", name:"星屑の", namePos:"pre", short:"星屑", stars:3, color:"#0284c7", tags:["きらきら"],
     cells:[[0,0],[0,1]],
     desc:"会心率+18%・会心パワー+30%",
-    sparkDesc:"こんぺいとう流星（ATK×1.55倍・確定会心！）",
+    sparkDesc:"きらきら星屑フラッシュ（ATK×1.55倍・確定会心！）",
     stat:{ crit:18, luckyPow:0.30 },
     sparkEffect:{ type:"luckyPop", mult:1.55 }
   },
@@ -2849,18 +3067,18 @@ const OPS_DB = [
     sparkEffect:{ type:"buddyCheer", mult:2.2, heal:12 }
   },
   {
-    id:"part_13", name:"《いちごミルクパフェの舞》", namePos:"suf", short:"パフェ", stars:5, color:"#9f1239", tags:["いちご"],
+    id:"part_13", name:"《苺パフェ》", namePos:"suf", short:"パフェ", stars:5, color:"#9f1239", tags:["いちご"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字奥義】相手に【🍓いちご印】があるなら毎ターン甘〜い追撃＆35%回復！（いちご隣接で+30%）",
-    sparkDesc:"特盛りいちごミルクパフェ（ATK×2.2倍＆与えた分の45%HP回復！）",
+    desc:"【L字奥義】相手に【🍓いちご印】があるなら毎ターン山盛り追撃＆35%回復！（いちご隣接で+30%）",
+    sparkDesc:"特盛り苺パフェどーん！（ATK×2.2倍＆与えた分の45%HP回復！）",
     stat:{ atk:10, parfaitEncore:true },
     sparkEffect:{ type:"sweetPop", mult:2.2, sweetRatio:0.45 }
   },
   {
-    id:"part_14", name:"《くまさんタンバリン合奏》", namePos:"suf", short:"合奏", stars:5, color:"#db2777", tags:["なかよし"],
+    id:"part_14", name:"《二人三脚》", namePos:"suf", short:"三脚", stars:5, color:"#db2777", tags:["なかよし"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字奥義】毎ターン自分＆バディの連携ステップ＆HP+14回復！（なかよし隣接で+30%）",
-    sparkDesc:"二人のしゃんしゃん大合奏（自分ATK×1.2＋バディATK×1.8＆HP+35回復！）",
+    desc:"【L字奥義】毎ターン自分＆バディの息ぴったり連携＆HP+14回復！（なかよし隣接で+30%）",
+    sparkDesc:"いっせーのーで二人三脚ダッシュ！（自分ATK×1.2＋バディATK×1.8＆HP+35回復！）",
     stat:{ atk:8, buddyAtkPct:0.25, symphony:true },
     sparkEffect:{ type:"symphonySpark", pMult:1.2, bMult:1.8, heal:35 }
   },
@@ -2873,20 +3091,20 @@ const OPS_DB = [
     sparkEffect:{ type:"mimicPop", mult:2.1, coins:18 }
   },
   {
-    id:"part_16", name:"《パチパチわたあめボンボン》", namePos:"suf", short:"綿飴", stars:5, color:"#ca8a04", tags:["パワフル","きらきら"],
+    id:"part_16", name:"《三本締め》", namePos:"suf", short:"三本", stars:5, color:"#ca8a04", tags:["パワフル","きらきら"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字ゆかい奥義】毎ターン35%でパチパチわたあめ3連続アタック！",
-    sparkDesc:"パチパチ特大わたあめ！（ATK×0.85倍×3連続ヒット！）",
+    desc:"【L字ゆかい奥義】毎ターン35%でヨォ〜ッ！パンパンパンの3連続ヒット！",
+    sparkDesc:"お祭り大三本締め！（ATK×0.85倍×3連続ヒット！）",
     stat:{ atk:12, cottonProc:true },
     sparkEffect:{ type:"multiPop", hits:3, mult:0.85 }
   },
 
   // --- 4マス ---
   {
-    id:"part_17", name:"《こんぺいとう大シャワー》", namePos:"suf", short:"流星", stars:5, color:"#1d4ed8", tags:["きらきら"],
+    id:"part_17", name:"《謎ビーム》", namePos:"suf", short:"謎ビ", stars:5, color:"#1d4ed8", tags:["きらきら"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
-    desc:"【T字奥義】会心時またはきらきら隣接でこんぺいとう追撃！（⚡複数跨ぎで倍率アップ！）",
-    sparkDesc:"きらきら星くずキャンディ雨（ATK×2.6倍の大パワー！）",
+    desc:"【T字奥義】会心時またはきらきら隣接で謎ビーム追撃！（⚡複数跨ぎで倍率アップ！）",
+    sparkDesc:"なぜか先端から出る謎ビーム（ATK×2.6倍の大パワー！）",
     stat:{ atk:14, crit:10, candyShower:true },
     sparkEffect:{ type:"pop", mult:2.6 }
   },
@@ -2915,7 +3133,7 @@ const OPS_DB = [
     sparkEffect:{ type:"mimicPop", mult:2.7, coins:25 }
   },
   {
-    id:"part_21", name:"改・完全体（仮）", namePos:"suf", short:"完全", stars:5, color:"#e11d48", tags:["なかよし"],
+    id:"part_21", name:"改（仮）", namePos:"suf", short:"改仮", stars:5, color:"#e11d48", tags:["なかよし"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
     desc:"【T字バディ奥義】バディ援護回数+1回＆バディATK+40%！",
     sparkDesc:"相棒フルパレード！（バディがダブルアタック応援＋⚡複数踏みに応じて回数＆威力アップ！）",
@@ -2941,10 +3159,10 @@ const OPS_DB = [
     sparkEffect:{ type:"mimicPop", mult:1.7, coins:14 }
   },
   {
-    id:"part_24", name:"《くるくるキャンディ風車》", namePos:"suf", short:"風車", stars:5, color:"#0369a1", tags:["きらきら","パワフル"],
+    id:"part_24", name:"《最終回》", namePos:"suf", short:"最終", stars:5, color:"#0369a1", tags:["きらきら","パワフル"],
     cells:[[0,1],[1,0],[1,1],[1,2],[2,1]],
     desc:"【十字5マス大ロマン】ATK+24・会心+15%・⚡超ワザ+30%！（⚡を大量に踏める！）",
-    sparkDesc:"全方位いちごキャンディ旋風（ATK×2.9倍の特大フィニッシュ！）",
+    sparkDesc:"ここで急にエンディング演出！（ATK×2.9倍の特大フィニッシュ！）",
     stat:{ atk:24, crit:15, sparkBoost:0.30 },
     sparkEffect:{ type:"pop", mult:2.9 }
   }
@@ -3073,23 +3291,129 @@ function createWeaponRecord(wepId, forcedCircuit = null) {
   };
 }
 
-function generateLoopTiles(loopNum) {
+const MAP_TILE_COUNT = 26;
+const MAP_GOAL_IDX = MAP_TILE_COUNT - 1; // 25番＝ゴールBOSS固定
+
+// ステージ突入時にランダム抽選される特殊マップテーマ
+const STAGE_THEMES = {
+  normal: {
+    id: "normal", name: "通常マップ", icon: "🏝️", special: false,
+    accent: null, bgTint: null,
+    bannerText: "",
+    desc: "バトル・お宝・ネタマスがバランスよく並ぶ冒険島",
+    coinMult: 1.0, opDropBonus: 0, mimicForce: false
+  },
+  metal: {
+    id: "metal", name: "✨メタル島", icon: "✨", special: true,
+    accent: "#e2e8f0", bgTint: "rgba(226, 232, 240, 0.16)",
+    bannerText: "✨ 特殊マップ『メタル島』発見！精算EXP爆盛りチャンス!!",
+    desc: "ピカピカ金属スライムだらけ！倒すと帰還精算EXPがドカッと増える！",
+    coinMult: 1.2, opDropBonus: 0.10, mimicForce: false
+  },
+  treasure: {
+    id: "treasure", name: "🎁お宝ハウス", icon: "🎁", special: true,
+    accent: "#fbbf24", bgTint: "rgba(251, 191, 36, 0.18)",
+    bannerText: "🎉 大当たり!!『お宝ハウス』突入！ボス以外ぜんぶお宝＆OP!!",
+    desc: "ゴールBOSS以外が全部お宝＆漂流OPの夢のボーナス島！",
+    coinMult: 1.3, opDropBonus: 0.30, mimicForce: false
+  },
+  monster: {
+    id: "monster", name: "👹モンスターハウス", icon: "👹", special: true,
+    accent: "#f87171", bgTint: "rgba(248, 113, 113, 0.16)",
+    bannerText: "⚠️ ハズレ!?『モンスターハウス』突入!! コイン1.5倍＆レアOP率UP!",
+    desc: "ほぼ全マスがバトル＆中BOSS！突破できれば報酬うまい修羅場マップ",
+    coinMult: 1.5, opDropBonus: 0.30, mimicForce: false
+  },
+  mimic: {
+    id: "mimic", name: "🎭そっくり市場", icon: "🎭", special: true,
+    accent: "#c084fc", bgTint: "rgba(192, 132, 252, 0.16)",
+    bannerText: "🎭 特殊マップ『そっくり市場』！そっくりOP＆ニセモノ敵だらけｗ",
+    desc: "そっくりOPが出まくる珍品マーケット（そっくり武器なら大爆発！）",
+    coinMult: 1.2, opDropBonus: 0.20, mimicForce: true
+  },
+  onsen: {
+    id: "onsen", name: "♨️ほっこり温泉島", icon: "♨️", special: true,
+    accent: "#38bdf8", bgTint: "rgba(56, 189, 248, 0.16)",
+    bannerText: "♨️ 癒やしマップ『ほっこり温泉島』！回復＆バディきずな爆上がり♪",
+    desc: "焚き火と相棒マスだらけの休憩回！HP回復＆きずなEXPモリモリ",
+    coinMult: 1.1, opDropBonus: 0.10, mimicForce: false
+  }
+};
+
+function rollStageTheme(stageNum) {
+  if (stageNum <= 1) return "normal";
+  const r = Math.random();
+  if (r < 0.56) return "normal";
+  if (r < 0.68) return "metal";
+  if (r < 0.78) return "treasure";
+  if (r < 0.88) return "monster";
+  if (r < 0.94) return "mimic";
+  return "onsen";
+}
+
+function getCurrentStageTheme() {
+  const tid = (state && state.run && state.run.stageTheme) || "normal";
+  return STAGE_THEMES[tid] || STAGE_THEMES.normal;
+}
+
+function generateLoopTiles(stageNum, forcedTheme = null) {
+  const themeId = forcedTheme || rollStageTheme(stageNum);
   const tiles = [];
-  for (let i = 0; i < 20; i++) {
-    if (i === 0) tiles.push({ type:"camp", icon:"🏕️", label:"拠点" });
-    else if (i === 10) tiles.push({ type:"elite", icon:"👹", label:"中BOSS" });
-    else if (i === 19) tiles.push({ type:"boss", icon:"👑", label:"BOSS" });
-    else if (i === 5 || i === 14) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
-    else if (i === 3 || i === 8 || i === 12 || i === 16) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
-    else if (i === 6 || i === 17) tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
-    else {
-      const r = Math.random();
-      if (r < 0.65) tiles.push({ type:"battle", icon:"👾", label:"バトル" });
-      else if (r < 0.85) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
-      else tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
+
+  for (let i = 0; i < MAP_TILE_COUNT; i++) {
+    if (i === 0) {
+      tiles.push({ type:"start", icon:"🚩", label:"スタート" });
+      continue;
+    }
+    if (i === MAP_GOAL_IDX) {
+      tiles.push({ type:"boss", icon:"🏁", label:"ゴールBOSS" });
+      continue;
+    }
+
+    if (themeId === "treasure") {
+      if (i % 5 === 0) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
+      else if (i % 3 === 0) tiles.push({ type:"treasure", icon:"🎁", label:"お宝" });
+      else if (i % 4 === 0) tiles.push({ type:"vending", icon:"💰", label:"自販機" });
+      else tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+    } else if (themeId === "metal") {
+      if (i === 13) tiles.push({ type:"metal_elite", icon:"💎", label:"王メタル" });
+      else if (i === 7 || i === 19) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
+      else if (i % 4 === 0) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+      else tiles.push({ type:"metal", icon:"✨", label:"メタル" });
+    } else if (themeId === "monster") {
+      if (i === 8 || i === 16 || i === 21) tiles.push({ type:"elite", icon:"👹", label:"中BOSS" });
+      else if (i === 13) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
+      else tiles.push({ type:"battle", icon:"👾", label:"バトル" });
+    } else if (themeId === "mimic") {
+      if (i === 13) tiles.push({ type:"elite", icon:"🎭", label:"中BOSS(?)" });
+      else if (i % 4 === 0) tiles.push({ type:"loot", icon:"🎭", label:"そくOP" });
+      else if (i % 5 === 0) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
+      else if (Math.random() < 0.55) tiles.push({ type:"battle", icon:"👾", label:"敵(?)" });
+      else tiles.push({ type:"mystery", icon:"❓", label:"はてな" });
+    } else if (themeId === "onsen") {
+      if (i % 3 === 0) tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
+      else if (i % 3 === 1) tiles.push({ type:"shop", icon:"♨️", label:"温泉焚火" });
+      else if (i % 6 === 2) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
+      else tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+    } else {
+      // 通常マップ：中BOSS・焚き火・OP・バトルに加え、ネタマス（🌀/🛠️/💰/❓）を程よく配置
+      if (i === 13) tiles.push({ type:"elite", icon:"👹", label:"中BOSS" });
+      else if (i === 6 || i === 19) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
+      else if (i === 4 || i === 10 || i === 16 || i === 22) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+      else if (i === 8 || i === 20) tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
+      else {
+        const r = Math.random();
+        if (r < 0.44) tiles.push({ type:"battle", icon:"👾", label:"バトル" });
+        else if (r < 0.56) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+        else if (r < 0.65 && i <= 21) tiles.push({ type:"warp", icon:"🌀", label:"追い風" });
+        else if (r < 0.74) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
+        else if (r < 0.83) tiles.push({ type:"vending", icon:"💰", label:"自販機" });
+        else if (r < 0.92) tiles.push({ type:"mystery", icon:"❓", label:"はてな" });
+        else tiles.push({ type:"metal", icon:"✨", label:"メタル" });
+      }
     }
   }
-  return tiles;
+  return { themeId, tiles };
 }
 
 function createInitialDailyState() {
@@ -3121,7 +3445,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "0.8.0",
+    version: "0.9.0",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -3147,8 +3471,8 @@ function createInitialState() {
       equipped: { player: "gear_03", buddy: "gear_04" },
       equippedChar: { player: "hero_01", buddy: "buddy_01" },
       chars: {
-        hero_01: { owned: true, dupes: 0 },
-        buddy_01: { owned: true, dupes: 0 }
+        hero_01: { owned: true, dupes: 0, lv: 1, exp: 0 },
+        buddy_01: { owned: true, dupes: 0, lv: 1, exp: 0 }
       },
       weapons: {
         gear_01: createWeaponRecord("gear_01"),
@@ -3163,7 +3487,7 @@ function createInitialState() {
   return st;
 }
 
-/** セーブデータの安全正規化（v0.8.0 クリーン構成） */
+/** セーブデータの安全正規化（v0.9.0 クリーン構成） */
 function migrateStateIfNeeded(st) {
   if (!st || !st.meta) return createInitialState();
   const m = st.meta;
@@ -3219,6 +3543,15 @@ function migrateStateIfNeeded(st) {
   if (st.run && typeof st.run === "object") {
     if (typeof st.run.wins !== "number") st.run.wins = 0;
     if (typeof st.run.bossWins !== "number") st.run.bossWins = 0;
+    if (typeof st.run.metalWins !== "number") st.run.metalWins = 0;
+    if (typeof st.run.bonusExp !== "number") st.run.bonusExp = 0;
+    if (!Array.isArray(st.run.tiles) || st.run.tiles.length !== MAP_TILE_COUNT) {
+      const gen = generateLoopTiles(st.run.loop || 1, "normal");
+      st.run.tiles = gen.tiles;
+      st.run.stageTheme = gen.themeId;
+      st.run.pos = clamp(Number(st.run.pos) || 0, 0, MAP_GOAL_IDX);
+    }
+    if (!st.run.stageTheme || !STAGE_THEMES[st.run.stageTheme]) st.run.stageTheme = "normal";
   }
   if (typeof m.soundOn !== "boolean") m.soundOn = true;
   if (typeof m.buddyBond !== "number" || m.buddyBond < 1) m.buddyBond = 1;
@@ -3239,8 +3572,15 @@ function migrateStateIfNeeded(st) {
   const validCharIds = new Set(CHARACTERS_DB.map(c => c.id));
   if (!m.chars || typeof m.chars !== "object") m.chars = {};
   Object.keys(m.chars).forEach(k => { if (!validCharIds.has(k)) delete m.chars[k]; });
-  if (!m.chars.hero_01) m.chars.hero_01 = { owned: true, dupes: 0 };
-  if (!m.chars.buddy_01) m.chars.buddy_01 = { owned: true, dupes: 0 };
+  if (!m.chars.hero_01) m.chars.hero_01 = { owned: true, dupes: 0, lv: 1, exp: 0 };
+  if (!m.chars.buddy_01) m.chars.buddy_01 = { owned: true, dupes: 0, lv: 1, exp: 0 };
+  Object.values(m.chars).forEach(cr => {
+    if (cr && typeof cr === "object") {
+      if (typeof cr.lv !== "number" || cr.lv < 1) cr.lv = 1;
+      if (typeof cr.exp !== "number" || cr.exp < 0) cr.exp = 0;
+      if (typeof cr.dupes !== "number" || cr.dupes < 0) cr.dupes = 0;
+    }
+  });
   if (!m.equippedChar || typeof m.equippedChar !== "object") {
     m.equippedChar = { player: "hero_01", buddy: "buddy_01" };
   } else {
@@ -3277,7 +3617,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "0.8.0";
+  st.version = "0.9.0";
   return st;
 }
 
@@ -3299,7 +3639,7 @@ function gainBuddyBond(exp) {
   }
   if (lvUp) {
     playSfx("combo");
-    addLog(`💖 ${state.meta.buddyName}とのきずなLvが ${state.meta.buddyBond} にアップ！（バディ援護パワー +${(state.meta.buddyBond - 1) * 4}%）`, "buddy");
+    addLog(`💖 ${getEquippedCharInfo("buddy").displayName}とのきずなLvが ${state.meta.buddyBond} にアップ！（バディ援護パワー +${(state.meta.buddyBond - 1) * 4}%）`, "buddy");
     showToast(`💖 きずなLv.${state.meta.buddyBond} アップ！`);
   }
 }
@@ -3322,8 +3662,10 @@ function createFreshRunObj(st) {
     starterOps.push({ uid: genUid("part"), opId: "part_09" });
   }
 
+  const gen = generateLoopTiles(1, "normal");
   return {
     loop: 1,
+    stageTheme: gen.themeId,
     pos: 0,
     hp: startMaxHp,
     maxHp: startMaxHp,
@@ -3331,17 +3673,20 @@ function createFreshRunObj(st) {
     coins: 20,
     wins: 0,
     bossWins: 0,
+    metalWins: 0,
+    bonusExp: 0,
     perfectWins: 0,
     maxHitPt: 0,
     rerolls: 2 + (pRec.lv >= 5 ? 1 : 0) + (bRec.lv >= 5 ? 1 : 0),
     playerBoard: { placed: [] },
     buddyBoard: { placed: [] },
     opBag: starterOps,
-    tiles: generateLoopTiles(1)
+    tiles: gen.tiles
   };
 }
 
 function getWeaponNextExp(lv) { return Math.round(60 + (lv - 1) * 45 + Math.pow(lv - 1, 1.35) * 15); }
+function getCharNextExp(lv) { return Math.round(50 + (lv - 1) * 35 + Math.pow(lv - 1, 1.30) * 12); }
 
 function isMimicEquipped() {
   const p = getWepDef(state.meta.equipped.player);
@@ -4167,12 +4512,14 @@ function evaluateBoard(who) {
   const lvHp = (rec.lv - 1) * 4;
   const lvTierMult = 1 + Math.floor(rec.lv / 5) * 0.05;
 
-  // 装備中キャラの「得意武器ほんのりボーナス」＆「重ねLvボーナス」
+  // 装備中キャラの「得意武器ほんのりボーナス」＆「重ねボーナス」＆「青天井キャラLv」
   const charInfo = getEquippedCharInfo(who);
   const favMatch = isFavWeapon(charInfo.def, wepDef);
   const dupes = Math.min(10, charInfo.rec.dupes || 0);
-  const charAtkMult = (favMatch ? 1.12 : 1.0) * (1 + dupes * 0.03);
-  const charHpMult = (favMatch ? 1.10 : 1.0) * (1 + dupes * 0.03);
+  const charLv = Math.max(1, charInfo.rec.lv || 1);
+  const charLvMult = 1 + (charLv - 1) * 0.025;
+  const charAtkMult = (favMatch ? 1.12 : 1.0) * (1 + dupes * 0.03) * charLvMult;
+  const charHpMult = (favMatch ? 1.10 : 1.0) * (1 + dupes * 0.03) * charLvMult;
   const charCritAdd = favMatch ? 5 : 0;
 
   let atkAdd = 0, atkPct = 1.0, critAdd = 0, luckyPowAdd = 0, maxHpAdd = 0, shieldAdd = 0;
@@ -4414,9 +4761,9 @@ function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = 
     const hasBoth = (a, b) => ids.includes(a) && ids.includes(b);
 
     if (hasBoth("part_06", "part_13")) {
-      pushName("🍓あま〜いいちごパフェコンボ");
+      pushName("🍓山盛り苺パフェコンボ");
     } else if (ids.includes("part_17") && shared.includes("きらきら")) {
-      pushName("🍬こんぺいとうコンボアタック");
+      pushName("✨きらきら謎ビームコンボ");
     } else if (
       (ids.includes("part_08") || ids.includes("part_21")) &&
       (ids.includes("part_12") || ids.includes("part_04") || ids.includes("part_14"))
@@ -4792,95 +5139,280 @@ function setBuddyQuip(txt) {
   el.textContent = `💬 ${bInfo.displayName}「${txt}」`;
 }
 
-function rollDice() {
-  if (battle || document.querySelector(".modal-bg.open")) return;
-  const roll = randInt(1, 6);
-  const diceFaces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
-  const iconEl = document.getElementById("diceIcon");
-  iconEl.textContent = diceFaces[roll - 1];
-  iconEl.classList.remove("pop");
-  void iconEl.offsetWidth;
-  iconEl.classList.add("pop");
-  haptic(12);
-  playSfx("dice");
+let isMoving = false;
+let pendingNextStage = false;
+let currentPinAnim = "idle";
 
-  const prevPos = state.run.pos;
-  let nextPos = prevPos + roll;
-  let looped = false;
-  if (nextPos >= 20) {
-    nextPos -= 20;
-    looped = true;
-  }
-  state.run.pos = nextPos;
-  addLog(`🎲 ダイス【${roll}】が出た！ (${prevPos}→${nextPos}マス)`, "sys");
+function showStageBanner(text, accentColor = "#fde047") {
+  const el = document.getElementById("stageBanner");
+  if (!el || !text) return;
+  el.textContent = text;
+  el.style.borderColor = accentColor;
+  el.classList.remove("show");
+  void el.offsetWidth;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
 
+/** ゴールBOSS撃破後、次の無限ステージ（新マップ＋特殊マップ抽選）を生成して0番スタートへ！ */
+function advanceToNextStage() {
+  pendingNextStage = false;
+  state.run.loop++;
+  if (state.run.loop > state.meta.bestLoop) state.meta.bestLoop = state.run.loop;
+
+  const gen = generateLoopTiles(state.run.loop);
+  state.run.stageTheme = gen.themeId;
+  state.run.tiles = gen.tiles;
+  state.run.pos = 0;
+
+  const bio = getCurrentBiome();
+  const theme = getCurrentStageTheme();
   const cs = getCombinedStats();
   state.run.maxHp = cs.maxHp;
+  const heal = Math.round(state.run.maxHp * 0.40 * (bio.healMult || 1));
+  state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
+  state.run.coins += 20;
+  state.run.rerolls = Math.min(5, state.run.rerolls + 1);
+  gainBuddyBond(10);
+  playSfx("perfect");
 
-  if (looped) {
-    state.run.loop++;
-    if (state.run.loop > state.meta.bestLoop) state.meta.bestLoop = state.run.loop;
-    state.run.tiles = generateLoopTiles(state.run.loop);
-    const bio = getCurrentBiome();
-    const heal = Math.round(state.run.maxHp * 0.35 * (bio.healMult || 1));
-    state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
-    state.run.coins += 15;
-    state.run.rerolls = Math.min(5, state.run.rerolls + 1);
-    gainBuddyBond(10);
-    playSfx("win");
-    addLog(`🔄 ${state.run.loop}周目【${bio.icon} ${bio.name}】へ突入！ボーナス：HP+${heal} / 🪙+15 / 引き直し+1！`, "gold");
-    setBuddyQuip(`${state.run.loop}周目は「${bio.name}」だね！${bio.bonusDesc}だって〜！`);
+  const stageLabel = theme.special ? `${theme.name}（${bio.icon}${bio.name}）` : `${bio.icon} ${bio.name}`;
+  addLog(`🚩 STAGE ${state.run.loop}【${stageLabel}】へ突入！クリア報酬：HP+${heal} / 🪙+20 / 引き直し+1！`, "gold");
+  if (theme.special) {
+    showStageBanner(theme.bannerText, theme.accent || "#fde047");
+    setBuddyQuip(theme.bannerText);
+  } else {
+    showStageBanner(`🚩 STAGE ${state.run.loop}『${bio.name}』スタート！`, bio.accent || "#60a5fa");
+    setBuddyQuip(`STAGE ${state.run.loop}は「${bio.name}」だね！ゴールBOSS目指して進もう〜！`);
   }
-
-  const tile = state.run.tiles[state.run.pos];
   updateAllUI();
-  handleTileLanding(tile);
   saveGame();
 }
 
-function handleTileLanding(tile) {
+/** 1マスずつポンッ・ポンッと跳ねながら前進する非同期移動レール（ドット絵歩きアニメの原型） */
+function animateMoveSteps(steps, mode = "walk", onDone = null) {
+  isMoving = true;
+  const btn = document.getElementById("btnDice");
+  if (btn) btn.disabled = true;
+
+  let remaining = steps;
+  const stepDelay = mode === "warp" ? 95 : (battleFast ? 90 : 145);
+
+  const tick = () => {
+    if (remaining <= 0 || state.run.pos >= MAP_GOAL_IDX) {
+      isMoving = false;
+      currentPinAnim = "idle";
+      if (btn) btn.disabled = false;
+      renderLoopBoard();
+      if (onDone) onDone();
+      return;
+    }
+    remaining--;
+    state.run.pos = Math.min(MAP_GOAL_IDX, state.run.pos + 1);
+    currentPinAnim = mode;
+    playSfx("snap");
+    haptic(6);
+    renderLoopBoard();
+    setTimeout(tick, stepDelay);
+  };
+  setTimeout(tick, 60);
+}
+
+function rollDice() {
+  if (battle || isMoving || document.querySelector(".modal-bg.open")) return;
+  isMoving = true;
+  const btn = document.getElementById("btnDice");
+  if (btn) btn.disabled = true;
+
+  const roll = randInt(1, 6);
+  const diceFaces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+  const iconEl = document.getElementById("diceIcon");
+  haptic(12);
+  playSfx("dice");
+
+  // ダイスがコロコロ回転するアニメーション原型
+  iconEl.classList.remove("pop");
+  iconEl.classList.add("rolling");
+  let spinTicks = 0;
+  const spinTimer = setInterval(() => {
+    spinTicks++;
+    iconEl.textContent = diceFaces[(spinTicks * 2 + roll) % 6];
+    if (spinTicks >= 5) {
+      clearInterval(spinTimer);
+      iconEl.classList.remove("rolling");
+      iconEl.textContent = diceFaces[roll - 1];
+      iconEl.classList.remove("pop");
+      void iconEl.offsetWidth;
+      iconEl.classList.add("pop");
+
+      const prevPos = state.run.pos;
+      const targetPos = Math.min(MAP_GOAL_IDX, prevPos + roll);
+      const actualSteps = targetPos - prevPos;
+      const hitGoal = (prevPos + roll >= MAP_GOAL_IDX);
+
+      addLog(`🎲 ダイス【${roll}】が出た！ (${prevPos}→${targetPos}マス${hitGoal ? "・🏁ゴール到達!" : ""})`, "sys");
+
+      animateMoveSteps(actualSteps, "walk", () => {
+        const cs = getCombinedStats();
+        state.run.maxHp = cs.maxHp;
+        const tile = state.run.tiles[state.run.pos];
+        updateAllUI();
+        handleTileLanding(tile, false);
+        saveGame();
+      });
+    }
+  }, 50);
+}
+
+function handleTileLanding(tile, fromWarp = false) {
   if (!tile) return;
   const bio = getCurrentBiome();
-  const healMult = bio.healMult || 1.0;
-  if (tile.type === "camp") {
+  const theme = getCurrentStageTheme();
+  const healMult = (bio.healMult || 1.0) * (theme.id === "onsen" ? 1.35 : 1.0);
+
+  if (tile.type === "start" || tile.type === "camp") {
     const heal = Math.round(state.run.maxHp * 0.5 * healMult);
     state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
     state.run.coins += 12;
-    addLog(`🏕️ 拠点にぴったり着地！HP+${heal}回復＆キャンプお小遣い🪙+12！`, "good");
-    setBuddyQuip("ちょうど拠点に止まったね！のんびりひと休みしよ〜");
+    addLog(`🚩 スタート拠点でひと休み！HP+${heal}回復＆🪙+12！`, "good");
     updateAllUI();
   } else if (tile.type === "loot") {
     openOpPickModal("📦 漂流コンテナからふしぎOPを発見！", "好きなOPパーツを1つ選んで受け取ろう（同じOPが揃うと✨合成強化もできるよ！）");
+  } else if (tile.type === "treasure") {
+    const cGain = 22;
+    state.run.coins += cGain;
+    playSfx("gem");
+    addLog(`🎁 お宝ボックス発見！🪙+${cGain} ＆ レアふしぎOP3択！`, "gold");
+    openOpPickModal("🎁 キラキラお宝ボックス！", "★3以上の当たりOPが出やすい特別3択だよ！", true);
   } else if (tile.type === "shop") {
     openCampShopModal();
   } else if (tile.type === "buddy") {
-    const heal = Math.round(state.run.maxHp * 0.25 * healMult);
+    const heal = Math.round(state.run.maxHp * 0.28 * healMult);
     state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
     state.run.coins += 10;
-    gainBuddyBond(8);
+    gainBuddyBond(theme.id === "onsen" ? 14 : 8);
     const bInfo = getEquippedCharInfo("buddy");
     const customQuips = (bInfo.def && Array.isArray(bInfo.def.quips)) ? bInfo.def.quips : [];
     const buddyLines = [
       ...customQuips,
       isMimicEquipped() ? "そっくり武器担いでると個性的なパーツばっか流れてくる気がするｗ" : "お散歩して歩数を記録したら、ガチャで新しい仲間や⚡回路を狙っちゃう？",
-      `いまのエリア「${bio.name}」、景色がきれいで歩いてて気持ちいいね〜！`,
+      `いまのSTAGE ${state.run.loop}「${theme.special ? theme.name : bio.name}」、歩いてて楽しいね〜！`,
       state.meta.equipped.buddy === "gear_11" ? "消防車、おもちゃみたいに軽々あつかえて意外とバランスいいんだよな……" : "盤面にOP詰めてくれたら全力でサポートするよ！"
     ];
     setBuddyQuip(pick(buddyLines));
     addLog(`🤝 ${bInfo.displayName}と作戦会議！HP+${heal}回復 ＆ 🪙+10 ＆ きずなUP！`, "buddy");
     updateAllUI();
-  } else if (tile.type === "battle" || tile.type === "elite" || tile.type === "boss") {
+  } else if (tile.type === "warp") {
+    if (fromWarp) {
+      addLog("🌀 追い風がおさまった。ちょっぴり息切れ！", "sys");
+      updateAllUI();
+      return;
+    }
+    const jump = Math.min(randInt(2, 3), MAP_GOAL_IDX - state.run.pos);
+    if (jump <= 0) return;
+    playSfx("combo");
+    addLog(`🌀 追い風ワープ発動！ビューンッと +${jump}マス先へ急加速！`, "gold");
+    showToast(`🌀 追い風ワープ！+${jump}マス前進！`);
+    animateMoveSteps(jump, "warp", () => {
+      const nextTile = state.run.tiles[state.run.pos];
+      updateAllUI();
+      handleTileLanding(nextTile, true);
+      saveGame();
+    });
+  } else if (tile.type === "mod") {
+    openModUncleModal();
+  } else if (tile.type === "vending") {
+    const cGain = randInt(25, 45);
+    state.run.coins += cGain;
+    playSfx("gem");
+    let extra = "";
+    if (Math.random() < 0.38) {
+      state.run.opBag.unshift({ uid: genUid("part"), opId: "part_05", plus: 0 });
+      extra = "＆『半額の』OPも拾った！";
+    }
+    addLog(`💰 自販機の下を覗いた！🪙+${cGain}ゲット${extra}`, "gold");
+    showToast(`💰 自販機の下から 🪙+${cGain}${extra ? "＋半額OP!" : "!"}`);
+    updateAllUI();
+  } else if (tile.type === "mystery") {
+    const r = Math.random();
+    if (r < 0.30) {
+      state.run.hp = state.run.maxHp;
+      playSfx("perfect");
+      addLog("❓ はてなマス：わーい！ふしぎな湧き水でHP全快！", "good");
+      showToast("❓ はてな：HP全快！");
+      updateAllUI();
+    } else if (r < 0.58) {
+      state.run.coins += 35;
+      playSfx("gem");
+      addLog("❓ はてなマス：へそくり発見！🪙+35 ゲット！", "gold");
+      showToast("❓ はてな：🪙+35 ゲット！");
+      updateAllUI();
+    } else if (r < 0.80) {
+      const bExp = 55 + state.run.loop * 15;
+      state.run.bonusExp = (state.run.bonusExp || 0) + bExp;
+      playSfx("combo");
+      addLog(`❓ はてなマス：いにしえの秘伝書！帰還精算EXP +${bExp} 貯金！`, "gold");
+      showToast(`❓ はてな：精算EXP +${bExp} 貯金！`);
+      updateAllUI();
+    } else {
+      addLog("❓ はてなマス：うわっ草！茂みから中BOSSが飛び出してきた！", "warn");
+      showToast("❓ はてな：中BOSS出現草！");
+      startBattle("elite");
+    }
+  } else if (tile.type === "battle" || tile.type === "elite" || tile.type === "boss" || tile.type === "metal" || tile.type === "metal_elite") {
     startBattle(tile.type);
   }
 }
 
-function rollOpChoices(count = 3) {
+/** ネタマス：🛠️ 謎の改造おじさん（ミニゲームなし・ワンタップ2択） */
+function openModUncleModal() {
+  currentPickCtx = {
+    mode: "mod",
+    title: "🛠️ 謎の改造おじさん",
+    desc: "「おう、いいOP積んでるじゃねえか！タダで1個 +1 に改造してやろうか？（最大+5）」",
+    choices: []
+  };
+  renderPickModal();
+  openModal("modalPick");
+}
+
+function acceptModUncleUpgrade() {
+  const candidates = [];
+  state.run.playerBoard.placed.forEach(p => { if ((p.plus || 0) < 5) candidates.push({ loc: "メイン盤面", item: p }); });
+  state.run.buddyBoard.placed.forEach(p => { if ((p.plus || 0) < 5) candidates.push({ loc: "バディ盤面", item: p }); });
+  if (candidates.length === 0) {
+    state.run.opBag.forEach(p => { if ((p.plus || 0) < 5) candidates.push({ loc: "トレイ", item: p }); });
+  }
+  closeModal("modalPick");
+  if (candidates.length === 0) {
+    state.run.coins += 30;
+    playSfx("gem");
+    addLog("🛠️ 改造できるOPがなかったので、おじさんがお駄賃🪙+30をくれた！", "gold");
+    showToast("🛠️ 対象なし→お駄賃 🪙+30！");
+  } else {
+    const target = pick(candidates);
+    target.item.plus = Math.min(5, (target.item.plus || 0) + 1);
+    const def = getOpDef(target.item.opId);
+    haptic(18);
+    playSfx("merge");
+    addLog(`🛠️ 改造おじさんが${target.loc}の『${def.name}』を +${target.item.plus} に魔改造してくれた！`, "gold");
+    showToast(`🛠️ 『${def.name} +${target.item.plus}』に強化!!`);
+  }
+  updateAllUI(); saveGame();
+}
+
+function rollOpChoices(count = 3, highRare = false) {
   const mimicUp = isMimicEquipped();
   const bio = getCurrentBiome();
+  const theme = getCurrentStageTheme();
   const pool = [];
   OPS_DB.forEach(op => {
     let weight = op.stars <= 2 ? 12 : op.stars === 3 ? 9 : op.stars === 4 ? 6 : 4;
-    if (op.mimicOp && mimicUp) weight *= 2.8;
+    if (highRare) {
+      weight = op.stars <= 2 ? 3 : op.stars === 3 ? 10 : op.stars === 4 ? 11 : 9;
+    }
+    if (op.mimicOp && (mimicUp || theme.mimicForce)) weight *= (theme.mimicForce ? 4.5 : 2.8);
     if (state.run.loop >= 3 && op.stars >= 4) weight *= 1.4;
     if (op.stars >= 4 && bio.rareOpBoost) weight *= bio.rareOpBoost;
     for (let i = 0; i < Math.round(weight); i++) pool.push(op);
@@ -4896,8 +5428,8 @@ function rollOpChoices(count = 3) {
   return picked;
 }
 
-function openOpPickModal(title, desc) {
-  currentPickCtx = { mode: "op", title, desc, choices: rollOpChoices(3) };
+function openOpPickModal(title, desc, highRare = false) {
+  currentPickCtx = { mode: "op", title, desc, highRare, choices: rollOpChoices(3, highRare) };
   renderPickModal();
   openModal("modalPick");
 }
@@ -4933,6 +5465,30 @@ function renderPickModal() {
   document.getElementById("pickFootNote").textContent = isMimicEquipped() ? "🎭 そっくり装備中：そっくりOP出現率UP中！" : "";
 
   const grid = document.getElementById("pickGrid");
+  if (currentPickCtx.mode === "mod") {
+    grid.innerHTML = `
+      <div class="pick-card" onclick="acceptModUncleUpgrade()">
+        <div style="font-size:26px;">🛠️</div>
+        <div style="flex:1;">
+          <div class="row-between">
+            <strong style="color:#fde047;">無料でおまかせ +1 魔改造してもらう！</strong>
+            <span class="badge badge-gold">無料</span>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">盤面（またはトレイ）のOPをランダムで1個 +1 強化！（効果+35%）</div>
+        </div>
+      </div>
+      <div class="pick-card" onclick="skipPick(25)">
+        <div style="font-size:26px;">🪙</div>
+        <div style="flex:1;">
+          <div class="row-between">
+            <strong style="color:#86efac;">遠慮してコイン+25をもらう</strong>
+            <span class="badge badge-green">堅実</span>
+          </div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">「おっ、遠慮すんなよ！ほれお小遣いだ！」</div>
+        </div>
+      </div>`;
+    return;
+  }
   if (currentPickCtx.mode === "op") {
     grid.innerHTML = currentPickCtx.choices.map((op, i) => `
       <div class="pick-card" onclick="chooseOp(${i})">
@@ -4982,7 +5538,7 @@ function renderPickModal() {
 function rerollPick() {
   if (!currentPickCtx || state.run.rerolls <= 0) return;
   state.run.rerolls--;
-  currentPickCtx.choices = rollOpChoices(3);
+  currentPickCtx.choices = rollOpChoices(3, !!currentPickCtx.highRare);
   renderPickModal();
   saveGame();
 }
@@ -4998,6 +5554,9 @@ function chooseOp(idx) {
   playSfx("place");
   addLog(`🧩 OPパーツ『${op.name}』(${op.cells.length}マス) を手に入れた！`, "good");
   showToast(`🧩 『${op.name}』をゲット！盤面にハメよう`);
+  if (pendingNextStage) {
+    advanceToNextStage();
+  }
   switchTab("puzzle");
   updateAllUI(); saveGame();
 }
@@ -5016,10 +5575,14 @@ function buyShopHeal(price) {
   closeModal("modalPick");
   updateAllUI(); saveGame();
 }
-function skipPick() {
-  state.run.coins += 15;
-  addLog("🪙 今回は見送ってコイン +15 を手に入れた。", "sys");
+function skipPick(amount = 15) {
+  const gain = Number(amount) || 15;
+  state.run.coins += gain;
+  addLog(`🪙 今回は見送ってコイン +${gain} を手に入れた。`, "sys");
   closeModal("modalPick");
+  if (pendingNextStage) {
+    advanceToNextStage();
+  }
   updateAllUI(); saveGame();
 }
 
@@ -5037,25 +5600,74 @@ const BOSS_DEFS = [
   { name:"幻のBOSS『伝説のそっくり大王』", specialMove:"真・そっくりどんでん返し" }
 ];
 
+/** ドット絵アニメーション用フック（Antigravity差し替え前提） */
+function triggerActorAnim(role, animState, duration = 260) {
+  const idMap = { player: "btActorPlayer", buddy: "btActorBuddy", rival: "btActorRival" };
+  const el = document.getElementById(idMap[role]);
+  if (!el) return;
+  el.dataset.anim = animState;
+  clearTimeout(el._animT);
+  if (animState !== "idle" && animState !== "win") {
+    el._animT = setTimeout(() => { el.dataset.anim = "idle"; }, duration);
+  }
+}
+
+function spawnBattlePop(side, text, cls = "normal") {
+  const container = document.getElementById(side === "right" ? "btRightSide" : "btLeftSide");
+  if (!container) return;
+  const pop = document.createElement("div");
+  pop.className = `dmg-pop ${cls}`;
+  pop.textContent = text;
+  pop.style.left = (side === "right" ? randInt(-8, 12) : randInt(4, 34)) + "px";
+  container.appendChild(pop);
+  setTimeout(() => pop.remove(), 680);
+}
+
+function flashBattleArena() {
+  const ar = document.getElementById("btArena");
+  if (!ar) return;
+  ar.classList.remove("spark-flash");
+  void ar.offsetWidth;
+  ar.classList.add("spark-flash");
+}
+
 function startBattle(kind) {
   switchTab("explore");
   const lp = state.run.loop;
   const bio = getCurrentBiome();
-  const scale = 1 + (lp - 1) * 0.62 + Math.pow(lp - 1, 1.35) * 0.14;
-  const isBoss = kind === "boss" || kind === "elite";
-  const multHp = kind === "boss" ? 3.2 : kind === "elite" ? 2.0 : 1.0;
-  const multAtk = kind === "boss" ? 1.55 : kind === "elite" ? 1.25 : 1.0;
-  const bDef = isBoss ? BOSS_DEFS[(lp + (kind === "boss" ? 1 : 0)) % BOSS_DEFS.length] : null;
-  const hp = Math.round(randInt(54, 72) * scale * multHp);
-  const atk = Math.round(randInt(13, 18) * scale * multAtk);
+  const theme = getCurrentStageTheme();
+  const scale = 1 + (lp - 1) * 0.58 + Math.pow(lp - 1, 1.32) * 0.13;
+  const isMetal = (kind === "metal" || kind === "metal_elite");
+  const isStageBoss = (kind === "boss");
+  const isBoss = (kind === "boss" || kind === "elite" || kind === "metal_elite");
   const mobPool = (bio && bio.mobs && bio.mobs.length) ? bio.mobs : MOB_NAMES;
+  const bDef = isBoss ? BOSS_DEFS[(lp + (isStageBoss ? 1 : 0)) % BOSS_DEFS.length] : null;
+
+  let name, hp, atk, def, rivalIcon, moveName;
+  if (isMetal) {
+    const isKing = (kind === "metal_elite");
+    name = isKing ? "💎 キングぴかぴかメタル" : "✨ ぴかぴかメタルスライム";
+    rivalIcon = isKing ? "💎" : "🪩";
+    hp = isKing ? 14 : randInt(6, 9);
+    atk = Math.round(randInt(10, 14) * (1 + (lp - 1) * 0.35));
+    def = 9999; // 超硬い（通常1〜2ダメ／会心や⚡回路は貫通！）
+    moveName = "まぶしい銀色タックル";
+  } else {
+    const multHp = isStageBoss ? 3.1 : kind === "elite" ? 1.95 : 1.0;
+    const multAtk = isStageBoss ? 1.50 : kind === "elite" ? 1.22 : 1.0;
+    const rawMob = pick(mobPool) + (theme.mimicForce ? "（？）" : "");
+    name = isStageBoss ? `👑 ${bDef.name}` : (kind === "elite" ? `👹 中BOSS・${rawMob}` : `👾 ${rawMob}`);
+    rivalIcon = isStageBoss ? "👑" : (kind === "elite" ? "👹" : (theme.mimicForce ? "🎭" : "👾"));
+    hp = Math.round(randInt(54, 72) * scale * multHp);
+    atk = Math.round(randInt(13, 18) * scale * multAtk);
+    def = Math.round((3 + lp * 2.2) * (isBoss ? 1.3 : 1.0));
+    moveName = bDef ? bDef.specialMove : "全力ダッシュアタック";
+  }
 
   battle = {
-    kind, isBoss,
-    name: isBoss ? (kind === "boss" ? `👑 ${bDef.name}` : `👹 中BOSS・${pick(mobPool)}`) : `👾 ${pick(mobPool)}`,
-    moveName: bDef ? bDef.specialMove : "全力ダッシュアタック",
-    hp, maxHp: hp, atk,
-    def: Math.round((3 + lp * 2.2) * (isBoss ? 1.3 : 1.0)),
+    kind, isBoss, isStageBoss, isMetal,
+    name, rivalIcon, moveName,
+    hp, maxHp: hp, atk, def,
     turn: 0,
     berryMark: false,
     telegraph: false,
@@ -5066,7 +5678,7 @@ function startBattle(kind) {
   document.getElementById("exploreStage").classList.add("hidden");
   document.getElementById("battleStage").classList.add("active");
   document.getElementById("telegraphBox").classList.remove("show");
-  addBtLog(`⚔️ ${battle.name} が現れた！(HP:${battle.hp} / ATK:${battle.atk})`, "lg-warn");
+  addBtLog(`⚔️ ${battle.name} が現れた！(HP:${battle.hp}${isMetal ? "・超硬い＆精算EXP大量!" : ` / ATK:${battle.atk}`})`, isMetal ? "lg-gold" : "lg-warn");
   renderBattleUI();
   scheduleNextBattleTurn(battleFast ? 220 : 480);
 }
@@ -5099,14 +5711,22 @@ function runBattleTurn() {
   addBtLog(`--- TURN ${battle.turn} ---`, "lg-sys");
 
   let turnPt = 0;
+  triggerActorAnim("player", "attack");
   const pHits = (p.wepDef.hits || 1) + (p.extraHitChance > 0 && Math.random() < p.extraHitChance ? 1 : 0);
   for (let h = 0; h < pHits && battle.hp > 0; h++) {
     const isCrit = Math.random() * 100 < p.crit;
-    let d = Math.max(3, Math.round((p.atk - (p.wepDef.slipThrough ? 0 : battle.def * 0.45)) * (isCrit ? p.luckyPow : 1.0)));
-    if (battle.isBoss && p.wepDef.bossBonus) d = Math.round(d * (1 + p.wepDef.bossBonus));
+    let d;
+    if (battle.isMetal) {
+      d = isCrit ? randInt(6, 10) : (p.wepDef.slipThrough ? randInt(3, 5) : randInt(1, 2));
+    } else {
+      d = Math.max(3, Math.round((p.atk - (p.wepDef.slipThrough ? 0 : battle.def * 0.45)) * (isCrit ? p.luckyPow : 1.0)));
+      if (battle.isBoss && p.wepDef.bossBonus) d = Math.round(d * (1 + p.wepDef.bossBonus));
+    }
     battle.hp = Math.max(0, battle.hp - d);
     turnPt += d;
-    addBtLog(`🗡️ ${state.meta.playerName}『${p.composedName}』${h > 0 ? "ダブルアタック" : "アタック"}！ ${d}ダメ${isCrit ? "💥" : ""}`, isCrit ? "lg-gold" : "");
+    triggerActorAnim("rival", "hit");
+    spawnBattlePop("right", isCrit ? `${d}💥` : `${d}`, isCrit ? "crit" : "normal");
+    addBtLog(`🗡️ ${p.charInfo.displayName}『${p.composedName}』${h > 0 ? "ダブルアタック" : "アタック"}！ ${d}ダメ${isCrit ? "💥" : ""}`, isCrit ? "lg-gold" : "");
 
     if (p.healOnHit > 0) {
       state.run.hp = Math.min(state.run.maxHp, state.run.hp + p.healOnHit);
@@ -5118,13 +5738,13 @@ function runBattleTurn() {
       turnPt += ePt;
       const eh = Math.max(4, Math.round(ePt * 0.35));
       state.run.hp = Math.min(state.run.maxHp, state.run.hp + eh);
-      addBtLog(`🍓 《いちごミルクパフェの舞》いちご印解放！ ${ePt}ダメ＆HP+${eh}回復！`, "lg-gold");
+      addBtLog(`🍓 《苺パフェ》いちご印解放！ ${ePt}ダメ＆HP+${eh}回復！`, "lg-gold");
     }
     if ((p.candyShower || b.candyShower) && (isCrit || p.items.some(x => x.def.tags.includes("きらきら"))) && battle.hp > 0) {
       const mPt = Math.round(p.atk * 1.85);
       battle.hp = Math.max(0, battle.hp - mPt);
       turnPt += mPt;
-      addBtLog(`🍬 《こんぺいとう大シャワー》きらきら追撃！ ${mPt}ダメ！`, "lg-gold");
+      addBtLog(`✨ 《謎ビーム》きらきら追撃！ ${mPt}ダメ！`, "lg-gold");
     }
     if (p.berryMark || b.berryMark) battle.berryMark = true;
   }
@@ -5134,21 +5754,26 @@ function runBattleTurn() {
     battle.hp = Math.max(0, battle.hp - syPt);
     turnPt += syPt;
     state.run.hp = Math.min(state.run.maxHp, state.run.hp + 14);
-    addBtLog(`🧸 《くまさんタンバリン合奏》二人連携 ${syPt}ダメ＆HP+14回復！`, "lg-buddy");
+    addBtLog(`🏃 《二人三脚》息ぴったり連携 ${syPt}ダメ＆HP+14回復！`, "lg-buddy");
   }
   if ((p.cottonProc || b.cottonProc) && battle.hp > 0 && Math.random() < 0.35) {
     const tPt = Math.round(p.atk * 1.9);
     battle.hp = Math.max(0, battle.hp - tPt);
     turnPt += tPt;
-    addBtLog(`☁️ 《パチパチわたあめボンボン》3連続ヒット！ ${tPt}ダメ！`, "lg-gold");
+    addBtLog(`👏 《三本締め》パンパンパン3連続ヒット！ ${tPt}ダメ！`, "lg-gold");
   }
 
+  if (cs.buddyTotalHits > 0 && battle.hp > 0) triggerActorAnim("buddy", "attack");
   for (let bh = 0; bh < cs.buddyTotalHits && battle.hp > 0; bh++) {
     const isCrit = Math.random() * 100 < b.crit;
-    const bd = Math.max(4, Math.round((cs.buddyFinalAtk - (b.wepDef.slipThrough ? 0 : battle.def * 0.35)) * (isCrit ? b.luckyPow : 1.0)));
+    const bd = battle.isMetal
+      ? (isCrit ? randInt(5, 9) : (b.wepDef.slipThrough ? randInt(3, 5) : randInt(1, 2)))
+      : Math.max(4, Math.round((cs.buddyFinalAtk - (b.wepDef.slipThrough ? 0 : battle.def * 0.35)) * (isCrit ? b.luckyPow : 1.0)));
     battle.hp = Math.max(0, battle.hp - bd);
     turnPt += bd;
-    addBtLog(`🤝 ${state.meta.buddyName}『${b.composedName}』救援${cs.buddyTotalHits > 1 ? "#" + (bh + 1) : ""}！ ${bd}ダメ${isCrit ? "💥" : ""}`, "lg-buddy");
+    triggerActorAnim("rival", "hit");
+    spawnBattlePop("right", `${bd}${isCrit ? "💥" : ""}`, "buddy");
+    addBtLog(`🤝 ${b.charInfo.displayName}『${b.composedName}』救援${cs.buddyTotalHits > 1 ? "#" + (bh + 1) : ""}！ ${bd}ダメ${isCrit ? "💥" : ""}`, "lg-buddy");
     if (b.healOnHit > 0) state.run.hp = Math.min(state.run.maxHp, state.run.hp + b.healOnHit);
   }
 
@@ -5171,8 +5796,8 @@ function runBattleTurn() {
     const bCnt = b.sparkItems.length;
     document.getElementById("telegraphMsg").textContent =
       `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次のアタック パワー2.2倍）⚡回路で割り込め！`;
-    document.getElementById("btnSparkPlayer").textContent = `⚡ 自分回路 (${pCnt}個点火)`;
-    document.getElementById("btnSparkBuddy").textContent = `🤝 ${state.meta.buddyName}回路 (${bCnt}個点火)`;
+    document.getElementById("btnSparkPlayer").textContent = `⚡ ${p.charInfo.displayName}回路 (${pCnt}個点火)`;
+    document.getElementById("btnSparkBuddy").textContent = `🤝 ${b.charInfo.displayName}回路 (${bCnt}個点火)`;
     document.getElementById("telegraphBox").classList.add("show");
     document.getElementById("btAutoStatus").textContent = "⚡ 1タップ割り込み待機中！";
     addBtLog(`⚠️ ${battle.name}が『${battle.moveName}』を溜めている！⚡回路を点火しよう！`, "lg-gold");
@@ -5196,10 +5821,13 @@ function activateSparkCircuit(who) {
 
   const cs = getCombinedStats();
   const boardEval = who === "player" ? cs.p : cs.b;
-  const actorName = who === "player" ? state.meta.playerName : state.meta.buddyName;
+  const actorName = boardEval.charInfo.displayName;
   const actorAtk = who === "player" ? cs.p.atk : cs.buddyFinalAtk;
   const sparkGlobal = cs.sparkMultTotal;
 
+  flashBattleArena();
+  triggerActorAnim(who, "attack", 340);
+  triggerActorAnim("rival", "hit", 360);
   addBtLog(`⚡⚡ ${actorName}の『${boardEval.composedName}』スパーク回路・全開点火!!`, "lg-gold");
 
   if (boardEval.sparkItems.length === 0) {
@@ -5264,7 +5892,7 @@ function activateSparkCircuit(who) {
         battle.hp = Math.max(0, battle.hp - hitPt);
         state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
         sparkTotalPt += hitPt;
-        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${state.meta.buddyName}が ${hitPt}ダメ＆HP+${h}回復！`, "lg-buddy");
+        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${cs.b.charInfo.displayName}が ${hitPt}ダメ＆HP+${h}回復！`, "lg-buddy");
       } else if (ef.type === "buddyParade") {
         const hits = ef.baseHits + (it.sparksHit >= 3 ? 1 : 0);
         let sum = 0;
@@ -5274,14 +5902,14 @@ function activateSparkCircuit(who) {
           sum += hitPt;
         }
         sparkTotalPt += sum;
-        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${state.meta.buddyName}が${hits}回連続アタック・計 ${sum}ダメ！`, "lg-buddy");
+        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${cs.b.charInfo.displayName}が${hits}回連続アタック・計 ${sum}ダメ！`, "lg-buddy");
       } else if (ef.type === "symphonySpark") {
         const hitPt = Math.round((cs.p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
         const h = Math.round(ef.heal * mult);
         battle.hp = Math.max(0, battle.hp - hitPt);
         state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
         sparkTotalPt += hitPt;
-        addBtLog(`🎶 ${it.def.name}${tagTxt}！ 二人の大合奏 ${hitPt}ダメ＆HP+${h}回復！`, "lg-buddy");
+        addBtLog(`🏃 ${it.def.name}${tagTxt}！ 二人三脚ダッシュ ${hitPt}ダメ＆HP+${h}回復！`, "lg-buddy");
       }
     });
     if (sparkTotalPt > state.run.maxHitPt) state.run.maxHitPt = sparkTotalPt;
@@ -5297,6 +5925,21 @@ function activateSparkCircuit(who) {
 
 function runRivalTurn(isSpecialMove) {
   if (!battle) return;
+  // メタル系は3ターン目以降に一定確率で逃げ出す（はぐれメタル感！）
+  if (battle.isMetal && battle.turn >= 3 && Math.random() < 0.35) {
+    clearTimeout(battleTimer);
+    const escapedName = battle.name;
+    battle = null;
+    state.run.coins += 8;
+    document.getElementById("battleStage").classList.remove("active");
+    document.getElementById("exploreStage").classList.remove("hidden");
+    document.getElementById("telegraphBox").classList.remove("show");
+    addLog(`💨 ${escapedName}はピカピカ光って逃げ出した！（落とした🪙+8だけ拾った）`, "sys");
+    showToast("💨 メタルが逃げ出した！会心や多段で仕留めよう！");
+    updateAllUI(); saveGame();
+    return;
+  }
+
   const cs = getCombinedStats();
   const raw = Math.round(battle.atk * (isSpecialMove ? 2.15 : 1.0));
   const blocked = Math.min(state.run.shield, raw);
@@ -5304,6 +5947,14 @@ function runRivalTurn(isSpecialMove) {
   const takenPt = Math.max(0, raw - blocked);
   state.run.hp = Math.max(0, state.run.hp - takenPt);
   battle.telegraph = false;
+
+  triggerActorAnim("rival", "attack-left");
+  if (takenPt > 0) {
+    triggerActorAnim("player", "hit");
+    spawnBattlePop("left", `-${takenPt}`, "taken");
+  } else {
+    spawnBattlePop("left", "🛡️GUARD", "heal");
+  }
 
   if (isSpecialMove) {
     addBtLog(`🔥 ${battle.name}のスペシャル技『${battle.moveName}』!! ${takenPt}ダメ${blocked > 0 ? `(🛡️${blocked}軽減)` : ""}`, "lg-warn");
@@ -5336,6 +5987,7 @@ function winBattle() {
   const b = battle;
   const cs = getCombinedStats();
   const bio = getCurrentBiome();
+  const theme = getCurrentStageTheme();
   battle = null;
 
   state.run.wins++;
@@ -5343,13 +5995,21 @@ function winBattle() {
     state.run.bossWins++;
     gainBuddyBond(6);
   }
+  let metalExpNote = "";
+  if (b.isMetal) {
+    state.run.metalWins = (state.run.metalWins || 0) + 1;
+    const mExp = (b.kind === "metal_elite" ? 200 : 95) + state.run.loop * 28;
+    state.run.bonusExp = (state.run.bonusExp || 0) + mExp;
+    metalExpNote = ` ／ ✨精算EXP +${mExp}貯金!!`;
+  }
   if (cs.p.perfectFit || cs.b.perfectFit) {
     state.run.perfectWins++;
     state.meta.perfectFitTotal = (state.meta.perfectFitTotal || 0) + 1;
   }
 
-  const coinMult = (1 + (cs.p.wepDef.coinBonus || 0) + (cs.b.wepDef.coinBonus || 0)) * (bio.coinMult || 1.0);
-  const coins = Math.round((b.kind === "boss" ? 35 : b.kind === "elite" ? 22 : 10) * coinMult);
+  const coinMult = (1 + (cs.p.wepDef.coinBonus || 0) + (cs.b.wepDef.coinBonus || 0)) * (bio.coinMult || 1.0) * (theme.coinMult || 1.0);
+  const baseCoins = b.kind === "boss" ? 38 : (b.kind === "elite" || b.kind === "metal_elite") ? 24 : b.isMetal ? 18 : 11;
+  const coins = Math.round(baseCoins * coinMult);
   state.run.coins += coins;
 
   const wHeal = cs.p.winHeal + cs.b.winHeal;
@@ -5360,9 +6020,16 @@ function winBattle() {
   document.getElementById("telegraphBox").classList.remove("show");
 
   playSfx("win");
-  addLog(`🏆 ${b.name}に勝利！ 🪙+${coins}${wHeal > 0 ? ` / HP+${wHeal}` : ""}`, "good");
-  if (b.isBoss || Math.random() < 0.55) {
-    openOpPickModal(b.isBoss ? `👑 ${b.name}クリア報酬！` : "🎁 勝利ボーナスOPパーツ！", "好きなふしぎOPを1つ選んで盤面に詰めよう！");
+  addLog(`🏆 ${b.name}に勝利！ 🪙+${coins}${wHeal > 0 ? ` / HP+${wHeal}` : ""}${metalExpNote}`, b.isMetal ? "gold" : "good");
+  if (b.isMetal) {
+    showToast(`✨ メタル撃破！精算EXP貯金が爆増!!`);
+  }
+
+  if (b.isStageBoss) {
+    pendingNextStage = true;
+    openOpPickModal(`🏁 STAGE ${state.run.loop} クリア報酬！`, "好きなOPを受け取ったら、次の新マップへ出発するよ！", true);
+  } else if (b.isBoss || Math.random() < (0.55 + (theme.opDropBonus || 0))) {
+    openOpPickModal(b.isBoss ? `👑 ${b.name}クリア報酬！` : "🎁 勝利ボーナスOPパーツ！", "好きなふしぎOPを1つ選んで盤面に詰めよう！", b.isBoss);
   }
   updateAllUI();
   saveGame();
@@ -5372,22 +6039,25 @@ function winBattle() {
    10. 帰還精算＆武器レベルアップ
    ========================================================= */
 function confirmRetireRun() {
-  openConfirm("🏳️ 今回の冒険を精算しますか？", "今のOP盤面はリセットされますが、ここまでの周回成果が装備中の武器2本に永続EXPとして精算されます。", () => {
+  openConfirm("🏳️ 今回の冒険を精算しますか？", "今のOP盤面はリセットされますが、ここまでの成果（＋メタル島などのEXP貯金）が装備中の武器＆編成キャラに永続EXPとして精算されます。", () => {
     endRunAndSettleExp(true);
   });
 }
 
 function endRunAndSettleExp(voluntary) {
+  pendingNextStage = false;
   document.getElementById("battleStage").classList.remove("active");
   document.getElementById("exploreStage").classList.remove("hidden");
   document.getElementById("telegraphBox").classList.remove("show");
 
   const r = state.run;
-  const gainExp = 20 + (r.loop - 1) * 45 + r.wins * 12 + r.bossWins * 35 + r.perfectWins * 15;
+  const baseExp = 20 + (r.loop - 1) * 50 + r.wins * 12 + r.bossWins * 38 + r.perfectWins * 15;
+  const bonusExp = r.bonusExp || 0;
+  const gainExp = baseExp + bonusExp;
   const pId = state.meta.equipped.player;
   const bId = state.meta.equipped.buddy;
 
-  const applyExp = (wId, label) => {
+  const applyWepExp = (wId, label) => {
     const rec = state.meta.weapons[wId];
     const def = getWepDef(wId);
     const oldLv = rec.lv;
@@ -5401,30 +6071,55 @@ function endRunAndSettleExp(voluntary) {
     const lvUpTxt = rec.lv > oldLv ? `<span class="badge badge-gold">🎉 LV UP! ${oldLv} → ${rec.lv}</span>` : `<span class="badge">Lv.${rec.lv}</span>`;
     const pct = Math.min(100, Math.round((rec.exp / getWeaponNextExp(rec.lv)) * 100));
     return `
-      <div style="background:#172138; border:1px solid var(--border); border-radius:9px; padding:8px; margin-top:6px;">
+      <div style="background:#172138; border:1px solid var(--border); border-radius:9px; padding:7px 8px; margin-top:5px;">
         <div class="row-between">
           <strong>${label}：<span class="r-${def.stars}">★${def.stars} ${def.name}</span></strong>
           ${lvUpTxt}
         </div>
-        <div style="font-size:10.8px; color:#cbd5e1; margin-top:2px;">EXP +${gainExp} ／ 累計勝利 ${rec.wins}回 ／ 最高 ${rec.bestLoop}周</div>
+        <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">EXP +${gainExp.toLocaleString()} ／ 累計勝利 ${rec.wins}回 ／ 最高 STAGE ${rec.bestLoop}</div>
+        <div class="bar-bg" style="margin-top:4px;"><div class="bar-fill bar-exp" style="width:${pct}%"></div></div>
+      </div>`;
+  };
+
+  const applyCharExp = (who, roleLabel) => {
+    const cInfo = getEquippedCharInfo(who);
+    const rec = state.meta.chars[cInfo.def.id];
+    if (!rec) return "";
+    const oldLv = rec.lv || 1;
+    rec.exp = (rec.exp || 0) + gainExp;
+    while (rec.exp >= getCharNextExp(rec.lv || 1)) {
+      rec.exp -= getCharNextExp(rec.lv || 1);
+      rec.lv = (rec.lv || 1) + 1;
+    }
+    const lvUpTxt = rec.lv > oldLv ? `<span class="badge badge-gold">🎉 LV UP! ${oldLv} → ${rec.lv}</span>` : `<span class="badge badge-purple">Lv.${rec.lv}</span>`;
+    const pct = Math.min(100, Math.round((rec.exp / getCharNextExp(rec.lv)) * 100));
+    return `
+      <div style="background:linear-gradient(135deg, rgba(244,114,182,0.10), #172138); border:1px solid rgba(244,114,182,0.4); border-radius:9px; padding:7px 8px; margin-top:5px;">
+        <div class="row-between">
+          <strong>${roleLabel}：${cInfo.def.emoji} ${cInfo.displayName}</strong>
+          ${lvUpTxt}
+        </div>
+        <div style="font-size:10.5px; color:#fbcfe8; margin-top:2px;">EXP +${gainExp.toLocaleString()} ／ 青天井ステ補正 ATK/HP +${((rec.lv - 1) * 2.5).toFixed(1)}%</div>
         <div class="bar-bg" style="margin-top:4px;"><div class="bar-fill bar-exp" style="width:${pct}%"></div></div>
       </div>`;
   };
 
   let html = `
     <div style="color:${voluntary ? "#93c5fd" : "#fca5a5"}; font-weight:700; margin-bottom:6px;">
-      ${voluntary ? "🏕️ 拠点へ帰還し、冒険の成果を武器へ刻んだ！" : "🏕️ HPが0になってキャンプへ一時帰還！OPは島へ還ったが、冒険の経験が武器に刻まれた！"}
+      ${voluntary ? "🏕️ 拠点へ帰還し、冒険の成果をキャラと武器へ刻んだ！" : "🏕️ HPが0になってキャンプへ一時帰還！OPは島へ還ったが、冒険の経験がキャラと武器に刻まれた！"}
     </div>
     <div style="background:#0b1120; border:1px solid var(--border); border-radius:8px; padding:8px; font-size:11.5px;">
-      到達：<b>${r.loop}周目</b> ／ 勝利：<b>${r.wins}回</b>（ボス${r.bossWins}） ／ PERFECT FIT勝利：<b>${r.perfectWins}回</b> ／ 最高1Tダメ：<b>${r.maxHitPt}</b><br>
-      獲得武器EXP：各 <strong style="color:#fde047;">+${gainExp} EXP</strong>
+      到達：<b>STAGE ${r.loop}</b> ／ 勝利：<b>${r.wins}回</b>（ボス${r.bossWins}${r.metalWins ? `・✨メタル${r.metalWins}` : ""}） ／ 最高1Tダメ：<b>${r.maxHitPt}</b><br>
+      獲得EXP：各 <strong style="color:#fde047;">+${gainExp.toLocaleString()} EXP</strong>${bonusExp > 0 ? ` <span class="badge badge-gold">うち✨ボーナス+${bonusExp.toLocaleString()}!</span>` : ""}
     </div>`;
 
-  html += applyExp(pId, "🗡️ 自分武器");
-  if (bId !== pId) html += applyExp(bId, `🤝 ${state.meta.buddyName}武器`);
+  html += applyCharExp("player", "🧑‍🤝‍🧑 メインキャラ");
+  html += applyCharExp("buddy", "🤝 バディキャラ");
+  html += applyWepExp(pId, `🗡️ ${getEquippedCharInfo("player").displayName}の武器`);
+  if (bId !== pId) html += applyWepExp(bId, `🤝 ${getEquippedCharInfo("buddy").displayName}の武器`);
   else html += `<div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">※同一武器を両枠に装備中のため合算表示</div>`;
 
-  html += `<div style="font-size:11px; color:#bae6fd; margin-top:8px;">👣 お散歩した歩数を記録して、💎ガチャ石で新しい武器や⚡回路を狙おう！</div>`;
+  html += `<div style="font-size:11px; color:#bae6fd; margin-top:8px;">👣 お散歩した歩数を記録して、💎ガチャ石で新しい仲間や武器・⚡回路を狙おう！</div>`;
 
   document.getElementById("resultBody").innerHTML = html;
   openModal("modalResult");
@@ -5603,7 +6298,7 @@ function autoArrangeBoard() {
       showToast(`✨ おまかせで${placedCount}個配置＆PERFECT FIT達成!!`);
     } else {
       playSfx("combo");
-      showToast(`✨ ${state.meta.buddyName}がおまかせで${placedCount}個配置したよ！`);
+      showToast(`✨ ${getEquippedCharInfo("buddy").displayName}がおまかせで${placedCount}個配置したよ！`);
     }
     updateAllUI(); saveGame();
   } else {
@@ -5875,7 +6570,7 @@ function pullCharGacha(times) {
     const isNew = !state.meta.chars[picked.id];
     let msg = "";
     if (isNew) {
-      state.meta.chars[picked.id] = { owned: true, dupes: 0 };
+      state.meta.chars[picked.id] = { owned: true, dupes: 0, lv: 1, exp: 0 };
       msg = "はじめまして！仲間になりました！";
       addLog(`🧑‍🤝‍🧑 新キャラ『${picked.name}』(${picked.role === "player" ? "メイン" : "バディ"}／得意:${picked.favTag}) が仲間に！`, "gold");
     } else {
@@ -6020,9 +6715,7 @@ function renderCharGachaSection() {
     const curWep = getWepDef(state.meta.equipped[c.role]);
     const favMatch = isFavWeapon(c, curWep);
     const dupes = rec.dupes || 0;
-    const showName = c.isStarter
-      ? (c.role === "player" ? state.meta.playerName : state.meta.buddyName)
-      : c.name;
+    const showName = c.name;
 
     return `
       <div class="char-card ${isEq ? (c.role === "player" ? "eq-p" : "eq-b") : ""}" data-char-id="${c.id}">
@@ -6037,7 +6730,7 @@ function renderCharGachaSection() {
             <strong style="font-size:12px; color:#fff;">${showName}</strong>
             ${isEq ? `<span class="badge ${c.role === "player" ? "badge-blue" : "badge-purple"}">編成中</span>` : ""}
           </div>
-          <div style="font-size:9.8px; color:var(--text-muted);">${c.title}${dupes > 0 ? ` ／ 重ね+${dupes * 3}%` : ""}</div>
+          <div style="font-size:9.8px; color:var(--text-muted);">Lv.${rec.lv || 1} ／ ${c.title}${dupes > 0 ? ` ／ 重ね+${dupes * 3}%` : ""}</div>
           <div style="font-size:10px; color:#cbd5e1; line-height:1.35;">${c.desc}</div>
         </div>
         <button class="btn-sm ${c.role === "player" ? "btn-primary" : "btn-pink"}" ${isEq ? "disabled" : ""} onclick="equipCharFromBox('${c.role}','${c.id}')" style="width:100%;">
@@ -6059,7 +6752,7 @@ function equipWeaponFromBox(who, wepId) {
   state.run.maxHp = cs.maxHp;
   state.run.hp = Math.min(state.run.maxHp, state.run.hp);
   const wDef = getWepDef(wepId);
-  showToast(`${who === "player" ? "🗡️ 自分" : "🤝 バディ"}の武器を『${wDef.name}』に変更！（OPはトレイへ戻しました）`);
+  showToast(`${who === "player" ? "🗡️ " + getEquippedCharInfo("player").displayName : "🤝 " + getEquippedCharInfo("buddy").displayName}の武器を『${wDef.name}』に変更！（OPはトレイへ戻しました）`);
   if (who === "buddy" && wepId === "gear_11") {
     setBuddyQuip("おおっ、消防車！！任せて、おもちゃみたいに軽々あつかって全部ガードするよｗ");
   } else if (wDef.mimic) {
@@ -6080,21 +6773,28 @@ function switchWeaponCircuit(wepId, cIdx) {
    13. 描画系（ロの字盤面・パズル・武器庫・超ワザプレビュー）
    ========================================================= */
 const LOOP_COORDS = [
-  [1,1],[1,2],[1,3],[1,4],[1,5],[1,6],
-  [2,6],[3,6],[4,6],[5,6],
-  [6,6],[6,5],[6,4],[6,3],[6,2],[6,1],
-  [5,1],[4,1],[3,1],[2,1]
+  // 上辺 0..6 (row 1, col 1..7)
+  [1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],
+  // 右辺 7..12 (row 2..7, col 7)
+  [2,7],[3,7],[4,7],[5,7],[6,7],[7,7],
+  // 下辺 13..19 (row 8, col 7..1)
+  [8,7],[8,6],[8,5],[8,4],[8,3],[8,2],[8,1],
+  // 左辺 20..25 (row 7..2, col 1)
+  [7,1],[6,1],[5,1],[4,1],[3,1],[2,1]
 ];
 
 function renderLoopBoard() {
   const bio = getCurrentBiome();
+  const theme = getCurrentStageTheme();
   const bioBar = document.getElementById("biomeBar");
   if (bioBar) {
-    bioBar.style.background = bio.bgTint;
-    bioBar.style.borderColor = bio.accent;
-    document.getElementById("uiBiomeName").textContent = `${bio.icon} ${bio.name}`;
-    document.getElementById("uiBiomeName").style.color = bio.accent;
-    document.getElementById("uiBiomeBonus").textContent = bio.bonusDesc;
+    bioBar.style.background = theme.bgTint || bio.bgTint;
+    bioBar.style.borderColor = theme.accent || bio.accent;
+    document.getElementById("uiBiomeName").textContent = theme.special
+      ? `${theme.name}（STAGE ${state.run.loop}）`
+      : `${bio.icon} ${bio.name}（STAGE ${state.run.loop}）`;
+    document.getElementById("uiBiomeName").style.color = theme.accent || bio.accent;
+    document.getElementById("uiBiomeBonus").textContent = theme.special ? theme.desc : bio.bonusDesc;
   }
 
   const wrap = document.getElementById("loopBoard");
@@ -6102,34 +6802,61 @@ function renderLoopBoard() {
   const pChar = getEquippedCharInfo("player");
   state.run.tiles.forEach((t, idx) => {
     const [gr, gc] = LOOP_COORDS[idx];
+    const tileCls = t.type === "metal_elite" ? "metal" : t.type;
+    const isCur = state.run.pos === idx;
+    const isPassed = idx < state.run.pos;
     const div = document.createElement("div");
-    div.className = `ltile t-${t.type}` + (state.run.pos === idx ? " cur" : "");
+    div.className = `ltile t-${tileCls}` + (isCur ? " cur" : "") + (isPassed ? " passed" : "");
     div.style.gridRow = gr;
     div.style.gridColumn = gc;
     div.innerHTML = `<div class="ltile-icon">${t.icon}</div><div class="ltile-lbl">${t.label}</div>` +
-      (state.run.pos === idx ? `<img src="${pChar.imgSrc}" class="player-pin" alt="">` : "");
+      (isCur ? `<img src="${pChar.imgSrc}" class="player-pin" data-sprite-role="map-pin" data-char-id="${pChar.def.id}" data-anim="${currentPinAnim}" alt="">` : "");
     wrap.appendChild(div);
   });
-  const curT = state.run.tiles[state.run.pos];
-  document.getElementById("uiCurTileName").textContent = `${curT.icon} ${curT.label} (${state.run.pos}/19)`;
-  document.getElementById("uiMimicBonusBadge").style.display = isMimicEquipped() ? "inline-block" : "none";
+  const curT = state.run.tiles[state.run.pos] || state.run.tiles[0];
+  document.getElementById("uiCurTileName").textContent = `${curT.icon} ${curT.label} (${state.run.pos}/${MAP_GOAL_IDX})`;
+  document.getElementById("uiMimicBonusBadge").style.display = (isMimicEquipped() || theme.mimicForce) ? "inline-block" : "none";
 }
 
 function renderBattleUI() {
   if (!battle) return;
   document.getElementById("btRivalName").textContent = battle.name;
   document.getElementById("btTurnBadge").textContent = `TURN ${battle.turn}`;
-  document.getElementById("btRivalSt").textContent = "相手HP" + (battle.berryMark ? " 🍓いちご印" : "");
+  document.getElementById("btRivalSt").textContent = "相手HP" + (battle.isMetal ? " ✨超硬い" : "") + (battle.berryMark ? " 🍓いちご印" : "");
   document.getElementById("btRivalHpTxt").textContent = `${battle.hp}/${battle.maxHp}`;
   document.getElementById("btRivalHpBar").style.width = (battle.hp / battle.maxHp * 100) + "%";
+
+  // ミニドット絵ステージ原型のスプライト情報を同期
+  const pChar = getEquippedCharInfo("player");
+  const bChar = getEquippedCharInfo("buddy");
+  const pImg = document.getElementById("btSpritePlayerImg");
+  const bImg = document.getElementById("btSpriteBuddyImg");
+  if (pImg) { pImg.src = pChar.imgSrc; pImg.onerror = () => { pImg.onerror = null; pImg.src = buildSampleCharSvg(pChar.def); }; }
+  if (bImg) { bImg.src = bChar.imgSrc; bImg.onerror = () => { bImg.onerror = null; bImg.src = buildSampleCharSvg(bChar.def); }; }
+  const pNm = document.getElementById("btSpritePlayerName");
+  const bNm = document.getElementById("btSpriteBuddyName");
+  if (pNm) pNm.textContent = pChar.displayName;
+  if (bNm) bNm.textContent = bChar.displayName;
+  const rBox = document.getElementById("btSpriteRivalBox");
+  const rNm = document.getElementById("btSpriteRivalName");
+  if (rBox) {
+    rBox.textContent = battle.rivalIcon || "👾";
+    rBox.className = "sprite-rival-box" + (battle.isMetal ? " is-metal" : "") + (battle.isBoss ? " is-boss" : "");
+  }
+  if (rNm) rNm.textContent = battle.isStageBoss ? "ゴールBOSS" : (battle.isMetal ? "メタル" : (battle.isBoss ? "中BOSS" : "モンスター"));
+
   const box = document.getElementById("btMiniLog");
   box.innerHTML = battle.logs.map(l => `<div class="${l.cls}">${l.txt}</div>`).join("");
   box.scrollTop = box.scrollHeight;
 }
 
 function renderPuzzle() {
-  document.getElementById("btnEditP").className = "btn-sm " + (editTarget === "player" ? "btn-primary" : "");
-  document.getElementById("btnEditB").className = "btn-sm " + (editTarget === "buddy" ? "btn-pink" : "");
+  const pBtn = document.getElementById("btnEditP");
+  const bBtn = document.getElementById("btnEditB");
+  pBtn.className = "btn-sm " + (editTarget === "player" ? "btn-primary" : "");
+  bBtn.className = "btn-sm " + (editTarget === "buddy" ? "btn-pink" : "");
+  pBtn.textContent = `🗡️ ${getEquippedCharInfo("player").displayName}の盤面`;
+  bBtn.textContent = `🤝 ${getEquippedCharInfo("buddy").displayName}の盤面`;
 
   const ev = evaluateBoard(editTarget);
   const wDef = ev.wepDef;
@@ -6335,7 +7062,7 @@ function renderGachaAndWeapons() {
         </div>
         <div class="row-gap">${cirBtns}</div>
         <div class="row-gap" style="margin-top:2px;">
-          <button class="btn-sm btn-primary" ${isP ? "disabled" : ""} onclick="equipWeaponFromBox('player','${w.id}')">🗡️ 自分が持つ</button>
+          <button class="btn-sm btn-primary" ${isP ? "disabled" : ""} onclick="equipWeaponFromBox('player','${w.id}')">🗡️ メインへ</button>
           <button class="btn-sm btn-pink" ${isB ? "disabled" : ""} onclick="equipWeaponFromBox('buddy','${w.id}')">🤝 バディへ</button>
         </div>
       </div>`;
@@ -6385,7 +7112,7 @@ function renderStatusPreview() {
     const pct = clamp(Math.round((exp / nextE) * 100), 0, 100);
     bondEl.innerHTML = `
       <div class="row-between">
-        <strong style="color:#fbcfe8; font-size:12px;">💖 ${state.meta.buddyName}とのきずな Lv.${lv}</strong>
+        <strong style="color:#fbcfe8; font-size:12px;">💖 ${cs.b.charInfo.displayName}とのきずな Lv.${lv}</strong>
         <span class="badge badge-purple">バディ援護ATK +${(lv - 1) * 4}%</span>
       </div>
       <div style="font-size:10.3px; color:#cbd5e1; margin-top:3px;">相棒マス・周回達成・バディ⚡回路の点火できずなが深まります！</div>
@@ -6415,8 +7142,8 @@ function renderStatusPreview() {
       </div>`;
   };
   document.getElementById("statusPreviewWrap").innerHTML =
-    buildCard(`🗡️ ${state.meta.playerName}の⚡スパーク回路`, cs.p, cs.p.atk) +
-    buildCard(`🤝 ${state.meta.buddyName}の⚡スパーク回路（援護${cs.buddyTotalHits}回/T）`, cs.b, cs.buddyFinalAtk);
+    buildCard(`🗡️ ${cs.p.charInfo.displayName}の⚡スパーク回路`, cs.p, cs.p.atk) +
+    buildCard(`🤝 ${cs.b.charInfo.displayName}の⚡スパーク回路（援護${cs.buddyTotalHits}回/T）`, cs.b, cs.buddyFinalAtk);
 
   // 武器図鑑レンダリング
   const ownedCount = Object.keys(state.meta.weapons).length;
@@ -6547,13 +7274,17 @@ function updateAllUI() {
   const dailyBtn = document.getElementById("btnOpenDaily");
   if (dailyBtn) dailyBtn.classList.toggle("has-todo", hasDailyTodoToday());
 
-  document.getElementById("uiLoopBadge").textContent = `🔄 ${state.run.loop}周目`;
+  const ownerChip = document.getElementById("uiOwnerChip");
+  if (ownerChip) ownerChip.textContent = `👤 ${state.meta.playerName || "あなた"} ✏️`;
+  document.getElementById("uiLoopBadge").textContent = `🗺️ STAGE ${state.run.loop}`;
   document.getElementById("uiCoinChip").textContent = `🪙 ${state.run.coins}`;
   document.getElementById("uiGemChip").textContent = `💎 ${state.meta.gems.toLocaleString()}` + ((state.meta.freePulls || 0) > 0 ? ` +🎁${state.meta.freePulls}` : "");
   document.getElementById("uiStepLbl").textContent = `👣 歩数【${rule.name}】(${rule.stepsPerPull.toLocaleString()}歩＝1回／${rule.stepsPerUnit}歩で💎+1)`;
   document.getElementById("uiStepVal").textContent = `次の💎+1まであと${remainStep}歩`;
   document.getElementById("barStep").style.width = stepPct + "%";
   document.getElementById("uiBestLoop").textContent = state.meta.bestLoop;
+  const bExpHint = document.getElementById("uiBonusExpHint");
+  if (bExpHint) bExpHint.textContent = (state.run.bonusExp || 0) > 0 ? `／ ✨EXP貯金+${state.run.bonusExp}` : "";
 
   const pChar = getEquippedCharInfo("player");
   const bChar = getEquippedCharInfo("buddy");
@@ -6567,8 +7298,8 @@ function updateAllUI() {
     buddyIconEl.src = bChar.imgSrc;
     buddyIconEl.onerror = () => { buddyIconEl.onerror = null; buddyIconEl.src = buildSampleCharSvg(bChar.def); };
   }
-  document.getElementById("uiPName").textContent = pChar.displayName + (pChar.rec.dupes > 0 ? ` +${pChar.rec.dupes}` : "");
-  document.getElementById("uiBName").textContent = bChar.displayName + (bChar.rec.dupes > 0 ? ` +${bChar.rec.dupes}` : "");
+  document.getElementById("uiPName").textContent = `${pChar.displayName} Lv.${pChar.rec.lv || 1}` + (pChar.rec.dupes > 0 ? `(+${pChar.rec.dupes})` : "");
+  document.getElementById("uiBName").textContent = `${bChar.displayName} Lv.${bChar.rec.lv || 1}` + (bChar.rec.dupes > 0 ? `(+${bChar.rec.dupes})` : "");
   document.getElementById("uiPWepTag").textContent = `${cs.p.favMatch ? "✨得意 " : ""}Lv.${cs.p.rec.lv}`;
   document.getElementById("uiBWepTag").textContent = `${cs.b.favMatch ? "✨得意 " : ""}Lv.${cs.b.rec.lv}`;
   const pFullEl = document.getElementById("uiPWepFull");
@@ -6600,15 +7331,13 @@ function updateAllUI() {
    14. 設定・セーブ管理・起動
    ========================================================= */
 function openSettings() {
-  document.getElementById("inpPName").value = state.meta.playerName;
-  document.getElementById("inpBName").value = state.meta.buddyName;
+  document.getElementById("inpPName").value = state.meta.playerName || "あなた";
   openModal("modalSettings");
 }
 function saveProfileNames() {
   state.meta.playerName = document.getElementById("inpPName").value.trim() || "あなた";
-  state.meta.buddyName = document.getElementById("inpBName").value.trim() || "じぇみー";
   closeModal("modalSettings");
-  showToast("✅ 名前を保存しました！");
+  showToast(`✅ プレイヤー名を『${state.meta.playerName}』に保存しました！`);
   updateAllUI(); saveGame();
 }
 function saveGame() {
@@ -6656,11 +7385,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog("🏝️ 『七花ループ v0.8.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v0.9.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog("🏝️ 『七花ループ v0.8.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！お散歩や「🎁 デイリー」で楽しく石を集めよう！", "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v0.9.0』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
