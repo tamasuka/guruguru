@@ -1,5 +1,6 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.5
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.6
+  - v1.0.6：パズル画面に同名被りOP一括合体の「⚡ 自動限突」ボタン追加／「震え声」→「（震え声）」改名／新OP4種（あっ（察し）・だらしねぇ・歪みねぇ・仕方ない）追加（全47種）！
   - v1.0.5：メタル島出現率5%調整／両盤面FIT時のOP獲得後自動遷移オフ／「エサ」→「限界突破」統一／クイックキャラ編成モーダル＆武器持ち替え時の得意キャラ交代提案／新OP13種追加（全43種）！
   - v1.0.4：所持OPトレイ内でのつまんでドラッグ重ね合成（同名+2／同形限界突破+1・合体候補ハイライト＆弾む演出付き）を実装！
   - v1.0.3：歩数報酬を各モード💎20個へ調整（長く遊べるバランス）＋新武器4種（パンジャンドラム・ガードレール・カニほじるやつ・あずきバー）＋新OP6種（とちゅ・ぱちゅ・♡・あずける・ほどける・実質無料の）を追加！
@@ -30,7 +31,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.5</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.6</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -2113,7 +2114,8 @@
             <div class="row-between">
               <strong style="font-size:11.5px;">🎒 所持OP (<span id="opBagCount">0</span>)</strong>
               <div class="row-gap" style="gap:4px;">
-                <button class="btn-sm btn-purple" id="btnMergeOp" onclick="mergeSelectedOp()" disabled>✨ 同名/同形凸</button>
+                <button class="btn-sm btn-cyan" id="btnAutoLimitBreak" onclick="autoLimitBreakOps()" disabled title="被っている同名OPを盤面＆トレイでまとめて自動限界突破（+2大強化）します">⚡ 自動限突</button>
+                <button class="btn-sm btn-purple" id="btnMergeOp" onclick="mergeSelectedOp()" disabled>✨ 合成/限界突破</button>
                 <button class="btn-sm btn-gold" id="btnRotateOp" onclick="rotateSelectedOp()" disabled>↻ 回転</button>
                 <button class="btn-sm btn-coral" id="btnExchangeOp" onclick="exchangeSelectedOp()" disabled>🪙 交換</button>
               </div>
@@ -3838,12 +3840,45 @@ const OPS_DB = [
     sparkEffect:{ type:"pop", mult:2.75 }
   },
   {
-    id:"part_43", name:"震え声", namePos:"suf", short:"震え", stars:2, color:"#ec4899", tags:["パワフル","すり抜け"],
+    id:"part_43", name:"（震え声）", namePos:"suf", short:"震え", stars:2, color:"#ec4899", tags:["パワフル","すり抜け"],
     cells:[[0,0]],
     desc:"ATK+7・防御すり抜け！（震えながらも意外と硬い相手の芯を食う1マスパーツ）",
-    sparkDesc:"震え声の渾身カウンター（ATK×1.25倍＆シールド+18！）",
+    sparkDesc:"（震え声）の渾身カウンター（ATK×1.25倍＆シールド+18！）",
     stat:{ atk:7, slipThroughOp:true },
     sparkEffect:{ type:"hybrid", mult:1.25, shield:18 }
+  },
+  // --- v1.0.6 追加：黄金の歪み三本柱＆察し ---
+  {
+    id:"part_44", name:"あっ（察し）", namePos:"suf", short:"察し", stars:3, color:"#6366f1", tags:["きらきら","すり抜け"],
+    cells:[[0,0]],
+    desc:"会心+16%・防御すり抜け！（一瞬ですべてを察して硬い守りの隙間を突く1マスパーツ）",
+    sparkDesc:"すべてを察した一撃（ATK×1.5倍・確定会心！）",
+    stat:{ crit:16, slipThroughOp:true },
+    sparkEffect:{ type:"luckyPop", mult:1.5 }
+  },
+  {
+    id:"part_45", name:"だらしねぇ", namePos:"pre", short:"だら", stars:3, color:"#b45309", tags:["パワフル","もふもふ"],
+    cells:[[0,0],[0,1]],
+    desc:"ATK+12・毎Tシールド+10（自分を戒めるストイックな2マス接頭辞）",
+    sparkDesc:"だらしねぇ自分への喝！（ATK×1.55倍＆シールド+28！）",
+    stat:{ atk:12, shield:10 },
+    sparkEffect:{ type:"hybrid", mult:1.55, shield:28 }
+  },
+  {
+    id:"part_46", name:"歪みねぇ", namePos:"pre", short:"歪み", stars:4, color:"#d97706", tags:["パワフル","きらきら"],
+    cells:[[0,0],[1,0],[1,1]],
+    desc:"【L字】ATK+16・会心+12%・⚡超ワザ+25%（最大級の賛美と慈悲がこもった名接頭辞）",
+    sparkDesc:"歪みねぇ黄金アタック（ATK×2.25倍！）",
+    stat:{ atk:16, crit:12, sparkBoost:0.25 },
+    sparkEffect:{ type:"pop", mult:2.25 }
+  },
+  {
+    id:"part_47", name:"仕方ない", namePos:"suf", short:"仕方", stars:3, color:"#ec4899", tags:["なかよし","おやつ"],
+    cells:[[0,0],[1,0]],
+    desc:"【縦2マス】バディ援護ATK+26%・最大HP+24・勝利時HP+18回復（すべてを笑って許す大らかさ）",
+    sparkDesc:"仕方ないねの笑顔タッチ（バディATK×1.6倍＆HP+32回復！）",
+    stat:{ buddyAtkPct:0.26, maxHp:24, winHeal:18 },
+    sparkEffect:{ type:"buddyCheer", mult:1.6, heal:32 }
   }
 ];
 
@@ -4206,7 +4241,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "1.0.5",
+    version: "1.0.6",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -4392,7 +4427,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "1.0.5";
+  st.version = "1.0.6";
   return st;
 }
 
@@ -5656,6 +5691,10 @@ function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = 
       pushName("👏やりますねぇ！（便乗）");
     } else if (hasBoth("part_38", "part_18")) {
       pushName("🏠ダブル実家の鉄壁安心感");
+    } else if (hasBoth("part_44", "part_36")) {
+      pushName("💡あっ（察し）→（確信）");
+    } else if (["part_45", "part_46", "part_47"].includes(opDef.id) && ["part_45", "part_46", "part_47"].includes(other.def.id)) {
+      pushName("✨黄金の歪みコンボ");
     } else {
       const firstTag = shared[0];
       pushName(TAG_COMBO_NAMES[firstTag] || `🔗${firstTag}共鳴`);
@@ -6525,6 +6564,10 @@ function analyzeOpDropSynergy(opDef) {
       pushUnique(specialCombos, "👏やりますねぇ！（便乗）");
     } else if (hasBoth("part_38", "part_18")) {
       pushUnique(specialCombos, "🏠ダブル実家の鉄壁安心感");
+    } else if (hasBoth("part_44", "part_36")) {
+      pushUnique(specialCombos, "💡あっ（察し）→（確信）");
+    } else if (["part_45", "part_46", "part_47"].includes(opDef.id) && ["part_45", "part_46", "part_47"].includes(other.id)) {
+      pushUnique(specialCombos, "✨黄金の歪みコンボ");
     } else {
       const tag = shared[0];
       pushUnique(tagCombos, TAG_COMBO_NAMES[tag] || `🔗${tag}共鳴`);
@@ -7354,6 +7397,131 @@ function mergeSelectedOp() {
   showToast(`${modeTxt}！『${def.name} +${nextPlus}』！`);
   setBuddyQuip(`おおっ、『${def.name}』が+${nextPlus}にパワーアップしたね！盤面に置くと頼もしいよ〜！`);
   updateAllUI(); saveGame();
+}
+
+/** 自動限界突破できる同名被りOPの個数をカウント（盤面吸収＋トレイ内重複） */
+function countAutoLimitBreakOps() {
+  if (!state || !state.run || !Array.isArray(state.run.opBag) || state.run.opBag.length === 0) return 0;
+  const placedIds = new Set();
+  (state.run.playerBoard?.placed || []).forEach(p => placedIds.add(p.opId));
+  (state.run.buddyBoard?.placed || []).forEach(p => placedIds.add(p.opId));
+
+  let cnt = 0;
+  const seenBagIds = new Set();
+  state.run.opBag.forEach(item => {
+    if (placedIds.has(item.opId)) {
+      cnt++;
+    } else if (seenBagIds.has(item.opId)) {
+      cnt++;
+    } else {
+      seenBagIds.add(item.opId);
+    }
+  });
+  return cnt;
+}
+
+/** パズル画面：同名で被っているOPをまとめて自動限界突破（+2大強化）する */
+function autoLimitBreakOps() {
+  if (battle) { showToast("バトル終了後に限界突破しよう！"); return; }
+  if (!state || !state.run || state.run.opBag.length === 0) {
+    showToast("自動限界突破できる被りOPがありません");
+    return;
+  }
+
+  const primaryBoard = editTarget === "player" ? state.run.playerBoard : state.run.buddyBoard;
+  const secondaryBoard = editTarget === "player" ? state.run.buddyBoard : state.run.playerBoard;
+
+  const findBestPlaced = (board, opId) => {
+    const matches = (board?.placed || []).filter(p => p.opId === opId);
+    if (matches.length === 0) return null;
+    matches.sort((a, b) => (b.plus || 0) - (a.plus || 0));
+    return matches[0];
+  };
+
+  let mergedCount = 0;
+  let boardAbsorbed = 0;
+  let bagMerged = 0;
+  const touchedNames = new Set();
+  let lastBoardUid = null;
+  let lastBagUid = null;
+
+  // ① 所持OPのうち、メイン／バディ盤面に同名があるものを盤面側へ自動吸収（編集中の盤面を優先）
+  const remainingBag = [];
+  for (const item of state.run.opBag) {
+    const target = findBestPlaced(primaryBoard, item.opId) || findBestPlaced(secondaryBoard, item.opId);
+    if (target) {
+      const gain = 2 + (item.plus || 0);
+      target.plus = (target.plus || 0) + gain;
+      mergedCount++;
+      boardAbsorbed++;
+      touchedNames.add(getOpDef(item.opId).name);
+      if (primaryBoard.placed.includes(target)) lastBoardUid = target.uid;
+    } else {
+      remainingBag.push(item);
+    }
+  }
+
+  // ② 残った所持OP内で同名被りがあれば、一番+値が高い個体へ自動合体
+  const groups = new Map();
+  remainingBag.forEach(item => {
+    if (!groups.has(item.opId)) groups.set(item.opId, []);
+    groups.get(item.opId).push(item);
+  });
+
+  const finalBag = [];
+  const emitted = new Set();
+  for (const item of remainingBag) {
+    if (emitted.has(item.opId)) continue;
+    emitted.add(item.opId);
+    const list = groups.get(item.opId);
+    if (list.length === 1) {
+      finalBag.push(list[0]);
+    } else {
+      list.sort((a, b) => (b.plus || 0) - (a.plus || 0));
+      const base = list[0];
+      for (let i = 1; i < list.length; i++) {
+        base.plus = (base.plus || 0) + 2 + (list[i].plus || 0);
+        mergedCount++;
+        bagMerged++;
+      }
+      touchedNames.add(getOpDef(base.opId).name);
+      lastBagUid = base.uid;
+      finalBag.push(base);
+    }
+  }
+
+  if (mergedCount === 0) {
+    showToast("自動で限界突破できる同名被りOPはありませんでした");
+    return;
+  }
+
+  state.run.opBag = finalBag;
+  state.meta.mergeCount = (state.meta.mergeCount || 0) + mergedCount;
+  if (selectedOpUid && !state.run.opBag.some(x => x.uid === selectedOpUid)) {
+    selectedOpUid = lastBagUid || null;
+    selectedOpRot = 0;
+  }
+  if (lastBoardUid) lastPlacedUid = lastBoardUid;
+  if (lastBagUid) lastMergedBagUid = lastBagUid;
+
+  const cs = getCombinedStats();
+  state.run.maxHp = cs.maxHp;
+  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+
+  haptic(20);
+  playSfx("merge");
+  const nameList = [...touchedNames].slice(0, 3).join("・") + (touchedNames.size > 3 ? " 他" : "");
+  const detail = [boardAbsorbed > 0 ? `盤面${boardAbsorbed}回` : "", bagMerged > 0 ? `所持OP${bagMerged}回` : ""].filter(Boolean).join("／");
+  addLog(`⚡ 自動限界突破！被りOP ${mergedCount}個を一括強化（${detail}：${nameList}）！`, "gold");
+  showToast(`⚡ ${mergedCount}個の被りOPを一括限界突破!! (${detail})`);
+  setBuddyQuip(`スッキリ！被ってたOPをまとめて${mergedCount}回も限界突破できたね〜！`);
+
+  updateAllUI();
+  saveGame();
+  setTimeout(() => {
+    lastPlacedUid = null;
+    lastMergedBagUid = null;
+  }, 360);
 }
 
 /** 現在の盤面からすべてのOPをトレイへ一括回収 */
@@ -8256,6 +8424,12 @@ function renderPuzzle() {
   const selItem = state.run.opBag.find(x => x.uid === selectedOpUid);
   const hasSameNameBag = !!(selItem && state.run.opBag.some(x => x.uid !== selItem.uid && x.opId === selItem.opId));
   const hasSameShapeBag = !!(selItem && !hasSameNameBag && state.run.opBag.some(x => x.uid !== selItem.uid && isSameOpShape(x.opId, selItem.opId)));
+  const autoLbCnt = countAutoLimitBreakOps();
+  const btnAutoLb = document.getElementById("btnAutoLimitBreak");
+  if (btnAutoLb) {
+    btnAutoLb.disabled = autoLbCnt === 0;
+    btnAutoLb.textContent = autoLbCnt > 0 ? `⚡ 自動限突(${autoLbCnt})` : "⚡ 自動限突";
+  }
   const btnMerge = document.getElementById("btnMergeOp");
   if (btnMerge) {
     btnMerge.disabled = !(hasSameNameBag || hasSameShapeBag);
@@ -8944,11 +9118,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.5』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.6』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.5』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.6』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
