@@ -1,5 +1,6 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.8
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.9
+  - v1.0.9：全初期化時に旧セーブキー（v091/v090）が残って自動復活してしまうバグを修正！
   - v1.0.8：帰還レベルアップ後のHP完全全快スタート修正／前回踏破-5ステージからのショートカット出発選択／ついでコイン削減でOP売却・パス価値UP／コイン回復「🍵 茶屋」＆桃鉄風アイテム屋「🎒 道具屋」＋消費アイテム5種実装！
   - v1.0.7：「超ワザ」→「奥義」名称統一／OPリセット＆再編集時のHP一時保持＆復元対応／新ステージ突入時のHP自動回復を廃止し新規回復マス「💧 湧き水」を追加！
   - v1.0.6：パズル画面に同名被りOP一括合体の「⚡ 自動限突」ボタン追加／「震え声」→「（震え声）」改名／新OP4種（あっ（察し）・だらしねぇ・歪みねぇ・仕方ない）追加（全47種）！
@@ -33,7 +34,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.8</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.9</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -2840,6 +2841,7 @@
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
 const SAVE_KEY = "nanahana_loop_v100_save"; // v1.0.0 本番ベースセーブキー
+const LEGACY_SAVE_KEYS = ["nanahana_loop_v091_save", "nanahana_loop_v090_save"];
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -4357,7 +4359,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "1.0.8",
+    version: "1.0.9",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -4549,7 +4551,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "1.0.8";
+  st.version = "1.0.9";
   return st;
 }
 
@@ -9605,7 +9607,10 @@ function askResetAllData() {
   openConfirm("🔄 全データを初期化しますか？", "ガチャ武器やレベル・歩数きろくも含めて最初からやり直します。", resetAllData);
 }
 function resetAllData() {
-  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+  try {
+    localStorage.removeItem(SAVE_KEY);
+    LEGACY_SAVE_KEYS.forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
   location.reload();
 }
 
@@ -9614,22 +9619,31 @@ window.onload = function () {
     initTouchFeelGuards();
     initDragRotateShortcuts();
     let raw = null;
+    let loadedFromLegacy = false;
     try {
-      raw = localStorage.getItem(SAVE_KEY)
-        || localStorage.getItem("nanahana_loop_v091_save")
-        || localStorage.getItem("nanahana_loop_v090_save");
+      raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) {
+        for (const k of LEGACY_SAVE_KEYS) {
+          const v = localStorage.getItem(k);
+          if (v) { raw = v; loadedFromLegacy = true; break; }
+        }
+      }
     } catch (storageErr) {}
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.meta && parsed.run) {
         state = migrateStateIfNeeded(parsed);
+        if (loadedFromLegacy) {
+          saveGame();
+          try { LEGACY_SAVE_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
+        }
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.8』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.9』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.8』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.9』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
