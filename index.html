@@ -1,5 +1,6 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.6
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.7
+  - v1.0.7：「超ワザ」→「奥義」名称統一／OPリセット＆再編集時のHP一時保持＆復元対応／新ステージ突入時のHP自動回復を廃止し新規回復マス「💧 湧き水」を追加！
   - v1.0.6：パズル画面に同名被りOP一括合体の「⚡ 自動限突」ボタン追加／「震え声」→「（震え声）」改名／新OP4種（あっ（察し）・だらしねぇ・歪みねぇ・仕方ない）追加（全47種）！
   - v1.0.5：メタル島出現率5%調整／両盤面FIT時のOP獲得後自動遷移オフ／「エサ」→「限界突破」統一／クイックキャラ編成モーダル＆武器持ち替え時の得意キャラ交代提案／新OP13種追加（全43種）！
   - v1.0.4：所持OPトレイ内でのつまんでドラッグ重ね合成（同名+2／同形限界突破+1・合体候補ハイライト＆弾む演出付き）を実装！
@@ -31,7 +32,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.6</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.7</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -512,6 +513,7 @@
   .ltile.t-mod { background: linear-gradient(135deg, #3b0764, #581c87); border-color: #c084fc; }
   .ltile.t-vending { background: linear-gradient(135deg, #1e293b, #365314); border-color: #84cc16; }
   .ltile.t-mystery { background: linear-gradient(135deg, #1e1b4b, #312e81); border-color: #818cf8; }
+  .ltile.t-heal { background: linear-gradient(135deg, #064e3b, #0e7490); border-color: #2dd4bf; box-shadow: inset 0 0 8px rgba(45, 212, 191, 0.25); }
   .ltile.passed { opacity: 0.62; }
   .ltile.cur {
     opacity: 1;
@@ -2687,7 +2689,7 @@
       ・<b>🔧 ダイレクト重ね凸（青天井）</b>：盤面上のOPに、同じOPを重ねると<b>大強化(+2)</b>、同じ形（回転一致OK）の別OPで<b>限界突破(+1)</b>！お気に入りのトンチキ武器名を崩さず無限に育てられます！<br>
       ・<b>🏛️ 殿堂入りアルバム</b>：奇跡のトンチキ武器が組めたらパズル画面の「🏛️ 飾る」で永久保存！<br>
       ・ドラッグ中に<b>もう片方の指で画面をタップ（PCはRキー／右クリック）</b>すると、掴んだまま90°回転できます！<br>
-      ・<b>⚡スパークマス倍率</b>：OPが触れた⚡マスの数ぶん超ワザ時の威力がアップ！（1マス:×1.0 / 2マス:×1.5 / 3マス:×2.0…）<br>
+      ・<b>⚡スパークマス倍率</b>：OPが触れた⚡マスの数ぶん奥義時の威力がアップ！（1マス:×1.0 / 2マス:×1.5 / 3マス:×2.0…）<br>
       ・<b>✨ トンチキ合成武器名</b>：盤面に［接頭］［接尾］OPをハメるほど武器名がどんどん合体進化！（例：くまさん模様のカラドボルグ114514（笑））<br>
       ・<b>✨ PERFECT FIT!!</b>：盤面の空きマスをすべて埋め切ると全OP効果<b>+25%</b>！<br>
       ・<b>🔗 隣接シナジー</b>：同タグ（いちご／なかよし／もふもふ／そっくり系 等）を辺でくっつけると共鳴ボーナス！<br>
@@ -3110,7 +3112,7 @@ const WEAPONS_DB = [
   {
     id:"gear_13", name:"賢者の杖", stars:4, cat:"神話", mimic:false,
     baseAtk:17, baseHp:28, hits:1, crit:12, sparkCircuitBonus:0.35,
-    desc:"【⚡超ワザ+35%】魔導結晶型の12マス。スパーク回路ビルドの心臓部。",
+    desc:"【⚡奥義+35%】魔導結晶型の12マス。スパーク回路ビルドの心臓部。",
     mask: [
       [0,1,1,0],
       [1,1,1,1],
@@ -3496,7 +3498,7 @@ const OPS_DB = [
   {
     id:"part_01", name:"くまさん模様の", namePos:"pre", short:"くま", stars:3, color:"#b45309", tags:["パワフル"],
     cells:[[0,0]],
-    desc:"ATK+7 ＆ ⚡超ワザ倍率+20%",
+    desc:"ATK+7 ＆ ⚡奥義倍率+20%",
     sparkDesc:"くまさん全力ぽんぽん（ATK×1.1倍）",
     stat:{ atk:7, sparkBoost:0.20 },
     sparkEffect:{ type:"pop", mult:1.1 }
@@ -3654,7 +3656,7 @@ const OPS_DB = [
   {
     id:"part_20", name:"異世界転生した", namePos:"pre", short:"転生", stars:5, color:"#9333ea", tags:["そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[1,1],[1,2]],
-    desc:"【Z字そっくりOP】ATK+18・⚡超ワザ+35%（そっくり盤面で効果2倍！隣接でさらに+25%）",
+    desc:"【Z字そっくりOP】ATK+18・⚡奥義+35%（そっくり盤面で効果2倍！隣接でさらに+25%）",
     sparkDesc:"異世界チートフラッシュ（ATK×2.7倍のミラクルコンボ！）",
     stat:{ atk:18, sparkBoost:0.35 },
     sparkEffect:{ type:"mimicPop", mult:2.7, coins:25 }
@@ -3688,7 +3690,7 @@ const OPS_DB = [
   {
     id:"part_24", name:"《最終回》", namePos:"suf", short:"最終", stars:5, color:"#0369a1", tags:["きらきら","パワフル"],
     cells:[[0,1],[1,0],[1,1],[1,2],[2,1]],
-    desc:"【十字5マス大ロマン】ATK+24・会心+15%・⚡超ワザ+30%！（⚡を大量に踏める！）",
+    desc:"【十字5マス大ロマン】ATK+24・会心+15%・⚡奥義+30%！（⚡を大量に踏める！）",
     sparkDesc:"ここで急にエンディング演出！（ATK×2.9倍の特大フィニッシュ！）",
     stat:{ atk:24, crit:15, sparkBoost:0.30 },
     sparkEffect:{ type:"pop", mult:2.9 }
@@ -3794,7 +3796,7 @@ const OPS_DB = [
   {
     id:"part_37", name:"（迫真）", namePos:"suf", short:"迫真", stars:4, color:"#b91c1c", tags:["パワフル"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字】ATK+16・盤面ATK+22%・⚡超ワザ+20%（凄まじい気迫で相手を圧倒する）",
+    desc:"【L字】ATK+16・盤面ATK+22%・⚡奥義+20%（凄まじい気迫で相手を圧倒する）",
     sparkDesc:"迫真のフルスイング（ATK×2.35倍！）",
     stat:{ atk:16, atkPct:0.22, sparkBoost:0.20 },
     sparkEffect:{ type:"pop", mult:2.35 }
@@ -3834,7 +3836,7 @@ const OPS_DB = [
   {
     id:"part_42", name:"（哲学）", namePos:"suf", short:"哲学", stars:5, color:"#4f46e5", tags:["きらきら","もふもふ"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
-    desc:"【T字奥義】ATK+18・⚡超ワザ+40%・毎Tシールド+16（歪みねぇ悟りの境地）",
+    desc:"【T字奥義】ATK+18・⚡奥義+40%・毎Tシールド+16（歪みねぇ悟りの境地）",
     sparkDesc:"黄金の歪みインパクト（ATK×2.75倍の大パワー！）",
     stat:{ atk:18, sparkBoost:0.40, shield:16 },
     sparkEffect:{ type:"pop", mult:2.75 }
@@ -3867,7 +3869,7 @@ const OPS_DB = [
   {
     id:"part_46", name:"歪みねぇ", namePos:"pre", short:"歪み", stars:4, color:"#d97706", tags:["パワフル","きらきら"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字】ATK+16・会心+12%・⚡超ワザ+25%（最大級の賛美と慈悲がこもった名接頭辞）",
+    desc:"【L字】ATK+16・会心+12%・⚡奥義+25%（最大級の賛美と慈悲がこもった名接頭辞）",
     sparkDesc:"歪みねぇ黄金アタック（ATK×2.25倍！）",
     stat:{ atk:16, crit:12, sparkBoost:0.25 },
     sparkEffect:{ type:"pop", mult:2.25 }
@@ -4173,40 +4175,52 @@ function generateLoopTiles(stageNum, forcedTheme = null) {
       else tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
     } else if (themeId === "metal") {
       if (i === 13) tiles.push({ type:"metal_elite", icon:"💎", label:"王メタル" });
-      else if (i === 7 || i === 19) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
+      else if (i === 7) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
+      else if (i === 19) tiles.push({ type:"heal", icon:"💧", label:"湧き水" });
       else if (i % 4 === 0) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
       else tiles.push({ type:"metal", icon:"✨", label:"メタル" });
     } else if (themeId === "monster") {
       if (i === 8 || i === 16 || i === 21) tiles.push({ type:"elite", icon:"👹", label:"中BOSS" });
       else if (i === 13) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
+      else if (i === 18) tiles.push({ type:"heal", icon:"💧", label:"湧き水" });
       else tiles.push({ type:"battle", icon:"👾", label:"バトル" });
     } else if (themeId === "mimic") {
       if (i === 13) tiles.push({ type:"elite", icon:"🎭", label:"中BOSS(?)" });
+      else if (i === 18) tiles.push({ type:"heal", icon:"💧", label:"湧き水" });
       else if (i % 4 === 0) tiles.push({ type:"loot", icon:"🎭", label:"そくOP" });
       else if (i % 5 === 0) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
       else if (Math.random() < 0.55) tiles.push({ type:"battle", icon:"👾", label:"敵(?)" });
       else tiles.push({ type:"mystery", icon:"❓", label:"はてな" });
     } else if (themeId === "onsen") {
       if (i % 3 === 0) tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
+      else if (i % 6 === 1) tiles.push({ type:"heal", icon:"💧", label:"湧き水" });
       else if (i % 3 === 1) tiles.push({ type:"shop", icon:"♨️", label:"温泉焚火" });
       else if (i % 6 === 2) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
       else tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
     } else {
-      // 通常マップ：中BOSS・焚き火・OP・バトルに加え、ネタマス（🌀/🛠️/💰/❓）を程よく配置
+      // 通常マップ：中BOSS・焚き火・OP・バトル・回復マス(💧湧き水)・ネタマスをバランスよく配置
       if (i === 13) tiles.push({ type:"elite", icon:"👹", label:"中BOSS" });
       else if (i === 6 || i === 19) tiles.push({ type:"shop", icon:"⚒️", label:"焚き火" });
       else if (i === 4 || i === 10 || i === 16 || i === 22) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
       else if (i === 8 || i === 20) tiles.push({ type:"buddy", icon:"🤝", label:"相棒" });
       else {
         const r = Math.random();
-        if (r < 0.44) tiles.push({ type:"battle", icon:"👾", label:"バトル" });
-        else if (r < 0.56) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
-        else if (r < 0.65 && i <= 21) tiles.push({ type:"warp", icon:"🌀", label:"追い風" });
-        else if (r < 0.74) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
-        else if (r < 0.83) tiles.push({ type:"vending", icon:"💰", label:"自販機" });
-        else if (r < 0.92) tiles.push({ type:"mystery", icon:"❓", label:"はてな" });
+        if (r < 0.40) tiles.push({ type:"battle", icon:"👾", label:"バトル" });
+        else if (r < 0.52) tiles.push({ type:"heal", icon:"💧", label:"湧き水" });
+        else if (r < 0.63) tiles.push({ type:"loot", icon:"📦", label:"漂流OP" });
+        else if (r < 0.71 && i <= 21) tiles.push({ type:"warp", icon:"🌀", label:"追い風" });
+        else if (r < 0.79) tiles.push({ type:"mod", icon:"🛠️", label:"改造屋" });
+        else if (r < 0.87) tiles.push({ type:"vending", icon:"💰", label:"自販機" });
+        else if (r < 0.94) tiles.push({ type:"mystery", icon:"❓", label:"はてな" });
         else tiles.push({ type:"metal", icon:"✨", label:"メタル" });
       }
+    }
+  }
+  // 通常マップには最低1つは回復マス（💧湧き水）を保証
+  if (themeId === "normal" && !tiles.some(t => t.type === "heal")) {
+    const battleIdxs = tiles.map((t, idx) => t.type === "battle" ? idx : -1).filter(idx => idx > 0);
+    if (battleIdxs.length > 0) {
+      tiles[pick(battleIdxs)] = { type:"heal", icon:"💧", label:"湧き水" };
     }
   }
   return { themeId, tiles };
@@ -4241,7 +4255,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "1.0.6",
+    version: "1.0.7",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -4427,7 +4441,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "1.0.6";
+  st.version = "1.0.7";
   return st;
 }
 
@@ -4479,6 +4493,7 @@ function createFreshRunObj(st) {
     pos: 0,
     hp: startMaxHp,
     maxHp: startMaxHp,
+    hpBeforeEdit: null,
     shield: 0,
     coins: 20,
     wins: 0,
@@ -5415,6 +5430,27 @@ function getCombinedStats() {
   return { p, b, maxHp, buddyFinalAtk, buddyTotalHits, turnShield, sparkMultTotal, bondBonus };
 }
 
+/** 非バトル中のOPリセット・再編集・装備変更で一時的に下がったHPを元のHPまで自動復元する */
+function syncRunHpPreserveEdit(cs) {
+  if (!state || !state.run) return;
+  const stats = cs || getCombinedStats();
+  const newMax = stats.maxHp;
+  if (!battle) {
+    if (state.run.hp > newMax) {
+      state.run.hpBeforeEdit = Math.max(state.run.hpBeforeEdit || 0, state.run.hp);
+    }
+    state.run.maxHp = newMax;
+    if (typeof state.run.hpBeforeEdit === "number" && state.run.hpBeforeEdit > state.run.hp) {
+      state.run.hp = Math.min(newMax, state.run.hpBeforeEdit);
+    } else {
+      state.run.hp = Math.min(newMax, state.run.hp);
+    }
+  } else {
+    state.run.maxHp = newMax;
+    state.run.hp = Math.min(newMax, state.run.hp);
+  }
+}
+
 /* =========================================================
    7. Pointer Events によるOPドラッグ＆マグネット配置
    ========================================================= */
@@ -6047,8 +6083,7 @@ function onOpPointerUp(e) {
       selectedOpRot = 0;
 
       const cs = getCombinedStats();
-      state.run.maxHp = cs.maxHp;
-      state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+      syncRunHpPreserveEdit(cs);
       haptic(20);
       playSfx("merge");
       const modeTxt = ft.sameName ? "✨ 同名大強化" : "🔧 同形限界突破";
@@ -6114,8 +6149,7 @@ function onOpPointerUp(e) {
 
     const afterEv = evaluateBoard(editTarget);
     const cs = getCombinedStats();
-    state.run.maxHp = cs.maxHp;
-    state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+    syncRunHpPreserveEdit(cs);
     if (afterEv.perfectFit) {
       playSfx("perfect");
       showToast("✨ PERFECT FIT!! 全OP効果 +25% 発動！");
@@ -6222,17 +6256,17 @@ function advanceToNextStage() {
 
   const bio = getCurrentBiome();
   const theme = getCurrentStageTheme();
+  state.run.hpBeforeEdit = null;
   const cs = getCombinedStats();
   state.run.maxHp = cs.maxHp;
-  const heal = Math.round(state.run.maxHp * 0.40 * (bio.healMult || 1));
-  state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
+  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
   state.run.coins += 20;
   state.run.rerolls = Math.min(5, state.run.rerolls + 1);
   gainBuddyBond(10);
   playSfx("perfect");
 
   const stageLabel = theme.special ? `${theme.name}（${bio.icon}${bio.name}）` : `${bio.icon} ${bio.name}`;
-  addLog(`🚩 STAGE ${state.run.loop}【${stageLabel}】へ突入！クリア報酬：HP+${heal} / 🪙+20 / 引き直し+1！`, "gold");
+  addLog(`🚩 STAGE ${state.run.loop}【${stageLabel}】へ突入！クリア報酬：🪙+20 / 引き直し+1！（HPそのまま引継ぎ）`, "gold");
   if (theme.special) {
     showStageBanner(theme.bannerText, theme.accent || "#fde047");
     setBuddyQuip(theme.bannerText);
@@ -6275,6 +6309,7 @@ function animateMoveSteps(steps, mode = "walk", onDone = null) {
 
 function rollDice() {
   if (battle || isMoving || document.querySelector(".modal-bg.open, .sheet-bg.open")) return;
+  state.run.hpBeforeEdit = null;
   isMoving = true;
   const btn = document.getElementById("btnDice");
   if (btn) btn.disabled = true;
@@ -6326,10 +6361,27 @@ function handleTileLanding(tile, fromWarp = false) {
   const healMult = (bio.healMult || 1.0) * (theme.id === "onsen" ? 1.35 : 1.0);
 
   if (tile.type === "start" || tile.type === "camp") {
+    state.run.hpBeforeEdit = null;
     const heal = Math.round(state.run.maxHp * 0.5 * healMult);
     state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
     state.run.coins += 12;
     addLog(`🚩 スタート拠点でひと休み！HP+${heal}回復＆🪙+12！`, "good");
+    updateAllUI();
+  } else if (tile.type === "heal") {
+    state.run.hpBeforeEdit = null;
+    const heal = Math.round(state.run.maxHp * 0.45 * healMult);
+    const before = state.run.hp;
+    state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
+    const actual = state.run.hp - before;
+    playSfx("gem");
+    if (actual > 0) {
+      addLog(`💧 澄んだ湧き水でひと休み！HP+${actual}回復！`, "good");
+      showToast(`💧 湧き水で HP+${actual} 回復！`);
+    } else {
+      state.run.coins += 10;
+      addLog(`💧 澄んだ湧き水でリフレッシュ！HP満タンのためお小遣い 🪙+10 ゲット！`, "good");
+      showToast(`💧 HP満タン！かわりに 🪙+10 ゲット！`);
+    }
     updateAllUI();
   } else if (tile.type === "loot") {
     openOpPickModal("📦 漂流コンテナからふしぎOPを発見！", "好きなOPパーツを1つ選んで受け取ろう（同じOPが揃うと✨合成強化もできるよ！）");
@@ -6342,6 +6394,7 @@ function handleTileLanding(tile, fromWarp = false) {
   } else if (tile.type === "shop") {
     openCampShopModal();
   } else if (tile.type === "buddy") {
+    state.run.hpBeforeEdit = null;
     const heal = Math.round(state.run.maxHp * 0.28 * healMult);
     state.run.hp = Math.min(state.run.maxHp, state.run.hp + heal);
     state.run.coins += 10;
@@ -6647,7 +6700,7 @@ function renderPickModal() {
             <span class="badge">${op.cells.length}マス / ${op.tags.join("・")}</span>
           </div>
           <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">常時：${op.desc}</div>
-          <div style="font-size:10.5px; color:#fde68a; margin-top:1px;">⚡超ワザ：${op.sparkDesc}</div>
+          <div style="font-size:10.5px; color:#fde68a; margin-top:1px;">⚡奥義：${op.sparkDesc}</div>
         </div>
       </div>`;
     }).join("");
@@ -6667,7 +6720,7 @@ function renderPickModal() {
               <span class="badge badge-gold">🪙 ${price}</span>
             </div>
             <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">常時：${op.desc}</div>
-            <div style="font-size:10.5px; color:#fde68a; margin-top:1px;">⚡超ワザ：${op.sparkDesc}</div>
+            <div style="font-size:10.5px; color:#fde68a; margin-top:1px;">⚡奥義：${op.sparkDesc}</div>
           </div>
         </div>`;
     }).join("");
@@ -6729,6 +6782,7 @@ function buyShopOp(idx, price) {
 function buyShopHeal(price) {
   if (state.run.coins < price) return;
   state.run.coins -= price;
+  state.run.hpBeforeEdit = null;
   const h = Math.round(state.run.maxHp * 0.6);
   state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
   addLog(`🍲 特製キャンプ鍋で HP+${h} 回復！`, "good");
@@ -6792,6 +6846,7 @@ function flashBattleArena() {
 }
 
 function startBattle(kind) {
+  state.run.hpBeforeEdit = null;
   switchTab("explore");
   const lp = state.run.loop;
   const bio = getCurrentBiome();
@@ -7505,8 +7560,7 @@ function autoLimitBreakOps() {
   if (lastBagUid) lastMergedBagUid = lastBagUid;
 
   const cs = getCombinedStats();
-  state.run.maxHp = cs.maxHp;
-  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  syncRunHpPreserveEdit(cs);
 
   haptic(20);
   playSfx("merge");
@@ -7537,8 +7591,7 @@ function clearBoardOps() {
   board.placed = [];
   selectedOpUid = null;
   const cs = getCombinedStats();
-  state.run.maxHp = cs.maxHp;
-  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  syncRunHpPreserveEdit(cs);
   playSfx("snap");
   showToast(`🧹 ${count}個のOPをトレイへ戻しました`);
   updateAllUI(); saveGame();
@@ -7607,8 +7660,7 @@ function autoArrangeBoard() {
     selectedOpUid = null;
     const afterEv = evaluateBoard(editTarget);
     const cs = getCombinedStats();
-    state.run.maxHp = cs.maxHp;
-    state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+    syncRunHpPreserveEdit(cs);
     haptic(16);
     if (afterEv.perfectFit) {
       playSfx("perfect");
@@ -7632,8 +7684,7 @@ function removePlacedOpByUid(hitUid) {
     selectedOpUid = removed.uid;
     selectedOpRot = removed.rot;
     const cs = getCombinedStats();
-    state.run.maxHp = cs.maxHp;
-    state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+    syncRunHpPreserveEdit(cs);
     playSfx("snap");
     updateAllUI(); saveGame();
   }
@@ -7672,8 +7723,7 @@ function clickBoardCell(r, c) {
 
   const afterEv = evaluateBoard(editTarget);
   const cs = getCombinedStats();
-  state.run.maxHp = cs.maxHp;
-  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  syncRunHpPreserveEdit(cs);
   if (afterEv.perfectFit) {
     playSfx("perfect");
     showToast("✨ PERFECT FIT!! 全OP効果 +25% 発動！");
@@ -8090,8 +8140,7 @@ function equipCharFromBox(who, charId) {
   if (!cDef || cDef.role !== who || !state.meta.chars[charId]) return;
   state.meta.equippedChar[who] = charId;
   const cs = getCombinedStats();
-  state.run.maxHp = cs.maxHp;
-  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  syncRunHpPreserveEdit(cs);
   const wepDef = getWepDef(state.meta.equipped[who]);
   const fav = isFavWeapon(cDef, wepDef);
   haptic(12);
@@ -8202,8 +8251,7 @@ function equipWeaponFromBox(who, wepId) {
   board.placed = [];
   state.meta.equipped[who] = wepId;
   const cs = getCombinedStats();
-  state.run.maxHp = cs.maxHp;
-  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  syncRunHpPreserveEdit(cs);
   const wDef = getWepDef(wepId);
   showToast(`${who === "player" ? "🗡️ " + getEquippedCharInfo("player").displayName : "🤝 " + getEquippedCharInfo("buddy").displayName}の武器を『${wDef.name}』に変更！（OPはトレイへ戻しました）`);
   if (who === "buddy" && wepId === "gear_11") {
@@ -8259,7 +8307,7 @@ function dismantleWeaponCircuit(wepId, cIdx) {
 }
 
 /* =========================================================
-   13. 描画系（ロの字盤面・パズル・武器庫・超ワザプレビュー）
+   13. 描画系（ロの字盤面・パズル・武器庫・奥義プレビュー）
    ========================================================= */
 const LOOP_COORDS = [
   // 上辺 0..6 (row 1, col 1..7)
@@ -8418,7 +8466,7 @@ function renderPuzzle() {
 
   document.getElementById("pzBoardSummary").innerHTML = `
     <div>盤面ATK: <b>${ev.atk}</b> ／ 会心: <b>${ev.crit}%</b> ／ 毎Tシールド: <b>${ev.shield}</b> ／ 隣接共鳴: <b>${ev.synCount}個</b></div>
-    <div style="margin-top:3px;">⚡超ワザ点火予定：${spSummary}</div>`;
+    <div style="margin-top:3px;">⚡奥義点火予定：${spSummary}</div>`;
 
   document.getElementById("opBagCount").textContent = state.run.opBag.length;
   const selItem = state.run.opBag.find(x => x.uid === selectedOpUid);
@@ -8451,7 +8499,7 @@ function renderPuzzle() {
         <div style="flex:1;">
           <strong class="r-${def.stars}">${renderOpPosTag(def)}★${def.stars} ${def.name}</strong>${plusBadge} <span class="badge">${def.tags.join("・")}</span>
           <div style="color:#cbd5e1; font-size:10.5px;">常時：${def.desc}</div>
-          <div style="color:#fde68a; font-size:10.3px;">⚡超ワザ：${def.sparkDesc}</div>
+          <div style="color:#fde68a; font-size:10.3px;">⚡奥義：${def.sparkDesc}</div>
         </div>
       </div>`;
     const previewGrip = document.getElementById("selPreviewDrag");
@@ -8972,8 +9020,7 @@ function updateAllUI() {
   syncTodayDate();
   syncDailyBonus();
   const cs = getCombinedStats();
-  state.run.maxHp = cs.maxHp;
-  state.run.hp = Math.min(state.run.maxHp, state.run.hp);
+  syncRunHpPreserveEdit(cs);
 
   const rule = getCurrentStepRule();
   const stepPct = clamp((state.meta.carrySteps / rule.stepsPerUnit) * 100, 0, 100);
@@ -9118,11 +9165,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.6』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.7』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.6』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.7』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
