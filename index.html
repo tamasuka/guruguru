@@ -1,15 +1,16 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.4
-  - v1.0.4：所持OPトレイ内でのつまんでドラッグ重ね合成（同名+2／同形エサ+1・合体候補ハイライト＆弾む演出付き）を実装！
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』プロトタイプ v1.0.5
+  - v1.0.5：メタル島出現率5%調整／両盤面FIT時のOP獲得後自動遷移オフ／「エサ」→「限界突破」統一／クイックキャラ編成モーダル＆武器持ち替え時の得意キャラ交代提案／新OP13種追加（全43種）！
+  - v1.0.4：所持OPトレイ内でのつまんでドラッグ重ね合成（同名+2／同形限界突破+1・合体候補ハイライト＆弾む演出付き）を実装！
   - v1.0.3：歩数報酬を各モード💎20個へ調整（長く遊べるバランス）＋新武器4種（パンジャンドラム・ガードレール・カニほじるやつ・あずきバー）＋新OP6種（とちゅ・ぱちゅ・♡・あずける・ほどける・実質無料の）を追加！
   - v1.0.2：ガチャ快適化（虹レア上書き確認／全面⚡神個体の自動ロック＆同名自動EXP化／レアリティ別・⚡数少ない被りの自動EXP砕き）
   - v1.0.1：武器庫のソート機能（★レア度／⚡スパーク数／Lv・降順昇順切替）＆所持OPトレイを縦伸び2列グリッド化
   ---------------------------------------------------------------------------
   【v1.0.0 プロトタイプ完成版（Antigravity移行準備完了）】
-  1. 🔧 盤面ダイレクト重ね凸＆同形エサ育成（＋値青天井！）
-     - 盤面上のOPへそのままドラッグ重ねで強化（同名なら大強化 +2 ／ 回転一致の同形別OPならエサ強化 +1）
+  1. 🔧 盤面ダイレクト重ね凸＆同形限界突破育成（＋値青天井！）
+     - 盤面上のOPへそのままドラッグ重ねで強化（同名なら大強化 +2 ／ 回転一致の同形別OPなら限界突破 +1）
      - お気に入りのトンチキ武器名（例：半額のくまさん模様のエクスカリパー《謎ビーム》（笑）草）を崩さず無限に育てられる
-     - トレイ合成・改造おじさんも上限撤廃（青天井）、ドロップ3択に「✨大強化(+2)OK!」「🔧同形エサ(+1)OK!」表示
+     - トレイ合成・改造おじさんも上限撤廃（青天井）、ドロップ3択に「✨大強化(+2)OK!」「🔧限界突破(+1)OK!」表示
   2. 🎰 ハクスラ一点ものガチャ＆極端な⚡回路ブレ＋回路保管3枠
      - ★5排出率 2.5% の渋めバランス＆天井なしの一点もの仕様
      - ⚡回路はハズレ（⚡0〜1）から超極稀の「🌟神個体・全マス⚡」まで極端にブレる設計＆最大3枠まで回路保存可能
@@ -29,7 +30,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.4</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v1.0.5</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1215,6 +1216,45 @@
   }
   .modal-bg.open { display: flex; }
   #modalConfirm { z-index: 160; }
+  #modalQuickChar { z-index: 140; }
+  .qchar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .qchar-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
+    border-radius: 11px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.08s, border-color 0.14s, background 0.14s;
+  }
+  .qchar-row:hover { border-color: var(--accent); background: var(--bg-hover); }
+  .qchar-row:active { transform: scale(0.985); }
+  .qchar-row.fav-hot {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(26, 36, 61, 0.96));
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+  }
+  .qchar-row.is-eq {
+    border-color: #60a5fa;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.15), rgba(26, 36, 61, 0.96));
+  }
+  .qchar-ava {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: center top;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+    background: #090e1a;
+  }
   .auto-crush-box {
     margin-top: 8px;
     padding: 7px 8px;
@@ -2642,7 +2682,7 @@
       ・🚩スタート(0)から🏁ゴールBOSS(25)を目指し、ゴールを超えたら必ずBOSS前でビタ止まり！倒すと次の新マップが無限に生成されます。<br>
       ・ステージ突入時に<b>✨メタル島（精算EXP爆盛り！）／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️ほっこり温泉島</b>などの特殊マップや、<b>🌀追い風・🛠️改造おじさん・💰自販機・❓はてな</b>のネタマスが出現！<br>
       ・帰還精算では装備武器2本だけでなく<b>編成中のキャラLvも青天井で成長</b>します！<br>
-      ・<b>🔧 ダイレクト重ね凸（青天井）</b>：盤面上のOPに、同じOPを重ねると<b>大強化(+2)</b>、同じ形（回転一致OK）の別OPをエサにすると<b>堅実強化(+1)</b>！お気に入りのトンチキ武器名を崩さず無限に育てられます！<br>
+      ・<b>🔧 ダイレクト重ね凸（青天井）</b>：盤面上のOPに、同じOPを重ねると<b>大強化(+2)</b>、同じ形（回転一致OK）の別OPで<b>限界突破(+1)</b>！お気に入りのトンチキ武器名を崩さず無限に育てられます！<br>
       ・<b>🏛️ 殿堂入りアルバム</b>：奇跡のトンチキ武器が組めたらパズル画面の「🏛️ 飾る」で永久保存！<br>
       ・ドラッグ中に<b>もう片方の指で画面をタップ（PCはRキー／右クリック）</b>すると、掴んだまま90°回転できます！<br>
       ・<b>⚡スパークマス倍率</b>：OPが触れた⚡マスの数ぶん超ワザ時の威力がアップ！（1マス:×1.0 / 2マス:×1.5 / 3マス:×2.0…）<br>
@@ -2683,6 +2723,24 @@
         </div>
         <textarea id="txtJson" rows="3" style="width:100%; margin-top:6px; font-size:10.5px;" placeholder="バックアップJSONを貼り付け"></textarea>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- モーダル6：クイックキャラ編成＆得意キャラ交代提案 -->
+<div class="modal-bg" id="modalQuickChar" onclick="if(event.target===this) closeModal('modalQuickChar');">
+  <div class="modal-box" style="max-width:460px; border-color:#f472b6;">
+    <h2 class="modal-title" style="color:#fbcfe8;">
+      <span id="qcharTitle">🧑‍🤝‍🧑 キャラ編成</span>
+      <div class="row-gap" style="gap:4px;">
+        <button class="btn-sm btn-pink" onclick="closeModal('modalQuickChar'); goCharGachaTab();">🎰 ガチャへ</button>
+        <button class="btn-sm" onclick="closeModal('modalQuickChar')">閉じる</button>
+      </div>
+    </h2>
+    <div id="qcharSub" style="font-size:11px; color:#cbd5e1; margin-top:-4px;"></div>
+    <div class="qchar-list" id="qcharList"></div>
+    <div class="row-gap" style="justify-content:flex-end; margin-top:10px;">
+      <button class="btn-sm" id="btnQcharKeep" onclick="closeModal('modalQuickChar')">今のままでOK</button>
     </div>
   </div>
 </div>
@@ -3352,10 +3410,80 @@ function getEquippedCharInfo(who) {
   return { def, rec, displayName: def.name, imgSrc: getCharPortraitSrc(def) };
 }
 
-function openCharRoster(roleFilter = "all") {
+let quickCharRole = "player";
+
+function goCharGachaTab() {
   switchTab("gacha");
   switchGachaSub("char");
-  setCharFilter(roleFilter);
+  setCharFilter(quickCharRole || "all");
+}
+
+function openCharRoster(role = "player", opts = {}) {
+  if (battle) { showToast("バトル中はキャラを替えられません"); return; }
+  quickCharRole = (role === "buddy") ? "buddy" : "player";
+  const wepId = opts.suggestedWepId || state.meta.equipped[quickCharRole];
+  const wDef = getWepDef(wepId);
+  const curId = state.meta.equippedChar[quickCharRole];
+  const roleLabel = quickCharRole === "player" ? "🗡️ メインキャラ" : "🤝 バディキャラ";
+
+  const ownedChars = CHARACTERS_DB.filter(c => c.role === quickCharRole && state.meta.chars[c.id]);
+  // 得意武器一致を最優先 → 編成中 → Lv順
+  ownedChars.sort((a, b) => {
+    const fa = isFavWeapon(a, wDef) ? 1 : 0;
+    const fb = isFavWeapon(b, wDef) ? 1 : 0;
+    if (fb !== fa) return fb - fa;
+    const ea = a.id === curId ? 1 : 0;
+    const eb = b.id === curId ? 1 : 0;
+    if (eb !== ea) return eb - ea;
+    return (state.meta.chars[b.id]?.lv || 1) - (state.meta.chars[a.id]?.lv || 1);
+  });
+
+  const titleEl = document.getElementById("qcharTitle");
+  const subEl = document.getElementById("qcharSub");
+  const listEl = document.getElementById("qcharList");
+  const keepBtn = document.getElementById("btnQcharKeep");
+
+  if (opts.suggestMode) {
+    if (titleEl) titleEl.textContent = `✨ 得意キャラに交代しますか？`;
+    if (subEl) subEl.innerHTML = `${roleLabel}の武器を <strong class="r-${wDef.stars}">『${wDef.name}』</strong>（${wDef.cat}）に変更しました！<br>この武器が得意なキャラ（ATK+12%/HP+10%/会心+5%）を所持しています。`;
+    if (keepBtn) keepBtn.textContent = "今のキャラのままにする";
+  } else {
+    if (titleEl) titleEl.textContent = `${roleLabel} クイック編成`;
+    if (subEl) subEl.innerHTML = `装備中の武器：<strong class="r-${wDef.stars}">『${wDef.name}』</strong>（${wDef.cat}） ／ タップですぐ交代できます！`;
+    if (keepBtn) keepBtn.textContent = "閉じる";
+  }
+
+  if (listEl) {
+    listEl.innerHTML = ownedChars.map(c => {
+      const rec = state.meta.chars[c.id] || { lv: 1, dupes: 0 };
+      const isEq = c.id === curId;
+      const fav = isFavWeapon(c, wDef);
+      const src = getCharPortraitSrc(c);
+      const fb = buildSampleCharSvg(c);
+      const rowCls = fav ? "qchar-row fav-hot" : (isEq ? "qchar-row is-eq" : "qchar-row");
+      return `
+        <div class="${rowCls}" onclick="pickQuickChar('${quickCharRole}','${c.id}')">
+          <img src="${src}" onerror="this.onerror=null;this.src='${fb}'" class="qchar-ava" alt="${c.name}">
+          <div style="flex:1; min-width:0;">
+            <div class="row-between" style="gap:4px;">
+              <strong style="font-size:12.5px; color:#fff;">${c.emoji} ${c.name} <span class="badge">Lv.${rec.lv || 1}</span>${rec.dupes > 0 ? ` <span class="badge badge-gold">+${rec.dupes}</span>` : ""}</strong>
+              <div class="row-gap" style="gap:3px;">
+                ${fav ? `<span class="fav-match-chip">✨ 得意一致!</span>` : `<span class="badge">得意:${c.favTag}</span>`}
+                ${isEq ? `<span class="badge badge-blue">編成中</span>` : ""}
+              </div>
+            </div>
+            <div style="font-size:10px; color:#cbd5e1; margin-top:2px;">${c.title} ／ ${c.desc}</div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  openModal("modalQuickChar");
+}
+
+function pickQuickChar(who, charId) {
+  equipCharFromBox(who, charId);
+  closeModal("modalQuickChar");
 }
 
 /* =========================================================
@@ -3611,6 +3739,111 @@ const OPS_DB = [
     sparkDesc:"実質タダの大盤振る舞い（ATK×1.6倍＆コイン+24！）",
     stat:{ atk:8, winCoins:12 },
     sparkEffect:{ type:"mimicPop", mult:1.6, coins:24 }
+  },
+  // --- v1.0.5 追加：語録系おもしろOPパーツ13種 ---
+  {
+    id:"part_31", name:"やりますねぇ！", namePos:"suf", short:"やり", stars:3, color:"#e11d48", tags:["なかよし","パワフル"],
+    cells:[[0,0],[0,1]],
+    desc:"ATK+6・バディ援護ATK+28%！（相棒のナイスプレーを全力で褒めちぎる2マスパーツ）",
+    sparkDesc:"バディ大絶賛アタック（バディATK×1.55倍＆HP+15回復！）",
+    stat:{ atk:6, buddyAtkPct:0.28 },
+    sparkEffect:{ type:"buddyCheer", mult:1.55, heal:15 }
+  },
+  {
+    id:"part_32", name:"こ↑こ↓", namePos:"suf", short:"ここ", stars:2, color:"#7c3aed", tags:["きらきら","そっくり"], mimicOp:true,
+    cells:[[0,0],[1,0]],
+    desc:"【縦2マス・そっくりOP】会心+14%・ATK+6（そっくり盤面で効果2倍！上下に急所を指さす）",
+    sparkDesc:"ピンポイント急所突き（ATK×1.5倍・確定会心！）",
+    stat:{ atk:6, crit:14 },
+    sparkEffect:{ type:"luckyPop", mult:1.5 }
+  },
+  {
+    id:"part_33", name:"まあ多少はね？", namePos:"suf", short:"多少", stars:2, color:"#475569", tags:["もふもふ","おやつ"],
+    cells:[[0,0]],
+    desc:"最大HP+18・毎Tシールド+10（控えめに見えて意外と助かる1マスパーツ）",
+    sparkDesc:"まあ多少はガード（シールド+32＆HP+16回復！）",
+    stat:{ maxHp:18, shield:10 },
+    sparkEffect:{ type:"healShield", heal:16, shield:32 }
+  },
+  {
+    id:"part_34", name:"（便乗）", namePos:"suf", short:"便乗", stars:3, color:"#db2777", tags:["なかよし"],
+    cells:[[0,0]],
+    desc:"バディ援護ATK+30%・20%で追加ヒット！（いい流れにすかさず乗っかる1マスパーツ）",
+    sparkDesc:"全力便乗アタック（バディATK×1.45倍＆HP+12回復！）",
+    stat:{ buddyAtkPct:0.30, extraHitChance:0.20 },
+    sparkEffect:{ type:"buddyCheer", mult:1.45, heal:12 }
+  },
+  {
+    id:"part_35", name:"んにゃぴ", namePos:"pre", short:"んにゃ", stars:2, color:"#8b5cf6", tags:["そっくり","もふもふ"], mimicOp:true,
+    cells:[[0,0]],
+    desc:"【そっくりOP】会心+10%・毎Tシールド+9（そっくり盤面で効果2倍！よくわからないけど効く）",
+    sparkDesc:"よくわからないけど会心（ATK×1.35倍・確定会心！）",
+    stat:{ crit:10, shield:9 },
+    sparkEffect:{ type:"luckyPop", mult:1.35 }
+  },
+  {
+    id:"part_36", name:"（確信）", namePos:"suf", short:"確信", stars:4, color:"#0284c7", tags:["きらきら","パワフル"],
+    cells:[[0,0],[0,1]],
+    desc:"会心率+24%・会心パワー+35%（根拠はないが絶対に当たる確信がある）",
+    sparkDesc:"確信の一撃（ATK×1.85倍・確定会心！）",
+    stat:{ crit:24, luckyPow:0.35 },
+    sparkEffect:{ type:"luckyPop", mult:1.85 }
+  },
+  {
+    id:"part_37", name:"（迫真）", namePos:"suf", short:"迫真", stars:4, color:"#b91c1c", tags:["パワフル"],
+    cells:[[0,0],[1,0],[1,1]],
+    desc:"【L字】ATK+16・盤面ATK+22%・⚡超ワザ+20%（凄まじい気迫で相手を圧倒する）",
+    sparkDesc:"迫真のフルスイング（ATK×2.35倍！）",
+    stat:{ atk:16, atkPct:0.22, sparkBoost:0.20 },
+    sparkEffect:{ type:"pop", mult:2.35 }
+  },
+  {
+    id:"part_38", name:"実家のような安心感の", namePos:"pre", short:"安心", stars:4, color:"#d97706", tags:["おやつ","もふもふ"],
+    cells:[[0,0],[0,1],[1,0],[1,1]],
+    desc:"【2×2】最大HP+65・毎Tシールド+24・バトル勝利時HP+28回復（帰ってきたくなる絶対的安心感）",
+    sparkDesc:"実家バリア＆ほっこりお茶漬け（HP+65回復＆シールド+85！）",
+    stat:{ maxHp:65, shield:24, winHeal:28 },
+    sparkEffect:{ type:"healShield", heal:65, shield:85 }
+  },
+  {
+    id:"part_39", name:"センセンシャル", namePos:"pre", short:"セン", stars:3, color:"#6d28d9", tags:["きらきら","そっくり"], mimicOp:true,
+    cells:[[0,0],[0,1],[0,2]],
+    desc:"【3マス棒・そっくりOP】ATK+12・35%で追加ヒット！（そっくり盤面で効果2倍！）",
+    sparkDesc:"謎のセンセンシャル3連発（ATK×0.72倍×3発！）",
+    stat:{ atk:12, extraHitChance:0.35 },
+    sparkEffect:{ type:"multiPop", hits:3, mult:0.72 }
+  },
+  {
+    id:"part_40", name:"（良心）", namePos:"suf", short:"良心", stars:3, color:"#10b981", tags:["おやつ","なかよし"],
+    cells:[[0,0],[1,0]],
+    desc:"【縦2マス】ヒット時HP+9回復・最大HP+24（カオスな武器名に最後の一筋の良心を添える）",
+    sparkDesc:"良心のヒーリング（HP+48回復＆シールド+24！）",
+    stat:{ maxHp:24, healOnHit:9 },
+    sparkEffect:{ type:"healShield", heal:48, shield:24 }
+  },
+  {
+    id:"part_41", name:"バッチェ", namePos:"pre", short:"バチェ", stars:3, color:"#0ea5e9", tags:["おやつ","いちご"],
+    cells:[[0,0],[0,1]],
+    desc:"ATK+11・ヒット時【🍓いちご印】付与・勝利時コイン+10（バッチェ冷えてますよ！）",
+    sparkDesc:"キンキン冷え冷えアタック（ATK×1.55倍＆与えた分の35%HP回復！）",
+    stat:{ atk:11, berryMark:true, winCoins:10 },
+    sparkEffect:{ type:"sweetPop", mult:1.55, sweetRatio:0.35 }
+  },
+  {
+    id:"part_42", name:"（哲学）", namePos:"suf", short:"哲学", stars:5, color:"#4f46e5", tags:["きらきら","もふもふ"],
+    cells:[[0,0],[0,1],[0,2],[1,1]],
+    desc:"【T字奥義】ATK+18・⚡超ワザ+40%・毎Tシールド+16（歪みねぇ悟りの境地）",
+    sparkDesc:"黄金の歪みインパクト（ATK×2.75倍の大パワー！）",
+    stat:{ atk:18, sparkBoost:0.40, shield:16 },
+    sparkEffect:{ type:"pop", mult:2.75 }
+  },
+  {
+    id:"part_43", name:"震え声", namePos:"suf", short:"震え", stars:2, color:"#ec4899", tags:["パワフル","すり抜け"],
+    cells:[[0,0]],
+    desc:"ATK+7・防御すり抜け！（震えながらも意外と硬い相手の芯を食う1マスパーツ）",
+    sparkDesc:"震え声の渾身カウンター（ATK×1.25倍＆シールド+18！）",
+    stat:{ atk:7, slipThroughOp:true },
+    sparkEffect:{ type:"hybrid", mult:1.25, shield:18 }
   }
 ];
 
@@ -3871,12 +4104,12 @@ const STAGE_THEMES = {
 function rollStageTheme(stageNum) {
   if (stageNum <= 1) return "normal";
   const r = Math.random();
-  if (r < 0.56) return "normal";
-  if (r < 0.68) return "metal";
-  if (r < 0.78) return "treasure";
-  if (r < 0.88) return "monster";
-  if (r < 0.94) return "mimic";
-  return "onsen";
+  if (r < 0.63) return "normal";   // 63%
+  if (r < 0.68) return "metal";    // 5%（激レア島！）
+  if (r < 0.78) return "treasure"; // 10%
+  if (r < 0.88) return "monster";  // 10%
+  if (r < 0.94) return "mimic";    // 6%
+  return "onsen";                  // 6%
 }
 
 function getCurrentStageTheme() {
@@ -3973,7 +4206,7 @@ function createInitialDailyState() {
 
 function createInitialState() {
   const st = {
-    version: "1.0.4",
+    version: "1.0.5",
     meta: {
       playerName: "あなた",
       buddyName: "じぇみー",
@@ -4159,7 +4392,7 @@ function migrateStateIfNeeded(st) {
     });
   }
 
-  st.version = "1.0.4";
+  st.version = "1.0.5";
   return st;
 }
 
@@ -5417,6 +5650,12 @@ function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = 
       pushName("🫧あずけてほどける幻の構文");
     } else if (ids.includes("part_27") && shared.includes("すり抜け")) {
       pushName("💕語尾♡すり抜けコンボ");
+    } else if (hasBoth("part_37", "part_43")) {
+      pushName("🎭迫真の震え声コンボ");
+    } else if (hasBoth("part_31", "part_34")) {
+      pushName("👏やりますねぇ！（便乗）");
+    } else if (hasBoth("part_38", "part_18")) {
+      pushName("🏠ダブル実家の鉄壁安心感");
     } else {
       const firstTag = shared[0];
       pushName(TAG_COMBO_NAMES[firstTag] || `🔗${firstTag}共鳴`);
@@ -5572,7 +5811,7 @@ function updateDragPositionAndSnap(clientX, clientY) {
       const nextP = ft.curPlus + ft.gainPlus;
       badge.textContent = ft.sameName
         ? `✨ 同名大強化! 『${ft.targetName}』→ +${nextP} (+${ft.gainPlus})`
-        : `🔧 同形エサ強化! 『${ft.targetName}』→ +${nextP} (+${ft.gainPlus})`;
+        : `🔧 同形限界突破! 『${ft.targetName}』→ +${nextP} (+${ft.gainPlus})`;
       badge.className = "ghost-badge feed";
       badge.style.display = "block";
     }
@@ -5665,7 +5904,7 @@ function updateDragPositionAndSnap(clientX, clientY) {
       const nextP = bagFeed.curPlus + bagFeed.gainPlus;
       badge.textContent = bagFeed.sameName
         ? `✨ 同名大強化! 『${bagFeed.targetName}』→ +${nextP} (+${bagFeed.gainPlus})`
-        : `🔧 同形エサ強化! 『${bagFeed.targetName}』→ +${nextP} (+${bagFeed.gainPlus})`;
+        : `🔧 同形限界突破! 『${bagFeed.targetName}』→ +${nextP} (+${bagFeed.gainPlus})`;
       badge.className = "ghost-badge feed";
       badge.style.display = "block";
     }
@@ -5773,12 +6012,12 @@ function onOpPointerUp(e) {
       state.run.hp = Math.min(state.run.maxHp, state.run.hp);
       haptic(20);
       playSfx("merge");
-      const modeTxt = ft.sameName ? "✨ 同名大強化" : "🔧 同形エサ強化";
+      const modeTxt = ft.sameName ? "✨ 同名大強化" : "🔧 同形限界突破";
       addLog(`${modeTxt}！『${ft.targetName}』が +${targetItem.plus} へパワーアップ！（効果+${targetItem.plus * 25}%）`, "gold");
       showToast(`${modeTxt}！『${ft.targetName} +${targetItem.plus}』！`);
       setBuddyQuip(ft.sameName
         ? `おおっ、同じOP重ねて『${ft.targetName} +${targetItem.plus}』に大強化だー！`
-        : `同じ形のOPをエサにして『${ft.targetName} +${targetItem.plus}』に育ったよ！`);
+        : `同じ形のOPで限界突破して『${ft.targetName} +${targetItem.plus}』に育ったよ！`);
       updateAllUI();
       saveGame();
       setTimeout(() => { lastPlacedUid = null; }, 320);
@@ -5800,12 +6039,12 @@ function onOpPointerUp(e) {
 
       haptic(20);
       playSfx("merge");
-      const modeTxt = bf.sameName ? "✨ 同名大強化" : "🔧 同形エサ強化";
+      const modeTxt = bf.sameName ? "✨ 同名大強化" : "🔧 同形限界突破";
       addLog(`${modeTxt}！所持OP『${bf.targetName}』が +${dstItem.plus} へパワーアップ！（効果+${dstItem.plus * 25}%）`, "gold");
       showToast(`${modeTxt}！『${bf.targetName} +${dstItem.plus}』！`);
       setBuddyQuip(bf.sameName
         ? `おおっ、手元でギュッと重ねて『${bf.targetName} +${dstItem.plus}』に大強化だー！`
-        : `手元で同じ形のOPをエサにして『${bf.targetName} +${dstItem.plus}』に育ったよ！`);
+        : `手元で同じ形のOPで限界突破して『${bf.targetName} +${dstItem.plus}』に育ったよ！`);
       updateAllUI();
       saveGame();
       setTimeout(() => { lastMergedBagUid = null; }, 360);
@@ -6280,6 +6519,12 @@ function analyzeOpDropSynergy(opDef) {
       pushUnique(specialCombos, "🫧あずけてほどける幻の構文");
     } else if (ids.includes("part_27") && shared.includes("すり抜け")) {
       pushUnique(specialCombos, "💕語尾♡すり抜けコンボ");
+    } else if (hasBoth("part_37", "part_43")) {
+      pushUnique(specialCombos, "🎭迫真の震え声コンボ");
+    } else if (hasBoth("part_31", "part_34")) {
+      pushUnique(specialCombos, "👏やりますねぇ！（便乗）");
+    } else if (hasBoth("part_38", "part_18")) {
+      pushUnique(specialCombos, "🏠ダブル実家の鉄壁安心感");
     } else {
       const tag = shared[0];
       pushUnique(tagCombos, TAG_COMBO_NAMES[tag] || `🔗${tag}共鳴`);
@@ -6300,7 +6545,7 @@ function renderOpDropSynergyBadges(syn) {
   if (syn.canMerge) {
     pills.push(`<span class="drop-merge-pill">✨ 大強化(+2)OK!</span>`);
   } else if (syn.canShapeFeed) {
-    pills.push(`<span class="drop-feed-pill">🔧 同形エサ(+1)OK!</span>`);
+    pills.push(`<span class="drop-feed-pill">🔧 限界突破(+1)OK!</span>`);
   }
   if (syn.specialCombos.length === 0 && syn.tagCombos.length > 0) {
     syn.tagCombos.slice(0, 2).forEach(name => {
@@ -6417,11 +6662,19 @@ function chooseOp(idx) {
   closeModal("modalPick");
   playSfx("place");
   addLog(`🧩 OPパーツ『${op.name}』(${op.cells.length}マス) を手に入れた！`, "good");
-  showToast(`🧩 『${op.name}』をゲット！盤面にハメよう`);
+  const cs = getCombinedStats();
+  const bothFit = !!(cs.p.perfectFit && cs.b.perfectFit);
+  if (bothFit) {
+    showToast(`🧩 『${op.name}』を所持OPへ収納！（両盤面FIT中のためそのまま冒険続行）`);
+  } else {
+    showToast(`🧩 『${op.name}』をゲット！盤面にハメよう`);
+  }
   if (pendingNextStage) {
     advanceToNextStage();
   }
-  switchTab("puzzle");
+  if (!bothFit) {
+    switchTab("puzzle");
+  }
   updateAllUI(); saveGame();
 }
 
@@ -7066,7 +7319,7 @@ function exchangeSelectedOp() {
   updateAllUI(); saveGame();
 }
 
-/** トレイ内OPの青天井合成（同名優先で+2／同形の別OPをエサにして+1） */
+/** トレイ内OPの青天井合成（同名優先で+2／同形の別OPで限界突破+1） */
 function mergeSelectedOp() {
   if (battle) { showToast("バトル終了後に合成しよう！"); return; }
   if (!selectedOpUid) return;
@@ -7096,7 +7349,7 @@ function mergeSelectedOp() {
   const def = getOpDef(itemA.opId);
   haptic(18);
   playSfx("merge");
-  const modeTxt = sameName ? "✨ 同名大強化" : "🔧 同形エサ強化";
+  const modeTxt = sameName ? "✨ 同名大強化" : "🔧 同形限界突破";
   addLog(`${modeTxt}！『${def.name} +${nextPlus}』へパワーアップ！（効果+${nextPlus * 25}%）`, "gold");
   showToast(`${modeTxt}！『${def.name} +${nextPlus}』！`);
   setBuddyQuip(`おおっ、『${def.name}』が+${nextPlus}にパワーアップしたね！盤面に置くと頼もしいよ〜！`);
@@ -7791,6 +8044,17 @@ function equipWeaponFromBox(who, wepId) {
     setBuddyQuip(`おっ、そっくり『${wDef.name}』担いでいくんだ！そっくりOP狙いモードだね〜`);
   }
   updateAllUI(); saveGame();
+
+  // 装備した武器が得意な別キャラを所持していて、今のキャラが得意でないなら交代を提案！
+  const curChar = getEquippedCharInfo(who).def;
+  if (!isFavWeapon(curChar, wDef)) {
+    const favCandidates = CHARACTERS_DB.filter(c =>
+      c.role === who && state.meta.chars[c.id] && c.id !== curChar.id && isFavWeapon(c, wDef)
+    );
+    if (favCandidates.length > 0) {
+      openCharRoster(who, { suggestMode: true, suggestedWepId: wepId });
+    }
+  }
 }
 
 function switchWeaponCircuit(wepId, cIdx) {
@@ -7927,7 +8191,12 @@ function renderPuzzle() {
   const favHtml = ev.favMatch
     ? `<span class="fav-match-chip">✨ ${ev.charInfo.displayName}の得意武器！(ATK+12%/HP+10%/会心+5%)</span>`
     : `<span style="color:var(--text-muted);">担当：${ev.charInfo.displayName}（得意：${ev.charInfo.def.favTag}）</span>`;
-  document.getElementById("pzWepSub").innerHTML = `${wDef.cat} ／ ${wDef.desc}<div style="margin-top:3px;">${favHtml}</div>`;
+  const hasOtherFavChar = CHARACTERS_DB.some(c =>
+    c.role === editTarget && state.meta.chars[c.id] && c.id !== ev.charInfo.def.id && isFavWeapon(c, wDef)
+  );
+  const swapBtnCls = (!ev.favMatch && hasOtherFavChar) ? "btn-sm btn-gold" : "btn-sm";
+  const swapBtnTxt = (!ev.favMatch && hasOtherFavChar) ? "✨ 得意キャラに交代" : "🔄 キャラ変更";
+  document.getElementById("pzWepSub").innerHTML = `${wDef.cat} ／ ${wDef.desc}<div class="row-between" style="margin-top:4px; gap:4px;"><div>${favHtml}</div><button class="${swapBtnCls}" style="padding:3px 7px; font-size:10px;" onclick="openCharRoster('${editTarget}')">${swapBtnTxt}</button></div>`;
 
   const sparkSet = new Set(ev.cir.sparks.map(([r, c]) => `${r},${c}`));
   const byUid = {};
@@ -7990,7 +8259,7 @@ function renderPuzzle() {
   const btnMerge = document.getElementById("btnMergeOp");
   if (btnMerge) {
     btnMerge.disabled = !(hasSameNameBag || hasSameShapeBag);
-    btnMerge.textContent = hasSameNameBag ? "✨ 大強化(+2)" : hasSameShapeBag ? "🔧 同形エサ(+1)" : "✨ 同名/同形凸";
+    btnMerge.textContent = hasSameNameBag ? "✨ 大強化(+2)" : hasSameShapeBag ? "🔧 限界突破(+1)" : "✨ 合成/限界突破";
   }
   document.getElementById("btnRotateOp").disabled = !selItem;
   document.getElementById("btnExchangeOp").disabled = !selItem;
@@ -8047,7 +8316,7 @@ function renderPuzzle() {
       const chipHtml = canSame
         ? `<span class="op-merge-chip">✨+2凸OK</span>`
         : canFeed
-          ? `<span class="op-merge-chip" style="background:rgba(16,185,129,0.25); border-color:#34d399; color:#a7f3d0;">🔧+1エサOK</span>`
+          ? `<span class="op-merge-chip" style="background:rgba(16,185,129,0.25); border-color:#34d399; color:#a7f3d0;">🔧+1限突OK</span>`
           : "";
       const card = document.createElement("div");
       card.dataset.uid = item.uid;
@@ -8675,11 +8944,11 @@ window.onload = function () {
         state = migrateStateIfNeeded(parsed);
       } else {
         state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.4』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.5』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     } else {
       state = createInitialState();
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.4』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
+      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ v1.0.5』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！仲間を集めて島を冒険しよう！`, "gold");
     }
     updateAllUI();
     setInterval(saveGame, 25000);
