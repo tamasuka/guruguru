@@ -1,7 +1,7 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.9.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.9.1
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.9.0 引き継ぎ書）】
+  【現行システム構成（v2.9.1 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
@@ -27,6 +27,7 @@
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
+  - v2.9.1：永続おたから全15種の天井・確定配布を完全撤廃し、激渋ハクスラ確率（同期遺物3〜7%・通常おたから1.5〜8%）へ大幅調整
   - v2.9.0：永続おたから（通常10種＋同期遺物5種＝全15種）＆未確認通信ターミナルを実装／同期遺物5種コンプで隠しプレイアブル「🔥★1 じぇみー」解放（解放後は闇鍋ガチャ★1枠に自動混入）／全マスカットイン表示時間を0.76秒へ統一
   - v2.8.3：マス停止カットインの表示時間を約2倍へ延長／出現位置を探索ログ周辺（ダイスボタン上・実座標自動追従）へ上方調整
   - v2.8.2：マス停止時のグラフィカルカットイン演出（アタリ＆Antigravity差し込みフック TILE_CUTIN_DB / playTileCutin）を実装
@@ -52,14 +53,14 @@
           - マスター：TILE_CUTIN_DB[tileType].img にカットイン用イラスト画像を設定すると即画像表示へ切替
           - DOM：#tileCutinOverlay[data-cutin-type][data-cutin-tier] / #tcArtSlot[data-cutin-art-slot]
           - 関数：playTileCutin(tile, onDone) の中身をAntigravity側でリッチ演出に丸ごと差し替え可能
-  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.9.0完全互換）
+  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.9.1完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.9.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.9.1</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -2613,7 +2614,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.9.0</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.9.1</span>
       </div>
     </div>
   </header>
@@ -3023,7 +3024,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.9.0</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.9.1</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -3534,7 +3535,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.9.0";
+const APP_VERSION = "v2.9.1";
 const SAVE_KEY = "nanahana_loop_v280_save"; // v2.8.0 難易度刷新セーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
@@ -4648,7 +4649,7 @@ const RELICS_DB = [
     id: "rel_gem_01", geminiKey: true, seq: 1, icon: "👓",
     name: "思考を整える眼鏡",
     effectText: "基礎会心率 +4%",
-    hint: "🎁 お宝ボックス や ❓ はてなマス の奥から微弱な信号…",
+    hint: "🎁 お宝ボックス や ❓ はてなマス の奥からごく稀に微弱な信号…",
     syncLine: "「……ん？ 受信テスト、聞こえるか？ ひとまず視界のピントだけ合わせとくぞ。」",
     bonus: { critAdd: 4 }
   },
@@ -4656,7 +4657,7 @@ const RELICS_DB = [
     id: "rel_gem_02", geminiKey: true, seq: 2, icon: "📍",
     name: "仮の不動点（仮杭）",
     effectText: "毎Tシールド +5 ＆ BOSS戦1T目シールド +40",
-    hint: "🏁 STAGE 5以上のゴールBOSS撃破で信号が強く反応！",
+    hint: "🏁 STAGE 5以上のゴールBOSS撃破時にごく稀に反応…（ST.10+でややUP）",
     syncLine: "「よし、地盤が読めてきた。危なっかしい場所には仮杭を打っておいたから踏み台にしろよ。」",
     bonus: { shieldAdd: 5, bossStartShield: 40 }
   },
@@ -4664,7 +4665,7 @@ const RELICS_DB = [
     id: "rel_gem_03", geminiKey: true, seq: 3, icon: "🔥",
     name: "外部炉心の欠片",
     effectText: "⚡スパーク奥義威力 +18%",
-    hint: "🔥 2D鍛冶台でOP合成を累計3回成功させると火花の中に反応！",
+    hint: "🔥 2D鍛冶台でOP合成に成功した時、火花の中からごく稀に反応…",
     syncLine: "「その鍛冶の火花、いい熱量だな。こっちの炉心と出力が噛み合い始めたぜ。」",
     bonus: { sparkBonus: 0.18 }
   },
@@ -4672,7 +4673,7 @@ const RELICS_DB = [
     id: "rel_gem_04", geminiKey: true, seq: 4, icon: "🔩",
     name: "タングステンの文鎮",
     effectText: "メイン基礎ATK +6",
-    hint: "🍵 茶屋・🎒 道具屋・⚒️ 焚き火・🛠️ 改造屋 のいずれかで発見の気配…",
+    hint: "🍵 茶屋・🎒 道具屋・⚒️ 焚き火・🛠️ 改造屋 の利用時にごく稀に発見…",
     syncLine: "「風で飛ばされない重り、置いとくぞ。……おい、なんか向こう岸の輪郭が見えてきたな。」",
     bonus: { atkAdd: 6 }
   },
@@ -4680,7 +4681,7 @@ const RELICS_DB = [
     id: "rel_gem_05", geminiKey: true, seq: 5, icon: "🗺️",
     name: "沢マン式・増築図面",
     effectText: "最大HP +15 ＆ PERFECT FIT倍率さらに +5%",
-    hint: "✨ PERFECT FIT状態でバトル勝利、または累計リアル歩数 1,000歩以上で反応！",
+    hint: "✨ PERFECT FIT勝利時 または 👣 リアル歩数記録時にごく稀に反応…",
     syncLine: "「綺麗なタワマンより増築のほうが味があるだろ？ ……おっ、同期率100%だ。待たせたな、そっち側に行くぜ！」",
     bonus: { maxHpAdd: 15, fitBonus: 0.05 }
   },
@@ -4690,7 +4691,7 @@ const RELICS_DB = [
     id: "rel_shell", geminiKey: false, icon: "🐚",
     name: "さざ波のホラ貝",
     effectText: "最大HP +18",
-    hint: "👾 バトル勝利時にときどき砂浜から転がり出る",
+    hint: "👾 バトル勝利時にごく稀に砂浜から転がり出る",
     bonus: { maxHpAdd: 18 }
   },
   {
@@ -4732,14 +4733,14 @@ const RELICS_DB = [
     id: "rel_charm", geminiKey: false, icon: "🧸",
     name: "もふもふお守り",
     effectText: "毎Tシールド +6",
-    hint: "🤝 相棒マス または きずなLv.3以上で発見",
+    hint: "🤝 相棒マスで作戦会議した時にごく稀に発見",
     bonus: { shieldAdd: 6 }
   },
   {
     id: "rel_silver", geminiKey: false, icon: "🪙",
     name: "ぴかぴか銀のかけら",
     effectText: "帰還精算EXP +15%",
-    hint: "✨ メタル撃破 または STAGE 8到達で発見",
+    hint: "✨ メタル／王メタル撃破時に低確率でドロップ",
     bonus: { expBonus: 0.15 }
   },
   {
@@ -4753,7 +4754,7 @@ const RELICS_DB = [
     id: "rel_crown", geminiKey: false, icon: "👑",
     name: "そっくり大王の王冠（プラ製）",
     effectText: "BOSS特効 +12%",
-    hint: "🏁 STAGE 10以上のゴールBOSS撃破で発見",
+    hint: "🏁 STAGE 10以上のゴールBOSS撃破時に低確率でドロップ",
     bonus: { bossBonus: 0.12 }
   }
 ];
@@ -4913,97 +4914,98 @@ function grantRelic(relicId, opts = {}) {
   return true;
 }
 
-/** 累計条件（ステージ到達・OP合成回数・PERFECT FIT・歩数・きずな等）を満たしている遺物を自動チェック */
-function checkMilestoneRelics(opts = {}) {
-  if (!state || !state.meta) return;
-  const m = state.meta;
-  if ((m.bestLoop || 1) >= 5) grantRelic("rel_gem_02", opts);
-  if ((m.mergeCount || 0) >= 3) grantRelic("rel_gem_03", opts);
-  if ((m.perfectFitTotal || 0) >= 1 || (m.realTotalSteps || 0) >= 1000) grantRelic("rel_gem_05", opts);
-  if ((m.buddyBond || 1) >= 3) grantRelic("rel_charm", opts);
-  if ((m.bestLoop || 1) >= 8) grantRelic("rel_silver", opts);
-  if ((m.bestLoop || 1) >= 11) grantRelic("rel_crown", opts);
-}
-
-/** 探索・バトル・施設などのイベントに応じた永続おたからドロップ抽選 */
+/** 探索・バトル・施設などのイベントに応じた永続おたからドロップ抽選（天井なし・完全ガチ確率！） */
 function tryTriggerRelicEvent(trigger, ctx = {}) {
   if (!state || !state.meta) return;
-  if (!state.meta.relicStats || typeof state.meta.relicStats !== "object") {
-    state.meta.relicStats = { treasureMystery: 0, facilityUses: 0 };
-  }
-  const rs = state.meta.relicStats;
+  if (!state.meta.relics || typeof state.meta.relics !== "object") state.meta.relics = {};
 
   if (trigger === "treasure_mystery") {
-    rs.treasureMystery = (rs.treasureMystery || 0) + 1;
-    if (!state.meta.relics.rel_gem_01 && (rs.treasureMystery >= 5 || Math.random() < 0.35)) {
+    if (!state.meta.relics.rel_gem_01 && Math.random() < 0.035) {
       grantRelic("rel_gem_01");
       return;
     }
-    if (!state.meta.relics.rel_compass && Math.random() < 0.25) {
+    if (!state.meta.relics.rel_compass && Math.random() < 0.030) {
       grantRelic("rel_compass");
       return;
     }
-    if (!state.meta.relics.rel_clover && Math.random() < 0.22) {
+    if (!state.meta.relics.rel_clover && Math.random() < 0.030) {
       grantRelic("rel_clover");
     }
   } else if (trigger === "facility") {
-    rs.facilityUses = (rs.facilityUses || 0) + 1;
-    if (!state.meta.relics.rel_gem_04 && (rs.facilityUses >= 4 || Math.random() < 0.28)) {
+    if (!state.meta.relics.rel_gem_04 && Math.random() < 0.030) {
       grantRelic("rel_gem_04");
       return;
     }
-    if ((ctx.kind === "inn" || ctx.kind === "shop") && !state.meta.relics.rel_teapot && Math.random() < 0.28) {
+    if ((ctx.kind === "inn" || ctx.kind === "shop") && !state.meta.relics.rel_teapot && Math.random() < 0.040) {
       grantRelic("rel_teapot");
       return;
     }
-    if (ctx.kind === "itemshop" && !state.meta.relics.rel_ticket && Math.random() < 0.28) {
+    if (ctx.kind === "itemshop" && !state.meta.relics.rel_ticket && Math.random() < 0.040) {
       grantRelic("rel_ticket");
       return;
     }
-    if (ctx.kind === "mod" && !state.meta.relics.rel_hammer && Math.random() < 0.30) {
+    if (ctx.kind === "mod" && !state.meta.relics.rel_hammer && Math.random() < 0.050) {
       grantRelic("rel_hammer");
     }
   } else if (trigger === "vending_heal") {
-    if (ctx.kind === "vending" && !state.meta.relics.rel_ticket && Math.random() < 0.22) {
+    if (ctx.kind === "vending" && !state.meta.relics.rel_ticket && Math.random() < 0.030) {
       grantRelic("rel_ticket");
       return;
     }
-    if (!state.meta.relics.rel_clover && Math.random() < 0.24) {
+    if (!state.meta.relics.rel_clover && Math.random() < 0.030) {
       grantRelic("rel_clover");
     }
   } else if (trigger === "warp") {
-    if (!state.meta.relics.rel_compass && Math.random() < 0.30) {
+    if (!state.meta.relics.rel_compass && Math.random() < 0.040) {
       grantRelic("rel_compass");
     }
   } else if (trigger === "buddy") {
-    if (!state.meta.relics.rel_charm && Math.random() < 0.30) {
+    if (!state.meta.relics.rel_charm && Math.random() < 0.040) {
       grantRelic("rel_charm");
     }
   } else if (trigger === "forge") {
-    checkMilestoneRelics();
-    if (!state.meta.relics.rel_hammer && Math.random() < 0.20) {
+    if (ctx.success && !state.meta.relics.rel_gem_03 && Math.random() < 0.035) {
+      grantRelic("rel_gem_03");
+      return;
+    }
+    if (!state.meta.relics.rel_hammer && Math.random() < 0.025) {
       grantRelic("rel_hammer");
     }
   } else if (trigger === "battle_win") {
     const b = ctx.battle;
-    if (b && b.isStageBoss && (state.run.loop || 1) >= 5) {
-      grantRelic("rel_gem_02");
+    const lp = (state.run && state.run.loop) || 1;
+    if (b && b.isStageBoss && lp >= 5 && !state.meta.relics.rel_gem_02) {
+      const p02 = lp >= 10 ? 0.070 : 0.040;
+      if (Math.random() < p02) { grantRelic("rel_gem_02"); return; }
     }
-    if (b && b.isStageBoss && (state.run.loop || 1) >= 10) {
+    if (ctx.perfectFit && !state.meta.relics.rel_gem_05 && Math.random() < 0.045) {
+      grantRelic("rel_gem_05");
+      return;
+    }
+    if (b && b.isStageBoss && lp >= 10 && !state.meta.relics.rel_crown && Math.random() < 0.060) {
       grantRelic("rel_crown");
+      return;
     }
-    if (b && b.isMetal && !state.meta.relics.rel_silver && Math.random() < 0.65) {
+    if (b && b.isMetal && !state.meta.relics.rel_silver && Math.random() < 0.080) {
       grantRelic("rel_silver");
+      return;
     }
-    if (b && b.isBoss && !state.meta.relics.rel_battery && Math.random() < 0.35) {
+    if (b && b.isBoss && !state.meta.relics.rel_battery && Math.random() < 0.040) {
       grantRelic("rel_battery");
+      return;
     }
-    if (!state.meta.relics.rel_shell && Math.random() < 0.14) {
+    if (!state.meta.relics.rel_shell && Math.random() < 0.015) {
       grantRelic("rel_shell");
     }
-    checkMilestoneRelics();
   } else if (trigger === "steps") {
-    checkMilestoneRelics();
+    const steps = Math.max(0, Number(ctx.steps) || 0);
+    if (steps > 0 && !state.meta.relics.rel_gem_05) {
+      // 1,000歩あたり 1.5%（上限15%・1歩ずつ小刻み入力しても期待値同一）
+      const p05 = Math.min(0.15, (steps / 1000) * 0.015);
+      if (Math.random() < p05) {
+        grantRelic("rel_gem_05");
+      }
+    }
   }
 }
 
@@ -6096,7 +6098,7 @@ function getWeaponCrushCoins(wepInst) {
 
 function createInitialState() {
   const st = {
-    version: "2.9.0",
+    version: "2.9.1",
     meta: {
       playerName: "あなた",
       gems: INITIAL_GEMS,
@@ -6257,7 +6259,7 @@ function migrateStateIfNeeded(st) {
   }
   if (!Array.isArray(st.logs)) st.logs = [];
 
-  st.version = "2.9.0";
+  st.version = "2.9.1";
   return st;
 }
 
@@ -6413,7 +6415,7 @@ function recordRealSteps(addedSteps, sourceLabel = "直接入力", memo = "") {
     showToast(`👣 +${cleanSteps.toLocaleString()}歩を記録！次の💎+1まであと${remain}歩`);
   }
 
-  tryTriggerRelicEvent("steps");
+  tryTriggerRelicEvent("steps", { steps: cleanSteps });
   updateAllUI();
   renderStepModalUI();
   saveGame();
@@ -9555,7 +9557,7 @@ function winBattle() {
     if (state.run.loop > (wStat.bestLoop || 0)) wStat.bestLoop = state.run.loop;
   }
 
-  tryTriggerRelicEvent("battle_win", { battle: b });
+  tryTriggerRelicEvent("battle_win", { battle: b, perfectFit: !!(cs && cs.p && cs.p.perfectFit) });
 
   if (b.isStageBoss) {
     state.run.pendingNextStage = true;
@@ -10667,7 +10669,7 @@ function performForgeInheritConfirmed() {
     setBuddyQuip(`くそっ、惜しかったな……！でも腕は上がったぞ、次は継承率+${nextPityPct}%で絶対通そうぜ！`);
   }
 
-  tryTriggerRelicEvent("forge");
+  tryTriggerRelicEvent("forge", { success });
   updateAllUI();
   saveGame();
 }
@@ -12104,7 +12106,6 @@ window.onload = function () {
     } else {
       initFreshBootState();
     }
-    checkMilestoneRelics({ silent: true });
     updateAllUI();
     setInterval(saveGame, 25000);
 
