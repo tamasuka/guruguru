@@ -1,7 +1,7 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.8.2
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.8.3
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.8.2 引き継ぎ書）】
+  【現行システム構成（v2.8.3 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
@@ -23,6 +23,7 @@
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
+  - v2.8.3：マス停止カットインの表示時間を約2倍（0.76〜1.76秒）へ延長／出現位置を探索ログ周辺（ダイスボタンのすぐ上・実座標自動追従）へ上方調整
   - v2.8.2：マス停止時のグラフィカルカットイン演出（アタリ＆Antigravity差し込みフック TILE_CUTIN_DB / playTileCutin）を実装／3段階の強弱（epic/mid/light）・1タップ即スキップ・メニューでの表示モード切替（ぜんぶ／重要のみ／OFF）を追加
   - v2.8.1：OP合成失敗／成功の振動・発光エフェクトがアニメ終了後も残ってタブ復帰時に再再生される不具合を修正／Antigravity向けドット絵推奨サイズ・マス中央足元アンカー仕様を引き継ぎ書に明記
   - v2.8.0：ワンプレイ短縮の難易度カーブ大調整（敵HP指数^1.92・ATK^1.55・DEF^1.40・BOSS HP×3.8・スペシャル技×1.90）／キャラLv成長強化（ATK+6.5%・HP+6%・バディ+16%/Lv）／野生武器＋値ペース＆HP補正微調整／セーブキーをv280へ刷新
@@ -47,14 +48,14 @@
           - マスター：TILE_CUTIN_DB[tileType].img にカットイン用イラスト画像（推奨 1:1 または横長バナー）を設定すると即画像表示へ切替
           - DOM：#tileCutinOverlay[data-cutin-type][data-cutin-tier] / #tcArtSlot[data-cutin-art-slot]
           - 関数：playTileCutin(tile, onDone) の中身をAntigravity側でリッチ演出（Lottie/Canvas/パーティクル等）に丸ごと差し替え可能
-  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.8.2完全互換）
+  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.8.3完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.8.2</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.8.3</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1701,7 +1702,7 @@
     inset: 0;
     z-index: 185;
     display: none;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     pointer-events: auto;
     cursor: pointer;
@@ -1720,15 +1721,16 @@
     -webkit-backdrop-filter: none;
   }
   .tile-cutin-overlay[data-cutin-tier="epic"] {
-    background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.16), rgba(3, 6, 16, 0.72) 72%);
+    background: radial-gradient(circle at 50% var(--tc-top, 27vh), rgba(251, 191, 36, 0.18), rgba(3, 6, 16, 0.72) 72%);
   }
   .tile-cutin-overlay.is-closing {
-    animation: cutinOut 0.14s ease-in forwards;
+    animation: cutinOut 0.16s ease-in forwards;
   }
   .tile-cutin-band {
     position: relative;
     width: 108%;
     max-width: 600px;
+    margin-top: max(62px, calc(var(--tc-top, 27vh) - var(--tc-half, 46px)));
     transform: rotate(-2.2deg);
     padding: 13px 22px;
     border-top: 2.5px solid var(--tc-accent, #fbbf24);
@@ -1742,14 +1744,16 @@
     overflow: hidden;
   }
   .tile-cutin-overlay.show .tile-cutin-band {
-    animation: cutinBandSlash 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: cutinBandSlash 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   .tile-cutin-overlay[data-cutin-tier="epic"] .tile-cutin-band {
+    --tc-half: 59px;
     padding: 18px 24px;
     border-top-width: 3.5px;
     border-bottom-width: 3.5px;
   }
   .tile-cutin-overlay[data-cutin-tier="light"] .tile-cutin-band {
+    --tc-half: 35px;
     padding: 9px 18px;
     transform: rotate(-1.2deg);
   }
@@ -1764,7 +1768,7 @@
     pointer-events: none;
   }
   .tile-cutin-overlay.show .tile-cutin-band::before {
-    animation: cutinShimmer 0.55s ease-out 0.08s forwards;
+    animation: cutinShimmer 0.85s ease-out 0.1s forwards;
   }
   /* epic専用の上下警告／祝賀ストライプ */
   .tile-cutin-stripe {
@@ -1881,7 +1885,9 @@
     pointer-events: none;
   }
   .tile-cutin-overlay[data-cutin-tier="light"] .tile-cutin-skip {
-    display: none;
+    font-size: 8.5px;
+    bottom: 4px;
+    opacity: 0.72;
   }
   @keyframes cutinBgFade {
     from { opacity: 0; }
@@ -2502,7 +2508,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.8.2</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.8.3</span>
       </div>
     </div>
   </header>
@@ -2894,7 +2900,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.8.2</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.8.3</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -3373,7 +3379,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.8.2";
+const APP_VERSION = "v2.8.3";
 const SAVE_KEY = "nanahana_loop_v280_save"; // v2.8.0 難易度刷新セーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
@@ -5552,7 +5558,7 @@ function getWeaponCrushCoins(wepInst) {
 
 function createInitialState() {
   const st = {
-    version: "2.8.2",
+    version: "2.8.3",
     meta: {
       playerName: "あなた",
       gems: INITIAL_GEMS,
@@ -5707,7 +5713,7 @@ function migrateStateIfNeeded(st) {
   }
   if (!Array.isArray(st.logs)) st.logs = [];
 
-  st.version = "2.8.2";
+  st.version = "2.8.3";
   return st;
 }
 
@@ -7439,87 +7445,87 @@ function rollDice(fixedNum = null) {
  */
 const TILE_CUTIN_DB = {
   boss: {
-    tier: "epic", ms: 880, tag: "WARNING!! GOAL BOSS", title: "ゴールBOSS出現!!",
+    tier: "epic", ms: 1760, tag: "WARNING!! GOAL BOSS", title: "ゴールBOSS出現!!",
     sub: "ステージ最奥の主が立ちはだかる！", icon: "👑", img: "",
     bg: "linear-gradient(110deg, #450a0a, #991b1b 45%, #78350f)", accent: "#fde047", glow: "rgba(251, 191, 36, 0.72)", sfx: "spark"
   },
   elite: {
-    tier: "epic", ms: 760, tag: "CAUTION!! MID BOSS", title: "中BOSS 襲来!!",
+    tier: "epic", ms: 1520, tag: "CAUTION!! MID BOSS", title: "中BOSS 襲来!!",
     sub: "強敵の気配！油断するな！", icon: "👹", img: "",
     bg: "linear-gradient(110deg, #3b0764, #9f1239 55%, #4c0519)", accent: "#fb7185", glow: "rgba(244, 63, 94, 0.68)", sfx: "spark"
   },
   metal_elite: {
-    tier: "epic", ms: 780, tag: "ULTRA RARE!!", title: "王メタル降臨!!",
+    tier: "epic", ms: 1560, tag: "ULTRA RARE!!", title: "王メタル降臨!!",
     sub: "精算EXP特大チャンス！会心・貫通で仕留めろ！", icon: "💎", img: "",
     bg: "linear-gradient(110deg, #1e293b, #64748b 50%, #334155)", accent: "#f8fafc", glow: "rgba(226, 232, 240, 0.80)", sfx: "perfect"
   },
   metal: {
-    tier: "epic", ms: 700, tag: "RARE ENCOUNTER!!", title: "ぴかぴかメタル出現!",
+    tier: "epic", ms: 1400, tag: "RARE ENCOUNTER!!", title: "ぴかぴかメタル出現!",
     sub: "逃げられる前に倒せば精算EXP爆盛り！", icon: "✨", img: "",
     bg: "linear-gradient(110deg, #1e293b, #475569 50%, #0f172a)", accent: "#e2e8f0", glow: "rgba(226, 232, 240, 0.70)", sfx: "gem"
   },
   treasure: {
-    tier: "epic", ms: 720, tag: "JACKPOT!!", title: "お宝ボックス発見!!",
+    tier: "epic", ms: 1440, tag: "JACKPOT!!", title: "お宝ボックス発見!!",
     sub: "コイン＋高レア野生武器のチャンス！", icon: "🎁", img: "",
     bg: "linear-gradient(110deg, #451a03, #b45309 50%, #713f12)", accent: "#fde047", glow: "rgba(251, 191, 36, 0.72)", sfx: "perfect"
   },
   mod: {
-    tier: "mid", ms: 620, tag: "MYSTERY SMITH", title: "謎の改造おじさん!",
+    tier: "mid", ms: 1240, tag: "MYSTERY SMITH", title: "謎の改造おじさん!",
     sub: "50%で＋3か、それとも－3か…運命のハンマー！", icon: "🛠️", img: "",
     bg: "linear-gradient(110deg, #2e1065, #6b21a8 55%, #7c2d12)", accent: "#e879f9", glow: "rgba(192, 132, 252, 0.62)", sfx: "combo"
   },
   loot: {
-    tier: "mid", ms: 520, tag: "DRIFT WEAPON", title: "漂流コンテナ発見!",
+    tier: "mid", ms: 1040, tag: "DRIFT WEAPON", title: "漂流コンテナ発見!",
     sub: "一期一会の野生武器3択をチェック！", icon: "📦", img: "",
     bg: "linear-gradient(110deg, #064e3b, #047857 55%, #0f172a)", accent: "#34d399", glow: "rgba(52, 211, 153, 0.56)", sfx: "place"
   },
   inn: {
-    tier: "mid", ms: 540, tag: "TEAHOUSE", title: "島の癒やし茶屋",
+    tier: "mid", ms: 1080, tag: "TEAHOUSE", title: "島の癒やし茶屋",
     sub: "温かいお茶とごはんでHP回復♪", icon: "🍵", img: "",
     bg: "linear-gradient(110deg, #14532d, #365314 55%, #0f172a)", accent: "#86efac", glow: "rgba(134, 239, 172, 0.52)", sfx: "gem"
   },
   itemshop: {
-    tier: "mid", ms: 540, tag: "ITEM SHOP", title: "旅の道具屋",
+    tier: "mid", ms: 1080, tag: "ITEM SHOP", title: "旅の道具屋",
     sub: "冒険の切り札アイテムを取り揃え中！", icon: "🎒", img: "",
     bg: "linear-gradient(110deg, #431407, #9a3412 55%, #1c1917)", accent: "#fdba74", glow: "rgba(251, 146, 60, 0.58)", sfx: "place"
   },
   shop: {
-    tier: "mid", ms: 540, tag: "CAMPFIRE", title: "焚き火の交換所",
+    tier: "mid", ms: 1080, tag: "CAMPFIRE", title: "焚き火の交換所",
     sub: "掘り出し物の武器と特製キャンプ鍋！", icon: "⚒️", img: "",
     bg: "linear-gradient(110deg, #451a03, #92400e 55%, #1e1b4b)", accent: "#fbbf24", glow: "rgba(251, 191, 36, 0.55)", sfx: "place"
   },
   buddy: {
-    tier: "mid", ms: 560, tag: "BUDDY TIME", title: "相棒と作戦会議♪",
+    tier: "mid", ms: 1120, tag: "BUDDY TIME", title: "相棒と作戦会議♪",
     sub: "HP回復＆バディきずなアップ！", icon: "🤝", img: "",
     bg: "linear-gradient(110deg, #500724, #9d174d 55%, #3b0764)", accent: "#f9a8d4", glow: "rgba(244, 114, 182, 0.62)", sfx: "combo"
   },
   warp: {
-    tier: "mid", ms: 500, tag: "TAILWIND WARP", title: "追い風ワープ!!",
+    tier: "mid", ms: 1000, tag: "TAILWIND WARP", title: "追い風ワープ!!",
     sub: "一気に先へビューンッと急加速！", icon: "🌀", img: "",
     bg: "linear-gradient(110deg, #083344, #0e7490 55%, #1e3a8a)", accent: "#67e8f9", glow: "rgba(34, 211, 238, 0.65)", sfx: "combo"
   },
   mystery: {
-    tier: "mid", ms: 560, tag: "MYSTERY EVENT", title: "はてなイベント!",
+    tier: "mid", ms: 1120, tag: "MYSTERY EVENT", title: "はてなイベント!",
     sub: "いいことか、びっくりか…何が起きる！？", icon: "❓", img: "",
     bg: "linear-gradient(110deg, #1e1b4b, #4338ca 55%, #312e81)", accent: "#a5b4fc", glow: "rgba(129, 140, 248, 0.60)", sfx: "combo"
   },
   vending: {
-    tier: "light", ms: 440, tag: "LUCKY FIND", title: "自販機の下を覗いた!",
+    tier: "light", ms: 880, tag: "LUCKY FIND", title: "自販機の下を覗いた!",
     sub: "チャリーン！おこづかい発見の予感！", icon: "💰", img: "",
     bg: "linear-gradient(110deg, #1a2e05, #3f6212 55%, #0f172a)", accent: "#bef264", glow: "rgba(132, 204, 22, 0.50)", sfx: "gem"
   },
   heal: {
-    tier: "light", ms: 420, tag: "SPRING HEAL", title: "澄んだ湧き水",
+    tier: "light", ms: 840, tag: "SPRING HEAL", title: "澄んだ湧き水",
     sub: "ひと休みしてHPリフレッシュ♪", icon: "💧", img: "",
     bg: "linear-gradient(110deg, #042f2e, #0f766e 55%, #0c4a6e)", accent: "#5eead4", glow: "rgba(45, 212, 191, 0.52)", sfx: "gem"
   },
   battle: {
-    tier: "light", ms: 380, tag: "ENCOUNTER", title: "バトル発生!",
+    tier: "light", ms: 760, tag: "ENCOUNTER", title: "バトル発生!",
     sub: "島のモンスターが飛び出してきた！", icon: "👾", img: "",
     bg: "linear-gradient(110deg, #1e1024, #581c87 55%, #172554)", accent: "#d8b4fe", glow: "rgba(192, 132, 252, 0.50)", sfx: "snap"
   },
   start: {
-    tier: "light", ms: 420, tag: "BASE CAMP", title: "スタート拠点",
+    tier: "light", ms: 840, tag: "BASE CAMP", title: "スタート拠点",
     sub: "ひと休みして次の冒険へ！", icon: "🚩", img: "",
     bg: "linear-gradient(110deg, #0c4a6e, #1d4ed8 55%, #0f172a)", accent: "#7dd3fc", glow: "rgba(56, 189, 248, 0.52)", sfx: "snap"
   }
@@ -7598,6 +7604,22 @@ function playTileCutin(tile, onDone, opts = {}) {
   const btn = document.getElementById("btnDice");
   if (btn) btn.disabled = true;
 
+  // 探索ログ（ダイスのすぐ上あたり）の現在座標に合わせて帯の高さを自動配置
+  let anchorY = Math.round(window.innerHeight * 0.27);
+  const logEl = document.getElementById("miniExploreLog");
+  const centerEl = document.getElementById("loopCenter");
+  if (logEl) {
+    const r = logEl.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > 0) {
+      anchorY = Math.round(r.top + r.height * 0.5);
+    }
+  } else if (centerEl) {
+    const r = centerEl.getBoundingClientRect();
+    if (r.height > 0) anchorY = Math.round(r.top + r.height * 0.42);
+  }
+  anchorY = clamp(anchorY, 92, Math.max(120, window.innerHeight - 130));
+  ov.style.setProperty("--tc-top", anchorY + "px");
+
   ov.dataset.cutinType = tKey;
   ov.dataset.cutinTier = spec.tier;
   band.style.setProperty("--tc-bg", spec.bg);
@@ -7624,7 +7646,7 @@ function playTileCutin(tile, onDone, opts = {}) {
     ov.classList.add("is-closing");
     cutinDoneTimer = setTimeout(() => {
       skipTileCutin();
-    }, 140);
+    }, 160);
   }, holdMs);
 }
 
