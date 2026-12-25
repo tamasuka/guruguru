@@ -1,28 +1,32 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.3.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.4.0
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.3.0 引き継ぎ書）】
+  【現行システム構成（v2.4.0 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
      - 被りは自動重ね限界突破（最大+20凸）。バディ神様は固定能力＋BOSS割り込み専用奥義を持つ概念礼装として機能
-  2. ⚔️ 丸腰スタート＆野生武器ドロップ＆高＋値インフレ
-     - 毎ラン丸腰の初期武器（棒+0／おたま+0）から出発。道中で高＋値＆天然⚡＆初期OP溶接済みの野生武器がドロップ
-     - ステージが進むほど＋値が上昇し、基礎ATKと全OP効果倍率(1+plus×8%)を同時に押し上げる（奥の高＋値武器への乗り換え設計）
-     - 持ち歩き武器カバン（装備1＋控え4本）。砕いた累計本数は武器図鑑に永続記録（10本ごとにレア⚡率+0.3%・上限+3%）
-  3. 🔥 2D鍛冶台＆エサ武器ブッ壊しOP確率移植
-     - カバンのエサ武器をブッ壊して装備武器の空きマスへ座標＆90°回転指定でOPを確率溶接（盤面の同名+2／同形+1重ね強化も可）
+  2. ⚔️ 丸腰スタート＆一期一会の野生武器ドロップ＆高＋値インフレ
+     - 毎ラン丸腰の初期武器（棒+0／おたま+0）から出発。道中で高＋値＆天然⚡＆初期OP溶接済みの野生武器が一期一会でドロップ（引き直しなし）
+     - ドロップ時に現装備へのおすすめOPバッジ＆大幅ATK UP演出を表示
+     - ステージが進むほど＋値が上昇し、基礎ATKと全OP効果倍率(1+plus×8%)を同時に押し上げる
+     - 持ち歩き武器カバン（装備1＋控え4本）。装備中＆カバン内ともに発動中⚡奥義内容を一覧表示。砕いた累計本数は武器図鑑に永続記録（10本ごとにレア⚡率+0.3%・上限+3%）
+  3. 🔥 2D鍛冶台：OP合成（素材武器粉砕＆確率溶接）
+     - カバンの素材武器をブッ壊して装備武器の空きマスへ座標＆90°回転指定でOP合成（盤面の同名+2／同形+1重ねレベル強化も可・確認モーダル付き）
+     - 選択中OPの詳細カード・コンボ発動お知らせ・盤面上の共鳴相手ハイライト表示に対応
      - 成功率：基礎(★1:82%〜★5:45%) + 同種構造(+10%) + シオン(+12%) + 重ね(+8%) + 🪨職人の砥粉(+20%) + 失敗蓄積(1回ごと+5%)
-     - 成否問わずエサ武器は粉砕＆図鑑カウント+1。失敗時は屑鉄コイン救済＆次回継承率+5%蓄積
+     - 成否問わず素材武器は粉砕＆図鑑カウント+1。失敗時は屑鉄コイン救済＆次回継承率+5%蓄積
   4. 🎲 縦長26マス冒険＆オートバトル＆1タップ割り込み奥義
      - 🚩スタート(0)→🏁ゴールBOSS(25)の無限ステージ制＋特殊マップ5種（メタル島／お宝／モンハウ／そっくり市場／温泉島）
+     - 冒険タブ下部はメインキャラ中心の広々カード＋スリムなバディ救援バーに整理
      - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種：回復・ダブル・ぴったり・おまもり・ラッキーお香・🪨職人の砥粉）／🛠️改造おじさん
      - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
-  - v2.3.0 (Step 4)：コード大掃除＆未使用旧システム撤去／バグ修正＆表記統一／画面バージョン極小表記／道具屋に「🪨職人の砥粉(鍛冶+20%)」追加
-  - v2.2.0 (Step 3)：2D鍛冶台（エサ武器ブッ壊しOP確率移植・重ね強化・失敗+5%蓄積）実装
+  - v2.4.0：OP合成へ名称統一／装備＆カバンで発動奥義を即時表示／合成時コンボお知らせ＆OP詳細視認性UP／同形重ねレベル強化の確認モーダル／冒険タブのバディをスリム救援バー化／ドロップおすすめOPバッジ＆ATK UP強調／引き直し全廃（一期一会化＆ソラ調整）
+  - v2.3.0 (Step 4)：コード大掃除＆未使用旧システム撤去／画面バージョン極小表記／道具屋に「🪨職人の砥粉(鍛冶+20%)」追加
+  - v2.2.0 (Step 3)：2D鍛冶台（OP確率合成・重ね強化・失敗+5%蓄積）実装
   - v2.1.0 (Step 2)：丸腰スタート＆野生武器ドロップ＆武器カバン＆高＋値インフレ実装
   - v2.0.0 (Step 1)：新セーブキー刷新／歩数闇鍋ガチャ＆神話バディ概念礼装化＆読み応え図鑑実装
   - v0.1〜v1.1.1：26マス外周ループ・歩数変換・デイリー・茶屋＆道具屋・OP47種・殿堂入りアルバムの基礎構築
@@ -33,14 +37,14 @@
   - ドット絵アニメ差し替えフック：
       * マップ移動ピン：[data-sprite-role="map-pin"][data-anim="idle|walk|warp"]
       * バトル舞台(#btArena)：[data-sprite-role="player|buddy|rival"][data-anim="idle|attack|attack-left|hit|win"]
-  - 現行セーブキー：nanahana_loop_v200_save（v2.0.0〜v2.3.0完全互換）
+  - 現行セーブキー：nanahana_loop_v200_save（v2.0.0〜v2.4.0完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.3.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.4.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -475,6 +479,188 @@
     background: linear-gradient(135deg, rgba(220, 38, 38, 0.26), rgba(249, 115, 22, 0.16));
     border: 1.5px solid #f87171;
     color: #fee2e2;
+  }
+  /* ===== v2.4.0 UIブラッシュアップ（ATK UP強調・おすすめOP・奥義一覧・OP合成詳細・スリム救援バー） ===== */
+  .atk-diff-up-big {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    border: 1.5px solid #86efac;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.55), 0 2px 0 rgba(5, 46, 22, 0.8);
+  }
+  .atk-diff-up-big.is-mega {
+    font-size: 14.5px;
+    padding: 3px 11px;
+    background: linear-gradient(135deg, #15803d, #22c55e, #eab308);
+    border: 1.5px solid #fef08a;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.65), 0 2px 0 rgba(66, 32, 6, 0.85);
+  }
+  .pick-wep-card.has-rec {
+    border-color: #f472b6;
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.28);
+  }
+  .rec-op-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+  .rec-badge-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #be185d, #7c3aed);
+    border: 1px solid #f9a8d4;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(236, 72, 153, 0.4);
+  }
+  .rec-badge-feed {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    background: rgba(168, 85, 247, 0.28);
+    border: 1px solid #d8b4fe;
+    color: #f3e8ff;
+  }
+  .rec-badge-spark {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    background: rgba(251, 191, 36, 0.24);
+    border: 1px solid #fde047;
+    color: #fef08a;
+  }
+  .rec-badge-mimic {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    background: rgba(56, 189, 248, 0.24);
+    border: 1px solid #38bdf8;
+    color: #e0f2fe;
+  }
+  .spark-ult-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .spark-ult-item {
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    border-left: 3px solid #fbbf24;
+    border-radius: 7px;
+    padding: 4px 7px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #fef3c7;
+  }
+  .spark-ult-list.compact {
+    margin-top: 2px;
+    gap: 3px;
+  }
+  .spark-ult-list.compact .spark-ult-item {
+    padding: 3px 6px;
+    font-size: 10px;
+    background: rgba(11, 17, 32, 0.72);
+  }
+  .forge-op-btn.has-combo {
+    border-color: #f472b6;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.16), #141d33);
+  }
+  .forge-op-btn.has-combo.active {
+    border-color: #fde047;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.30), rgba(249, 115, 22, 0.24), #18233d);
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.52);
+  }
+  .forge-op-detail-card {
+    background: linear-gradient(180deg, #16223d, #0f172a);
+    border: 1.5px solid #60a5fa;
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .forge-op-detail-card .fod-eff {
+    background: rgba(15, 23, 42, 0.72);
+    border-left: 3px solid #60a5fa;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    color: #f1f5f9;
+    line-height: 1.48;
+  }
+  .forge-op-detail-card .fod-spark {
+    background: rgba(251, 191, 36, 0.10);
+    border-left: 3px solid #fbbf24;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    color: #fef08a;
+    line-height: 1.48;
+  }
+  .forge-combo-alert {
+    background: linear-gradient(90deg, rgba(190, 24, 93, 0.36), rgba(124, 58, 237, 0.34));
+    border: 1.5px solid #f472b6;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11.2px;
+    font-weight: 800;
+    color: #fdf2f8;
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.32);
+  }
+  .wcell.forge-combo-partner {
+    outline: 2.5px solid #f472b6;
+    box-shadow: 0 0 15px rgba(244, 114, 182, 0.9), inset 0 0 10px rgba(244, 114, 182, 0.45) !important;
+    z-index: 6;
+  }
+  .buddy-assist-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.12), #121a2f);
+    border: 1px solid rgba(244, 114, 182, 0.42);
+    border-radius: 9px;
+    padding: 5px 8px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .buddy-assist-bar:hover {
+    border-color: #f472b6;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.2), #17223d);
+  }
+  .icon-xs {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--pink);
+    flex-shrink: 0;
+    background: #0f172a;
   }
 
   /* ===== ソシャゲ風モバイルアプリフレーム ===== */
@@ -1171,11 +1357,11 @@
     display: flex; flex-direction: column; gap: 2px;
   }
 
-  /* パーティミニバー */
+  /* パーティミニバー（メインキャラ主役1カラム＋バディ救援スリムバー） */
   .party-bar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     width: 100%;
   }
   .mini-char {
@@ -2011,7 +2197,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.3.0</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.4.0</span>
       </div>
     </div>
   </header>
@@ -2117,46 +2303,45 @@
         </div>
       </div>
 
-      <!-- パーティミニステータス（編成中ガチャキャラを表示） -->
+      <!-- メインキャラステータス＆スリムバディ救援バー -->
       <div class="party-bar">
         <div class="mini-char">
           <div class="mini-char-top pressable" style="cursor:pointer;" onclick="openCharRoster('player')" title="タップしてメインキャラを編成変更">
             <img id="uiMainIcon" class="icon-sm" alt="P">
             <div style="flex:1; min-width:0;">
-              <div class="row-between" style="gap:3px;">
-                <strong id="uiPName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">ナナカ</strong>
-                <span id="uiPWepTag" class="badge badge-blue">Lv.1</span>
+              <div class="row-between" style="gap:4px;">
+                <strong id="uiPName" style="font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">ナナカ Lv.1</strong>
+                <div class="row-gap" style="gap:4px;">
+                  <span id="uiPWepTag" class="badge badge-blue">★3</span>
+                  <span style="font-size:10px; color:#93c5fd;">🔄交代</span>
+                </div>
               </div>
               <div class="bar-wrap" style="margin-top:3px;">
-                <div class="bar-lbl" style="font-size:9.5px;">
-                  <span>❤️<b id="uiShieldTxt" style="color:#7dd3fc;"></b></span>
-                  <span id="uiPHpTxt">120/120</span>
+                <div class="bar-lbl" style="font-size:10px;">
+                  <span>❤️ HP <b id="uiShieldTxt" style="color:#7dd3fc;"></b></span>
+                  <span id="uiPHpTxt" style="font-weight:800; color:#e2e8f0;">120/120</span>
                 </div>
-                <div class="bar-bg" style="height:6px;"><div id="barPHp" class="bar-fill bar-hp" style="width:100%"></div></div>
+                <div class="bar-bg" style="height:7px;"><div id="barPHp" class="bar-fill bar-hp" style="width:100%"></div></div>
               </div>
-              <div id="uiPStatLine" style="font-size:9.8px; color:#cbd5e1; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ATK 10 / 会心 5%</div>
+              <div id="uiPStatLine" style="font-size:10.3px; color:#cbd5e1; margin-top:3px;">ATK 10 / 会心 5% / 毎T🛡️+0</div>
             </div>
           </div>
           <div id="uiPWepFull" class="char-wep-plate pressable" onclick="switchTab('puzzle');" title="タップして装備武器・2D鍛冶台を開く">
-            🗡️ フライパン
+            🗡️ 棒 +0
           </div>
         </div>
 
-        <div class="mini-char">
-          <div class="mini-char-top pressable" style="cursor:pointer;" onclick="openCharRoster('buddy')" title="タップしてバディキャラを編成変更">
-            <img id="uiBuddyIcon" class="icon-sm buddy" alt="B">
-            <div style="flex:1; min-width:0;">
-              <div class="row-between" style="gap:3px;">
-                <strong id="uiBName" style="font-size:11.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">ヘパイストス</strong>
-                <span id="uiBWepTag" class="badge badge-purple">Lv.1</span>
-              </div>
-              <div id="uiBStatLine" style="font-size:9.8px; color:#fbcfe8; margin-top:4px; line-height:1.3;">援護ATK 12 × 1回</div>
-              <div id="uiBSynLine" style="font-size:9.5px; color:var(--text-muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">きずなLv.1 ／ 毎T🛡️+0</div>
+        <div class="buddy-assist-bar pressable" id="uiBuddyAssistBar" onclick="openCharRoster('buddy')" title="タップしてバディ神様（救援）を変更">
+          <img id="uiBuddyIcon" class="icon-xs" alt="B">
+          <div style="flex:1; min-width:0;">
+            <div id="uiBuddyAssistTop" style="font-size:10.5px; color:#fbcfe8; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              🔨 救援：ヘパイストス（援護ATK 14 × 1回）
+            </div>
+            <div id="uiBuddyAssistSub" style="font-size:9.8px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              毎Tシールド+14 ／ ⚡奥義：黄金自動人形フルガード
             </div>
           </div>
-          <div id="uiBWepFull" class="char-wep-plate buddy-plate pressable" onclick="openCharRoster('buddy')" title="タップしてバディ神様（概念礼装）を変更">
-            ✨ 概念礼装：職人の加護
-          </div>
+          <span class="badge badge-purple" style="flex-shrink:0;">救援</span>
         </div>
       </div>
     </section>
@@ -2194,31 +2379,32 @@
             <div class="wgrid" id="wgrid"></div>
             <div id="pzBoardSummary" style="font-size:10.3px; color:#cbd5e1; margin-top:4px; line-height:1.45;"></div>
             <div id="selOpDetail" style="margin-top:6px; padding:6px 8px; border-radius:8px; background:#141d33; border:1px solid var(--border); font-size:10.5px; color:var(--text-muted);">
-              盤面の溶接済みOPをタップすると詳細が見れます！カバンから「🔥 エサ移植」を選ぶと空きマスへ確率溶接できるよ！
+              盤面の溶接済みOPをタップすると詳細が見れます！カバンから「🔥 OP合成」を選ぶと空きマスへ確率合成できるよ！
             </div>
           </div>
 
-          <!-- 🔥 2D鍛冶台パネル（カバンからエサ武器を選んだ時だけ展開！） -->
+          <!-- 🔥 2D鍛冶台パネル（カバンから素材武器を選んだ時だけ展開！） -->
           <div class="forge-panel" id="forgePanel">
             <div class="row-between">
-              <strong style="font-size:12.5px; color:#fed7aa;" id="forgeTitle">🔥 2D鍛冶台：OP確率移植</strong>
+              <strong style="font-size:12.5px; color:#fed7aa;" id="forgeTitle">🔥 2D鍛冶台：OP合成</strong>
               <button class="btn-sm" onclick="cancelForgeMode()">✕ やめる</button>
             </div>
             <div id="forgeBaitInfo" style="font-size:10.5px; color:#cbd5e1;"></div>
             <div>
-              <div style="font-size:10.5px; color:#fde68a; font-weight:800; margin-bottom:4px;">① エサ武器から抜き出すOPを選ぶ</div>
+              <div style="font-size:10.5px; color:#fde68a; font-weight:800; margin-bottom:4px;">① 素材武器から合成するOPを選ぶ</div>
               <div class="forge-op-grid" id="forgeOpGrid"></div>
             </div>
+            <div class="forge-op-detail-card" id="forgeOpDetailCard"></div>
             <div class="row-between" style="gap:5px;">
-              <span style="font-size:10.5px; color:#bae6fd; font-weight:800;">② 上の盤面をタップして配置位置を指定！</span>
+              <span style="font-size:10.5px; color:#bae6fd; font-weight:800;">② 上の盤面をタップして合成位置を指定！</span>
               <div class="row-gap" style="gap:4px;">
                 <button class="btn-sm btn-gold" id="btnForgeRotate" onclick="rotateForgeOp()">↻ 90°回転</button>
                 <button class="btn-sm btn-green" id="btnForgeAuto" onclick="autoPlaceForgePreview()">✨ ベスト位置</button>
               </div>
             </div>
-            <div id="forgePreviewSummary" style="background:#0f172a; border:1px solid #2b3e66; border-radius:9px; padding:7px 8px; font-size:10.5px; color:#e2e8f0; line-height:1.5;"></div>
+            <div id="forgePreviewSummary" style="background:#0f172a; border:1px solid #2b3e66; border-radius:9px; padding:7px 8px; font-size:10.8px; color:#e2e8f0; line-height:1.5;"></div>
             <div class="forge-prob-box" id="forgeProbBox"></div>
-            <button class="forge-exec-btn" id="btnForgeExec" onclick="executeForgeInherit()" disabled>🔥 エサ武器をブッ壊して移植する！</button>
+            <button class="forge-exec-btn" id="btnForgeExec" onclick="executeForgeInherit()" disabled>🔥 素材武器を砕いてOP合成する！</button>
           </div>
 
           <div class="board-wrap" id="weaponBagWrap">
@@ -2227,7 +2413,7 @@
               <span style="font-size:10px; color:#fde68a;" id="pzBagCrushHint">今回砕いた数：0本</span>
             </div>
             <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">
-              <b>🔥 エサ移植</b>でカバンの武器をブッ壊して装備武器の空きマスへOPを確率溶接！（失敗しても次回継承率<b>+5%</b>蓄積＆図鑑の砕き数+1！）
+              <b>🔥 OP合成</b>でカバンの武器を砕いて装備武器の空きマスへOPを確率合成！（失敗しても次回成功率<b>+5%</b>蓄積＆図鑑の砕き数+1！）
             </div>
             <div class="wbag-list" id="weaponBagList"></div>
           </div>
@@ -2403,7 +2589,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.3.0</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.4.0</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -2704,8 +2890,7 @@
 <div class="modal-bg" id="modalPick">
   <div class="modal-box">
     <h2 class="modal-title">
-      <span id="pickTitle">✨ 漂流パーツを発見！</span>
-      <button class="btn-sm" id="btnPickReroll" onclick="rerollPick()">🔄 引き直し</button>
+      <span id="pickTitle">✨ 野生武器を発見！</span>
     </h2>
     <p id="pickDesc" style="font-size:11.5px; color:var(--text-muted); margin:0 0 6px 0;"></p>
     <div class="pick-grid" id="pickGrid"></div>
@@ -2757,8 +2942,8 @@
       <strong>⚔️ 4. 野生武器ドロップ＆高＋値インフレ＆🔥 2D鍛冶台</strong><br>
       ・毎ラン丸腰の初期武器から出発！道中で<b>高＋値＆天然⚡＆初期OP溶接済みの野生武器</b>がボロボロ落ちます。<br>
       ・ステージが進むほど＋値が大きく伸び、<b>＋値そのものが基礎ATKと全OP倍率を押し上げる</b>ため、奥で拾った高＋値の日用品へ乗り換えてさらに改造していくハクスラが熱い！<br>
-      ・<b>🔥 2D鍛冶台（エサ武器ブッ壊し確率移植）</b>：カバンの控え武器から好きなOPを選び、装備中武器の<b>空きマスへ座標＆回転指定で確率溶接</b>（盤面の同名+2／同形+1の重ね限界突破移植もOK！）。<br>
-      ・エサ武器は成否に関わらず必ず粉々に砕け散り図鑑に刻まれますが、<b>失敗するごとに次回継承率 +5% が蓄積</b>！（同種構造+10%、シオン編成+12%、道具屋の<b>🪨 職人の砥粉で+20%</b>！）<br>
+      ・<b>🔥 2D鍛冶台（OP合成）</b>：カバンの控え武器から好きなOPを選び、装備中武器の<b>空きマスへ座標＆回転指定で確率合成</b>（盤面の同名+2／同形+1の重ねレベル強化もOK！）。<br>
+      ・素材武器は成否に関わらず必ず粉々に砕け散り図鑑に刻まれますが、<b>失敗するごとに次回成功率 +5% が蓄積</b>！（同種構造+10%、シオン編成+12%、道具屋の<b>🪨 職人の砥粉で+20%</b>！）<br>
       ・<b>⚡スパークマス倍率</b>（1マス×1.0 / 2マス×1.5 / 3マス×2.0…）・<b>✨PERFECT FIT!! (+25%)</b>・<b>🔗隣接シナジー</b>・<b>🎭そっくり2倍</b>・<b>🏛️殿堂入りアルバム</b>も健在！<br><br>
       <strong>🎲 5. 縦長26マス冒険＆オートバトル＆1タップ割り込み奥義</strong><br>
       ・🚩スタート(0)から🏁ゴールBOSS(25)を目指し、特殊マップ（✨メタル島／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️温泉島）や🍵茶屋・🎒道具屋・🛠️改造おじさんを攻略！<br>
@@ -2846,7 +3031,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.3.0";
+const APP_VERSION = "v2.4.0";
 const SAVE_KEY = "nanahana_loop_v200_save"; // v2.0.0〜v2.3.0 共通セーブキー
 const LEGACY_SAVE_KEYS = [];
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
@@ -2899,7 +3084,7 @@ const MISSIONS_DB = [
   { id: "m_loop2",  title: "砂丘への旅立ち",       desc: "冒険で2周目に到達する",                 reward: 40, check: (st) => st.meta.bestLoop >= 2 },
   { id: "m_loop4",  title: "ほしぞら遺跡到達",     desc: "冒険で4周目に到達する",                 reward: 60, check: (st) => st.meta.bestLoop >= 4 },
   { id: "m_fit1",   title: "ピタッとパズル名人",   desc: "PERFECT FIT状態でバトルに1回勝利",     reward: 40, check: (st) => (st.meta.perfectFitTotal || 0) >= 1 },
-  { id: "m_merge1", title: "ふしぎ合成デビュー",   desc: "2D鍛冶台でOP移植を1回成功させる",         reward: 30, check: (st) => (st.meta.mergeCount || 0) >= 1 },
+  { id: "m_merge1", title: "ふしぎ合成デビュー",   desc: "2D鍛冶台でOP合成を1回成功させる",         reward: 30, check: (st) => (st.meta.mergeCount || 0) >= 1 },
   { id: "m_wep5",   title: "神話＆冒険者コレクター", desc: "メインキャラ・バディ神様を合計6体以上あつめる", reward: 50, check: (st) => Object.keys(st.meta.chars || {}).length >= 6 },
   { id: "m_bond3",  title: "なかよしパートナー",   desc: "バディのきずなLvを3以上にする",         reward: 40, check: (st) => (st.meta.buddyBond || 1) >= 3 }
 ];
@@ -3028,10 +3213,13 @@ function showToast(msg) {
 }
 function openModal(id) { document.getElementById(id).classList.add("open"); }
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-function openConfirm(title, msg, onOk) {
+function openConfirm(title, msg, onOk, okLabel = "実行する", okClass = "btn-coral") {
   document.getElementById("cfmTitle").textContent = title;
   document.getElementById("cfmMsg").textContent = msg;
-  document.getElementById("btnCfmOk").onclick = () => { closeModal("modalConfirm"); onOk(); };
+  const okBtn = document.getElementById("btnCfmOk");
+  okBtn.textContent = okLabel;
+  okBtn.className = okClass;
+  okBtn.onclick = () => { closeModal("modalConfirm"); onOk(); };
   openModal("modalConfirm");
 }
 
@@ -3375,8 +3563,8 @@ const CHARACTERS_DB = [
     themeColor: "#6366f1", bgGrad: ["#312e81", "#0f172a"], emoji: "🌟", img: "",
     baseAtkBonus: 8, baseHpBonus: 24,
     passiveTitle: "星屑の配線図",
-    passiveDesc: "⚡スパーク奥義威力 +30% ＆ 出発時の引き直し回数 +1！",
-    passive: { sparkBonus: 0.30, extraReroll: 1 },
+    passiveDesc: "⚡スパーク奥義威力 +35% ＆ 基礎会心率 +8%！",
+    passive: { sparkBonus: 0.35, critAdd: 8 },
     lore: "夜空の星座と武器の⚡スパーク配線を重ねて眺めるのが趣味のロマン派。普段はのんびり屋だが、回路がビシッと繋がった瞬間の火力計算だけは光の速さになる。"
   },
   {
@@ -3385,7 +3573,7 @@ const CHARACTERS_DB = [
     themeColor: "#fbbf24", bgGrad: ["#78350f", "#0f172a"], emoji: "⚒️", img: "",
     baseAtkBonus: 16, baseHpBonus: 42,
     passiveTitle: "構造純度の極み",
-    passiveDesc: "全OP効果 +18% ＆ 毎Tシールド+16 ＆ 鍛冶台の継承成功率 +12%！",
+    passiveDesc: "全OP効果 +18% ＆ 毎Tシールド+16 ＆ OP合成の成功率 +12%！",
     passive: { allOpBonus: 0.18, shieldAdd: 16, inheritBonus: 12 },
     lore: "『誤魔化しの効かない物理と構造にしか興味がない』と豪語する伝説の職人。ガラクタ武器を一目見ただけで内部の当たりOPを見抜き、寸分の狂いなく盤面へ溶接する。口はちょっと辛口だが腕前は宇宙一。"
   },
@@ -4663,7 +4851,7 @@ const ITEMS_DB = [
   },
   {
     id: "forge_oil", name: "職人の砥粉", icon: "🪨", price: 22,
-    desc: "次の2D鍛冶台でのOP移植成功率を +20% アップ！（重ね掛け不可・成否問わず消費）"
+    desc: "次の2D鍛冶台でのOP合成成功率を +20% アップ！（重ね掛け不可・成否問わず消費）"
   }
 ];
 const MAX_RUN_ITEMS = 6;
@@ -5205,7 +5393,7 @@ function migrateStateIfNeeded(st) {
     delete st.run.opBag;
   }
 
-  st.version = "2.3.0";
+  st.version = "2.4.0";
   return st;
 }
 
@@ -5234,9 +5422,6 @@ function gainBuddyBond(exp) {
 
 function createFreshRunObj(st, startStage = 1) {
   const stage = Math.max(1, Math.floor(Number(startStage) || 1));
-  const pChar = getCharDef((st.meta.equippedChar && st.meta.equippedChar.player) || "hero_01");
-  const extraReroll = (pChar.passive && pChar.passive.extraReroll) || 0;
-
   // 丸腰の初期武器スタート！（ST1なら棒+0かおたま+0／ショートカット出発時はそのステージ帯の野生武器）
   const starterWep = stage === 1
     ? generateWildWeapon(1, { forcedWepId: pick(["gear_01", "gear_02"]), forcedPlus: 0, opCount: 1, safeStarter: true, stateObj: st })
@@ -5262,7 +5447,6 @@ function createFreshRunObj(st, startStage = 1) {
     crushedThisRun: 0,
     bestPlusThisRun: starterWep.plus || 0,
     inheritPity: 0,
-    rerolls: 2 + extraReroll + (stage > 1 ? 1 : 0),
     items: stage > 1 ? [{ uid: genUid("itm"), itemId: "potion" }] : [],
     buffs: { doubleDice: false, pickDice: false, nextShield: 0, luckyOp: false, forgeBoost: 0 },
     equippedWeapon: starterWep,
@@ -6448,6 +6632,159 @@ function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = 
   return { comboNames, partnerCells, synCount };
 }
 
+
+/** 装備中武器に対して、あるOPがコンボ・共鳴・重ね強化・⚡踏みできるかを完全診断 */
+function analyzeOpForEquippedWeapon(opDef, eqInst) {
+  const res = {
+    canPlace: false,
+    specialCombos: [],
+    tagCombos: [],
+    allComboNames: [],
+    mimicBoost: false,
+    bestSparks: 0,
+    canSameNameFeed: false,
+    canSameShapeFeed: false,
+    feedTargetName: ""
+  };
+  if (!opDef || !eqInst) return res;
+  const wDef = getWepDef(eqInst.wepId);
+  const placed = eqInst.placed || [];
+  const sparkSet = new Set(((eqInst.circuit && eqInst.circuit.sparks) || []).map(([sr, sc]) => `${sr},${sc}`));
+
+  // 重ね強化チェック
+  const sameName = placed.find(p => p.opId === opDef.id);
+  const sameShape = sameName || placed.find(p => isSameOpShape(p.opId, opDef.id));
+  if (sameName) {
+    res.canSameNameFeed = true;
+    res.canSameShapeFeed = true;
+    res.feedTargetName = getOpDef(sameName.opId).name;
+  } else if (sameShape) {
+    res.canSameShapeFeed = true;
+    res.feedTargetName = getOpDef(sameShape.opId).name;
+  }
+
+  if (opDef.mimicOp && wDef.mimic) res.mimicBoost = true;
+
+  // 空きマス全スキャン（4回転×全座標）
+  const rows = wDef.mask.length;
+  const cols = wDef.mask[0].length;
+  const specialSet = new Set();
+  const tagSet = new Set();
+  const tagNameVals = new Set(Object.values(TAG_COMBO_NAMES));
+
+  for (let rot = 0; rot < 4; rot++) {
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const chk = canPlaceOp(wDef, placed, opDef.id, r, c, rot);
+        if (!chk.ok) continue;
+        res.canPlace = true;
+        let sp = 0;
+        chk.absCells.forEach(([ar, ac]) => { if (sparkSet.has(`${ar},${ac}`)) sp++; });
+        if (sp > res.bestSparks) res.bestSparks = sp;
+        const combo = detectPlacementCombos(wDef, placed, opDef, chk.absCells);
+        combo.comboNames.forEach(cn => {
+          if (cn === "🎭そっくり2倍発動") return;
+          if (tagNameVals.has(cn) || cn.startsWith("🔗")) tagSet.add(cn);
+          else specialSet.add(cn);
+        });
+      }
+    }
+  }
+
+  res.specialCombos = Array.from(specialSet);
+  res.tagCombos = Array.from(tagSet);
+  res.allComboNames = [...res.specialCombos, ...res.tagCombos];
+  return res;
+}
+
+/** 野生武器1本が今の装備武器に対して「おすすめOP」を持っているか診断（ドロップ3択・カバン共用） */
+function analyzeWildWeaponForEquipped(wInst, curEv) {
+  const eqInst = (curEv && curEv.inst) || getEquippedWeaponInst();
+  const badges = [];
+  let hasHot = false;
+  if (!wInst || !eqInst) return { badges, hasHot };
+
+  const specialHits = [];
+  const tagHits = [];
+  const feedHits = [];
+  let hasMimic2x = false;
+  let hasSparkFit = false;
+  let hasStar5 = false;
+
+  (wInst.placed || []).forEach(p => {
+    const d = getOpDef(p.opId);
+    if (!d) return;
+    if (d.stars >= 5) hasStar5 = true;
+    const info = analyzeOpForEquippedWeapon(d, eqInst);
+    info.specialCombos.forEach(c => { if (!specialHits.includes(c)) specialHits.push(c); });
+    info.tagCombos.forEach(c => { if (!tagHits.includes(c)) tagHits.push(c); });
+    if (info.canSameNameFeed && !feedHits.includes(d.name)) feedHits.push(d.name);
+    if (info.mimicBoost && info.canPlace) hasMimic2x = true;
+    if (info.bestSparks > 0) hasSparkFit = true;
+  });
+
+  if (specialHits.length > 0) {
+    hasHot = true;
+    badges.push(`<span class="rec-badge-combo">🔥 コンボOPあり! ${specialHits[0]}</span>`);
+  } else if (tagHits.length > 0) {
+    hasHot = true;
+    badges.push(`<span class="rec-badge-combo">🔗 共鳴OPあり! ${tagHits[0]}</span>`);
+  }
+  if (feedHits.length > 0) {
+    hasHot = true;
+    badges.push(`<span class="rec-badge-feed">✨ 同名強化OP(${feedHits[0]})</span>`);
+  }
+  if (hasMimic2x) {
+    hasHot = true;
+    badges.push(`<span class="rec-badge-mimic">🎭 そっくり2倍OP!</span>`);
+  }
+  if (hasSparkFit) {
+    badges.push(`<span class="rec-badge-spark">⚡ 空き⚡へ合成OK</span>`);
+  }
+  if (hasStar5) {
+    badges.push(`<span class="rec-badge-spark">🌟 ★5レアOP!</span>`);
+  }
+  if (wInst.wepId === eqInst.wepId) {
+    badges.push(`<span class="badge badge-green">🤝 同種+10%</span>`);
+  }
+
+  return { badges: badges.slice(0, 3), hasHot };
+}
+
+/** 発動中⚡奥義の詳細リストHTMLを生成（装備中武器＆カバン内武器共通） */
+function renderActiveSparkUltsHtml(ev, compact = false) {
+  if (!ev || !ev.sparkItems || ev.sparkItems.length === 0) {
+    return compact
+      ? `<div style="font-size:9.5px; color:var(--text-muted); margin-top:2px;">⚡ 発動中の奥義なし</div>`
+      : `<div style="font-size:10.3px; color:var(--text-muted); margin-top:4px;">⚡ 発動中の奥義なし（OP合成で⚡マスにOPを載せるとBOSS戦で割り込み点火できるよ！）</div>`;
+  }
+  const rows = ev.sparkItems.map(it => {
+    const pTag = it.plus > 0 ? `+${it.plus}` : "";
+    const multTag = `⚡${it.sparksHit}→×${it.sparkMult.toFixed(1)}`;
+    const mimTag = it.mimicBoosted ? ` <span class="badge badge-purple" style="font-size:8.5px;">2倍</span>` : "";
+    return `
+      <div class="spark-ult-item">
+        <strong class="r-${it.def.stars}">⚡ ${it.def.name}${pTag}</strong>
+        <span class="badge badge-gold" style="font-size:9px; margin-left:3px;">${multTag}</span>${mimTag}
+        <span style="color:#fef9c3; margin-left:4px;">${it.def.sparkDesc}</span>
+      </div>`;
+  }).join("");
+  return `<div class="spark-ult-list ${compact ? "compact" : ""}">${rows}</div>`;
+}
+
+/** 実効ATK差分の表示ピル（プラス時は大きく脳汁刺激！） */
+function renderAtkDiffPill(diff, baseAtk = 1, emphasize = true) {
+  if (diff > 0) {
+    if (!emphasize) return `<span class="atk-diff-up">▲ +${diff} UP!</span>`;
+    const isMega = (diff >= 15 || (baseAtk > 0 && diff / baseAtk >= 0.20));
+    return isMega
+      ? `<span class="atk-diff-up-big is-mega">🔥▲ +${diff} 大幅UP!!</span>`
+      : `<span class="atk-diff-up-big">▲ +${diff} UP!!</span>`;
+  }
+  if (diff < 0) return `<span class="atk-diff-down">▼ ${diff}</span>`;
+  return `<span class="badge">±0</span>`;
+}
+
 function initDragRotateShortcuts() {
   window.addEventListener("keydown", (e) => {
     const tag = document.activeElement && document.activeElement.tagName;
@@ -6604,7 +6941,7 @@ function useRunItem(uid) {
     state.run.buffs.forgeBoost = 20;
     items.splice(idx, 1);
     playSfx("combo");
-    addLog("🪨 職人の砥粉を塗った！次の2D鍛冶台のOP移植成功率 +20%！", "gold");
+    addLog("🪨 職人の砥粉を塗った！次のOP合成成功率 +20%！", "gold");
     showToast("🪨 次の鍛冶台成功率 +20% 待機中！");
   }
 
@@ -6630,12 +6967,12 @@ function advanceToNextStage() {
   const cs = getCombinedStats();
   state.run.maxHp = cs.maxHp;
   state.run.hp = Math.min(state.run.maxHp, state.run.hp);
-  state.run.rerolls = Math.min(5, state.run.rerolls + 1);
+  state.run.coins += 8;
   gainBuddyBond(10);
   playSfx("perfect");
 
   const stageLabel = theme.special ? `${theme.name}（${bio.icon}${bio.name}）` : `${bio.icon} ${bio.name}`;
-  addLog(`🚩 STAGE ${state.run.loop}【${stageLabel}】へ突入！クリア報酬：引き直し+1 ＆ きずなUP！（HPそのまま引継ぎ）`, "gold");
+  addLog(`🚩 STAGE ${state.run.loop}【${stageLabel}】へ突入！クリア報酬：🪙+8 ＆ きずなUP！（HPそのまま引継ぎ）`, "gold");
   if (theme.special) {
     showStageBanner(theme.bannerText, theme.accent || "#fde047");
     setBuddyQuip(theme.bannerText);
@@ -7030,10 +7367,6 @@ function renderPickModal() {
   document.getElementById("pickTitle").textContent = currentPickCtx.title;
   document.getElementById("pickDesc").textContent = currentPickCtx.desc;
   const isWepMode = currentPickCtx.mode === "weapon";
-  const btnRr = document.getElementById("btnPickReroll");
-  btnRr.style.display = isWepMode ? "inline-block" : "none";
-  btnRr.textContent = `🔄 引き直し (残${state.run.rerolls})`;
-  btnRr.disabled = state.run.rerolls <= 0;
   const btnSkip = document.getElementById("btnPickSkip");
   if (btnSkip) {
     if (isWepMode) {
@@ -7150,22 +7483,28 @@ function renderPickModal() {
   const renderWildCardHtml = (wInst, i, isShop = false, price = 0) => {
     const ev = evaluateWeaponInstance(wInst);
     const diff = ev.atk - curEv.atk;
+    const recInfo = analyzeWildWeaponForEquipped(wInst, curEv);
     const isGod = (wInst.circuit && (wInst.circuit.tier === "god" || wInst.circuit.tier === "ultra"));
-    const cardCls = isGod ? "pick-wep-card is-god" : (diff > 0 ? "pick-wep-card is-upgrade" : "pick-wep-card");
-    const diffHtml = diff > 0
-      ? `<span class="atk-diff-up">▲ +${diff} UP!</span>`
-      : diff < 0
-        ? `<span class="atk-diff-down">▼ ${diff}</span>`
-        : `<span class="badge">±0</span>`;
+    const cardCls = isGod
+      ? "pick-wep-card is-god"
+      : diff > 0
+        ? "pick-wep-card is-upgrade"
+        : recInfo.hasHot
+          ? "pick-wep-card has-rec"
+          : "pick-wep-card";
+    const diffHtml = renderAtkDiffPill(diff, curEv.atk, true);
     const opPills = ev.items.length
       ? ev.items.map(it => `<span class="badge ${it.sparksHit > 0 ? "badge-gold" : ""}">${it.def.name}${it.plus > 0 ? `+${it.plus}` : ""}${it.sparksHit > 0 ? `⚡${it.sparksHit}` : ""}</span>`).join(" ")
       : `<span style="font-size:10px; color:var(--text-muted);">溶接OPなし（全マス空き！）</span>`;
     const bagFull = (state.run.weaponBag || []).length >= MAX_WEAPON_BAG;
     const canBuy = !isShop || state.run.coins >= price;
     const crushVal = getWeaponCrushCoins(wInst);
+    const recRowHtml = recInfo.badges.length > 0 ? `<div class="rec-op-row">${recInfo.badges.join("")}</div>` : "";
+    const ultHtml = ev.sparkItems.length > 0 ? renderActiveSparkUltsHtml(ev, true) : "";
 
     return `
       <div class="${cardCls}" style="${canBuy ? "" : "opacity:0.5;"}">
+        ${recRowHtml}
         <div class="row-between" style="align-items:flex-start; gap:6px;">
           <div style="min-width:0; flex:1;">
             <strong class="r-${ev.wepDef.stars}" style="font-size:12.5px; word-break:break-all;">★${ev.wepDef.stars} ${ev.composedName}</strong>
@@ -7177,8 +7516,8 @@ function renderPickModal() {
         <div class="row-gap" style="align-items:center; flex-wrap:nowrap;">
           ${renderWeaponInstanceMiniBoard(wInst)}
           <div style="flex:1; min-width:0; font-size:10.5px; color:#cbd5e1;">
-            <div class="row-gap" style="gap:4px;">
-              <span>実効ATK <b style="color:#fff; font-size:12px;">${ev.atk}</b></span>
+            <div class="row-gap" style="gap:6px; align-items:center;">
+              <span>実効ATK <b style="color:#fff; font-size:13px;">${ev.atk}</b></span>
               ${diffHtml}
             </div>
             <div style="margin-top:2px; font-size:10px;">
@@ -7187,6 +7526,7 @@ function renderPickModal() {
             <div class="row-gap" style="gap:3px; margin-top:4px;">${opPills}</div>
           </div>
         </div>
+        ${ultHtml}
         <div class="row-gap" style="gap:5px; margin-top:2px;">
           ${isShop
             ? `<button class="btn-sm btn-gold" style="flex:1;" ${canBuy ? "" : "disabled"} onclick="buyShopWeapon(${i},${price},true)">🗡️ 買ってすぐ装備 (🪙${price})</button>
@@ -7220,14 +7560,6 @@ function renderPickModal() {
       </div>`;
     grid.innerHTML = html;
   }
-}
-
-function rerollPick() {
-  if (!currentPickCtx || state.run.rerolls <= 0) return;
-  state.run.rerolls--;
-  currentPickCtx.choices = rollWildWeaponChoices(3, !!currentPickCtx.highRare);
-  renderPickModal();
-  saveGame();
 }
 
 function crushWeaponRecordAndCoins(wInst, sourceLabel = "") {
@@ -8420,7 +8752,7 @@ function openForgeWithBait(baitUid) {
   const bait = (state.run.weaponBag || []).find(w => w.uid === baitUid);
   if (!bait) return;
   if (!bait.placed || bait.placed.length === 0) {
-    showToast("この武器には溶接OPがないため移植できません（🔨砕いてコインにしよう！）");
+    showToast("この武器には溶接OPがないためOP合成できません（🔨砕いてコインにしよう！）");
     return;
   }
   lastForgeBanner = null;
@@ -8662,31 +8994,82 @@ function useForgeOilInForge() {
   state.run.buffs.forgeBoost = 20;
   haptic(14);
   playSfx("combo");
-  addLog("🪨 鍛冶台で『職人の砥粉』を塗った！今回のOP移植成功率 +20%！", "gold");
+  addLog("🪨 鍛冶台で『職人の砥粉』を塗った！今回のOP合成成功率 +20%！", "gold");
   showToast("🪨 職人の砥粉を使用！成功率 +20%！");
   updateAllUI();
   saveGame();
 }
 
-/** 🔥 2D鍛冶台：エサ武器をブッ壊して確率移植を実行!! */
+/** 🔥 2D鍛冶台：OP合成を実行（同形重ねレベル強化時は確認モーダルを表示！） */
 function executeForgeInherit() {
   if (battle || !forgeCtx) return;
   const eq = getEquippedWeaponInst();
   const bait = getForgeBaitWeapon();
   const opItem = getForgeSelectedOp();
   if (!eq || !bait || !opItem || !forgeCtx.targetMode) {
-    showToast("まずは盤面上の配置位置をタップして決めてね！");
+    showToast("まずは盤面上の合成位置をタップして決めてね！");
     return;
   }
 
   const wDef = getWepDef(eq.wepId);
-  const opDef = getOpDef(opItem.opId);
   if (forgeCtx.targetMode === "place") {
     const chk = canPlaceOp(wDef, eq.placed || [], opItem.opId, forgeCtx.r, forgeCtx.c, forgeCtx.rot);
     if (!chk.ok) {
       showToast("その位置には収まりません。もう一度位置を選び直してね！");
       return;
     }
+    performForgeInheritConfirmed();
+    return;
+  }
+
+  // 同名／同形の既存OPへ重ねる場合：新規追加ではなくレベル強化になることを1回確認！
+  const tgt = (eq.placed || []).find(p => p.uid === forgeCtx.feedUid);
+  if (!tgt) {
+    showToast("対象のOPが見つかりません。位置を選び直してね！");
+    return;
+  }
+  const tgtDef = getOpDef(tgt.opId);
+  const opDef = getOpDef(opItem.opId);
+  const sameName = (tgt.opId === opItem.opId);
+  const curP = tgt.plus || 0;
+  const addP = (sameName ? 2 : 1) + (opItem.plus || 0);
+  const nextP = curP + addP;
+  const prob = calcForgeProbability(eq, bait, opItem, "feed");
+  const baitEv = evaluateWeaponInstance(bait);
+
+  const confirmTitle = sameName ? "✨ OPレベル大強化（重ね合成）の確認" : "🔧 OPレベル強化（同形重ね合成）の確認";
+  const confirmMsg =
+    `このOP合成は空きマスへの新規追加ではなく、
+` +
+    `盤面の『${tgtDef.name}（現在 +${curP}）』のレベル強化（成功時 +${addP} → +${nextP}）になります！
+
+` +
+    `・合成内容：『${opDef.name}』を重ねて${sameName ? "同名大強化" : "同形限界突破"}
+` +
+    `・成功率：${prob.total}%
+` +
+    `・素材武器『${baitEv.composedName} +${bait.plus}』は成否問わず粉砕されます
+
+` +
+    `このままOP合成を実行してよろしいですか？`;
+
+  openConfirm(confirmTitle, confirmMsg, () => {
+    performForgeInheritConfirmed();
+  }, `🔥 OP合成する (${prob.total}%)`, "btn-gold");
+}
+
+function performForgeInheritConfirmed() {
+  if (battle || !forgeCtx) return;
+  const eq = getEquippedWeaponInst();
+  const bait = getForgeBaitWeapon();
+  const opItem = getForgeSelectedOp();
+  if (!eq || !bait || !opItem || !forgeCtx.targetMode) return;
+
+  const wDef = getWepDef(eq.wepId);
+  const opDef = getOpDef(opItem.opId);
+  if (forgeCtx.targetMode === "place") {
+    const chk = canPlaceOp(wDef, eq.placed || [], opItem.opId, forgeCtx.r, forgeCtx.c, forgeCtx.rot);
+    if (!chk.ok) return;
   }
 
   const prob = calcForgeProbability(eq, bait, opItem, forgeCtx.targetMode);
@@ -8765,10 +9148,10 @@ function executeForgeInherit() {
     const fitNote = afterEv.perfectFit ? " ✨PERFECT FIT!!(+25%)" : "";
     lastForgeBanner = {
       ok: true,
-      html: `🎉 <b>溶接大成功!!</b>（成功率 ${prob.total}%）<br>エサ『${baitEv.composedName}+${bait.plus}』を砕き、${actionLabel} ＆ 武器＋値 <b>+${plusGain}</b>！${fitNote}<br>▶ 新装備：<b>${afterEv.composedName} +${eq.plus}</b>（実効ATK <b>${afterEv.atk}</b>）`
+      html: `🎉 <b>OP合成 大成功!!</b>（成功率 ${prob.total}%）<br>素材『${baitEv.composedName}+${bait.plus}』を砕き、${actionLabel} ＆ 武器＋値 <b>+${plusGain}</b>！${fitNote}<br>▶ 新装備：<b>${afterEv.composedName} +${eq.plus}</b>（実効ATK <b>${afterEv.atk}</b>）`
     };
-    addLog(`🔥 鍛冶成功(${prob.total}%)！『${baitEv.composedName}+${bait.plus}』を砕き${actionLabel}！→『${afterEv.composedName}+${eq.plus}』(ATK ${afterEv.atk})`, "gold");
-    showToast(`🎉 溶接成功!! 『${afterEv.composedName} +${eq.plus}』！`);
+    addLog(`🔥 OP合成成功(${prob.total}%)！『${baitEv.composedName}+${bait.plus}』を砕き${actionLabel}！→『${afterEv.composedName}+${eq.plus}』(ATK ${afterEv.atk})`, "gold");
+    showToast(`🎉 OP合成成功!! 『${afterEv.composedName} +${eq.plus}』！`);
     setBuddyQuip(afterEv.perfectFit
       ? "うおおっ、ピタッと全部埋まって完璧に溶接できたぞ!! 最高の武器だ!!"
       : `見事な腕前だ！『${afterEv.composedName}+${eq.plus}』、メチャクチャ強くなったぜ！`);
@@ -8791,10 +9174,10 @@ function executeForgeInherit() {
 
     lastForgeBanner = {
       ok: false,
-      html: `💥 <b>ガキンッ!! 溶接失敗…</b>（成功率 ${prob.total}%）<br>エサ『${baitEv.composedName}+${bait.plus}』は粉々に砕け散った…（${baitDef.name} 累計🔨${baitStat.crushed}本／屑鉄 🪙+${scrapCoins}）<br>🔥 <b>失敗の教訓が蓄積！次回継承率 +5% UP → 現在合計 +${nextPityPct}%！</b>`
+      html: `💥 <b>ガキンッ!! OP合成失敗…</b>（成功率 ${prob.total}%）<br>素材『${baitEv.composedName}+${bait.plus}』は粉々に砕け散った…（${baitDef.name} 累計🔨${baitStat.crushed}本／屑鉄 🪙+${scrapCoins}）<br>🔥 <b>失敗の教訓が蓄積！次回成功率 +5% UP → 現在合計 +${nextPityPct}%！</b>`
     };
-    addLog(`💥 鍛冶失敗(${prob.total}%)…エサ『${baitEv.composedName}+${bait.plus}』が砕け散った（屑鉄🪙+${scrapCoins}／次回継承率+${nextPityPct}%蓄積！）`, "warn");
-    showToast(`💥 溶接失敗… 次回継承率 +${nextPityPct}% にUP！`);
+    addLog(`💥 OP合成失敗(${prob.total}%)…素材『${baitEv.composedName}+${bait.plus}』が砕け散った（屑鉄🪙+${scrapCoins}／次回成功率+${nextPityPct}%蓄積！）`, "warn");
+    showToast(`💥 OP合成失敗… 次回成功率 +${nextPityPct}% にUP！`);
     setBuddyQuip(`くそっ、惜しかったな……！でも腕は上がったぞ、次は継承率+${nextPityPct}%で絶対通そうぜ！`);
   }
 
@@ -8806,13 +9189,13 @@ function renderPuzzle() {
   const pInfo = getEquippedCharInfo("player");
   const bCrest = evaluateBuddyCrest();
   const topEl = document.getElementById("pzTopHeader");
-  if (topEl) topEl.textContent = forgeCtx ? `🔥 2D鍛冶台モード（配置先をタップ）` : `🗡️ ${pInfo.def.emoji} ${pInfo.displayName}の装備武器`;
+  if (topEl) topEl.textContent = forgeCtx ? `🔥 2D鍛冶台：OP合成（配置先をタップ）` : `🗡️ ${pInfo.def.emoji} ${pInfo.displayName}の装備武器`;
 
   const pityCnt = (state.run && state.run.inheritPity) || 0;
   const pityChip = document.getElementById("pzPityChip");
   if (pityChip) {
     pityChip.style.display = pityCnt > 0 ? "inline-flex" : "none";
-    pityChip.textContent = `🔥 次回継承 +${pityCnt * 5}%`;
+    pityChip.textContent = `🔥 次回OP合成 +${pityCnt * 5}%`;
   }
   const fBoost = (state.run && state.run.buffs && state.run.buffs.forgeBoost) || 0;
   const fBoostChip = document.getElementById("pzForgeBoostChip");
@@ -8870,18 +9253,22 @@ function renderPuzzle() {
   const byUid = {};
   ev.items.forEach(it => byUid[it.uid] = it);
 
-  // 鍛冶台モード用のプレビュー座標セット計算
+  // 鍛冶台モード用のプレビュー座標＆コンボ相手セルセット計算
   const forgeOpItem = forgeCtx ? getForgeSelectedOp() : null;
   const forgeOpDef = forgeOpItem ? getOpDef(forgeOpItem.opId) : null;
   const forgePreviewMap = new Map();
+  const forgeComboPartnerKeys = new Set();
   let forgePreviewOriginKey = "";
   if (forgeCtx && forgeOpDef && forgeCtx.targetMode === "place" && forgeCtx.r !== null && forgeCtx.c !== null) {
     const rel = rotateCells(forgeOpDef.cells, forgeCtx.rot);
-    rel.forEach(([dr, dc], idx) => {
-      const k = `${forgeCtx.r + dr},${forgeCtx.c + dc}`;
+    const abs = rel.map(([dr, dc]) => [forgeCtx.r + dr, forgeCtx.c + dc]);
+    abs.forEach(([ar, ac], idx) => {
+      const k = `${ar},${ac}`;
       forgePreviewMap.set(k, { isOrigin: idx === 0 });
       if (idx === 0) forgePreviewOriginKey = k;
     });
+    const prevCombo = detectPlacementCombos(wDef, (ev.inst && ev.inst.placed) || [], forgeOpDef, abs);
+    prevCombo.partnerCells.forEach(([pr, pc]) => forgeComboPartnerKeys.add(`${pr},${pc}`));
   }
 
   const grid = document.getElementById("wgrid");
@@ -8916,6 +9303,7 @@ function renderPuzzle() {
         const isForgeFeedCand = !!(forgeCtx && forgeOpDef && !isForgeFeedTarget && isSameOpShape(forgeOpDef.id, it.opId));
         if (isForgeFeedTarget) cell.classList.add("forge-preview-feed");
         else if (isForgeFeedCand) cell.classList.add("forge-feed-cand");
+        if (forgeComboPartnerKeys.has(key)) cell.classList.add("forge-combo-partner");
 
         cell.style.background = it.def.color;
         const isOrigin = (it.r === r && it.c === c) || (it.abs[0][0] === r && it.abs[0][1] === c);
@@ -8945,20 +9333,17 @@ function renderPuzzle() {
         }
         cell.onclick = () => {
           if (forgeCtx) handleForgeBoardClick(r, c, null);
-          else showToast("空きマス！下の武器カバンから「🔥 エサ移植」でOPを確率溶接できるよ！");
+          else showToast("空きマス！下の武器カバンから「🔥 OP合成」でOPを確率合成できるよ！");
         };
       }
       grid.appendChild(cell);
     }
   }
 
-  const spSummary = ev.sparkItems.length > 0
-    ? ev.sparkItems.map(it => `<span class="badge badge-gold">${it.def.name}(⚡${it.sparksHit}→×${it.sparkMult.toFixed(1)})</span>`).join(" ")
-    : `<span style="color:var(--text-muted);">⚡マスにOPが乗っていません</span>`;
-
   document.getElementById("pzBoardSummary").innerHTML = `
-    <div>実効ATK: <b>${ev.atk}</b> ／ 会心: <b>${ev.crit}%</b> ／ 毎Tシールド: <b>${ev.shield}</b> ／ 隣接共鳴: <b>${ev.synCount}個</b></div>
-    <div style="margin-top:3px;">⚡奥義点火予定：${spSummary}</div>`;
+    <div>実効ATK: <b style="color:#fff; font-size:11.5px;">${ev.atk}</b> ／ 会心: <b>${ev.crit}%</b> ／ 毎Tシールド: <b>${ev.shield}</b> ／ 隣接共鳴: <b>${ev.synCount}個</b></div>
+    <div style="margin-top:4px; font-size:10.3px; color:#fde68a; font-weight:800;">⚡ 発動中の奥義内容 (${ev.sparkItems.length}個)：</div>
+    ${renderActiveSparkUltsHtml(ev, false)}`;
 
   // 溶接済みOPタップ詳細（鍛冶台モード中は隠してスッキリさせる）
   const detEl = document.getElementById("selOpDetail");
@@ -8979,7 +9364,7 @@ function renderPuzzle() {
           <div style="color:#cbd5e1; font-size:10.3px; margin-top:2px;">常時：${def.desc}${synTxt}</div>
           <div style="color:#fde68a; font-size:10.2px;">⚡奥義：${def.sparkDesc}</div>`;
       } else {
-        detEl.innerHTML = `🔒 盤面のOPは野生武器に<b>溶接済み</b>（タップで詳細チェック！空きマスには下のカバンから<b>🔥 エサ移植</b>でOPを増築できるよ）`;
+        detEl.innerHTML = `🔒 盤面のOPは武器に<b>溶接済み</b>（タップで詳細チェック！下のカバンから<b>🔥 OP合成</b>で空きマスへ増築できるよ）`;
       }
     }
   }
@@ -9013,43 +9398,41 @@ function renderPuzzle() {
       bagEl.innerHTML = bag.map(wInst => {
         const wEv = evaluateWeaponInstance(wInst);
         const diff = wEv.atk - ev.atk;
+        const recInfo = analyzeWildWeaponForEquipped(wInst, ev);
         const isGod = (wInst.circuit && (wInst.circuit.tier === "god" || wInst.circuit.tier === "ultra"));
         const cardCls = isGod ? "wbag-card is-god" : (diff > 0 ? "wbag-card is-upgrade" : "wbag-card");
-        const diffHtml = diff > 0
-          ? `<span class="atk-diff-up">▲ +${diff} UP!</span>`
-          : diff < 0
-            ? `<span class="atk-diff-down">▼ ${diff}</span>`
-            : `<span class="badge">±0</span>`;
+        const diffHtml = renderAtkDiffPill(diff, ev.atk, true);
         const opPills = wEv.items.length
           ? wEv.items.map(it => `<span class="badge ${it.sparksHit > 0 ? "badge-gold" : ""}">${it.def.name}${it.plus > 0 ? `+${it.plus}` : ""}${it.sparksHit > 0 ? `⚡${it.sparksHit}` : ""}</span>`).join(" ")
           : `<span style="font-size:10px; color:var(--text-muted);">溶接OPなし</span>`;
         const crushCoins = getWeaponCrushCoins(wInst);
         const hasOps = (wInst.placed && wInst.placed.length > 0);
-        const sameSp = (wInst.wepId === ev.wepDef.id);
+        const recRowHtml = recInfo.badges.length > 0 ? `<div class="rec-op-row">${recInfo.badges.join("")}</div>` : "";
 
         return `
           <div class="${cardCls}">
+            ${recRowHtml}
             <div class="row-between" style="align-items:flex-start; gap:5px;">
               <div style="min-width:0; flex:1;">
                 <strong class="r-${wEv.wepDef.stars}" style="font-size:12px; word-break:break-all;">★${wEv.wepDef.stars} ${wEv.composedName}</strong>
                 <span class="wplus-pill">+${wInst.plus}</span>
-                ${sameSp ? `<span class="badge badge-green" style="margin-left:3px;">同種+10%</span>` : ""}
               </div>
               <span class="badge ${isGod ? "badge-god" : "badge-gold"}">${wEv.cir.label}</span>
             </div>
             <div class="row-gap" style="align-items:center; flex-wrap:nowrap;">
               ${renderWeaponInstanceMiniBoard(wInst)}
               <div style="flex:1; min-width:0; font-size:10.3px; color:#cbd5e1;">
-                <div class="row-gap" style="gap:4px;">
-                  <span>実効ATK <b style="color:#fff;">${wEv.atk}</b></span>
+                <div class="row-gap" style="gap:5px; align-items:center;">
+                  <span>実効ATK <b style="color:#fff; font-size:12.5px;">${wEv.atk}</b></span>
                   ${diffHtml}
                 </div>
                 <div style="margin-top:2px; font-size:9.8px;">会心 ${wEv.crit}% ／ 空き${wEv.emptyCount}マス ／ ⚡点火 ${wEv.sparkItems.length}個</div>
                 <div class="row-gap" style="gap:3px; margin-top:3px;">${opPills}</div>
               </div>
             </div>
+            ${renderActiveSparkUltsHtml(wEv, true)}
             <div class="row-gap" style="gap:5px;">
-              <button class="btn-sm btn-gold" style="flex:1.15;" ${hasOps ? "" : "disabled"} onclick="openForgeWithBait('${wInst.uid}')">🔥 エサ移植</button>
+              <button class="btn-sm btn-gold" style="flex:1.15;" ${hasOps ? "" : "disabled"} onclick="openForgeWithBait('${wInst.uid}')">🔥 OP合成</button>
               <button class="btn-sm btn-primary" style="flex:1;" onclick="equipFromWeaponBag('${wInst.uid}')">🔄 装備</button>
               <button class="btn-sm btn-coral" onclick="crushFromWeaponBag('${wInst.uid}')">🔨 砕く(🪙+${crushCoins})</button>
             </div>
@@ -9069,7 +9452,7 @@ function renderForgePanelContent(curEv) {
   const infoEl = document.getElementById("forgeBaitInfo");
   if (infoEl) {
     const sameSp = (eq.wepId === bait.wepId);
-    infoEl.innerHTML = `🔨 犠牲にするエサ武器：<strong class="r-${baitEv.wepDef.stars}">★${baitEv.wepDef.stars} ${baitEv.composedName} +${bait.plus}</strong>${sameSp ? ` <span class="badge badge-green">✨同種構造一致 +10%</span>` : ""}`;
+    infoEl.innerHTML = `🔨 素材武器：<strong class="r-${baitEv.wepDef.stars}">★${baitEv.wepDef.stars} ${baitEv.composedName} +${bait.plus}</strong>${sameSp ? ` <span class="badge badge-green">✨同種構造一致 +10%</span>` : ""}`;
   }
 
   const opGrid = document.getElementById("forgeOpGrid");
@@ -9079,42 +9462,90 @@ function renderForgePanelContent(curEv) {
       const isSel = (forgeCtx.opUid === p.uid);
       const baseProb = calcForgeProbability(eq, bait, p, "place").base;
       const rotCells = isSel ? rotateCells(d.cells, forgeCtx.rot) : d.cells;
+      const opCheck = analyzeOpForEquippedWeapon(d, eq);
+      const hasCombo = opCheck.allComboNames.length > 0 || opCheck.mimicBoost;
+
+      const tagsHtml = [];
+      if (opCheck.specialCombos.length > 0) {
+        tagsHtml.push(`<span class="rec-badge-combo" style="font-size:9px; padding:1px 5px;">🔥コンボ!</span>`);
+      } else if (opCheck.tagCombos.length > 0) {
+        tagsHtml.push(`<span class="rec-badge-combo" style="font-size:9px; padding:1px 5px;">🔗共鳴!</span>`);
+      }
+      if (opCheck.mimicBoost) {
+        tagsHtml.push(`<span class="rec-badge-mimic" style="font-size:9px; padding:1px 5px;">🎭2倍</span>`);
+      }
+      if (opCheck.canSameNameFeed) {
+        tagsHtml.push(`<span class="rec-badge-feed" style="font-size:9px; padding:1px 5px;">✨同名+2可</span>`);
+      } else if (opCheck.canSameShapeFeed) {
+        tagsHtml.push(`<span class="rec-badge-feed" style="font-size:9px; padding:1px 5px;">🔧同形+1可</span>`);
+      }
+
       return `
-        <div class="forge-op-btn ${isSel ? "active" : ""}" onclick="selectForgeOp('${p.uid}')">
+        <div class="forge-op-btn ${isSel ? "active" : ""} ${hasCombo ? "has-combo" : ""}" onclick="selectForgeOp('${p.uid}')">
           ${renderMiniShapeHtml(rotCells, d.color)}
           <div style="flex:1; min-width:0;">
-            <strong class="r-${d.stars}" style="font-size:11px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${renderOpPosTag(d)}${d.name}${p.plus > 0 ? `+${p.plus}` : ""}</strong>
+            <strong class="r-${d.stars}" style="font-size:11.2px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${renderOpPosTag(d)}${d.name}${p.plus > 0 ? `+${p.plus}` : ""}</strong>
             <div style="font-size:9.5px; color:#cbd5e1;">★${d.stars} (${d.cells.length}マス) ／ 基礎${baseProb}%</div>
+            ${tagsHtml.length ? `<div class="row-gap" style="gap:3px; margin-top:2px;">${tagsHtml.join("")}</div>` : ""}
           </div>
         </div>`;
     }).join("");
   }
 
+  const detailCard = document.getElementById("forgeOpDetailCard");
   const prevEl = document.getElementById("forgePreviewSummary");
   const probEl = document.getElementById("forgeProbBox");
   const btnExec = document.getElementById("btnForgeExec");
 
   if (!opItem) {
-    if (prevEl) prevEl.textContent = "移植するOPを選んでね！";
+    if (detailCard) detailCard.style.display = "none";
+    if (prevEl) prevEl.textContent = "OP合成するパーツを選んでね！";
     if (probEl) probEl.innerHTML = "";
     if (btnExec) btnExec.disabled = true;
     return;
   }
 
   const opDef = getOpDef(opItem.opId);
+  const opCheck = analyzeOpForEquippedWeapon(opDef, eq);
   const prob = calcForgeProbability(eq, bait, opItem, forgeCtx.targetMode || "place");
   const plusGain = calcForgePlusShare(eq, bait);
+
+  // 合成しようとしているOPの見やすい詳細カード
+  if (detailCard) {
+    detailCard.style.display = "flex";
+    const plusBadge = opItem.plus > 0 ? `<span class="op-plus-badge">+${opItem.plus}</span>` : "";
+    const comboLines = [];
+    if (opCheck.specialCombos.length > 0) comboLines.push(...opCheck.specialCombos);
+    else if (opCheck.tagCombos.length > 0) comboLines.push(...opCheck.tagCombos);
+    if (opCheck.mimicBoost) comboLines.push("🎭そっくり2倍発動");
+    const comboAlertHtml = comboLines.length > 0
+      ? `<div class="forge-combo-alert">🔥 コンボお知らせ：このOPを装備武器へ合成すると <b>${comboLines.slice(0, 2).join(" × ")}</b> が発動できます！</div>`
+      : "";
+
+    detailCard.innerHTML = `
+      <div class="row-between" style="gap:5px;">
+        <strong class="r-${opDef.stars}" style="font-size:13px;">${renderOpPosTag(opDef)}★${opDef.stars} ${opDef.name}${plusBadge}</strong>
+        <div class="row-gap" style="gap:3px;">
+          <span class="badge">${opDef.cells.length}マス</span>
+          <span class="badge badge-blue">${opDef.tags.join("・")}</span>
+        </div>
+      </div>
+      <div class="fod-eff"><b>📌 常時効果：</b>${opDef.desc}</div>
+      <div class="fod-spark"><b>⚡ 奥義効果：</b>${opDef.sparkDesc}</div>
+      ${comboAlertHtml}`;
+  }
 
   if (prevEl) {
     if (forgeCtx.targetMode) {
       const simInst = simulateForgeSuccessInst(eq, bait, opItem, forgeCtx);
       const simEv = evaluateWeaponInstance(simInst);
       const atkDiff = simEv.atk - curEv.atk;
-      const diffTxt = atkDiff >= 0
-        ? `<span class="atk-diff-up">▲ +${atkDiff} UP!</span>`
-        : `<span class="atk-diff-down">▼ ${atkDiff}</span>`;
+      const diffTxt = renderAtkDiffPill(atkDiff, curEv.atk, true);
 
       let effectBadges = [];
+      let placedComboBanner = "";
+      let feedNotice = "";
+
       if (forgeCtx.targetMode === "place") {
         const sparkSet = new Set(((eq.circuit && eq.circuit.sparks) || []).map(([sr, sc]) => `${sr},${sc}`));
         const abs = rotateCells(opDef.cells, forgeCtx.rot).map(([dr, dc]) => [forgeCtx.r + dr, forgeCtx.c + dc]);
@@ -9122,28 +9553,33 @@ function renderForgePanelContent(curEv) {
         abs.forEach(([ar, ac]) => { if (sparkSet.has(`${ar},${ac}`)) spHit++; });
         if (spHit > 0) effectBadges.push(`<span class="badge badge-gold">⚡${spHit}踏み(×${getSparkMult(spHit).toFixed(1)})</span>`);
         const combo = detectPlacementCombos(curEv.wepDef, eq.placed || [], opDef, abs);
-        combo.comboNames.slice(0, 2).forEach(cn => effectBadges.push(`<span class="badge badge-purple">${cn}</span>`));
+        if (combo.comboNames.length > 0) {
+          placedComboBanner = `<div class="forge-combo-alert" style="margin-bottom:5px;">🔥 この位置でコンボ発動!! ${combo.comboNames.slice(0, 2).join(" × ")}${combo.synCount > 0 ? `（隣接共鳴 +${combo.synCount * 25}%）` : ""}</div>`;
+        }
         if (simEv.perfectFit) effectBadges.push(`<span class="badge badge-gold">✨PERFECT FIT!! (+25%)</span>`);
       } else {
         const tgt = (eq.placed || []).find(p => p.uid === forgeCtx.feedUid);
         const tgtDef = tgt ? getOpDef(tgt.opId) : opDef;
         const sameN = !!(tgt && tgt.opId === opItem.opId);
+        const curP = (tgt && tgt.plus) || 0;
         const addP = (sameN ? 2 : 1) + (opItem.plus || 0);
+        feedNotice = `<div style="background:rgba(168,85,247,0.2); border:1px solid #d8b4fe; border-radius:7px; padding:4px 7px; margin-bottom:5px; font-size:10.5px; color:#f3e8ff;">🔧 <b>重ねレベル強化モード：</b>新規追加ではなく、盤面の『${tgtDef.name}(+${curP})』を <b>+${curP + addP}</b> に強化します（実行前に確認窓が出ます）</div>`;
         effectBadges.push(`<span class="badge badge-purple">${sameN ? `✨同名大強化 『${tgtDef.name}』+${addP}` : `🔧同形限界突破 『${tgtDef.name}』+${addP}`}</span>`);
       }
 
       prevEl.innerHTML = `
+        ${placedComboBanner}
+        ${feedNotice}
         <div style="font-size:10px; color:#93c5fd;">成功時の完成イメージ（おまけ武器＋値 <b>+${plusGain}</b>）：</div>
-        <div style="margin-top:2px;"><strong class="r-${simEv.wepDef.stars}" style="font-size:12px;">${simEv.composedName}</strong><span class="wplus-pill">+${simInst.plus}</span></div>
-        <div class="row-gap" style="gap:5px; margin-top:3px;">
-          <span>実効ATK：${curEv.atk} → <b style="color:#fff; font-size:12.5px;">${simEv.atk}</b></span>
+        <div style="margin-top:2px;"><strong class="r-${simEv.wepDef.stars}" style="font-size:12.5px;">${simEv.composedName}</strong><span class="wplus-pill">+${simInst.plus}</span></div>
+        <div class="row-gap" style="gap:6px; margin-top:4px; align-items:center;">
+          <span>実効ATK：${curEv.atk} → <b style="color:#fff; font-size:13.5px;">${simEv.atk}</b></span>
           ${diffTxt}
-          <span style="font-size:10px; color:#cbd5e1;">会心 ${simEv.crit}%</span>
+          <span style="font-size:10.5px; color:#cbd5e1;">会心 ${simEv.crit}%</span>
         </div>
-        ${effectBadges.length ? `<div class="row-gap" style="gap:4px; margin-top:4px;">${effectBadges.join("")}</div>` : ""}
-        <div style="font-size:9.8px; color:#cbd5e1; margin-top:4px;">常時：${opDef.desc} ／ <span style="color:#fde68a;">⚡奥義：${opDef.sparkDesc}</span></div>`;
+        ${effectBadges.length ? `<div class="row-gap" style="gap:4px; margin-top:4px;">${effectBadges.join("")}</div>` : ""}`;
     } else {
-      prevEl.innerHTML = `<span style="color:#fca5a5;">⚠️ 上の盤面の<b>空きマス</b>（または紫枠の<b>同形OP</b>）をタップして配置先を指定してね！（空きマスが合わない場合は「↻ 90°回転」も試してみて）</span>`;
+      prevEl.innerHTML = `<span style="color:#fca5a5;">⚠️ 上の盤面の<b>空きマス</b>（または紫枠の<b>同形OP</b>）をタップして合成先を指定してね！（空きマスが合わない場合は「↻ 90°回転」も試してみて）</span>`;
     }
   }
 
@@ -9171,12 +9607,12 @@ function renderForgePanelContent(curEv) {
     probEl.innerHTML = `
       <div class="row-between">
         <div>
-          <div style="font-size:10px; color:var(--text-muted); font-weight:800;">🎯 移植成功率</div>
+          <div style="font-size:10px; color:var(--text-muted); font-weight:800;">🎯 OP合成 成功率</div>
           <div class="forge-prob-num" style="color:${pColor};">${prob.total}%</div>
         </div>
         <div style="text-align:right; font-size:9.8px; color:#fca5a5;">
-          ⚠️ 成否問わずエサ武器は粉砕！<br>
-          <span style="color:#fed7aa;">失敗時は次回継承率 <b>+5%</b> 蓄積</span>
+          ⚠️ 成否問わず素材武器は粉砕！<br>
+          <span style="color:#fed7aa;">失敗時は次回成功率 <b>+5%</b> 蓄積</span>
         </div>
       </div>
       <div class="forge-prob-bar-bg"><div class="forge-prob-bar-fill" style="width:${prob.total}%; background:${barGrad};"></div></div>
@@ -9186,9 +9622,11 @@ function renderForgePanelContent(curEv) {
 
   if (btnExec) {
     btnExec.disabled = !forgeCtx.targetMode;
-    btnExec.textContent = forgeCtx.targetMode
-      ? `🔥 エサ武器をブッ壊して移植する！（成功率 ${prob.total}%）`
-      : "⬆️ 上の盤面で配置先をタップして選んでね";
+    btnExec.textContent = !forgeCtx.targetMode
+      ? "⬆️ 上の盤面で合成先をタップして選んでね"
+      : forgeCtx.targetMode === "feed"
+        ? `🔧 重ねレベル強化でOP合成する！（成功率 ${prob.total}%）`
+        : `🔥 素材武器を砕いてOP合成する！（成功率 ${prob.total}%）`;
   }
 }
 
@@ -9688,7 +10126,7 @@ function renderStatusPreview() {
 
   const buildCard = (title, ev, actorAtk) => {
     const list = ev.sparkItems.length === 0
-      ? `<div style="color:var(--text-muted); font-size:11px;">⚡マスにOPが乗っていません（⚔️ 武器タブの鍛冶台で⚡の上にOPを移植しよう！）</div>`
+      ? `<div style="color:var(--text-muted); font-size:11px;">⚡マスにOPが乗っていません（⚔️ 武器タブの鍛冶台で⚡の上にOP合成しよう！）</div>`
       : ev.sparkItems.map(it => `
           <div style="background:#172138; border:1px solid #2b3a60; border-radius:7px; padding:5px 8px; margin-top:4px; font-size:11px;">
             <strong class="r-${it.def.stars}">${it.def.name}${it.plus > 0 ? `<span class="op-plus-badge">+${it.plus}</span>` : ""}</strong>
@@ -9908,25 +10346,28 @@ function updateAllUI() {
     buddyIconEl.onerror = () => { buddyIconEl.onerror = null; buddyIconEl.src = buildSampleCharSvg(bChar.def); };
   }
   document.getElementById("uiPName").textContent = `${pChar.displayName} Lv.${pChar.rec.lv || 1}` + (pChar.rec.dupes > 0 ? `(+${pChar.rec.dupes})` : "");
-  document.getElementById("uiBName").textContent = `${bChar.displayName} Lv.${bChar.rec.lv || 1}` + (bChar.rec.dupes > 0 ? `(+${bChar.rec.dupes})` : "");
   document.getElementById("uiPWepTag").textContent = pChar.def.rarity === 1 ? (cs.p.awakened ? "🔥覚醒" : "🔥★1") : `★${pChar.def.rarity}`;
-  document.getElementById("uiBWepTag").textContent = bChar.def.rarity === 1 ? (cs.b.awakened ? "🔥覚醒" : "🔥★1") : `★${bChar.def.rarity}`;
   const pFullEl = document.getElementById("uiPWepFull");
   if (pFullEl) {
     pFullEl.classList.toggle("perfect", !!cs.p.perfectFit);
     pFullEl.innerHTML = `<span class="r-${cs.p.wepDef.stars}">🗡️ ${cs.p.composedName} +${cs.p.plus}</span>` + (cs.p.perfectFit ? ` <span class="badge badge-gold" style="font-size:8.5px;">FIT!</span>` : "");
   }
-  const bFullEl = document.getElementById("uiBWepFull");
-  if (bFullEl) {
-    bFullEl.classList.toggle("perfect", !!cs.b.awakened);
-    bFullEl.innerHTML = `<span style="color:#fbcfe8;">${cs.b.def.emoji} ${cs.b.awakened ? "🔥" + cs.b.def.awakeTitle : cs.b.def.passiveTitle}</span>`;
-  }
   document.getElementById("uiPHpTxt").textContent = `${state.run.hp}/${state.run.maxHp}`;
   document.getElementById("uiShieldTxt").textContent = state.run.shield > 0 ? `(🛡️+${state.run.shield})` : "";
   document.getElementById("barPHp").style.width = (state.run.hp / state.run.maxHp * 100) + "%";
-  document.getElementById("uiPStatLine").textContent = `ATK ${cs.p.atk} / 会心 ${cs.p.crit}% / ⚡${cs.p.sparkItems.length}${cs.p.perfectFit ? " ✨FIT" : ""}`;
-  document.getElementById("uiBStatLine").textContent = `援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回${cs.b.buddySlip ? " 🚧貫通" : ""}`;
-  document.getElementById("uiBSynLine").textContent = `💖きずなLv.${state.meta.buddyBond || 1} ／ 毎T🛡️+${cs.turnShield} ／ 奥義×${cs.sparkMultTotal.toFixed(2)}`;
+  document.getElementById("uiPStatLine").textContent = `ATK ${cs.p.atk} ／ 会心 ${cs.p.crit}% ／ 毎T🛡️+${cs.turnShield} ／ ⚡${cs.p.sparkItems.length}個${cs.p.perfectFit ? " ✨FIT" : ""}`;
+
+  // スリムバディ救援バー（救援内容だけサッと見れる）
+  const assistTop = document.getElementById("uiBuddyAssistTop");
+  const assistSub = document.getElementById("uiBuddyAssistSub");
+  if (assistTop) {
+    const slipTxt = cs.b.buddySlip ? " 🚧貫通" : "";
+    assistTop.textContent = `${bChar.def.emoji} 救援：${bChar.displayName} Lv.${cs.b.lv}（援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回${slipTxt} ／ 💖きずなLv.${state.meta.buddyBond || 1}）`;
+  }
+  if (assistSub) {
+    const pEffect = cs.b.awakened ? `🔥覚醒『${cs.b.def.awakeTitle}』(${cs.b.awakeSummary})` : cs.b.def.passiveDesc;
+    assistSub.textContent = `${pEffect} ／ ⚡奥義：${cs.b.def.ultName}`;
+  }
 
   updateNavBadges();
   renderExploreItemBar();
