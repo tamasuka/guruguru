@@ -1,32 +1,31 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.7.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.8.0
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.7.0 引き継ぎ書）】
+  【現行システム構成（v2.8.0 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
-     - 被りは自動重ね限界突破（最大+20凸）。バディ神様は固定能力＋装備武器＋値共鳴(＋1ごとに援護+5%)＋BOSS割り込み専用奥義を持つ概念礼装
+     - キャラLv成長強化（メインATK+6.5%/HP+6%/Lv・バディ+16%/Lv）＆バディ装備武器＋値共鳴(+4.5%/+1)
   2. ⚔️ 丸腰スタート＆一期一会の野生武器ドロップ＆高＋値換装バランス
-     - 毎ラン丸腰の初期武器（棒+0／おたま+0）から出発。道中で高＋値＆天然⚡＆初期OP溶接済みの野生武器が一期一会でドロップ（引き直しなし）
-     - 武器の基礎ATK＆＋値（×(1+plus×16%)+plus×3、HP+plus×5）が土台となり、OPは味付け・ビルド個性・⚡奥義の役割
-     - ドロップ＆カバン内で「おすすめOP」の該当ピル自体を🔥ハイライト表示。カバン満杯時の装備持ち替えには旧装備粉砕の確認モーダル付き
-     - 持ち歩き武器カバン（装備1＋控え4本）。砕いた累計本数は武器図鑑に永続記録（10本ごとにレア⚡率+0.3%・上限+3%）
+     - 毎ラン丸腰の初期武器（棒+0／おたま+0）から出発。道中で高＋値＆天然⚡＆初期OP溶接済みの野生武器が一期一会でドロップ
+     - 武器の基礎ATK＆＋値（×(1+plus×15%)+plus×2.8、HP+plus×3.8）が土台、OPは味付け・ビルド個性・⚡奥義
+     - ドロップ＆カバン内で「おすすめOP」の該当ピル自体を🔥ハイライト表示。カバン満杯時の装備換装は確認モーダル付き
   3. 🔥 2D鍛冶台：OP合成（素材武器粉砕＆確率溶接）
-     - カバンの素材武器を砕いて装備武器の空きマスへ座標＆90°回転指定でOP合成（盤面の同名+2／同形+1重ねレベル強化は確認モーダル付き）
+     - カバンの素材武器を砕いて装備武器の空きマスへ座標＆90°回転指定でOP合成（空きマスあり同名OPは新規vsレベル強化2択確認モーダル付き）
      - 格上（素材＋値＞装備＋値）の合成時のみ＋値おすそ分け（差分の25%・最低+1）、同格以下はOP合成のみ
-     - 成功率：基礎(★1:82%〜★5:45%) + 同種構造(+10%) + シオン(+12%) + 重ね(+8%) + 🪨職人の砥粉(+20%) + 失敗蓄積(1回ごと+5%)
-  4. 🎲 縦長26マス冒険＆オートバトル＆1タップ割り込み奥義
+     - タブ移動で前回の合成結果バナーを自動クリア
+  4. 🎲 縦長26マス冒険＆オートバトル＆難易度カーブ（v2.8.0調整済）
      - 🚩スタート(0)→🏁ゴールBOSS(25)の無限ステージ制＋特殊マップ5種（メタル島／お宝／モンハウ／そっくり市場／温泉島）
-     - 敵ATKカーブ＆BOSSスペシャル技倍率(×1.95)を耐久バランスに最適化。ゴールBOSS撃破後の次ステージ待機フラグもセーブ永続化
+     - 敵HP(指数^1.92)・DEF(^1.40)・ATK(^1.55)・BOSS HP(×3.8)・BOSSスペシャル技(×1.90)で、Lv1素潜りはST10〜15帰還、育成でST20〜25+の壁を突破するテンポ設計
      - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種）／🛠️改造おじさん（50%で武器+3／失敗-3博打）
-     - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火（リアルタイム試算でおすすめ発光表示）
+     - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火（リアルタイム試算でおすすめ発光）
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
-  - v2.7.0：バディ神様の装備武器＋値共鳴(+5%/+1)実装／敵ATK・BOSSスペシャル技(×1.95)＆武器＋値HP(×5)の耐久バランス調整／カバン満杯時の装備換装確認モーダル／ゴールBOSS撃破後リロード対策(pendingNextStage永続化)／おすすめOPピル個別ハイライト／旧名残テキスト＆セーブ復旧掃除
-  - v2.6.0：全47種OPの全体ナーフ＆乗算倍率引き締め／格下OP合成のおまけ＋値廃止／v260クリーンセーブ刷新
-  - v2.5.0：BOSS割り込み奥義の予想試算＆おすすめ発光表示／改造おじさんの半丁博打化（+3 or -3）
-  - v2.4.0：OP合成へ名称統一／発動奥義即時表示／コンボお知らせ＆OP詳細カード／重ね確認モーダル／バディ救援スリムバー／おすすめOPバッジ＆ATK UP強調／引き直し全廃
+  - v2.8.0：ワンプレイ短縮の難易度カーブ大調整（敵HP指数^1.92・ATK^1.55・DEF^1.40・BOSS HP×3.8・スペシャル技×1.90）／キャラLv成長強化（ATK+6.5%・HP+6%・バディ+16%/Lv）／野生武器＋値ペース＆HP補正微調整／セーブキーをv280へ刷新
+  - v2.7.1：タブ移動でOP合成ログ自動クリア／空きマスあり同名OP合成時の新規vs強化2択確認モーダル
+  - v2.7.0：バディ武器＋値共鳴／耐久バランス／カバン満杯換装確認／BOSS撃破後リロード対策／おすすめOPピル個別発光
+  - v2.6.0：全47種OPナーフ＆乗算引き締め／格下OP合成おまけ＋値廃止
   ---------------------------------------------------------------------------
   【Antigravity移行＆差し替えポイント】
   - マスターデータ分離候補：WEAPONS_DB / CHARACTERS_DB / GIFT_CHARS_DB / OPS_DB / ITEMS_DB / STAGE_THEMES / BIOMES_DB
@@ -34,14 +33,14 @@
   - ドット絵アニメ差し替えフック：
       * マップ移動ピン：[data-sprite-role="map-pin"][data-anim="idle|walk|warp"]
       * バトル舞台(#btArena)：[data-sprite-role="player|buddy|rival"][data-anim="idle|attack|attack-left|hit|win"]
-  - 現行セーブキー：nanahana_loop_v260_save（v2.6.0〜v2.7.0完全互換）
+  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0 難易度調整＆クリーン刷新版）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.7.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.8.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1600,6 +1599,26 @@
   }
   .modal-bg.open { display: flex; }
   #modalConfirm { z-index: 160; }
+  #modalForgeChoice { z-index: 155; }
+  .forge-choice-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 11px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 2px 0 rgba(4, 8, 18, 0.68);
+    transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s, background 0.14s;
+  }
+  .forge-choice-card:hover { border-color: var(--gold); background: var(--bg-hover); }
+  .forge-choice-card:active { transform: translateY(2px) scale(0.98); }
+  .forge-choice-card.is-rec {
+    border-color: #4ade80;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), var(--bg-card));
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.30), 0 2px 0 rgba(4, 8, 18, 0.68);
+  }
   #modalQuickChar { z-index: 140; }
   .qchar-list {
     display: flex;
@@ -2257,7 +2276,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.7.0</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.8.0</span>
       </div>
     </div>
   </header>
@@ -2649,7 +2668,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.7.0</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.8.0</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -2997,7 +3016,7 @@
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
       下部メニューの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①（回数無制限）＆②（初回のみごほうび・2回目以降は記録のみ＋前回からの経過時間表示）で毎日楽しく記録＆ご褒美を受け取れます！<br><br>
       <strong>🌌 3. 歩数闇鍋ガチャ（冒険者＆世界の神話バディ概念礼装）</strong><br>
-      ・歩数やデイリーで貯めた💎石で<b>メインキャラ</b>と固定能力＆専用奥義を持つ<b>世界の神話バディ</b>を召喚！（装備武器の＋値に応じてバディ援護も＋5%ずつ共鳴強化！）<br>
+      ・歩数やデイリーで貯めた💎石で<b>メインキャラ</b>と固定能力＆専用奥義を持つ<b>世界の神話バディ</b>を召喚！（装備武器の＋値に応じてバディ援護も＋4.5%ずつ共鳴強化！）<br>
       ・★2は石運びキャラが<b>💎+10お返し</b>！激レア<b>★1(1.5%)</b>は育成が大変だけど<b>Lv.10覚醒</b>で★5を超える規格外へ大化け！<br><br>
       <strong>⚔️ 4. 野生武器ドロップ＆高＋値インフレ＆🔥 2D鍛冶台</strong><br>
       ・毎ラン丸腰の初期武器から出発！道中で<b>高＋値＆天然⚡＆初期OP溶接済みの野生武器</b>がボロボロ落ちます。<br>
@@ -3071,6 +3090,21 @@
   </div>
 </div>
 
+<!-- モーダル8：空きマスあり同名OP合成の2択確認（新規配置 vs レベル強化） -->
+<div class="modal-bg" id="modalForgeChoice" onclick="if(event.target===this) closeModal('modalForgeChoice');">
+  <div class="modal-box" style="max-width:440px; border-color:#fb923c;">
+    <h2 class="modal-title" style="color:#fed7aa;">
+      <span id="fcTitle">🔥 同名OPの合成方法を選ぶ</span>
+      <button class="btn-sm" onclick="closeModal('modalForgeChoice')">閉じる</button>
+    </h2>
+    <p id="fcDesc" style="font-size:11.3px; color:#cbd5e1; margin:0 0 8px 0; line-height:1.5;"></p>
+    <div id="fcOptions" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <div class="row-gap" style="justify-content:flex-end; margin-top:10px;">
+      <button class="btn-sm" onclick="closeModal('modalForgeChoice')">やめておく</button>
+    </div>
+  </div>
+</div>
+
 <!-- 汎用確認モーダル -->
 <div class="modal-bg" id="modalConfirm">
   <div class="modal-box" style="max-width:390px;">
@@ -3091,8 +3125,8 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.7.0";
-const SAVE_KEY = "nanahana_loop_v260_save"; // v2.6.0 クリーン刷新セーブキー
+const APP_VERSION = "v2.8.0";
+const SAVE_KEY = "nanahana_loop_v280_save"; // v2.8.0 難易度刷新セーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -5112,10 +5146,10 @@ function getWeaponCrushSparkBonusPct(wepId) {
 /** ステージ数に応じた野生武器の＋値レンジ */
 function rollWildWeaponPlus(stageNum, highRare = false) {
   const st = Math.max(1, Number(stageNum) || 1);
-  const baseMin = Math.max(0, (st - 1) * 3);
-  const baseMax = baseMin + 2 + Math.floor(st * 0.8);
+  const baseMin = Math.max(0, Math.floor((st - 1) * 2.2));
+  const baseMax = baseMin + 2 + Math.floor(st * 0.55);
   let p = randInt(baseMin, baseMax);
-  if (highRare) p += randInt(2, 4);
+  if (highRare) p += randInt(1, 3);
   return p;
 }
 
@@ -5254,7 +5288,7 @@ function getWeaponCrushCoins(wepInst) {
 
 function createInitialState() {
   const st = {
-    version: "2.7.0",
+    version: "2.8.0",
     meta: {
       playerName: "あなた",
       gems: INITIAL_GEMS,
@@ -5292,7 +5326,7 @@ function createInitialState() {
   return st;
 }
 
-/** セーブデータの安全正規化（v2.6.0 クリーン構成） */
+/** セーブデータの安全正規化（v2.8.0 クリーン構成） */
 function migrateStateIfNeeded(st) {
   if (!st || !st.meta) return createInitialState();
   const m = st.meta;
@@ -5392,7 +5426,7 @@ function migrateStateIfNeeded(st) {
     }
     if (!r.stageTheme || !STAGE_THEMES[r.stageTheme]) r.stageTheme = "normal";
     if (!r.equippedWeapon || !validWepIds.has(r.equippedWeapon.wepId)) {
-      const startW = generateWildWeapon(r.loop || 1, { forcedWepId: pick(["gear_01", "gear_02"]), forcedPlus: Math.max(0, ((r.loop || 1) - 1) * 3), opCount: 1, safeStarter: true, stateObj: st });
+      const startW = generateWildWeapon(r.loop || 1, { forcedWepId: pick(["gear_01", "gear_02"]), forcedPlus: Math.max(0, Math.floor(((r.loop || 1) - 1) * 2.2)), opCount: 1, safeStarter: true, stateObj: st });
       r.equippedWeapon = startW;
       markWeaponSeen(startW.wepId, startW.plus, st);
     } else {
@@ -5407,7 +5441,7 @@ function migrateStateIfNeeded(st) {
   }
   if (!Array.isArray(st.logs)) st.logs = [];
 
-  st.version = "2.7.0";
+  st.version = "2.8.0";
   return st;
 }
 
@@ -6259,7 +6293,7 @@ function evaluateBuddyCrest() {
   const awakened = isLate && lv >= 10;
 
   const dupMult = 1 + dupes * 0.14;
-  let lvScale = 1 + (lv - 1) * 0.14;
+  let lvScale = 1 + (lv - 1) * 0.16;
   if (isLate) {
     lvScale = awakened ? (1 + (lv - 1) * 0.45) : (1 + (lv - 1) * 0.05);
   }
@@ -6390,10 +6424,10 @@ function evaluateWeaponInstance(wepInst) {
   const fitMult = perfectFit ? 1.15 : 1.0;
 
   // 武器＋値が土台（主役）＆OPは味付け：高＋値の道中武器へ気持ちよく換装が回る黄金比！
-  const wepPlusAtkMult = 1 + plus * 0.16;
-  const wepPlusAtkFlat = plus * 3.0;
-  const wepPlusHpAdd = plus * 5.0;
-  const wepPlusOpMult = 1 + plus * 0.03;
+  const wepPlusAtkMult = 1 + plus * 0.15;
+  const wepPlusAtkFlat = plus * 2.8;
+  const wepPlusHpAdd = plus * 3.8;
+  const wepPlusOpMult = 1 + plus * 0.025;
 
   const charInfo = getEquippedCharInfo("player");
   const cDef = charInfo.def;
@@ -6405,24 +6439,31 @@ function evaluateWeaponInstance(wepInst) {
   const awakened = isLate && charLv >= 10;
   const pPass = cDef.passive || {};
 
-  let charLvMult = isLate
-    ? (awakened ? (1.45 + (charLv - 10) * 0.08) : (0.78 + (charLv - 1) * 0.02))
-    : (1 + (charLv - 1) * 0.032);
+  // 帰還育成の手応えを約2倍へ強化！（Lv1素潜りの壁をLv上げでぶち抜けるカーブ）
+  let charLvAtkMult = isLate
+    ? (awakened ? (1.95 + (charLv - 10) * 0.12) : (0.78 + (charLv - 1) * 0.025))
+    : (1 + (charLv - 1) * 0.065);
+  let charLvHpMult = isLate
+    ? (awakened ? (1.80 + (charLv - 10) * 0.10) : (0.80 + (charLv - 1) * 0.025))
+    : (1 + (charLv - 1) * 0.060);
   let awakeOpBonus = 0;
   if (awakened) {
     if (cDef.awakeSkill === "stage_scale") {
-      charLvMult *= (1 + (state.meta.bestLoop || 1) * 0.14);
+      const sMult = 1 + (state.meta.bestLoop || 1) * 0.14;
+      charLvAtkMult *= sMult;
+      charLvHpMult *= (1 + (state.meta.bestLoop || 1) * 0.08);
     } else if (cDef.awakeSkill === "dex_scale") {
       const dCnt = getDexDiscoveryTotal();
-      charLvMult *= (1 + dCnt * 0.05);
+      charLvAtkMult *= (1 + dCnt * 0.05);
+      charLvHpMult *= (1 + dCnt * 0.03);
       awakeOpBonus = dCnt * 0.025;
     }
   }
 
   const favAtkMult = favMatch ? (1 + (pPass.favAtk || 0.12)) : 1.0;
   const favHpMult = favMatch ? (1 + (pPass.favHp || 0.10)) : 1.0;
-  const charAtkMult = favAtkMult * (1 + dupes * 0.06) * charLvMult * (1 + (pPass.atkPct || 0) + bCrest.atkPct);
-  const charHpMult = favHpMult * (1 + dupes * 0.05) * charLvMult;
+  const charAtkMult = favAtkMult * (1 + dupes * 0.06) * charLvAtkMult * (1 + (pPass.atkPct || 0) + bCrest.atkPct);
+  const charHpMult = favHpMult * (1 + dupes * 0.05) * charLvHpMult;
   const charCritAdd = (favMatch ? (pPass.favCrit || 5) : 0) + (pPass.critAdd || 0) + bCrest.critAdd;
 
   const globalOpBonus = (1 + (pPass.allOpBonus || 0) + ((wepDef.mimic && pPass.mimicOpBonus) ? pPass.mimicOpBonus : 0) + bCrest.allOpBonus + awakeOpBonus) * wepPlusOpMult;
@@ -6521,8 +6562,8 @@ function getCombinedStats() {
   const p = evaluateBoard("player");
   const b = evaluateBuddyCrest();
   const bondBonus = ((state.meta.buddyBond || 1) - 1) * 0.04;
-  // 装備武器の＋値に共鳴してバディ援護も最後まで一緒に伸びる！（武器+1ごとに+5%）
-  const wepResonance = (p.plus || 0) * 0.05;
+  // 装備武器の＋値に共鳴してバディ援護も最後まで一緒に伸びる！（武器+1ごとに+4.5%）
+  const wepResonance = (p.plus || 0) * 0.045;
   const totalBuddyAtkPct = 1.0 + p.buddyAtkPct + bondBonus + wepResonance;
   const buddyFinalAtk = Math.round(b.baseAtk * totalBuddyAtkPct);
   const buddyTotalHits = b.hits + p.buddyHits;
@@ -7844,8 +7885,10 @@ function startBattle(kind) {
   const lp = state.run.loop;
   const bio = getCurrentBiome();
   const theme = getCurrentStageTheme();
-  const scale = 1 + (lp - 1) * 0.58 + Math.pow(lp - 1, 1.32) * 0.13;
-  const atkScale = 1 + (lp - 1) * 0.48 + Math.pow(lp - 1, 1.25) * 0.08;
+  const x = Math.max(0, lp - 1);
+  // 指数カーブでしっかり壁を作る（ST1〜5サクサク、Lv1素潜りはST10〜15で帰還、育成でST20+突破！）
+  const scale = 1 + x * 0.50 + Math.pow(x, 1.92) * 0.075;
+  const atkScale = 1 + x * 0.40 + Math.pow(x, 1.55) * 0.055;
   const isMetal = (kind === "metal" || kind === "metal_elite");
   const isStageBoss = (kind === "boss");
   const isBoss = (kind === "boss" || kind === "elite" || kind === "metal_elite");
@@ -7858,18 +7901,18 @@ function startBattle(kind) {
     name = isKing ? "💎 キングぴかぴかメタル" : "✨ ぴかぴかメタルスライム";
     rivalIcon = isKing ? "💎" : "🪩";
     hp = isKing ? 14 : randInt(6, 9);
-    atk = Math.round(randInt(10, 14) * (1 + (lp - 1) * 0.35));
+    atk = Math.round(randInt(10, 14) * (1 + x * 0.36 + Math.pow(x, 1.40) * 0.03));
     def = 9999; // 超硬い（通常1〜2ダメ／会心や⚡回路は貫通！）
     moveName = "まぶしい銀色タックル";
   } else {
-    const multHp = isStageBoss ? 3.1 : kind === "elite" ? 1.95 : 1.0;
+    const multHp = isStageBoss ? 3.8 : kind === "elite" ? 2.15 : 1.0;
     const multAtk = isStageBoss ? 1.42 : kind === "elite" ? 1.20 : 1.0;
     const rawMob = pick(mobPool) + (theme.mimicForce ? "（？）" : "");
     name = isStageBoss ? `👑 ${bDef.name}` : (kind === "elite" ? `👹 中BOSS・${rawMob}` : `👾 ${rawMob}`);
     rivalIcon = isStageBoss ? "👑" : (kind === "elite" ? "👹" : (theme.mimicForce ? "🎭" : "👾"));
-    hp = Math.round(randInt(54, 72) * scale * multHp);
+    hp = Math.round(randInt(58, 72) * scale * multHp);
     atk = Math.round(randInt(13, 18) * atkScale * multAtk);
-    def = Math.round((3 + lp * 2.2) * (isBoss ? 1.3 : 1.0));
+    def = Math.round((3 + x * 3.0 + Math.pow(x, 1.40) * 0.45) * (isBoss ? 1.25 : 1.0));
     moveName = bDef ? bDef.specialMove : "全力ダッシュアタック";
   }
 
@@ -8035,7 +8078,7 @@ function runBattleTurn() {
     const bRec = (est.recommended === "buddy");
 
     document.getElementById("telegraphMsg").textContent =
-      `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次のアタック パワー2.0倍）割り込み奥義を放て！`;
+      `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次のアタック パワー1.9倍）割り込み奥義を放て！`;
 
     const btnP = document.getElementById("btnSparkPlayer");
     const btnB = document.getElementById("btnSparkBuddy");
@@ -8072,7 +8115,7 @@ function estimateSparkRecommendation(cs, bt) {
   const isMetal = !!(bt && bt.isMetal);
   const isBoss = !!(bt && bt.isBoss);
   const enemyHp = (bt && bt.hp) || 100;
-  const incomingSpecial = Math.round(((bt && bt.atk) || 20) * 1.95);
+  const incomingSpecial = Math.round(((bt && bt.atk) || 20) * 1.90);
 
   // --- 1. メイン武器⚡回路の試算 ---
   let pDmg = 0, pHeal = 0, pShield = 0, pCoins = 0;
@@ -8366,7 +8409,7 @@ function runRivalTurn(isSpecialMove) {
   }
 
   const cs = getCombinedStats();
-  const raw = Math.round(battle.atk * (isSpecialMove ? 1.95 : 1.0));
+  const raw = Math.round(battle.atk * (isSpecialMove ? 1.90 : 1.0));
   const blocked = Math.min(state.run.shield, raw);
   state.run.shield = Math.max(0, state.run.shield - blocked);
   const takenPt = Math.max(0, raw - blocked);
@@ -9237,7 +9280,51 @@ function useForgeOilInForge() {
   saveGame();
 }
 
-/** 🔥 2D鍛冶台：OP合成を実行（同形重ねレベル強化時は確認モーダルを表示！） */
+/** 指定OPが装備中武器の空きマスに収まるベスト位置を探す（空きマス判定＆自動切り替え用） */
+function findBestEmptyPlacementForOp(eq, opItem) {
+  if (!eq || !opItem) return null;
+  const wDef = getWepDef(eq.wepId);
+  const opDef = getOpDef(opItem.opId);
+  const sparkSet = new Set(((eq.circuit && eq.circuit.sparks) || []).map(([sr, sc]) => `${sr},${sc}`));
+  const rows = wDef.mask.length;
+  const cols = wDef.mask[0].length;
+  let best = null;
+
+  for (let rot = 0; rot < 4; rot++) {
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const chk = canPlaceOp(wDef, eq.placed || [], opItem.opId, r, c, rot);
+        if (!chk.ok) continue;
+        let sp = 0;
+        chk.absCells.forEach(([ar, ac]) => { if (sparkSet.has(`${ar},${ac}`)) sp++; });
+        const combo = detectPlacementCombos(wDef, eq.placed || [], opDef, chk.absCells);
+        const score = sp * 100 + combo.synCount * 40 + combo.comboNames.length * 25;
+        if (!best || score > best.score) {
+          best = { r, c, rot, score };
+        }
+      }
+    }
+  }
+  return best;
+}
+
+let pendingForgePlans = null;
+
+function commitForgeChoice(kind) {
+  closeModal("modalForgeChoice");
+  if (!forgeCtx || !pendingForgePlans) return;
+  const plan = pendingForgePlans[kind];
+  pendingForgePlans = null;
+  if (!plan) return;
+  forgeCtx.targetMode = plan.targetMode;
+  forgeCtx.r = plan.r;
+  forgeCtx.c = plan.c;
+  forgeCtx.rot = plan.rot;
+  forgeCtx.feedUid = plan.feedUid || null;
+  performForgeInheritConfirmed();
+}
+
+/** 🔥 2D鍛冶台：OP合成を実行（空きマスあり同名OPは2択確認／同形重ねレベル強化時は確認モーダル！） */
 function executeForgeInherit() {
   if (battle || !forgeCtx) return;
   const eq = getEquippedWeaponInst();
@@ -9249,30 +9336,113 @@ function executeForgeInherit() {
   }
 
   const wDef = getWepDef(eq.wepId);
+  const opDef = getOpDef(opItem.opId);
+  const curEv = evaluateWeaponInstance(eq);
+  const baitEv = evaluateWeaponInstance(bait);
+
   if (forgeCtx.targetMode === "place") {
     const chk = canPlaceOp(wDef, eq.placed || [], opItem.opId, forgeCtx.r, forgeCtx.c, forgeCtx.rot);
     if (!chk.ok) {
       showToast("その位置には収まりません。もう一度位置を選び直してね！");
       return;
     }
+  }
+
+  // 同名OPがすでに盤面にあって、かつ空きマスにも収まる場合は「空きマス新規 vs レベル強化」を確認！
+  const sameNameOps = (eq.placed || []).filter(p => p.opId === opItem.opId);
+  const placePlan = (forgeCtx.targetMode === "place")
+    ? { targetMode: "place", r: forgeCtx.r, c: forgeCtx.c, rot: forgeCtx.rot, feedUid: null }
+    : (() => {
+        const bestEmpty = findBestEmptyPlacementForOp(eq, opItem);
+        return bestEmpty ? { targetMode: "place", r: bestEmpty.r, c: bestEmpty.c, rot: bestEmpty.rot, feedUid: null } : null;
+      })();
+
+  if (sameNameOps.length > 0 && placePlan) {
+    // レベル強化の対象となる同名OPを決定（feed指定中ならそれ、そうでなければ⚡踏み優先）
+    let feedTgt = (forgeCtx.targetMode === "feed") ? sameNameOps.find(p => p.uid === forgeCtx.feedUid) : null;
+    if (!feedTgt) {
+      const evByUid = {};
+      curEv.items.forEach(it => evByUid[it.uid] = it);
+      feedTgt = [...sameNameOps].sort((a, b) => ((evByUid[b.uid]?.sparksHit || 0) - (evByUid[a.uid]?.sparksHit || 0)))[0];
+    }
+    const feedPlan = { targetMode: "feed", r: feedTgt.r, c: feedTgt.c, rot: 0, feedUid: feedTgt.uid };
+
+    const simPlace = evaluateWeaponInstance(simulateForgeSuccessInst(eq, bait, opItem, placePlan));
+    const simFeed = evaluateWeaponInstance(simulateForgeSuccessInst(eq, bait, opItem, feedPlan));
+    const probPlace = calcForgeProbability(eq, bait, opItem, "place");
+    const probFeed = calcForgeProbability(eq, bait, opItem, "feed");
+
+    const curP = feedTgt.plus || 0;
+    const addP = 2 + (opItem.plus || 0);
+    const nextP = curP + addP;
+    const placeAtkDiff = simPlace.atk - curEv.atk;
+    const feedAtkDiff = simFeed.atk - curEv.atk;
+    const placeIsBetter = simPlace.atk >= simFeed.atk;
+
+    pendingForgePlans = { place: placePlan, feed: feedPlan };
+
+    const fcTitle = document.getElementById("fcTitle");
+    const fcDesc = document.getElementById("fcDesc");
+    const fcOptions = document.getElementById("fcOptions");
+    if (fcTitle) fcTitle.textContent = `🔥 同名OP『${opDef.name}』の合成方法を確認`;
+    if (fcDesc) {
+      fcDesc.innerHTML =
+        `装備武器の盤面にはすでに同名OP <b>『${opDef.name}』</b> が溶接されていますが、<b>空きマスにも新規追加できます</b>！どちらで合成しますか？<br>` +
+        `<span style="font-size:10.3px; color:#fca5a5;">※ 成否問わず素材『${baitEv.composedName} +${bait.plus}』は粉砕されます</span>`;
+    }
+    if (fcOptions) {
+      const placeRecBadge = placeIsBetter ? `<span class="badge badge-green">✨ 火力おすすめ!</span>` : "";
+      const feedRecBadge = !placeIsBetter ? `<span class="badge badge-green">✨ 火力おすすめ!</span>` : `<span class="badge badge-purple">成功率+8%</span>`;
+      fcOptions.innerHTML = `
+        <div class="forge-choice-card ${placeIsBetter ? "is-rec" : ""}" onclick="commitForgeChoice('place')">
+          <div class="row-between">
+            <strong style="font-size:12.5px; color:#bbf7d0;">🧩 空きマスに2個目として新規合成する</strong>
+            ${placeRecBadge}
+          </div>
+          <div class="row-gap" style="gap:6px; font-size:11px; color:#e2e8f0; margin-top:2px;">
+            <span>予想ATK：${curEv.atk} → <b style="color:#fff; font-size:13px;">${simPlace.atk}</b> (${placeAtkDiff >= 0 ? `+${placeAtkDiff}` : placeAtkDiff})</span>
+            <span class="badge badge-gold">成功率 ${probPlace.total}%</span>
+          </div>
+          <div style="font-size:10px; color:#94a3b8;">
+            丸ごと+1個ぶんの効果が乗る＆隣接共鳴やPERFECT FITも狙えて基本お得！
+          </div>
+        </div>
+        <div class="forge-choice-card ${!placeIsBetter ? "is-rec" : ""}" onclick="commitForgeChoice('feed')">
+          <div class="row-between">
+            <strong style="font-size:12.5px; color:#f3e8ff;">✨ 既存『${opDef.name}(+${curP})』のレベルを上げる (+${addP}→+${nextP})</strong>
+            ${feedRecBadge}
+          </div>
+          <div class="row-gap" style="gap:6px; font-size:11px; color:#e2e8f0; margin-top:2px;">
+            <span>予想ATK：${curEv.atk} → <b style="color:#fff; font-size:13px;">${simFeed.atk}</b> (${feedAtkDiff >= 0 ? `+${feedAtkDiff}` : feedAtkDiff})</span>
+            <span class="badge badge-gold">成功率 ${probFeed.total}%</span>
+          </div>
+          <div style="font-size:10px; color:#94a3b8;">
+            空きマスを他のOP用に温存しつつ、重ねボーナス(成功率+8%)で既存OPを強化！
+          </div>
+        </div>`;
+    }
+
+    openModal("modalForgeChoice");
+    return;
+  }
+
+  if (forgeCtx.targetMode === "place") {
     performForgeInheritConfirmed();
     return;
   }
 
-  // 同名／同形の既存OPへ重ねる場合：新規追加ではなくレベル強化になることを1回確認！
+  // 空きマスに入らない同名重ね、または別名・同形の既存OPへ重ねる場合：レベル強化になることを1回確認！
   const tgt = (eq.placed || []).find(p => p.uid === forgeCtx.feedUid);
   if (!tgt) {
     showToast("対象のOPが見つかりません。位置を選び直してね！");
     return;
   }
   const tgtDef = getOpDef(tgt.opId);
-  const opDef = getOpDef(opItem.opId);
   const sameName = (tgt.opId === opItem.opId);
   const curP = tgt.plus || 0;
   const addP = (sameName ? 2 : 1) + (opItem.plus || 0);
   const nextP = curP + addP;
   const prob = calcForgeProbability(eq, bait, opItem, "feed");
-  const baitEv = evaluateWeaponInstance(bait);
 
   const confirmTitle = sameName ? "✨ OPレベル大強化（重ね合成）の確認" : "🔧 OPレベル強化（同形重ね合成）の確認";
   const confirmMsg =
@@ -10473,6 +10643,8 @@ function closeMenuSheet() {
 
 function switchTab(tab) {
   closeMenuSheet();
+  // タブ移動したら前回のOP合成結果ログ（バナー）はきれいさっぱり消す
+  lastForgeBanner = null;
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".view-screen").forEach(p => p.classList.toggle("active", p.id === "view-" + tab));
   const mainEl = document.getElementById("appMain");
