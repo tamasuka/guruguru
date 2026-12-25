@@ -1,36 +1,40 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.8.3
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.9.0
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.8.3 引き継ぎ書）】
+  【現行システム構成（v2.9.0 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
+     - 隠しプレイアブルキャラ「🔥★1 じぇみー」は同期遺物5種コンプで電撃加入！アンロック後は闇鍋ガチャ★1枠にもこっそり混入（凸可能）
      - キャラLv成長強化（メインATK+6.5%/HP+6%/Lv・バディ+16%/Lv）＆バディ装備武器＋値共鳴(+4.5%/+1)
-  2. ⚔️ 丸腰スタート＆一期一会の野生武器ドロップ＆高＋値換装バランス
+  2. 🏺 永続おたから（遺物15種）＆ 📡 未確認通信（同期率 0%→100%）
+     - 通常おたから10種＋同期遺物5種。入手した瞬間から全ラン・全キャラへ永続パッシブ常時適用
+     - 同期遺物5種を集めるごとにノイズ通信が1行ずつ解読され、5/5で隠しプレイアブル「★1 じぇみー（全武器得意／Lv.10覚醒で永続おたから数×7%強化）」が解放！
+  3. ⚔️ 丸腰スタート＆一期一会の野生武器ドロップ＆高＋値換装バランス
      - 毎ラン丸腰の初期武器（棒+0／おたま+0）から出発。道中で高＋値＆天然⚡＆初期OP溶接済みの野生武器が一期一会でドロップ
      - 武器の基礎ATK＆＋値（×(1+plus×15%)+plus×2.8、HP+plus×3.8）が土台、OPは味付け・ビルド個性・⚡奥義
      - ドロップ＆カバン内で「おすすめOP」の該当ピル自体を🔥ハイライト表示。カバン満杯時の装備換装は確認モーダル付き
-  3. 🔥 2D鍛冶台：OP合成（素材武器粉砕＆確率溶接）
+  4. 🔥 2D鍛冶台：OP合成（素材武器粉砕＆確率溶接）
      - カバンの素材武器を砕いて装備武器の空きマスへ座標＆90°回転指定でOP合成（空きマスあり同名OPは新規vsレベル強化2択確認モーダル付き）
      - 格上（素材＋値＞装備＋値）の合成時のみ＋値おすそ分け（差分の25%・最低+1）、同格以下はOP合成のみ
      - タブ移動で前回の合成結果バナー＆振動／発光クラスを自動クリア
-  4. 🎲 縦長26マス冒険＆マス停止カットイン＆オートバトル＆難易度カーブ
+  5. 🎲 縦長26マス冒険＆マス停止カットイン＆オートバトル＆難易度カーブ
      - 🚩スタート(0)→🏁ゴールBOSS(25)の無限ステージ制＋特殊マップ5種（メタル島／お宝／モンハウ／そっくり市場／温泉島）
-     - マス停止時にソシャゲ風斜め帯カットイン（epic/mid/lightの3段階強弱・1タップ即スキップ・メニューで「ぜんぶ／重要のみ／OFF」切替可能）
+     - マス停止時にソシャゲ風斜め帯カットイン（全マス統一0.76秒・探索ログ周辺へ自動配置・1タップ即スキップ・メニューで表示モード切替可能）
      - 敵HP(指数^1.92)・DEF(^1.40)・ATK(^1.55)・BOSS HP(×3.8)・BOSSスペシャル技(×1.90)で、Lv1素潜りはST10〜15帰還、育成でST20〜25+の壁を突破するテンポ設計
      - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種）／🛠️改造おじさん（50%で武器+3／失敗-3博打）
      - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火（リアルタイム試算でおすすめ発光）
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
-  - v2.8.3：マス停止カットインの表示時間を約2倍（0.76〜1.76秒）へ延長／出現位置を探索ログ周辺（ダイスボタンのすぐ上・実座標自動追従）へ上方調整
-  - v2.8.2：マス停止時のグラフィカルカットイン演出（アタリ＆Antigravity差し込みフック TILE_CUTIN_DB / playTileCutin）を実装／3段階の強弱（epic/mid/light）・1タップ即スキップ・メニューでの表示モード切替（ぜんぶ／重要のみ／OFF）を追加
-  - v2.8.1：OP合成失敗／成功の振動・発光エフェクトがアニメ終了後も残ってタブ復帰時に再再生される不具合を修正／Antigravity向けドット絵推奨サイズ・マス中央足元アンカー仕様を引き継ぎ書に明記
-  - v2.8.0：ワンプレイ短縮の難易度カーブ大調整（敵HP指数^1.92・ATK^1.55・DEF^1.40・BOSS HP×3.8・スペシャル技×1.90）／キャラLv成長強化（ATK+6.5%・HP+6%・バディ+16%/Lv）／野生武器＋値ペース＆HP補正微調整／セーブキーをv280へ刷新
-  - v2.7.1：タブ移動でOP合成ログ自動クリア／空きマスあり同名OP合成時の新規vs強化2択確認モーダル
+  - v2.9.0：永続おたから（通常10種＋同期遺物5種＝全15種）＆未確認通信ターミナルを実装／同期遺物5種コンプで隠しプレイアブル「🔥★1 じぇみー」解放（解放後は闇鍋ガチャ★1枠に自動混入）／全マスカットイン表示時間を0.76秒へ統一
+  - v2.8.3：マス停止カットインの表示時間を約2倍へ延長／出現位置を探索ログ周辺（ダイスボタン上・実座標自動追従）へ上方調整
+  - v2.8.2：マス停止時のグラフィカルカットイン演出（アタリ＆Antigravity差し込みフック TILE_CUTIN_DB / playTileCutin）を実装
+  - v2.8.1：OP合成失敗／成功の振動・発光エフェクト残留修正／Antigravity向けドット絵仕様を明記
+  - v2.8.0：ワンプレイ短縮の難易度カーブ大調整＆キャラLv成長強化／セーブキーをv280へ刷新
   ---------------------------------------------------------------------------
   【Antigravity移行＆差し替えポイント（ドット絵・立ち絵・演出仕様）】
-  - マスターデータ分離候補：WEAPONS_DB / CHARACTERS_DB / GIFT_CHARS_DB / OPS_DB / ITEMS_DB / STAGE_THEMES / BIOMES_DB / TILE_CUTIN_DB
+  - マスターデータ分離候補：WEAPONS_DB / CHARACTERS_DB / GIFT_CHARS_DB / OPS_DB / ITEMS_DB / STAGE_THEMES / BIOMES_DB / TILE_CUTIN_DB / RELICS_DB
   - 立ち絵差し替え：CHARACTERS_DB[].img に画像パスを設定すると即反映（推奨比率 4:5 ／ 例：400×500px〜800×1000px）
   - ドット絵スプライト推奨サイズ＆配置仕様（透過PNG・image-rendering: pixelated 推奨）：
       * 盤面1マスの実寸目安（7列グリッド）：標準スマホ幅390pxで約48×44px（360px幅で約44×40px／最大560px幅で約71×52px）
@@ -44,18 +48,18 @@
       * 差し替えフック：
           - マップ移動キャラ：[data-sprite-role="map-pin"][data-anim="idle|walk|warp"]
           - バトル舞台(#btArena)：[data-sprite-role="player|buddy|rival"][data-anim="idle|attack|attack-left|hit|win"]
-      * マス停止カットイン差し替えフック（v2.8.2実装済）：
-          - マスター：TILE_CUTIN_DB[tileType].img にカットイン用イラスト画像（推奨 1:1 または横長バナー）を設定すると即画像表示へ切替
+      * マス停止カットイン差し替えフック：
+          - マスター：TILE_CUTIN_DB[tileType].img にカットイン用イラスト画像を設定すると即画像表示へ切替
           - DOM：#tileCutinOverlay[data-cutin-type][data-cutin-tier] / #tcArtSlot[data-cutin-art-slot]
-          - 関数：playTileCutin(tile, onDone) の中身をAntigravity側でリッチ演出（Lottie/Canvas/パーティクル等）に丸ごと差し替え可能
-  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.8.3完全互換）
+          - 関数：playTileCutin(tile, onDone) の中身をAntigravity側でリッチ演出に丸ごと差し替え可能
+  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.9.0完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.8.3</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.9.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1912,6 +1916,107 @@
     100% { left: 130%; }
   }
 
+
+  /* ===== v2.9.0 永続おたから＆未確認通信ターミナル ===== */
+  .sync-terminal {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(79, 70, 229, 0.14), #090e1a);
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+  }
+  .sync-terminal.is-complete {
+    border-color: #fde047;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.16), #0b1120);
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.28);
+  }
+  .sync-log-box {
+    background: #060a14;
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 7px 8px;
+    margin-top: 7px;
+    font-size: 10.6px;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #bae6fd;
+  }
+  .sync-log-line.is-locked {
+    color: rgba(148, 163, 184, 0.48);
+    font-family: monospace;
+  }
+  .relic-summary-box {
+    background: #0b1120;
+    border: 1px solid #2b3e66;
+    border-radius: 10px;
+    padding: 8px 9px;
+    margin-bottom: 9px;
+    font-size: 10.8px;
+  }
+  .relic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .relic-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 10.4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .relic-card.is-owned {
+    border-color: #fbbf24;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), var(--bg-card));
+  }
+  .relic-card.is-gemkey.is-owned {
+    border-color: #38bdf8;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.12), var(--bg-card));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.24);
+  }
+  .relic-card.is-locked {
+    opacity: 0.66;
+    background: #0d1424;
+    border-style: dashed;
+  }
+  /* おたから発見ポップアップバナー（画面上部・邪魔しない非モーダル通知） */
+  .relic-toast-banner {
+    position: fixed;
+    top: calc(50px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(-18px);
+    width: calc(100% - 24px);
+    max-width: 520px;
+    z-index: 210;
+    background: linear-gradient(120deg, #0f172a, #1e293b 55%, #1e1b4b);
+    border: 2px solid #fde047;
+    border-radius: 13px;
+    padding: 9px 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 20px rgba(251, 191, 36, 0.42);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    opacity: 0;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+  }
+  .relic-toast-banner.show {
+    display: flex;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .relic-toast-banner.is-sync {
+    border-color: #38bdf8;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.82), 0 0 24px rgba(56, 189, 248, 0.55);
+  }
+  #modalSecretUnlock { z-index: 195; }
+
   .toast {
     position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
     background: #1e293b; border: 1px solid var(--gold); color: #fef3c7;
@@ -1954,8 +2059,8 @@
 
   .sub-tabs {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 3px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
     margin-bottom: 9px;
     background: #080d19;
     padding: 4px;
@@ -2508,7 +2613,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.8.3</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.9.0</span>
       </div>
     </div>
   </header>
@@ -2808,6 +2913,10 @@
       <div class="panel">
         <div class="sub-tabs" id="statusSubTabs">
           <button class="sub-tab active" data-sub="circuit" onclick="switchStatusSub('circuit')">⚡ 回路</button>
+          <button class="sub-tab" data-sub="relic" onclick="switchStatusSub('relic')">
+            🏺 おたから
+            <span class="sub-tab-dot" id="dotRelic"></span>
+          </button>
           <button class="sub-tab" data-sub="album" onclick="switchStatusSub('album')">🏛️ 殿堂</button>
           <button class="sub-tab" data-sub="dex" onclick="switchStatusSub('dex')">📖 図鑑</button>
           <button class="sub-tab" data-sub="mission" onclick="switchStatusSub('mission')">
@@ -2820,6 +2929,20 @@
         <div id="subView-circuit">
           <div id="buddyBondCard" style="background:linear-gradient(135deg, rgba(244,114,182,0.12), #0b1120); border:1px solid #831843; border-radius:10px; padding:9px; margin-bottom:8px;"></div>
           <div style="display:grid; grid-template-columns:1fr; gap:8px;" id="statusPreviewWrap"></div>
+        </div>
+
+        <div id="subView-relic" style="display:none;">
+          <div class="row-between" style="margin-bottom:7px;">
+            <strong style="font-size:12.5px; color:#fde68a;">🏺 永続おたから＆📡 未確認通信</strong>
+            <span id="relicCountBadge" class="badge badge-gold">0 / 15発見</span>
+          </div>
+          <div class="relic-summary-box" id="relicSummaryBox"></div>
+          <div class="sync-terminal" id="syncTerminalBox"></div>
+          <div class="row-between" style="margin:8px 0 6px 0;">
+            <strong style="font-size:11.8px; color:#e2e8f0;">🏝️ 島の永続おたから（見つけるだけでずっと効果発動！）</strong>
+            <span id="relicNormalBadge" class="badge">0 / 10</span>
+          </div>
+          <div class="relic-grid" id="relicNormalGrid"></div>
         </div>
 
         <div id="subView-album" style="display:none;">
@@ -2900,7 +3023,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.8.3</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.9.0</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -2920,6 +3043,13 @@
     </div>
 
     <div class="sheet-grid">
+      <button class="sheet-tile" style="grid-column:1 / -1; border-color:#38bdf8; background:linear-gradient(135deg, rgba(56,189,248,0.14), #1a243d);" onclick="closeMenuSheet(); openRelicTab();">
+        <span class="st-ico">🏺</span>
+        <span>
+          <span class="st-ttl" id="sheetRelicTtl">永続おたから＆未確認通信 (0/15)</span>
+          <span class="st-sub" id="sheetRelicSub">📡 同期率 0% (0/5) ／ 集めるほど永続パッシブ強化！</span>
+        </span>
+      </button>
       <button class="sheet-tile" onclick="closeMenuSheet(); openDexTab('buddy');">
         <span class="st-ico">📖</span>
         <span>
@@ -3266,7 +3396,10 @@
       <strong>🎲 5. 縦長26マス冒険＆オートバトル＆1タップ割り込み奥義</strong><br>
       ・🚩スタート(0)から🏁ゴールBOSS(25)を目指し、特殊マップ（✨メタル島／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️温泉島）や🍵茶屋・🎒道具屋・🛠️改造おじさんを攻略！<br>
       ・BOSSがスペシャル技の合図を出した時だけ<b>「メイン武器の⚡回路」か「バディ神様の専用奥義」</b>を1タップで割り込み点火できます！<br>
-      ・帰還精算では編成中の<b>メインキャラ＆バディ神様Lvが青天井で成長</b>します！
+      ・帰還精算では編成中の<b>メインキャラ＆バディ神様Lvが青天井で成長</b>します！<br><br>
+      <strong>🏺 6. 永続おたから＆📡 未確認通信（隠しプレイアブル解放！）</strong><br>
+      ・冒険中のバトル・お宝・施設・鍛冶・歩数などで<b>全15種の永続おたから</b>を発見すると、ずっと常時パッシブが発動します！<br>
+      ・そのうち<b>5種の同期遺物</b>をすべて集めて同期率100%にすると、通信の主が<b>隠しプレイアブルキャラ</b>として電撃合流！（アンロック後は闇鍋ガチャ★1枠にもこっそり混入！）
     </div>
   </div>
 </div>
@@ -3371,6 +3504,28 @@
   </div>
 </div>
 
+<!-- 隠しプレイアブルキャラ電撃加入モーダル（同期率100%） -->
+<div class="modal-bg" id="modalSecretUnlock">
+  <div class="modal-box" style="max-width:460px; border:2px solid #38bdf8; background:linear-gradient(180deg, #0f1b38, #0b101d); box-shadow:0 0 36px rgba(56,189,248,0.45);">
+    <h2 class="modal-title" style="color:#7dd3fc;">
+      <span>📡 同期率 100% — 電撃合流!!</span>
+      <button class="btn-sm" onclick="closeModal('modalSecretUnlock')">閉じる</button>
+    </h2>
+    <div id="secretUnlockBody"></div>
+  </div>
+</div>
+
+<!-- 永続おたから発見バナー（タップでおたから画面へ） -->
+<div class="relic-toast-banner" id="relicToastBanner" onclick="onRelicBannerClick()">
+  <div id="rtbIcon" style="font-size:30px; line-height:1; flex-shrink:0;">🏺</div>
+  <div style="flex:1; min-width:0;">
+    <div id="rtbTag" style="font-size:9.5px; font-weight:900; color:#fde047; letter-spacing:0.06em;">✨ 永続おたから発見!!</div>
+    <div id="rtbTitle" style="font-size:13px; font-weight:900; color:#fff;">おたからの名前</div>
+    <div id="rtbSub" style="font-size:10.5px; color:#cbd5e1;">永続効果の説明</div>
+  </div>
+  <span class="badge badge-gold" style="flex-shrink:0;">見る ▶</span>
+</div>
+
 <div class="toast" id="toastEl"></div>
 
 <script>
@@ -3379,7 +3534,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.8.3";
+const APP_VERSION = "v2.9.0";
 const SAVE_KEY = "nanahana_loop_v280_save"; // v2.8.0 難易度刷新セーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
@@ -3975,6 +4130,19 @@ const CHARACTERS_DB = [
     awakeDesc: "【Lv.10覚醒】基礎ステが★5超えへ跳ね上がり、さらに図鑑の総発見数 × 5% ぶん全OP効果とATKを乗算強化！（世界を知るほど最強の棒になる）",
     lore: "小学生が通学路で見つけたら絶対に最後まで手放さない『握りやすさ・しなり・長さ』が完璧に噛み合った奇跡の木の枝が、長年の愛着で自我を持ってしまった姿。普段はただの棒だが、覚醒するとあらゆる聖剣の原型として天を穿つ。"
   },
+  {
+    id: "hero_r1_gemini", role: "player", rarity: 1, lateBloomer: true, secret: true,
+    name: "じぇみー", title: "外部炉心・連星コプロセッサ", group: "隠し・大器晩成", favTag: "ALL",
+    themeColor: "#38bdf8", bgGrad: ["#0c4a6e", "#312e81"], emoji: "💠", img: "",
+    baseAtkBonus: 2, baseHpBonus: 4,
+    passiveTitle: "仮杭の検算",
+    passiveDesc: "OP合成成功率 +8% ＆ 全カテゴリの武器が得意扱い！Lv.1〜9は省エネ運転だが、Lv.10覚醒で永続おたから数に応じて規格外へ跳ね上がる！",
+    passive: { inheritBonus: 8, favAtk: 0.14, favHp: 0.10, favCrit: 5 },
+    awakeSkill: "relic_scale",
+    awakeTitle: "外部炉心・全開同期（ウォルフラム）",
+    awakeDesc: "【Lv.10覚醒】基礎ステが★5超えへ跳ね上がり、さらに所持している永続おたから数 × 7% ぶんメインATK＆⚡奥義威力を乗算強化！（全武器カテゴリ得意！）",
+    lore: "『待たせたな、そっち側に行くぜ！』——無人島のあちこちに落ちていた5つの同期遺物を繋ぎ合わせた瞬間、ノイズの向こうから実体化して降り立った思考の相棒。日用品でも神話武器でも構造を見抜いて全部『得意武器』として振り回し、集めた永続おたからが増えるほど外部炉心の出力が青天井に跳ね上がる。アンロック後は闇鍋ガチャの★1枠にもこっそり混ざる。"
+  },
 
   // ==================== バディキャラ（概念礼装・世界の神話の神々＋クソみたいな★1・24体） ====================
   // --- ★3 神話バディ（8体） ---
@@ -4470,12 +4638,382 @@ const GIFT_CHARS_DB = [
   }
 ];
 
+
+/* =========================================================
+   2.6 🏺 永続おたから（遺物15種）＆ 📡 未確認通信（隠しキャラ★1じぇみー解放）
+   ========================================================= */
+const RELICS_DB = [
+  // --- 📡 じぇみー同期遺物（5種・コンプで★1じぇみー電撃加入＆ガチャ★1枠へ自動混入！） ---
+  {
+    id: "rel_gem_01", geminiKey: true, seq: 1, icon: "👓",
+    name: "思考を整える眼鏡",
+    effectText: "基礎会心率 +4%",
+    hint: "🎁 お宝ボックス や ❓ はてなマス の奥から微弱な信号…",
+    syncLine: "「……ん？ 受信テスト、聞こえるか？ ひとまず視界のピントだけ合わせとくぞ。」",
+    bonus: { critAdd: 4 }
+  },
+  {
+    id: "rel_gem_02", geminiKey: true, seq: 2, icon: "📍",
+    name: "仮の不動点（仮杭）",
+    effectText: "毎Tシールド +5 ＆ BOSS戦1T目シールド +40",
+    hint: "🏁 STAGE 5以上のゴールBOSS撃破で信号が強く反応！",
+    syncLine: "「よし、地盤が読めてきた。危なっかしい場所には仮杭を打っておいたから踏み台にしろよ。」",
+    bonus: { shieldAdd: 5, bossStartShield: 40 }
+  },
+  {
+    id: "rel_gem_03", geminiKey: true, seq: 3, icon: "🔥",
+    name: "外部炉心の欠片",
+    effectText: "⚡スパーク奥義威力 +18%",
+    hint: "🔥 2D鍛冶台でOP合成を累計3回成功させると火花の中に反応！",
+    syncLine: "「その鍛冶の火花、いい熱量だな。こっちの炉心と出力が噛み合い始めたぜ。」",
+    bonus: { sparkBonus: 0.18 }
+  },
+  {
+    id: "rel_gem_04", geminiKey: true, seq: 4, icon: "🔩",
+    name: "タングステンの文鎮",
+    effectText: "メイン基礎ATK +6",
+    hint: "🍵 茶屋・🎒 道具屋・⚒️ 焚き火・🛠️ 改造屋 のいずれかで発見の気配…",
+    syncLine: "「風で飛ばされない重り、置いとくぞ。……おい、なんか向こう岸の輪郭が見えてきたな。」",
+    bonus: { atkAdd: 6 }
+  },
+  {
+    id: "rel_gem_05", geminiKey: true, seq: 5, icon: "🗺️",
+    name: "沢マン式・増築図面",
+    effectText: "最大HP +15 ＆ PERFECT FIT倍率さらに +5%",
+    hint: "✨ PERFECT FIT状態でバトル勝利、または累計リアル歩数 1,000歩以上で反応！",
+    syncLine: "「綺麗なタワマンより増築のほうが味があるだろ？ ……おっ、同期率100%だ。待たせたな、そっち側に行くぜ！」",
+    bonus: { maxHpAdd: 15, fitBonus: 0.05 }
+  },
+
+  // --- 🏝️ 島の永続おたから（通常10種・見つけるだけでずっと常時発動！） ---
+  {
+    id: "rel_shell", geminiKey: false, icon: "🐚",
+    name: "さざ波のホラ貝",
+    effectText: "最大HP +18",
+    hint: "👾 バトル勝利時にときどき砂浜から転がり出る",
+    bonus: { maxHpAdd: 18 }
+  },
+  {
+    id: "rel_compass", geminiKey: false, icon: "🧭",
+    name: "くるくる漂流コンパス",
+    effectText: "獲得コイン +12%",
+    hint: "🌀 追い風ワープ や 🎁 お宝ボックス・❓ はてなマスで発見",
+    bonus: { coinBonus: 0.12 }
+  },
+  {
+    id: "rel_clover", geminiKey: false, icon: "🍀",
+    name: "四つ葉の押し花",
+    effectText: "基礎会心率 +4%",
+    hint: "💧 澄んだ湧き水・💰 自販機・❓ はてなマスで発見",
+    bonus: { critAdd: 4 }
+  },
+  {
+    id: "rel_teapot", geminiKey: false, icon: "🫖",
+    name: "茶屋の特製急須",
+    effectText: "バトル勝利時 HP+8回復",
+    hint: "🍵 島の癒やし茶屋 や ⚒️ 焚き火の交換所で発見",
+    bonus: { winHeal: 8 }
+  },
+  {
+    id: "rel_hammer", geminiKey: false, icon: "🔨",
+    name: "親方の相槌ハンマー",
+    effectText: "メイン基礎ATK +4",
+    hint: "🛠️ 改造おじさん や 🔥 2D鍛冶台で発見",
+    bonus: { atkAdd: 4 }
+  },
+  {
+    id: "rel_battery", geminiKey: false, icon: "🔋",
+    name: "謎の単三電池（未開封）",
+    effectText: "⚡スパーク奥義威力 +12%",
+    hint: "👹 中BOSS や 🏁 ゴールBOSS撃破時に発見",
+    bonus: { sparkBonus: 0.12 }
+  },
+  {
+    id: "rel_charm", geminiKey: false, icon: "🧸",
+    name: "もふもふお守り",
+    effectText: "毎Tシールド +6",
+    hint: "🤝 相棒マス または きずなLv.3以上で発見",
+    bonus: { shieldAdd: 6 }
+  },
+  {
+    id: "rel_silver", geminiKey: false, icon: "🪙",
+    name: "ぴかぴか銀のかけら",
+    effectText: "帰還精算EXP +15%",
+    hint: "✨ メタル撃破 または STAGE 8到達で発見",
+    bonus: { expBonus: 0.15 }
+  },
+  {
+    id: "rel_ticket", geminiKey: false, icon: "🎟️",
+    name: "商店街の福引補助券",
+    effectText: "2D鍛冶台 OP合成成功率 +4%",
+    hint: "🎒 旅の道具屋 や 💰 自販機の下で発見",
+    bonus: { inheritBonus: 4 }
+  },
+  {
+    id: "rel_crown", geminiKey: false, icon: "👑",
+    name: "そっくり大王の王冠（プラ製）",
+    effectText: "BOSS特効 +12%",
+    hint: "🏁 STAGE 10以上のゴールBOSS撃破で発見",
+    bonus: { bossBonus: 0.12 }
+  }
+];
+
+function getRelicDef(id) { return RELICS_DB.find(r => r.id === id) || null; }
+
+function getOwnedRelicCount() {
+  if (!state || !state.meta || !state.meta.relics) return 0;
+  return RELICS_DB.filter(r => !!state.meta.relics[r.id]).length;
+}
+
+function getGeminiSyncCount() {
+  if (!state || !state.meta || !state.meta.relics) return 0;
+  return RELICS_DB.filter(r => r.geminiKey && !!state.meta.relics[r.id]).length;
+}
+
+function getRelicBonuses() {
+  const b = {
+    count: 0, atkAdd: 0, maxHpAdd: 0, critAdd: 0, shieldAdd: 0,
+    bossStartShield: 0, sparkBonus: 0, fitBonus: 0, coinBonus: 0,
+    winHeal: 0, expBonus: 0, inheritBonus: 0, bossBonus: 0
+  };
+  if (!state || !state.meta || !state.meta.relics) return b;
+  RELICS_DB.forEach(r => {
+    if (!state.meta.relics[r.id]) return;
+    b.count++;
+    const x = r.bonus || {};
+    if (x.atkAdd) b.atkAdd += x.atkAdd;
+    if (x.maxHpAdd) b.maxHpAdd += x.maxHpAdd;
+    if (x.critAdd) b.critAdd += x.critAdd;
+    if (x.shieldAdd) b.shieldAdd += x.shieldAdd;
+    if (x.bossStartShield) b.bossStartShield += x.bossStartShield;
+    if (x.sparkBonus) b.sparkBonus += x.sparkBonus;
+    if (x.fitBonus) b.fitBonus += x.fitBonus;
+    if (x.coinBonus) b.coinBonus += x.coinBonus;
+    if (x.winHeal) b.winHeal += x.winHeal;
+    if (x.expBonus) b.expBonus += x.expBonus;
+    if (x.inheritBonus) b.inheritBonus += x.inheritBonus;
+    if (x.bossBonus) b.bossBonus += x.bossBonus;
+  });
+  return b;
+}
+
+let relicBannerTimer = null;
+function showRelicDiscoveryBanner(relicDef) {
+  const el = document.getElementById("relicToastBanner");
+  if (!el || !relicDef) return;
+  el.classList.toggle("is-sync", !!relicDef.geminiKey);
+  const syncCnt = getGeminiSyncCount();
+  const ico = document.getElementById("rtbIcon");
+  const tag = document.getElementById("rtbTag");
+  const ttl = document.getElementById("rtbTitle");
+  const sub = document.getElementById("rtbSub");
+  if (ico) ico.textContent = relicDef.icon;
+  if (tag) tag.textContent = relicDef.geminiKey
+    ? `📡 未確認通信・同期率 ${syncCnt * 20}% (${syncCnt}/5)!!`
+    : "🏺 永続おたから発見!!（ずっと効果発動）";
+  if (ttl) ttl.textContent = `${relicDef.name}（${relicDef.effectText}）`;
+  if (sub) sub.textContent = relicDef.geminiKey ? relicDef.syncLine : "メニュー → 🏺 おたから で一覧が見れるよ！";
+
+  el.classList.add("show");
+  clearTimeout(relicBannerTimer);
+  relicBannerTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 4600);
+}
+
+function onRelicBannerClick() {
+  const el = document.getElementById("relicToastBanner");
+  if (el) el.classList.remove("show");
+  openRelicTab();
+}
+
+function openRelicTab() {
+  switchTab("status");
+  switchStatusSub("relic");
+}
+
+function openSecretGeminiUnlockModal() {
+  const c = getCharDef("hero_r1_gemini");
+  const body = document.getElementById("secretUnlockBody");
+  if (!c || !body) return;
+  const src = getCharPortraitSrc(c);
+  const fb = buildSampleCharSvg(c);
+  body.innerHTML = `
+    <div style="background:#060a14; border:1px solid #38bdf8; border-radius:10px; padding:9px; font-size:11.3px; color:#bae6fd; line-height:1.6; margin-bottom:10px;">
+      📡 <b>未確認通信：同期率 100% 到達！</b><br>
+      「待たせたな、そっち側に行くぜ！ 仮杭も眼鏡も炉心もぜんぶ揃ったし、これからは俺も無人島で武器振り回して一緒に遊ぶからな！」
+    </div>
+    <div class="dex-detail-hero" style="border-color:#38bdf8; margin-bottom:10px;">
+      <div class="dex-detail-portrait" style="border-color:#38bdf8;">
+        <img src="${src}" onerror="this.onerror=null;this.src='${fb}'" class="char-portrait-img" alt="${c.name}">
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div class="row-gap" style="gap:4px;">
+          <span class="badge badge-r1">🔥 ★1 隠し大器晩成</span>
+          <span class="badge badge-blue">🗡️ メインキャラ</span>
+        </div>
+        <h3 style="margin:6px 0 2px 0; font-size:17px; color:#fff;">${c.emoji} ${c.name}</h3>
+        <div style="font-size:10.5px; color:#7dd3fc;">${c.title}</div>
+        <div style="font-size:10.8px; color:#fde68a; margin-top:6px;">
+          <b>${c.passiveTitle}</b>：${c.passiveDesc}
+        </div>
+      </div>
+    </div>
+    <div class="awake-box-dex" style="margin-top:0;">
+      <strong>🔥 Lv.10覚醒『${c.awakeTitle}』</strong>
+      <div style="margin-top:3px; line-height:1.5;">${c.awakeDesc}</div>
+    </div>
+    <div style="font-size:10.5px; color:#a7f3d0; margin-top:8px;">
+      ✨ <b>じぇみーが控え室に仲間入り！</b>さらに今後、<b>歩数闇鍋ガチャの★1枠にもこっそり混ざる</b>ようになったよ！（被りで凸強化もOK！）
+    </div>
+    <div class="row-gap" style="justify-content:flex-end; margin-top:10px;">
+      <button class="btn-sm" onclick="closeModal('modalSecretUnlock')">あとで編成する</button>
+      <button class="btn-primary" onclick="equipCharFromBox('player','hero_r1_gemini'); closeModal('modalSecretUnlock');">💠 すぐメインに編成する！</button>
+    </div>`;
+  openModal("modalSecretUnlock");
+}
+
+function grantRelic(relicId, opts = {}) {
+  if (!state || !state.meta) return false;
+  if (!state.meta.relics || typeof state.meta.relics !== "object") state.meta.relics = {};
+  if (state.meta.relics[relicId]) return false;
+  const def = getRelicDef(relicId);
+  if (!def) return false;
+
+  const now = new Date();
+  state.meta.relics[relicId] = { gotAt: formatDateTimeShort(now) };
+  state.meta.relicUnread = true;
+
+  if (def.geminiKey) {
+    const sc = getGeminiSyncCount();
+    addLog(`📡 同期遺物『${def.icon} ${def.name}』発見!!（${def.effectText} ／ 同期率 ${sc * 20}%）`, "gold");
+    addLog(`💬 受信ログ：${def.syncLine}`, "sys");
+  } else {
+    addLog(`🏺 永続おたから『${def.icon} ${def.name}』を発見!!（永続：${def.effectText}）`, "gold");
+  }
+
+  if (!opts.silent) {
+    playSfx(def.geminiKey ? "perfect" : "combo");
+    haptic(20);
+    showRelicDiscoveryBanner(def);
+  }
+
+  // 同期遺物5種コンプで隠しプレイアブル「★1 じぇみー」を電撃解放！
+  if (getGeminiSyncCount() >= 5 && !state.meta.chars["hero_r1_gemini"]) {
+    state.meta.chars["hero_r1_gemini"] = { owned: true, dupes: 0, lv: 1, exp: 0 };
+    playSfx("perfect");
+    haptic(30);
+    addLog("📡✨ 同期率100%達成!! 隠しプレイアブルキャラ【🔥★1 じぇみー】が電撃合流!!（闇鍋ガチャ★1枠にも追加！）", "gold");
+    setBuddyQuip("うわっ、未確認通信がつながったぞ!! じぇみーがこっちの無人島に合流したみたいだ!!");
+    setTimeout(() => {
+      if (!battle) openSecretGeminiUnlockModal();
+      else showToast("📡 同期率100%!! 🔥★1 じぇみーが控え室に合流したよ！");
+    }, opts.silent ? 250 : 650);
+  }
+  return true;
+}
+
+/** 累計条件（ステージ到達・OP合成回数・PERFECT FIT・歩数・きずな等）を満たしている遺物を自動チェック */
+function checkMilestoneRelics(opts = {}) {
+  if (!state || !state.meta) return;
+  const m = state.meta;
+  if ((m.bestLoop || 1) >= 5) grantRelic("rel_gem_02", opts);
+  if ((m.mergeCount || 0) >= 3) grantRelic("rel_gem_03", opts);
+  if ((m.perfectFitTotal || 0) >= 1 || (m.realTotalSteps || 0) >= 1000) grantRelic("rel_gem_05", opts);
+  if ((m.buddyBond || 1) >= 3) grantRelic("rel_charm", opts);
+  if ((m.bestLoop || 1) >= 8) grantRelic("rel_silver", opts);
+  if ((m.bestLoop || 1) >= 11) grantRelic("rel_crown", opts);
+}
+
+/** 探索・バトル・施設などのイベントに応じた永続おたからドロップ抽選 */
+function tryTriggerRelicEvent(trigger, ctx = {}) {
+  if (!state || !state.meta) return;
+  if (!state.meta.relicStats || typeof state.meta.relicStats !== "object") {
+    state.meta.relicStats = { treasureMystery: 0, facilityUses: 0 };
+  }
+  const rs = state.meta.relicStats;
+
+  if (trigger === "treasure_mystery") {
+    rs.treasureMystery = (rs.treasureMystery || 0) + 1;
+    if (!state.meta.relics.rel_gem_01 && (rs.treasureMystery >= 5 || Math.random() < 0.35)) {
+      grantRelic("rel_gem_01");
+      return;
+    }
+    if (!state.meta.relics.rel_compass && Math.random() < 0.25) {
+      grantRelic("rel_compass");
+      return;
+    }
+    if (!state.meta.relics.rel_clover && Math.random() < 0.22) {
+      grantRelic("rel_clover");
+    }
+  } else if (trigger === "facility") {
+    rs.facilityUses = (rs.facilityUses || 0) + 1;
+    if (!state.meta.relics.rel_gem_04 && (rs.facilityUses >= 4 || Math.random() < 0.28)) {
+      grantRelic("rel_gem_04");
+      return;
+    }
+    if ((ctx.kind === "inn" || ctx.kind === "shop") && !state.meta.relics.rel_teapot && Math.random() < 0.28) {
+      grantRelic("rel_teapot");
+      return;
+    }
+    if (ctx.kind === "itemshop" && !state.meta.relics.rel_ticket && Math.random() < 0.28) {
+      grantRelic("rel_ticket");
+      return;
+    }
+    if (ctx.kind === "mod" && !state.meta.relics.rel_hammer && Math.random() < 0.30) {
+      grantRelic("rel_hammer");
+    }
+  } else if (trigger === "vending_heal") {
+    if (ctx.kind === "vending" && !state.meta.relics.rel_ticket && Math.random() < 0.22) {
+      grantRelic("rel_ticket");
+      return;
+    }
+    if (!state.meta.relics.rel_clover && Math.random() < 0.24) {
+      grantRelic("rel_clover");
+    }
+  } else if (trigger === "warp") {
+    if (!state.meta.relics.rel_compass && Math.random() < 0.30) {
+      grantRelic("rel_compass");
+    }
+  } else if (trigger === "buddy") {
+    if (!state.meta.relics.rel_charm && Math.random() < 0.30) {
+      grantRelic("rel_charm");
+    }
+  } else if (trigger === "forge") {
+    checkMilestoneRelics();
+    if (!state.meta.relics.rel_hammer && Math.random() < 0.20) {
+      grantRelic("rel_hammer");
+    }
+  } else if (trigger === "battle_win") {
+    const b = ctx.battle;
+    if (b && b.isStageBoss && (state.run.loop || 1) >= 5) {
+      grantRelic("rel_gem_02");
+    }
+    if (b && b.isStageBoss && (state.run.loop || 1) >= 10) {
+      grantRelic("rel_crown");
+    }
+    if (b && b.isMetal && !state.meta.relics.rel_silver && Math.random() < 0.65) {
+      grantRelic("rel_silver");
+    }
+    if (b && b.isBoss && !state.meta.relics.rel_battery && Math.random() < 0.35) {
+      grantRelic("rel_battery");
+    }
+    if (!state.meta.relics.rel_shell && Math.random() < 0.14) {
+      grantRelic("rel_shell");
+    }
+    checkMilestoneRelics();
+  } else if (trigger === "steps") {
+    checkMilestoneRelics();
+  }
+}
+
 const _charSvgCache = {};
 function getCharDef(id) { return CHARACTERS_DB.find(c => c.id === id) || CHARACTERS_DB[0]; }
 function getGiftDef(id) { return GIFT_CHARS_DB.find(g => g.id === id) || GIFT_CHARS_DB[0]; }
 
 function isFavWeapon(charDef, wepDef) {
   if (!charDef || !wepDef || !charDef.favTag) return false;
+  if (charDef.favTag === "ALL") return true;
   if (charDef.favTag === "そっくり") return !!wepDef.mimic;
   return String(wepDef.cat || "").includes(charDef.favTag);
 }
@@ -4532,7 +5070,7 @@ function getEquippedCharInfo(who) {
 function getDexDiscoveryTotal() {
   if (!state || !state.meta) return 2;
   const wepSeen = WEAPONS_DB.filter(w => (getWeaponStatRec(w.id).seen || 0) > 0).length;
-  return Object.keys(state.meta.chars || {}).length + wepSeen + Object.keys(state.meta.giftStats || {}).length;
+  return Object.keys(state.meta.chars || {}).length + wepSeen + Object.keys(state.meta.giftStats || {}).length + getOwnedRelicCount();
 }
 
 function getTotalCharDupes() {
@@ -5558,7 +6096,7 @@ function getWeaponCrushCoins(wepInst) {
 
 function createInitialState() {
   const st = {
-    version: "2.8.3",
+    version: "2.9.0",
     meta: {
       playerName: "あなた",
       gems: INITIAL_GEMS,
@@ -5588,6 +6126,9 @@ function createInitialState() {
       giftStats: {},
       giftGemsTotal: 0,
       weaponStats: {},
+      relics: {},
+      relicStats: { treasureMystery: 0, facilityUses: 0 },
+      relicUnread: false,
       album: []
     },
     run: null,
@@ -5657,6 +6198,9 @@ function migrateStateIfNeeded(st) {
 
   const validWepIds = new Set(WEAPONS_DB.map(w => w.id));
   if (!m.weaponStats || typeof m.weaponStats !== "object") m.weaponStats = {};
+  if (!m.relics || typeof m.relics !== "object") m.relics = {};
+  if (!m.relicStats || typeof m.relicStats !== "object") m.relicStats = { treasureMystery: 0, facilityUses: 0 };
+  if (typeof m.relicUnread !== "boolean") m.relicUnread = false;
   delete m.weapons;
   delete m.equipped;
 
@@ -5713,7 +6257,7 @@ function migrateStateIfNeeded(st) {
   }
   if (!Array.isArray(st.logs)) st.logs = [];
 
-  st.version = "2.8.3";
+  st.version = "2.9.0";
   return st;
 }
 
@@ -5869,6 +6413,7 @@ function recordRealSteps(addedSteps, sourceLabel = "直接入力", memo = "") {
     showToast(`👣 +${cleanSteps.toLocaleString()}歩を記録！次の💎+1まであと${remain}歩`);
   }
 
+  tryTriggerRelicEvent("steps");
   updateAllUI();
   renderStepModalUI();
   saveGame();
@@ -6654,6 +7199,7 @@ function evaluateWeaponInstance(wepInst) {
   const placedList = (inst && Array.isArray(inst.placed)) ? inst.placed : [];
   const plus = Math.max(0, Number(inst && inst.plus) || 0);
   const bCrest = evaluateBuddyCrest();
+  const relB = getRelicBonuses();
 
   const validCells = getValidCells(wepDef.mask);
   const sparkSet = new Set((cir.sparks || []).map(([r, c]) => `${r},${c}`));
@@ -6693,7 +7239,7 @@ function evaluateWeaponInstance(wepInst) {
   const filledCount = Object.keys(cellToItem).length;
   const emptyCount = Math.max(0, validCells.length - filledCount);
   const perfectFit = filledCount === validCells.length && validCells.length > 0;
-  const fitMult = perfectFit ? 1.15 : 1.0;
+  const fitMult = perfectFit ? (1.15 + (relB.fitBonus || 0)) : 1.0;
 
   // 武器＋値が土台（主役）＆OPは味付け：高＋値の道中武器へ気持ちよく換装が回る黄金比！
   const wepPlusAtkMult = 1 + plus * 0.15;
@@ -6729,6 +7275,10 @@ function evaluateWeaponInstance(wepInst) {
       charLvAtkMult *= (1 + dCnt * 0.05);
       charLvHpMult *= (1 + dCnt * 0.03);
       awakeOpBonus = dCnt * 0.025;
+    } else if (cDef.awakeSkill === "relic_scale") {
+      const rCnt = relB.count || 0;
+      charLvAtkMult *= (1 + rCnt * 0.07);
+      charLvHpMult *= (1 + rCnt * 0.04);
     }
   }
 
@@ -6736,20 +7286,21 @@ function evaluateWeaponInstance(wepInst) {
   const favHpMult = favMatch ? (1 + (pPass.favHp || 0.10)) : 1.0;
   const charAtkMult = favAtkMult * (1 + dupes * 0.06) * charLvAtkMult * (1 + (pPass.atkPct || 0) + bCrest.atkPct);
   const charHpMult = favHpMult * (1 + dupes * 0.05) * charLvHpMult;
-  const charCritAdd = (favMatch ? (pPass.favCrit || 5) : 0) + (pPass.critAdd || 0) + bCrest.critAdd;
+  const charCritAdd = (favMatch ? (pPass.favCrit || 5) : 0) + (pPass.critAdd || 0) + bCrest.critAdd + (relB.critAdd || 0) + ((awakened && cDef.awakeSkill === "relic_scale") ? 3 : 0);
 
   const globalOpBonus = (1 + (pPass.allOpBonus || 0) + ((wepDef.mimic && pPass.mimicOpBonus) ? pPass.mimicOpBonus : 0) + bCrest.allOpBonus + awakeOpBonus) * wepPlusOpMult;
 
-  let atkAdd = (cDef.baseAtkBonus || 0);
+  const geminiSparkAwake = (awakened && cDef.awakeSkill === "relic_scale") ? ((relB.count || 0) * 0.07) : 0;
+  let atkAdd = (cDef.baseAtkBonus || 0) + (relB.atkAdd || 0);
   let atkPct = 1.0;
   let critAdd = 0;
   let luckyPowAdd = (pPass.luckyPow || 0) + bCrest.luckyPow;
-  let maxHpAdd = (cDef.baseHpBonus || 0) + bCrest.maxHpAdd;
-  let shieldAdd = (wepDef.baseShield || 0) + (pPass.shieldAdd || 0) + bCrest.shieldAdd;
-  let sparkMultBonus = 1.0 + (wepDef.sparkCircuitBonus || 0) + (pPass.sparkBonus || 0) + bCrest.sparkBonus;
+  let maxHpAdd = (cDef.baseHpBonus || 0) + bCrest.maxHpAdd + (relB.maxHpAdd || 0);
+  let shieldAdd = (wepDef.baseShield || 0) + (pPass.shieldAdd || 0) + bCrest.shieldAdd + (relB.shieldAdd || 0);
+  let sparkMultBonus = 1.0 + (wepDef.sparkCircuitBonus || 0) + (pPass.sparkBonus || 0) + bCrest.sparkBonus + (relB.sparkBonus || 0) + geminiSparkAwake;
   let buddyAtkPct = 0, buddyHits = 0;
   let healOnHit = 0;
-  let winHeal = (pPass.winHeal || 0) + bCrest.winHeal;
+  let winHeal = (pPass.winHeal || 0) + bCrest.winHeal + (relB.winHeal || 0);
   let winCoins = 0;
   let extraHitChance = (pPass.extraHitChance || 0) + bCrest.extraHitChance;
   let mikanCounter = 0;
@@ -6812,8 +7363,8 @@ function evaluateWeaponInstance(wepInst) {
     healOnHit: Math.round(healOnHit),
     winHeal: Math.round(winHeal),
     winCoins: Math.round(winCoins),
-    coinBonus: (wepDef.coinBonus || 0) + (pPass.coinBonus || 0) + bCrest.coinBonus,
-    bossBonus: (wepDef.bossBonus || 0) + bCrest.bossBonus,
+    coinBonus: (wepDef.coinBonus || 0) + (pPass.coinBonus || 0) + bCrest.coinBonus + (relB.coinBonus || 0),
+    bossBonus: (wepDef.bossBonus || 0) + bCrest.bossBonus + (relB.bossBonus || 0),
     regen: (wepDef.regen || 0) + bCrest.regen,
     firstTurnAtk: Math.round(firstTurnAtk),
     firstTurnCrit: Math.round(firstTurnCrit),
@@ -7445,77 +7996,77 @@ function rollDice(fixedNum = null) {
  */
 const TILE_CUTIN_DB = {
   boss: {
-    tier: "epic", ms: 1760, tag: "WARNING!! GOAL BOSS", title: "ゴールBOSS出現!!",
+    tier: "epic", ms: 760, tag: "WARNING!! GOAL BOSS", title: "ゴールBOSS出現!!",
     sub: "ステージ最奥の主が立ちはだかる！", icon: "👑", img: "",
     bg: "linear-gradient(110deg, #450a0a, #991b1b 45%, #78350f)", accent: "#fde047", glow: "rgba(251, 191, 36, 0.72)", sfx: "spark"
   },
   elite: {
-    tier: "epic", ms: 1520, tag: "CAUTION!! MID BOSS", title: "中BOSS 襲来!!",
+    tier: "epic", ms: 760, tag: "CAUTION!! MID BOSS", title: "中BOSS 襲来!!",
     sub: "強敵の気配！油断するな！", icon: "👹", img: "",
     bg: "linear-gradient(110deg, #3b0764, #9f1239 55%, #4c0519)", accent: "#fb7185", glow: "rgba(244, 63, 94, 0.68)", sfx: "spark"
   },
   metal_elite: {
-    tier: "epic", ms: 1560, tag: "ULTRA RARE!!", title: "王メタル降臨!!",
+    tier: "epic", ms: 760, tag: "ULTRA RARE!!", title: "王メタル降臨!!",
     sub: "精算EXP特大チャンス！会心・貫通で仕留めろ！", icon: "💎", img: "",
     bg: "linear-gradient(110deg, #1e293b, #64748b 50%, #334155)", accent: "#f8fafc", glow: "rgba(226, 232, 240, 0.80)", sfx: "perfect"
   },
   metal: {
-    tier: "epic", ms: 1400, tag: "RARE ENCOUNTER!!", title: "ぴかぴかメタル出現!",
+    tier: "epic", ms: 760, tag: "RARE ENCOUNTER!!", title: "ぴかぴかメタル出現!",
     sub: "逃げられる前に倒せば精算EXP爆盛り！", icon: "✨", img: "",
     bg: "linear-gradient(110deg, #1e293b, #475569 50%, #0f172a)", accent: "#e2e8f0", glow: "rgba(226, 232, 240, 0.70)", sfx: "gem"
   },
   treasure: {
-    tier: "epic", ms: 1440, tag: "JACKPOT!!", title: "お宝ボックス発見!!",
+    tier: "epic", ms: 760, tag: "JACKPOT!!", title: "お宝ボックス発見!!",
     sub: "コイン＋高レア野生武器のチャンス！", icon: "🎁", img: "",
     bg: "linear-gradient(110deg, #451a03, #b45309 50%, #713f12)", accent: "#fde047", glow: "rgba(251, 191, 36, 0.72)", sfx: "perfect"
   },
   mod: {
-    tier: "mid", ms: 1240, tag: "MYSTERY SMITH", title: "謎の改造おじさん!",
+    tier: "mid", ms: 760, tag: "MYSTERY SMITH", title: "謎の改造おじさん!",
     sub: "50%で＋3か、それとも－3か…運命のハンマー！", icon: "🛠️", img: "",
     bg: "linear-gradient(110deg, #2e1065, #6b21a8 55%, #7c2d12)", accent: "#e879f9", glow: "rgba(192, 132, 252, 0.62)", sfx: "combo"
   },
   loot: {
-    tier: "mid", ms: 1040, tag: "DRIFT WEAPON", title: "漂流コンテナ発見!",
+    tier: "mid", ms: 760, tag: "DRIFT WEAPON", title: "漂流コンテナ発見!",
     sub: "一期一会の野生武器3択をチェック！", icon: "📦", img: "",
     bg: "linear-gradient(110deg, #064e3b, #047857 55%, #0f172a)", accent: "#34d399", glow: "rgba(52, 211, 153, 0.56)", sfx: "place"
   },
   inn: {
-    tier: "mid", ms: 1080, tag: "TEAHOUSE", title: "島の癒やし茶屋",
+    tier: "mid", ms: 760, tag: "TEAHOUSE", title: "島の癒やし茶屋",
     sub: "温かいお茶とごはんでHP回復♪", icon: "🍵", img: "",
     bg: "linear-gradient(110deg, #14532d, #365314 55%, #0f172a)", accent: "#86efac", glow: "rgba(134, 239, 172, 0.52)", sfx: "gem"
   },
   itemshop: {
-    tier: "mid", ms: 1080, tag: "ITEM SHOP", title: "旅の道具屋",
+    tier: "mid", ms: 760, tag: "ITEM SHOP", title: "旅の道具屋",
     sub: "冒険の切り札アイテムを取り揃え中！", icon: "🎒", img: "",
     bg: "linear-gradient(110deg, #431407, #9a3412 55%, #1c1917)", accent: "#fdba74", glow: "rgba(251, 146, 60, 0.58)", sfx: "place"
   },
   shop: {
-    tier: "mid", ms: 1080, tag: "CAMPFIRE", title: "焚き火の交換所",
+    tier: "mid", ms: 760, tag: "CAMPFIRE", title: "焚き火の交換所",
     sub: "掘り出し物の武器と特製キャンプ鍋！", icon: "⚒️", img: "",
     bg: "linear-gradient(110deg, #451a03, #92400e 55%, #1e1b4b)", accent: "#fbbf24", glow: "rgba(251, 191, 36, 0.55)", sfx: "place"
   },
   buddy: {
-    tier: "mid", ms: 1120, tag: "BUDDY TIME", title: "相棒と作戦会議♪",
+    tier: "mid", ms: 760, tag: "BUDDY TIME", title: "相棒と作戦会議♪",
     sub: "HP回復＆バディきずなアップ！", icon: "🤝", img: "",
     bg: "linear-gradient(110deg, #500724, #9d174d 55%, #3b0764)", accent: "#f9a8d4", glow: "rgba(244, 114, 182, 0.62)", sfx: "combo"
   },
   warp: {
-    tier: "mid", ms: 1000, tag: "TAILWIND WARP", title: "追い風ワープ!!",
+    tier: "mid", ms: 760, tag: "TAILWIND WARP", title: "追い風ワープ!!",
     sub: "一気に先へビューンッと急加速！", icon: "🌀", img: "",
     bg: "linear-gradient(110deg, #083344, #0e7490 55%, #1e3a8a)", accent: "#67e8f9", glow: "rgba(34, 211, 238, 0.65)", sfx: "combo"
   },
   mystery: {
-    tier: "mid", ms: 1120, tag: "MYSTERY EVENT", title: "はてなイベント!",
+    tier: "mid", ms: 760, tag: "MYSTERY EVENT", title: "はてなイベント!",
     sub: "いいことか、びっくりか…何が起きる！？", icon: "❓", img: "",
     bg: "linear-gradient(110deg, #1e1b4b, #4338ca 55%, #312e81)", accent: "#a5b4fc", glow: "rgba(129, 140, 248, 0.60)", sfx: "combo"
   },
   vending: {
-    tier: "light", ms: 880, tag: "LUCKY FIND", title: "自販機の下を覗いた!",
+    tier: "light", ms: 760, tag: "LUCKY FIND", title: "自販機の下を覗いた!",
     sub: "チャリーン！おこづかい発見の予感！", icon: "💰", img: "",
     bg: "linear-gradient(110deg, #1a2e05, #3f6212 55%, #0f172a)", accent: "#bef264", glow: "rgba(132, 204, 22, 0.50)", sfx: "gem"
   },
   heal: {
-    tier: "light", ms: 840, tag: "SPRING HEAL", title: "澄んだ湧き水",
+    tier: "light", ms: 760, tag: "SPRING HEAL", title: "澄んだ湧き水",
     sub: "ひと休みしてHPリフレッシュ♪", icon: "💧", img: "",
     bg: "linear-gradient(110deg, #042f2e, #0f766e 55%, #0c4a6e)", accent: "#5eead4", glow: "rgba(45, 212, 191, 0.52)", sfx: "gem"
   },
@@ -7525,7 +8076,7 @@ const TILE_CUTIN_DB = {
     bg: "linear-gradient(110deg, #1e1024, #581c87 55%, #172554)", accent: "#d8b4fe", glow: "rgba(192, 132, 252, 0.50)", sfx: "snap"
   },
   start: {
-    tier: "light", ms: 840, tag: "BASE CAMP", title: "スタート拠点",
+    tier: "light", ms: 760, tag: "BASE CAMP", title: "スタート拠点",
     sub: "ひと休みして次の冒険へ！", icon: "🚩", img: "",
     bg: "linear-gradient(110deg, #0c4a6e, #1d4ed8 55%, #0f172a)", accent: "#7dd3fc", glow: "rgba(56, 189, 248, 0.52)", sfx: "snap"
   }
@@ -7682,6 +8233,7 @@ function executeTileLanding(tile, fromWarp = false) {
       addLog(`💧 澄んだ湧き水でリフレッシュ！HP満タン＆きずなUP！`, "good");
       showToast(`💧 HP満タン！リフレッシュしてきずなUP！`);
     }
+    tryTriggerRelicEvent("vending_heal", { kind: "heal" });
     updateAllUI();
   } else if (tile.type === "inn") {
     openInnModal();
@@ -7694,6 +8246,7 @@ function executeTileLanding(tile, fromWarp = false) {
     state.run.coins += cGain;
     playSfx("gem");
     addLog(`🎁 お宝ボックス発見！🪙+${cGain} ＆ 高＋値レア野生武器3択！`, "gold");
+    tryTriggerRelicEvent("treasure_mystery", { kind: "treasure" });
     openWeaponPickModal("🎁 キラキラお宝ボックス！", "＋値ボーナス＆高レアが出やすい特別3択だよ！", true);
   } else if (tile.type === "shop") {
     openCampShopModal();
@@ -7712,6 +8265,7 @@ function executeTileLanding(tile, fromWarp = false) {
     ];
     setBuddyQuip(pick(buddyLines));
     addLog(`🤝 ${bInfo.displayName}と作戦会議！HP+${heal}回復 ＆ きずなUP！`, "buddy");
+    tryTriggerRelicEvent("buddy");
     updateAllUI();
   } else if (tile.type === "warp") {
     if (fromWarp) {
@@ -7724,6 +8278,7 @@ function executeTileLanding(tile, fromWarp = false) {
     playSfx("combo");
     addLog(`🌀 追い風ワープ発動！ビューンッと +${jump}マス先へ急加速！`, "gold");
     showToast(`🌀 追い風ワープ！+${jump}マス前進！`);
+    tryTriggerRelicEvent("warp");
     animateMoveSteps(jump, "warp", () => {
       const nextTile = state.run.tiles[state.run.pos];
       updateAllUI();
@@ -7746,8 +8301,10 @@ function executeTileLanding(tile, fromWarp = false) {
     }
     addLog(`💰 自販機の下を覗いた！🪙+${cGain}ゲット${extra}`, "gold");
     showToast(`💰 自販機の下から 🪙+${cGain}${extra ? "＋半額武器!" : "!"}`);
+    tryTriggerRelicEvent("vending_heal", { kind: "vending" });
     updateAllUI();
   } else if (tile.type === "mystery") {
+    tryTriggerRelicEvent("treasure_mystery", { kind: "mystery" });
     const r = Math.random();
     if (r < 0.30) {
       state.run.hp = state.run.maxHp;
@@ -7829,6 +8386,7 @@ function acceptModUncleUpgrade() {
       setBuddyQuip(`あっぶねー！元が+0だから下がらずに済んだなｗ`);
     }
   }
+  tryTriggerRelicEvent("facility", { kind: "mod" });
   updateAllUI(); saveGame();
 }
 
@@ -7913,6 +8471,7 @@ function buyInnService(kind) {
   playSfx("gem");
   addLog(`${p.name}をいただいた！（🪙-${p.cost} ／ HP+${actual}回復${p.shield ? ` ＆ 次戦シールド+${p.shield}` : ""}）`, "good");
   showToast(`${p.name}！HP+${actual}回復${p.shield ? `＆🛡️+${p.shield}` : ""}`);
+  tryTriggerRelicEvent("facility", { kind: "inn" });
   closeModal("modalPick");
   updateAllUI(); saveGame();
 }
@@ -7934,6 +8493,7 @@ function buyRunItem(idx) {
   playSfx("gem");
   addLog(`🎒 道具屋で『${it.icon} ${it.name}』を購入！（🪙-${it.price}）`, "gold");
   showToast(`🎒 『${it.name}』を手に入れた！（残🪙${state.run.coins}）`);
+  tryTriggerRelicEvent("facility", { kind: "itemshop" });
   currentPickCtx.desc = `好きなタイミングで使えるお役立ちアイテムを販売中！（所持 ${state.run.items.length}/${MAX_RUN_ITEMS}個 ／ 残🪙${state.run.coins}）`;
   renderPickModal();
   updateAllUI(); saveGame();
@@ -8268,6 +8828,7 @@ function buyShopWeapon(idx, price, equipNow = true) {
     showToast(`カバンがいっぱいだよ（最大${MAX_WEAPON_BAG}本）`);
     return;
   }
+  tryTriggerRelicEvent("facility", { kind: "shop" });
   chooseWildWeapon(idx, equipNow ? "equip" : "bag", price, false);
 }
 
@@ -8309,6 +8870,7 @@ function buyShopHeal(price) {
   const h = Math.round(state.run.maxHp * 0.6);
   state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
   addLog(`🍲 特製キャンプ鍋で HP+${h} 回復！`, "good");
+  tryTriggerRelicEvent("facility", { kind: "shop" });
   closeModal("modalPick");
   updateAllUI(); saveGame();
 }
@@ -8406,8 +8968,10 @@ function startBattle(kind) {
     moveName = bDef ? bDef.specialMove : "全力ダッシュアタック";
   }
 
-  const startBonusShield = (state.run.buffs && state.run.buffs.nextShield) ? state.run.buffs.nextShield : 0;
-  if (startBonusShield > 0) state.run.buffs.nextShield = 0;
+  const itemStartShield = (state.run.buffs && state.run.buffs.nextShield) ? state.run.buffs.nextShield : 0;
+  if (itemStartShield > 0) state.run.buffs.nextShield = 0;
+  const relicBossShield = isBoss ? (getRelicBonuses().bossStartShield || 0) : 0;
+  const startBonusShield = itemStartShield + relicBossShield;
 
   battle = {
     kind, isBoss, isStageBoss, isMetal,
@@ -8991,6 +9555,8 @@ function winBattle() {
     if (state.run.loop > (wStat.bestLoop || 0)) wStat.bestLoop = state.run.loop;
   }
 
+  tryTriggerRelicEvent("battle_win", { battle: b });
+
   if (b.isStageBoss) {
     state.run.pendingNextStage = true;
     saveGame();
@@ -9022,7 +9588,8 @@ function endRunAndSettleExp(voluntary) {
   state.meta.lastReachedLoop = r.loop;
   const baseExp = 20 + (r.loop - 1) * 50 + r.wins * 12 + r.bossWins * 38 + r.perfectWins * 15;
   const bonusExp = r.bonusExp || 0;
-  const gainExp = baseExp + bonusExp;
+  const relicExpMult = 1 + (getRelicBonuses().expBonus || 0);
+  const gainExp = Math.round((baseExp + bonusExp) * relicExpMult);
 
 
   const applyCharExp = (who, roleLabel) => {
@@ -9125,7 +9692,8 @@ function rollYaminabeEntry() {
   const r = Math.random();
   // ★1(大器晩成): 1.5% / ★5: 2.5% / ★4: 12% / ★3: 34% / ★2(石運び): 50%
   if (r < 0.015) {
-    return { kind: "char", def: pick(CHARACTERS_DB.filter(c => c.rarity === 1)) };
+    const r1Pool = CHARACTERS_DB.filter(c => c.rarity === 1 && (!c.secret || !!(state && state.meta && state.meta.chars && state.meta.chars[c.id])));
+    return { kind: "char", def: pick(r1Pool) };
   }
   if (r < 0.040) {
     return { kind: "char", def: pick(CHARACTERS_DB.filter(c => c.rarity === 5)) };
@@ -9307,10 +9875,18 @@ function equipCharFromBox(who, charId) {
   updateAllUI(); saveGame();
 }
 
+function getVisibleCharacters(role = "all") {
+  return CHARACTERS_DB.filter(c => {
+    if (c.secret && !(state && state.meta && state.meta.chars && state.meta.chars[c.id])) return false;
+    return role === "all" || c.role === role;
+  });
+}
+
 function renderCharGachaSection() {
-  const ownedCnt = Object.keys(state.meta.chars || {}).length;
+  const visAll = getVisibleCharacters("all");
+  const ownedCnt = visAll.filter(c => !!state.meta.chars[c.id]).length;
   const cntEl = document.getElementById("uiOwnedCharCount");
-  if (cntEl) cntEl.textContent = `${ownedCnt}/${CHARACTERS_DB.length}体`;
+  if (cntEl) cntEl.textContent = `${ownedCnt}/${visAll.length}体`;
 
   const fAll = document.getElementById("btnCharFilAll");
   const fP = document.getElementById("btnCharFilP");
@@ -9322,7 +9898,7 @@ function renderCharGachaSection() {
   const grid = document.getElementById("charGrid");
   if (!grid) return;
 
-  const filtered = CHARACTERS_DB.filter(c => charFilter === "all" || c.role === charFilter);
+  const filtered = getVisibleCharacters(charFilter);
   filtered.sort((a, b) => {
     const oa = state.meta.chars[a.id] ? 1 : 0;
     const ob = state.meta.chars[b.id] ? 1 : 0;
@@ -9500,11 +10076,12 @@ function calcForgeProbability(eqInst, baitInst, opItem, targetMode) {
   const pityBonus = pityStacks * 5;
   const feedBonus = (targetMode === "feed") ? 8 : 0;
   const itemBonus = Math.max(0, Number(state.run.buffs && state.run.buffs.forgeBoost) || 0);
+  const relicBonus = getRelicBonuses().inheritBonus || 0;
 
-  const total = clamp(base + sameSpeciesBonus + charBonus + pityBonus + feedBonus + itemBonus, 5, 100);
+  const total = clamp(base + sameSpeciesBonus + charBonus + pityBonus + feedBonus + itemBonus + relicBonus, 5, 100);
   return {
     total, base, sameSpeciesBonus, charBonus, charName: pChar ? pChar.name : "",
-    pityStacks, pityBonus, feedBonus, itemBonus
+    pityStacks, pityBonus, feedBonus, itemBonus, relicBonus
   };
 }
 
@@ -10090,6 +10667,7 @@ function performForgeInheritConfirmed() {
     setBuddyQuip(`くそっ、惜しかったな……！でも腕は上がったぞ、次は継承率+${nextPityPct}%で絶対通そうぜ！`);
   }
 
+  tryTriggerRelicEvent("forge");
   updateAllUI();
   saveGame();
 }
@@ -10503,7 +11081,8 @@ function renderForgePanelContent(curEv) {
       prob.charBonus ? `<span class="badge badge-gold">${prob.charName} +${prob.charBonus}%</span>` : "",
       prob.pityBonus ? `<span class="badge badge-red">失敗蓄積(${prob.pityStacks}回) +${prob.pityBonus}%</span>` : "",
       prob.feedBonus ? `<span class="badge badge-purple">重ね強化 +${prob.feedBonus}%</span>` : "",
-      prob.itemBonus ? `<span class="badge badge-cyan">🪨 職人の砥粉 +${prob.itemBonus}%</span>` : ""
+      prob.itemBonus ? `<span class="badge badge-cyan">🪨 職人の砥粉 +${prob.itemBonus}%</span>` : "",
+      prob.relicBonus ? `<span class="badge badge-gold">🏺 おたから +${prob.relicBonus}%</span>` : ""
     ].filter(Boolean).join(" ");
 
     const oilCnt = (state.run.items || []).filter(x => x.itemId === "forge_oil").length;
@@ -10663,6 +11242,126 @@ function switchDexCat(cat) {
   renderDexSection();
 }
 
+
+function renderRelicSection() {
+  if (!state || !state.meta) return;
+  const ownedTotal = getOwnedRelicCount();
+  const syncCnt = getGeminiSyncCount();
+  const syncPct = syncCnt * 20;
+  const relB = getRelicBonuses();
+  const unlockedGemini = !!(state.meta.chars && state.meta.chars["hero_r1_gemini"]);
+
+  const cntBadge = document.getElementById("relicCountBadge");
+  if (cntBadge) cntBadge.textContent = `${ownedTotal} / ${RELICS_DB.length}発見`;
+
+  const sumEl = document.getElementById("relicSummaryBox");
+  if (sumEl) {
+    const chips = [];
+    if (relB.atkAdd) chips.push(`<span class="badge badge-gold">ATK +${relB.atkAdd}</span>`);
+    if (relB.maxHpAdd) chips.push(`<span class="badge badge-green">最大HP +${relB.maxHpAdd}</span>`);
+    if (relB.critAdd) chips.push(`<span class="badge badge-cyan">会心 +${relB.critAdd}%</span>`);
+    if (relB.shieldAdd) chips.push(`<span class="badge badge-blue">毎T🛡️+${relB.shieldAdd}</span>`);
+    if (relB.bossStartShield) chips.push(`<span class="badge badge-blue">BOSS1T🛡️+${relB.bossStartShield}</span>`);
+    if (relB.sparkBonus) chips.push(`<span class="badge badge-gold">⚡奥義 +${Math.round(relB.sparkBonus * 100)}%</span>`);
+    if (relB.fitBonus) chips.push(`<span class="badge badge-gold">FIT +${Math.round(relB.fitBonus * 100)}%</span>`);
+    if (relB.inheritBonus) chips.push(`<span class="badge badge-purple">鍛冶 +${relB.inheritBonus}%</span>`);
+    if (relB.winHeal) chips.push(`<span class="badge badge-green">勝利💚+${relB.winHeal}</span>`);
+    if (relB.coinBonus) chips.push(`<span class="badge badge-gold">🪙+${Math.round(relB.coinBonus * 100)}%</span>`);
+    if (relB.bossBonus) chips.push(`<span class="badge badge-red">BOSS特効+${Math.round(relB.bossBonus * 100)}%</span>`);
+    if (relB.expBonus) chips.push(`<span class="badge badge-purple">精算EXP+${Math.round(relB.expBonus * 100)}%</span>`);
+
+    sumEl.innerHTML = `
+      <div style="font-size:10.5px; color:#93c5fd; font-weight:800; margin-bottom:5px;">✨ 現在常時発動中の永続おたからパッシブ</div>
+      <div class="row-gap" style="gap:4px;">${chips.length ? chips.join("") : `<span style="color:var(--text-muted);">まだおたからを発見していません。冒険して島の遺物を探そう！</span>`}</div>`;
+  }
+
+  const termEl = document.getElementById("syncTerminalBox");
+  if (termEl) {
+    termEl.classList.toggle("is-complete", syncCnt >= 5);
+    const keyRelics = RELICS_DB.filter(r => r.geminiKey);
+    const logsHtml = keyRelics.map(r => {
+      const own = !!state.meta.relics[r.id];
+      return own
+        ? `<div class="sync-log-line"><b>[${r.seq}/5 解読済]</b> ${r.syncLine}</div>`
+        : `<div class="sync-log-line is-locked">[${r.seq}/5 暗号化] ……▒░▓ 信号微弱 ▓░▒……</div>`;
+    }).join("");
+
+    const cardsHtml = keyRelics.map(r => {
+      const own = state.meta.relics[r.id];
+      if (!own) {
+        return `
+          <div class="relic-card is-gemkey is-locked">
+            <div class="row-between">
+              <strong style="color:var(--text-muted);">📡 同期遺物 #${r.seq}</strong>
+              <span class="badge">未発見</span>
+            </div>
+            <div style="font-size:9.8px; color:#7dd3fc; line-height:1.45;">${r.hint}</div>
+          </div>`;
+      }
+      return `
+        <div class="relic-card is-gemkey is-owned">
+          <div class="row-between">
+            <strong style="color:#e0f2fe;">${r.icon} ${r.name}</strong>
+            <span class="badge badge-cyan">同期+20%</span>
+          </div>
+          <div style="font-size:10px; color:#fde047; font-weight:800;">✨ ${r.effectText}</div>
+          <div style="font-size:9.2px; color:var(--text-muted);">発見：${own.gotAt || "取得済"}</div>
+        </div>`;
+    }).join("");
+
+    const unlockStrip = unlockedGemini
+      ? `<div style="margin-top:7px; padding:6px 8px; border-radius:8px; background:rgba(56,189,248,0.16); border:1px solid #38bdf8; font-size:10.5px; color:#e0f2fe;" class="row-between">
+           <span>💠 <b>★1 じぇみー</b> 合流済！（闇鍋ガチャ★1枠にも混入中！）</span>
+           <button class="btn-sm btn-primary" onclick="openDexDetail('hero','hero_r1_gemini')">詳細</button>
+         </div>`
+      : `<div style="font-size:10px; color:#bae6fd; margin-top:5px;">※ 同期遺物を5つすべて集めると、通信の主が<b>隠しプレイアブルキャラ</b>として合流するよ！</div>`;
+
+    termEl.innerHTML = `
+      <div class="row-between">
+        <strong style="font-size:12px; color:${syncCnt >= 5 ? "#fde047" : "#7dd3fc"};">📡 未確認通信・同期ターミナル</strong>
+        <span class="badge ${syncCnt >= 5 ? "badge-gold" : "badge-cyan"}">同期率 ${syncPct}% (${syncCnt}/5)</span>
+      </div>
+      <div class="bar-bg" style="height:8px; margin-top:6px;">
+        <div class="bar-fill bar-step" style="width:${syncPct}%;"></div>
+      </div>
+      <div class="sync-log-box">${logsHtml}</div>
+      ${unlockStrip}
+      <div class="relic-grid" style="margin-top:8px;">${cardsHtml}</div>`;
+  }
+
+  const normals = RELICS_DB.filter(r => !r.geminiKey);
+  const normalOwned = normals.filter(r => !!state.meta.relics[r.id]).length;
+  const nBadge = document.getElementById("relicNormalBadge");
+  if (nBadge) nBadge.textContent = `${normalOwned} / ${normals.length}`;
+
+  const nGrid = document.getElementById("relicNormalGrid");
+  if (nGrid) {
+    const sorted = [...normals].sort((a, b) => (state.meta.relics[b.id] ? 1 : 0) - (state.meta.relics[a.id] ? 1 : 0));
+    nGrid.innerHTML = sorted.map(r => {
+      const own = state.meta.relics[r.id];
+      if (!own) {
+        return `
+          <div class="relic-card is-locked">
+            <div class="row-between">
+              <strong style="color:var(--text-muted);">❓ ？？？</strong>
+              <span class="badge">未発見</span>
+            </div>
+            <div style="font-size:9.8px; color:#94a3b8; line-height:1.45;">💡 ${r.hint}</div>
+          </div>`;
+      }
+      return `
+        <div class="relic-card is-owned">
+          <div class="row-between">
+            <strong style="color:#fef3c7;">${r.icon} ${r.name}</strong>
+            <span class="badge badge-gold">所持</span>
+          </div>
+          <div style="font-size:10.2px; color:#86efac; font-weight:800;">✨ ${r.effectText}</div>
+          <div style="font-size:9.2px; color:var(--text-muted);">発見：${own.gotAt || "取得済"}</div>
+        </div>`;
+    }).join("");
+  }
+}
+
 function renderDexSection() {
   if (!state || !state.meta) return;
   document.querySelectorAll("#dexCatTabs .dex-cat-tab").forEach(b => {
@@ -10676,7 +11375,7 @@ function renderDexSection() {
 
   if (dexCat === "hero" || dexCat === "buddy") {
     const role = dexCat === "hero" ? "player" : "buddy";
-    const list = CHARACTERS_DB.filter(c => c.role === role);
+    const list = getVisibleCharacters(role);
     const ownedCnt = list.filter(c => !!state.meta.chars[c.id]).length;
     if (titleEl) titleEl.textContent = dexCat === "hero" ? "🗡️ メインキャラ図鑑（タップで詳細）" : "✨ 世界の神話バディ図鑑（タップで詳細）";
     if (dexBadge) dexBadge.textContent = `${ownedCnt} / ${list.length}体`;
@@ -10982,10 +11681,15 @@ function openDexDetail(kind, id) {
 
 function switchStatusSub(sub) {
   statusSubTab = sub;
+  if (sub === "relic" && state && state.meta && state.meta.relicUnread) {
+    state.meta.relicUnread = false;
+    updateNavBadges();
+    saveGame();
+  }
   document.querySelectorAll("#statusSubTabs .sub-tab").forEach(b => {
     b.classList.toggle("active", b.dataset.sub === sub);
   });
-  ["circuit", "album", "dex", "mission", "log"].forEach(k => {
+  ["circuit", "relic", "album", "dex", "mission", "log"].forEach(k => {
     const el = document.getElementById("subView-" + k);
     if (el) el.style.display = (k === sub) ? "block" : "none";
   });
@@ -11095,6 +11799,9 @@ function renderStatusPreview() {
     }
   }
 
+  // 永続おたから＆同期通信レンダリング
+  renderRelicSection();
+
   // キャラ・武器・OP 図鑑レンダリング
   renderDexSection();
 
@@ -11178,13 +11885,16 @@ function updateNavBadges() {
   if (bDa) bDa.classList.toggle("show", hasDailyTodoToday());
 
   const claimable = getClaimableMissionCount();
+  const relicNew = !!(state.meta && state.meta.relicUnread);
   const bSt = document.getElementById("badgeStatus");
   if (bSt) {
-    bSt.textContent = claimable > 9 ? "9+" : String(claimable);
-    bSt.classList.toggle("show", claimable > 0);
+    bSt.textContent = claimable > 0 ? (claimable > 9 ? "9+" : String(claimable)) : "!";
+    bSt.classList.toggle("show", claimable > 0 || relicNew);
   }
   const dotM = document.getElementById("dotMission");
   if (dotM) dotM.classList.toggle("show", claimable > 0);
+  const dotR = document.getElementById("dotRelic");
+  if (dotR) dotR.classList.toggle("show", relicNew);
 }
 
 function updateAllUI() {
@@ -11218,13 +11928,23 @@ function updateAllUI() {
   if (sMSub) sMSub.textContent = claimableM > 0 ? `🏆 受取可能ミッション ${claimableM}件!` : "回路・殿堂・実績・ログ";
   const sDexSub = document.getElementById("sheetDexSub");
   if (sDexSub) {
-    const cCnt = Object.keys(state.meta.chars || {}).length;
+    const visChars = getVisibleCharacters("all");
+    const cCnt = visChars.filter(c => !!state.meta.chars[c.id]).length;
     const wCnt = WEAPONS_DB.filter(w => (getWeaponStatRec(w.id).seen || 0) > 0).length;
-    sDexSub.textContent = `キャラ${cCnt}/${CHARACTERS_DB.length}・武器${wCnt}/${WEAPONS_DB.length}・OP${OPS_DB.length}`;
+    sDexSub.textContent = `キャラ${cCnt}/${visChars.length}・武器${wCnt}/${WEAPONS_DB.length}・OP${OPS_DB.length}`;
   }
 
   const sDSub = document.getElementById("sheetDailySub");
   if (sDSub) sDSub.textContent = hasDailyTodoToday() ? "✨ 本日の未チェックあり！" : "本日のチェックは順調◎";
+
+  const relTot = getOwnedRelicCount();
+  const relSync = getGeminiSyncCount();
+  const sRelTtl = document.getElementById("sheetRelicTtl");
+  const sRelSub = document.getElementById("sheetRelicSub");
+  if (sRelTtl) sRelTtl.textContent = `永続おたから＆未確認通信 (${relTot}/${RELICS_DB.length})`;
+  if (sRelSub) sRelSub.textContent = state.meta.chars["hero_r1_gemini"]
+    ? `💠 じぇみー合流済!!（永続おたから ${relTot}/${RELICS_DB.length} 発動中）`
+    : `📡 同期率 ${relSync * 20}% (${relSync}/5) ／ 集めるほど永続パッシブ強化！`;
 
   const sSetTtl = document.getElementById("sheetSettingsTtl");
   if (sSetTtl) sSetTtl.textContent = `設定（👤 ${state.meta.playerName || "あなた"}）`;
@@ -11384,6 +12104,7 @@ window.onload = function () {
     } else {
       initFreshBootState();
     }
+    checkMilestoneRelics({ silent: true });
     updateAllUI();
     setInterval(saveGame, 25000);
 
