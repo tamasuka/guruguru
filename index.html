@@ -1,36 +1,32 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.5.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.7.0
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.5.0 引き継ぎ書）】
+  【現行システム構成（v2.7.0 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
-     - 被りは自動重ね限界突破（最大+20凸）。バディ神様は固定能力＋BOSS割り込み専用奥義を持つ概念礼装として機能
-  2. ⚔️ 丸腰スタート＆一期一会の野生武器ドロップ＆高＋値インフレ
+     - 被りは自動重ね限界突破（最大+20凸）。バディ神様は固定能力＋装備武器＋値共鳴(＋1ごとに援護+5%)＋BOSS割り込み専用奥義を持つ概念礼装
+  2. ⚔️ 丸腰スタート＆一期一会の野生武器ドロップ＆高＋値換装バランス
      - 毎ラン丸腰の初期武器（棒+0／おたま+0）から出発。道中で高＋値＆天然⚡＆初期OP溶接済みの野生武器が一期一会でドロップ（引き直しなし）
-     - ドロップ時に現装備へのおすすめOPバッジ＆大幅ATK UP演出を表示
-     - ステージが進むほど＋値が上昇し、基礎ATKと全OP効果倍率(1+plus×8%)を同時に押し上げる
-     - 持ち歩き武器カバン（装備1＋控え4本）。装備中＆カバン内ともに発動中⚡奥義内容を一覧表示。砕いた累計本数は武器図鑑に永続記録（10本ごとにレア⚡率+0.3%・上限+3%）
+     - 武器の基礎ATK＆＋値（×(1+plus×16%)+plus×3、HP+plus×5）が土台となり、OPは味付け・ビルド個性・⚡奥義の役割
+     - ドロップ＆カバン内で「おすすめOP」の該当ピル自体を🔥ハイライト表示。カバン満杯時の装備持ち替えには旧装備粉砕の確認モーダル付き
+     - 持ち歩き武器カバン（装備1＋控え4本）。砕いた累計本数は武器図鑑に永続記録（10本ごとにレア⚡率+0.3%・上限+3%）
   3. 🔥 2D鍛冶台：OP合成（素材武器粉砕＆確率溶接）
-     - カバンの素材武器をブッ壊して装備武器の空きマスへ座標＆90°回転指定でOP合成（盤面の同名+2／同形+1重ねレベル強化も可・確認モーダル付き）
-     - 選択中OPの詳細カード・コンボ発動お知らせ・盤面上の共鳴相手ハイライト表示に対応
+     - カバンの素材武器を砕いて装備武器の空きマスへ座標＆90°回転指定でOP合成（盤面の同名+2／同形+1重ねレベル強化は確認モーダル付き）
+     - 格上（素材＋値＞装備＋値）の合成時のみ＋値おすそ分け（差分の25%・最低+1）、同格以下はOP合成のみ
      - 成功率：基礎(★1:82%〜★5:45%) + 同種構造(+10%) + シオン(+12%) + 重ね(+8%) + 🪨職人の砥粉(+20%) + 失敗蓄積(1回ごと+5%)
-     - 成否問わず素材武器は粉砕＆図鑑カウント+1。失敗時は屑鉄コイン救済＆次回継承率+5%蓄積
   4. 🎲 縦長26マス冒険＆オートバトル＆1タップ割り込み奥義
      - 🚩スタート(0)→🏁ゴールBOSS(25)の無限ステージ制＋特殊マップ5種（メタル島／お宝／モンハウ／そっくり市場／温泉島）
-     - 冒険タブ下部はメインキャラ中心の広々カード＋スリムなバディ救援バーに整理
-     - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種：回復・ダブル・ぴったり・おまもり・ラッキーお香・🪨職人の砥粉）／🛠️改造おじさん（50%で武器+3／失敗-3博打）
-     - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火（リアルタイム火力試算でおすすめ側を発光表示）
+     - 敵ATKカーブ＆BOSSスペシャル技倍率(×1.95)を耐久バランスに最適化。ゴールBOSS撃破後の次ステージ待機フラグもセーブ永続化
+     - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種）／🛠️改造おじさん（50%で武器+3／失敗-3博打）
+     - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火（リアルタイム試算でおすすめ発光表示）
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
-  - v2.5.0：BOSS割り込み奥義の予想試算＆おすすめ発光表示／改造おじさんのバランス調整（OP強化廃止＆50%で武器＋値+3 or -3の半丁博打化）
-  - v2.4.0：OP合成へ名称統一／装備＆カバンで発動奥義を即時表示／合成時コンボお知らせ＆OP詳細視認性UP／同形重ねレベル強化の確認モーダル／冒険タブのバディをスリム救援バー化／ドロップおすすめOPバッジ＆ATK UP強調／引き直し全廃（一期一会化＆ソラ調整）
-  - v2.3.0 (Step 4)：コード大掃除＆未使用旧システム撤去／画面バージョン極小表記／道具屋に「🪨職人の砥粉(鍛冶+20%)」追加
-  - v2.2.0 (Step 3)：2D鍛冶台（OP確率合成・重ね強化・失敗+5%蓄積）実装
-  - v2.1.0 (Step 2)：丸腰スタート＆野生武器ドロップ＆武器カバン＆高＋値インフレ実装
-  - v2.0.0 (Step 1)：新セーブキー刷新／歩数闇鍋ガチャ＆神話バディ概念礼装化＆読み応え図鑑実装
-  - v0.1〜v1.1.1：26マス外周ループ・歩数変換・デイリー・茶屋＆道具屋・OP47種・殿堂入りアルバムの基礎構築
+  - v2.7.0：バディ神様の装備武器＋値共鳴(+5%/+1)実装／敵ATK・BOSSスペシャル技(×1.95)＆武器＋値HP(×5)の耐久バランス調整／カバン満杯時の装備換装確認モーダル／ゴールBOSS撃破後リロード対策(pendingNextStage永続化)／おすすめOPピル個別ハイライト／旧名残テキスト＆セーブ復旧掃除
+  - v2.6.0：全47種OPの全体ナーフ＆乗算倍率引き締め／格下OP合成のおまけ＋値廃止／v260クリーンセーブ刷新
+  - v2.5.0：BOSS割り込み奥義の予想試算＆おすすめ発光表示／改造おじさんの半丁博打化（+3 or -3）
+  - v2.4.0：OP合成へ名称統一／発動奥義即時表示／コンボお知らせ＆OP詳細カード／重ね確認モーダル／バディ救援スリムバー／おすすめOPバッジ＆ATK UP強調／引き直し全廃
   ---------------------------------------------------------------------------
   【Antigravity移行＆差し替えポイント】
   - マスターデータ分離候補：WEAPONS_DB / CHARACTERS_DB / GIFT_CHARS_DB / OPS_DB / ITEMS_DB / STAGE_THEMES / BIOMES_DB
@@ -38,14 +34,14 @@
   - ドット絵アニメ差し替えフック：
       * マップ移動ピン：[data-sprite-role="map-pin"][data-anim="idle|walk|warp"]
       * バトル舞台(#btArena)：[data-sprite-role="player|buddy|rival"][data-anim="idle|attack|attack-left|hit|win"]
-  - 現行セーブキー：nanahana_loop_v200_save（v2.0.0〜v2.5.0完全互換）
+  - 現行セーブキー：nanahana_loop_v260_save（v2.6.0〜v2.7.0完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.5.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.7.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -323,7 +319,7 @@
     background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), var(--bg-card));
     box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
   }
-  /* ===== v2.2.0 Step 3：2D鍛冶台＆OP確率移植スタイル ===== */
+  /* ===== 2D鍛冶台＆OP合成スタイル ===== */
   .board-wrap.forge-active {
     border: 2px solid #f97316;
     box-shadow: 0 0 20px rgba(249, 115, 22, 0.38), inset 0 0 18px rgba(249, 115, 22, 0.12);
@@ -550,6 +546,17 @@
     background: rgba(251, 191, 36, 0.24);
     border: 1px solid #fde047;
     color: #fef08a;
+  }
+  .badge-op-hot {
+    background: linear-gradient(90deg, rgba(190, 24, 93, 0.45), rgba(124, 58, 237, 0.42));
+    border-color: #f472b6;
+    color: #fdf2f8;
+    box-shadow: 0 0 7px rgba(244, 114, 182, 0.48);
+  }
+  .badge-op-feed {
+    background: rgba(168, 85, 247, 0.30);
+    border-color: #d8b4fe;
+    color: #f5d0fe;
   }
   .rec-badge-mimic {
     display: inline-flex;
@@ -2250,7 +2257,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.5.0</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.7.0</span>
       </div>
     </div>
   </header>
@@ -2642,7 +2649,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.5.0</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.7.0</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -2990,14 +2997,14 @@
       <strong>🎁 2. デイリーごほうびボーナス（毎朝5:00リセット）</strong><br>
       下部メニューの「🎁 デイリー」から、草・魚・豆チェック・タイムスケジュール＆あいうべチェック（基準時刻から自動計算＆カウントダウン付き全10枠）・ぽかぽかボーナス（無料単発ガチャ権）・汎用ごほうびボタン①（回数無制限）＆②（初回のみごほうび・2回目以降は記録のみ＋前回からの経過時間表示）で毎日楽しく記録＆ご褒美を受け取れます！<br><br>
       <strong>🌌 3. 歩数闇鍋ガチャ（冒険者＆世界の神話バディ概念礼装）</strong><br>
-      ・歩数やデイリーで貯めた💎石で<b>メインキャラ</b>と固定能力＆専用奥義を持つ<b>世界の神話バディ</b>を召喚！<br>
+      ・歩数やデイリーで貯めた💎石で<b>メインキャラ</b>と固定能力＆専用奥義を持つ<b>世界の神話バディ</b>を召喚！（装備武器の＋値に応じてバディ援護も＋5%ずつ共鳴強化！）<br>
       ・★2は石運びキャラが<b>💎+10お返し</b>！激レア<b>★1(1.5%)</b>は育成が大変だけど<b>Lv.10覚醒</b>で★5を超える規格外へ大化け！<br><br>
       <strong>⚔️ 4. 野生武器ドロップ＆高＋値インフレ＆🔥 2D鍛冶台</strong><br>
       ・毎ラン丸腰の初期武器から出発！道中で<b>高＋値＆天然⚡＆初期OP溶接済みの野生武器</b>がボロボロ落ちます。<br>
       ・ステージが進むほど＋値が大きく伸び、<b>＋値そのものが基礎ATKと全OP倍率を押し上げる</b>ため、奥で拾った高＋値の日用品へ乗り換えてさらに改造していくハクスラが熱い！<br>
       ・<b>🔥 2D鍛冶台（OP合成）</b>：カバンの控え武器から好きなOPを選び、装備中武器の<b>空きマスへ座標＆回転指定で確率合成</b>（盤面の同名+2／同形+1の重ねレベル強化もOK！）。<br>
       ・素材武器は成否に関わらず必ず粉々に砕け散り図鑑に刻まれますが、<b>失敗するごとに次回成功率 +5% が蓄積</b>！（同種構造+10%、シオン編成+12%、道具屋の<b>🪨 職人の砥粉で+20%</b>！）<br>
-      ・<b>⚡スパークマス倍率</b>（1マス×1.0 / 2マス×1.5 / 3マス×2.0…）・<b>✨PERFECT FIT!! (+25%)</b>・<b>🔗隣接シナジー</b>・<b>🎭そっくり2倍</b>・<b>🏛️殿堂入りアルバム</b>も健在！<br><br>
+      ・<b>⚡スパークマス倍率</b>（1マス×1.0 / 2マス×1.5 / 3マス×2.0…）・<b>✨PERFECT FIT!! (+15%)</b>・<b>🔗隣接シナジー(+12%×最大3)</b>・<b>🎭そっくり1.5倍</b>・<b>🏛️殿堂入りアルバム</b>も健在！<br><br>
       <strong>🎲 5. 縦長26マス冒険＆オートバトル＆1タップ割り込み奥義</strong><br>
       ・🚩スタート(0)から🏁ゴールBOSS(25)を目指し、特殊マップ（✨メタル島／🎁お宝ハウス／👹モンスターハウス／🎭そっくり市場／♨️温泉島）や🍵茶屋・🎒道具屋・🛠️改造おじさんを攻略！<br>
       ・BOSSがスペシャル技の合図を出した時だけ<b>「メイン武器の⚡回路」か「バディ神様の専用奥義」</b>を1タップで割り込み点火できます！<br>
@@ -3084,9 +3091,8 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.5.0";
-const SAVE_KEY = "nanahana_loop_v200_save"; // v2.0.0〜v2.3.0 共通セーブキー
-const LEGACY_SAVE_KEYS = [];
+const APP_VERSION = "v2.7.0";
+const SAVE_KEY = "nanahana_loop_v260_save"; // v2.6.0 クリーン刷新セーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
 const INITIAL_GEMS = 150;                  // 初期プレゼント（3回分）
@@ -3213,7 +3219,6 @@ function toggleSound() {
 }
 
 const DEFAULT_P_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#1e3a8a'/><circle cx='50' cy='42' r='22' fill='#fde68a'/><circle cx='42' cy='38' r='3' fill='#1e293b'/><circle cx='58' cy='38' r='3' fill='#1e293b'/><path d='M43 49 Q50 55 57 49' stroke='#1e293b' stroke-width='3' fill='none'/><path d='M25 90 Q50 65 75 90' fill='#60a5fa'/></svg>`);
-const DEFAULT_B_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#831843'/><circle cx='50' cy='42' r='22' fill='#fbcfe8'/><circle cx='42' cy='38' r='3' fill='#1e293b'/><circle cx='58' cy='38' r='3' fill='#1e293b'/><path d='M42 48 Q50 56 58 48' stroke='#1e293b' stroke-width='3' fill='none'/><path d='M25 90 Q50 65 75 90' fill='#f472b6'/></svg>`);
 
 function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -3346,7 +3351,7 @@ const WEAPONS_DB = [
   {
     id:"gear_04", name:"ホウキ（？）", stars:2, cat:"そっくり日用品", mimic:true,
     baseAtk:11, baseHp:14, hits:1, crit:12,
-    desc:"【そっくり】2×4の8マス盤面。そっくりOPが出やすく効果2倍！",
+    desc:"【そっくり】2×4の8マス盤面。そっくりOPが出やすく効果1.5倍！",
     mask: [
       [1,1,1,1],
       [1,1,1,1]
@@ -3355,7 +3360,7 @@ const WEAPONS_DB = [
   {
     id:"gear_05", name:"段ボール盾", stars:2, cat:"日用品", mimic:false,
     baseAtk:9, baseHp:36, hits:1, crit:4,
-    desc:"最大HPが高い守りの9マス盤面。バディに持たせて鉄壁ガード役にも。",
+    desc:"最大HPが高い守りの9マス盤面。しぶとく耐えてBOSS戦を粘り抜く堅実派。",
     mask: [
       [1,1,1],
       [1,1,1],
@@ -3365,7 +3370,7 @@ const WEAPONS_DB = [
   {
     id:"gear_06", name:"ヌヌ剣", stars:3, cat:"そっくり刀剣", mimic:true,
     baseAtk:14, baseHp:18, hits:2, crit:11,
-    desc:"【そっくり・二回攻撃】左右に分かれた10マス変則盤面！そっくりOP効果2倍！",
+    desc:"【そっくり・二回攻撃】左右に分かれた10マス変則盤面！そっくりOP効果1.5倍！",
     mask: [
       [1,1,0,1,1],
       [1,1,1,1,1],
@@ -3414,7 +3419,7 @@ const WEAPONS_DB = [
   {
     id:"gear_11", name:"消防車", stars:4, cat:"乗物", mimic:false,
     baseAtk:30, baseHp:40, hits:1, crit:8,
-    desc:"【超高ATK】四隅欠けの12マス！バディに持たせると頼もしさ満点。",
+    desc:"【超高ATK】四隅欠けの12マス！圧倒的な基礎火力と頑丈さで敵を蹴散らすエース。",
     mask: [
       [0,1,1,0],
       [1,1,1,1],
@@ -3425,7 +3430,7 @@ const WEAPONS_DB = [
   {
     id:"gear_12", name:"グングニョル", stars:4, cat:"そっくり神話", mimic:true,
     baseAtk:22, baseHp:24, hits:1, crit:15, slipThrough:true,
-    desc:"【そっくり・シールドすり抜け】十字型12マス。ふしぎパワーでそっくりOP効果2倍！",
+    desc:"【そっくり・シールドすり抜け】十字型12マス。ふしぎパワーでそっくりOP効果1.5倍！",
     mask: [
       [0,1,1,0,0],
       [1,1,1,1,1],
@@ -3447,7 +3452,7 @@ const WEAPONS_DB = [
   {
     id:"gear_14", name:"□トの剣", stars:5, cat:"そっくり刀剣", mimic:true,
     baseAtk:26, baseHp:32, hits:1, crit:16, coinBonus:0.4,
-    desc:"【伝説そっくり】14マスの広大盤面！そっくりOP効果2倍＆獲得コイン+40%！",
+    desc:"【伝説そっくり】14マスの広大盤面！そっくりOP効果1.5倍＆獲得コイン+40%！",
     mask: [
       [0,1,1,0],
       [1,1,1,1],
@@ -3491,7 +3496,7 @@ const WEAPONS_DB = [
   {
     id:"gear_18", name:"マサムネ（鶏むね肉）", stars:3, cat:"そっくり日用品", mimic:true,
     baseAtk:15, baseHp:32, hits:1, crit:10, regen:7,
-    desc:"【そっくり・毎T回復+7】高タンパクの10マス盤面！そっくりOP効果2倍！",
+    desc:"【そっくり・毎T回復+7】高タンパクの10マス盤面！そっくりOP効果1.5倍！",
     mask: [
       [0,1,1,1],
       [1,1,1,1],
@@ -4325,389 +4330,389 @@ const OPS_DB = [
   {
     id:"part_01", name:"くまさん模様の", namePos:"pre", short:"くま", stars:3, color:"#b45309", tags:["パワフル"],
     cells:[[0,0]],
-    desc:"ATK+7 ＆ ⚡奥義倍率+20%",
-    sparkDesc:"くまさん全力ぽんぽん（ATK×1.1倍）",
-    stat:{ atk:7, sparkBoost:0.20 },
-    sparkEffect:{ type:"pop", mult:1.1 }
+    desc:"ATK+3 ＆ ⚡奥義倍率+12%",
+    sparkDesc:"くまさん全力ぽんぽん（ATK×1.05倍）",
+    stat:{ atk:3, sparkBoost:0.12 },
+    sparkEffect:{ type:"pop", mult:1.05 }
   },
   {
     id:"part_02", name:"草", namePos:"suf", short:"草", stars:2, color:"#16a34a", tags:["パワフル"],
     cells:[[0,0]],
-    desc:"ATK+9（末尾に「草」が生える1マス定番パーツ！）",
-    sparkDesc:"大草原アタック（ATK×1.05倍）",
-    stat:{ atk:9 },
-    sparkEffect:{ type:"pop", mult:1.05 }
+    desc:"ATK+3（末尾に「草」が生える1マス定番パーツ！）",
+    sparkDesc:"大草原アタック（ATK×1.0倍）",
+    stat:{ atk:3 },
+    sparkEffect:{ type:"pop", mult:1.0 }
   },
   {
     id:"part_03", name:"やや湿った", namePos:"pre", short:"湿り", stars:2, color:"#2563eb", tags:["パワフル","もふもふ"],
     cells:[[0,0]],
-    desc:"ATK+5 / シールド+8（絶妙な手触りの1マス接頭辞）",
-    sparkDesc:"しっとり水しぶき（ATK×0.8倍）＆シールド+18",
-    stat:{ atk:5, shield:8 },
-    sparkEffect:{ type:"hybrid", mult:0.8, shield:18 }
+    desc:"ATK+2 / シールド+5（絶妙な手触りの1マス接頭辞）",
+    sparkDesc:"しっとり水しぶき（ATK×0.75倍）＆シールド+12",
+    stat:{ atk:2, shield:5 },
+    sparkEffect:{ type:"hybrid", mult:0.75, shield:12 }
   },
   {
     id:"part_04", name:"（笑）", namePos:"suf", short:"(笑)", stars:2, color:"#db2777", tags:["なかよし"],
     cells:[[0,0]],
-    desc:"バディ援護ATK+25%（なかよし隣接でさらに+15%！）",
-    sparkDesc:"バディと笑顔タッチ（×1.2倍）＆HP+15回復",
-    stat:{ buddyAtkPct:0.25 },
-    sparkEffect:{ type:"buddyCheer", mult:1.2, heal:15 }
+    desc:"バディ援護ATK+15%（なかよし隣接で共鳴アップ！）",
+    sparkDesc:"バディと笑顔タッチ（×1.1倍）＆HP+12回復",
+    stat:{ buddyAtkPct:0.15 },
+    sparkEffect:{ type:"buddyCheer", mult:1.1, heal:12 }
   },
   {
     id:"part_05", name:"半額の", namePos:"pre", short:"半額", stars:2, color:"#7c3aed", tags:["そっくり"], mimicOp:true,
     cells:[[0,0]],
-    desc:"【そっくりOP】ATK+6・会心+8%（そっくり武器上では効果2倍！）",
-    sparkDesc:"夕方タイムセール（ATK×1.25倍・そっくり盤面なら×2倍！）",
-    stat:{ atk:6, crit:8 },
-    sparkEffect:{ type:"pop", mult:1.25 }
+    desc:"【そっくりOP】ATK+2・会心+5%（そっくり武器上では効果1.5倍！）",
+    sparkDesc:"夕方タイムセール（ATK×1.15倍・そっくり盤面なら強化！）",
+    stat:{ atk:2, crit:5 },
+    sparkEffect:{ type:"pop", mult:1.15 }
   },
 
   // --- 2マス ---
   {
     id:"part_06", name:"いちごミルク味の", namePos:"pre", short:"苺味", stars:3, color:"#be123c", tags:["いちご"],
     cells:[[0,0],[0,1]],
-    desc:"ATK+10・ヒット時【🍓いちご印】付与＆HP+6回復",
-    sparkDesc:"いちごミルクシャワー（ATK×1.4倍）＆与えた分の40%HP回復",
-    stat:{ atk:10, berryMark:true, healOnHit:6 },
-    sparkEffect:{ type:"sweetPop", mult:1.4, sweetRatio:0.40 }
+    desc:"ATK+4・ヒット時【🍓いちご印】付与＆HP+4回復",
+    sparkDesc:"いちごミルクシャワー（ATK×1.25倍）＆与えた分の30%HP回復",
+    stat:{ atk:4, berryMark:true, healOnHit:4 },
+    sparkEffect:{ type:"sweetPop", mult:1.25, sweetRatio:0.30 }
   },
   {
     id:"part_07", name:"星屑の", namePos:"pre", short:"星屑", stars:3, color:"#0284c7", tags:["きらきら"],
     cells:[[0,0],[0,1]],
-    desc:"会心率+18%・会心パワー+30%",
-    sparkDesc:"きらきら星屑フラッシュ（ATK×1.55倍・確定会心！）",
-    stat:{ crit:18, luckyPow:0.30 },
-    sparkEffect:{ type:"luckyPop", mult:1.55 }
+    desc:"会心率+10%・会心パワー+18%",
+    sparkDesc:"きらきら星屑フラッシュ（ATK×1.35倍・確定会心！）",
+    stat:{ crit:10, luckyPow:0.18 },
+    sparkEffect:{ type:"luckyPop", mult:1.35 }
   },
   {
     id:"part_08", name:"114514", namePos:"suf", short:"1145", stars:3, color:"#be185d", tags:["なかよし"],
     cells:[[0,0],[0,1]],
     desc:"【バディ活躍の核】毎ターンバディ援護回数 +1回！",
-    sparkDesc:"バディ連続おうえん！（⚡2マス以上で威力+50%、3マス以上で回数+1！）",
+    sparkDesc:"バディ連続おうえん！（⚡2マス以上で威力UP、3マス以上で回数+1！）",
     stat:{ buddyHits:1 },
-    sparkEffect:{ type:"buddyParade", baseHits:1, mult:1.15 }
+    sparkEffect:{ type:"buddyParade", baseHits:1, mult:1.05 }
   },
   {
     id:"part_09", name:"昨日拾った", namePos:"pre", short:"拾い", stars:2, color:"#15803d", tags:["おやつ"],
     cells:[[0,0],[0,1]],
-    desc:"最大HP+28・バトル勝利時にHP+14回復",
-    sparkDesc:"焼きたておやつタイム（HP+42回復＆シールド+15）",
-    stat:{ maxHp:28, winHeal:14 },
-    sparkEffect:{ type:"healShield", heal:42, shield:15 }
+    desc:"最大HP+18・バトル勝利時にHP+10回復",
+    sparkDesc:"焼きたておやつタイム（HP+30回復＆シールド+12）",
+    stat:{ maxHp:18, winHeal:10 },
+    sparkEffect:{ type:"healShield", heal:30, shield:12 }
   },
   {
     id:"part_10", name:"ぷにぷに肉球の", namePos:"pre", short:"肉球", stars:2, color:"#475569", tags:["もふもふ"],
     cells:[[0,0],[0,1]],
-    desc:"毎ターン開始時にシールド+18（ショックをふかふか吸収）",
-    sparkDesc:"ふかふか肉球バリア（シールド+55＆スペシャル技をぽよんとガード）",
-    stat:{ shield:18 },
-    sparkEffect:{ type:"healShield", heal:10, shield:55 }
+    desc:"毎ターン開始時にシールド+10（ショックをふかふか吸収）",
+    sparkDesc:"ふかふか肉球バリア（シールド+38＆スペシャル技をぽよんとガード）",
+    stat:{ shield:10 },
+    sparkEffect:{ type:"healShield", heal:8, shield:38 }
   },
 
   // --- 3マス ---
   {
     id:"part_11", name:"そよ風の", namePos:"pre", short:"そよ", stars:4, color:"#0d9488", tags:["パワフル","きらきら"],
     cells:[[0,0],[0,1],[0,2]],
-    desc:"ATK+12・45%で追加ヒット！",
-    sparkDesc:"ぷくぷく3連シャボン（ATK×0.65倍×3発！）",
-    stat:{ atk:12, extraHitChance:0.45 },
-    sparkEffect:{ type:"multiPop", hits:3, mult:0.65 }
+    desc:"ATK+5・25%で追加ヒット！",
+    sparkDesc:"ぷくぷく3連シャボン（ATK×0.55倍×3発！）",
+    stat:{ atk:5, extraHitChance:0.25 },
+    sparkEffect:{ type:"multiPop", hits:3, mult:0.55 }
   },
   {
     id:"part_12", name:"共鳴する", namePos:"pre", short:"共鳴", stars:4, color:"#c026d3", tags:["なかよし"],
     cells:[[0,0],[0,1],[0,2]],
-    desc:"バディ援護ATK+55%！（自分の盤面に置いてもバディを大幅強化！）",
-    sparkDesc:"バディ超ごきげん応援（バディATK×2.2倍のダブルアタック！）",
-    stat:{ buddyAtkPct:0.55 },
-    sparkEffect:{ type:"buddyCheer", mult:2.2, heal:12 }
+    desc:"バディ援護ATK+30%！（相棒の火力をグッと底上げ！）",
+    sparkDesc:"バディ超ごきげん応援（バディATK×1.8倍の強力アタック！）",
+    stat:{ buddyAtkPct:0.30 },
+    sparkEffect:{ type:"buddyCheer", mult:1.8, heal:10 }
   },
   {
     id:"part_13", name:"《苺パフェ》", namePos:"suf", short:"パフェ", stars:5, color:"#9f1239", tags:["いちご"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字奥義】相手に【🍓いちご印】があるなら毎ターン山盛り追撃＆35%回復！（いちご隣接で+30%）",
-    sparkDesc:"特盛り苺パフェどーん！（ATK×2.2倍＆与えた分の45%HP回復！）",
-    stat:{ atk:10, parfaitEncore:true },
-    sparkEffect:{ type:"sweetPop", mult:2.2, sweetRatio:0.45 }
+    desc:"【L字奥義】ATK+4・相手に【🍓いちご印】があるなら毎ターン山盛り追撃＆30%回復！",
+    sparkDesc:"特盛り苺パフェどーん！（ATK×1.8倍＆与えた分の35%HP回復！）",
+    stat:{ atk:4, parfaitEncore:true },
+    sparkEffect:{ type:"sweetPop", mult:1.8, sweetRatio:0.35 }
   },
   {
     id:"part_14", name:"《二人三脚》", namePos:"suf", short:"三脚", stars:5, color:"#db2777", tags:["なかよし"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字奥義】毎ターン自分＆バディの息ぴったり連携＆HP+14回復！（なかよし隣接で+30%）",
-    sparkDesc:"いっせーのーで二人三脚ダッシュ！（自分ATK×1.2＋バディATK×1.8＆HP+35回復！）",
-    stat:{ atk:8, buddyAtkPct:0.25, symphony:true },
-    sparkEffect:{ type:"symphonySpark", pMult:1.2, bMult:1.8, heal:35 }
+    desc:"【L字奥義】ATK+3・バディATK+15%・毎ターン息ぴったり連携＆HP+10回復！",
+    sparkDesc:"いっせーのーで二人三脚ダッシュ！（自分ATK×1.0＋バディATK×1.4＆HP+28回復！）",
+    stat:{ atk:3, buddyAtkPct:0.15, symphony:true },
+    sparkEffect:{ type:"symphonySpark", pMult:1.0, bMult:1.4, heal:28 }
   },
   {
     id:"part_15", name:"そっくりすぎる", namePos:"pre", short:"そく", stars:4, color:"#6d28d9", tags:["そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[1,1]],
-    desc:"【そっくりOP・L字】そっくり武器のATK+35%＆会心+15%（そっくり盤面で効果2倍！）",
-    sparkDesc:"そっくり大発見きらーん（ATK×2.1倍＆コイン+10！）",
-    stat:{ atkPct:0.35, crit:15 },
-    sparkEffect:{ type:"mimicPop", mult:2.1, coins:10 }
+    desc:"【そっくりOP・L字】武器ATK+14%＆会心+9%（そっくり盤面で効果1.5倍！）",
+    sparkDesc:"そっくり大発見きらーん（ATK×1.75倍＆コイン+8！）",
+    stat:{ atkPct:0.14, crit:9 },
+    sparkEffect:{ type:"mimicPop", mult:1.75, coins:8 }
   },
   {
     id:"part_16", name:"《三本締め》", namePos:"suf", short:"三本", stars:5, color:"#ca8a04", tags:["パワフル","きらきら"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字ゆかい奥義】毎ターン35%でヨォ〜ッ！パンパンパンの3連続ヒット！",
-    sparkDesc:"お祭り大三本締め！（ATK×0.85倍×3連続ヒット！）",
-    stat:{ atk:12, cottonProc:true },
-    sparkEffect:{ type:"multiPop", hits:3, mult:0.85 }
+    desc:"【L字ゆかい奥義】ATK+5・毎ターン28%でヨォ〜ッ！パンパンパンの追撃！",
+    sparkDesc:"お祭り大三本締め！（ATK×0.70倍×3連続ヒット！）",
+    stat:{ atk:5, cottonProc:true },
+    sparkEffect:{ type:"multiPop", hits:3, mult:0.70 }
   },
 
   // --- 4マス ---
   {
     id:"part_17", name:"《謎ビーム》", namePos:"suf", short:"謎ビ", stars:5, color:"#1d4ed8", tags:["きらきら"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
-    desc:"【T字奥義】会心時またはきらきら隣接で謎ビーム追撃！（⚡複数跨ぎで倍率アップ！）",
-    sparkDesc:"なぜか先端から出る謎ビーム（ATK×2.6倍の大パワー！）",
-    stat:{ atk:14, crit:10, candyShower:true },
-    sparkEffect:{ type:"pop", mult:2.6 }
+    desc:"【T字奥義】ATK+6・会心+6%・会心時またはきらきら隣接で謎ビーム追撃！",
+    sparkDesc:"なぜか先端から出る謎ビーム（ATK×2.1倍の大パワー！）",
+    stat:{ atk:6, crit:6, candyShower:true },
+    sparkEffect:{ type:"pop", mult:2.1 }
   },
   {
     id:"part_18", name:"実家から届いた", namePos:"pre", short:"実家", stars:4, color:"#ea580c", tags:["もふもふ","おやつ"],
     cells:[[0,0],[0,1],[1,0],[1,1]],
-    desc:"【2×2】最大HP+55・毎ターンシールド+26・ガード時にみかんお返し！",
-    sparkDesc:"実家のぬくぬくこたつ要塞（シールド+90＆HP+35回復＆みかんお返し！）",
-    stat:{ maxHp:55, shield:26, mikanCounter:18 },
-    sparkEffect:{ type:"healShield", heal:35, shield:90, ptMult:0.9 }
+    desc:"【2×2】最大HP+32・毎ターンシールド+14・ガード時にみかんお返し！",
+    sparkDesc:"実家のぬくぬくこたつ要塞（シールド+60＆HP+25回復＆みかんお返し！）",
+    stat:{ maxHp:32, shield:14, mikanCounter:10 },
+    sparkEffect:{ type:"healShield", heal:25, shield:60, ptMult:0.75 }
   },
   {
     id:"part_19", name:"妙に重い", namePos:"pre", short:"重い", stars:3, color:"#64748b", tags:["パワフル"],
     cells:[[0,0],[0,1],[1,0],[1,1]],
-    desc:"【2×2】この盤面のATK+42%！（バディの消防車に積むと超エースに）",
-    sparkDesc:"ずっしり重量スタンプ（ATK×2.3倍！）",
-    stat:{ atk:14, atkPct:0.42 },
-    sparkEffect:{ type:"pop", mult:2.3 }
+    desc:"【2×2】ATK+6・この武器のATK+16%！",
+    sparkDesc:"ずっしり重量スタンプ（ATK×1.85倍！）",
+    stat:{ atk:6, atkPct:0.16 },
+    sparkEffect:{ type:"pop", mult:1.85 }
   },
   {
     id:"part_20", name:"異世界転生した", namePos:"pre", short:"転生", stars:5, color:"#9333ea", tags:["そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[1,1],[1,2]],
-    desc:"【Z字そっくりOP】ATK+18・⚡奥義+35%（そっくり盤面で効果2倍！隣接でさらに+25%）",
-    sparkDesc:"異世界チートフラッシュ（ATK×2.7倍のミラクルコンボ！）",
-    stat:{ atk:18, sparkBoost:0.35 },
-    sparkEffect:{ type:"mimicPop", mult:2.7, coins:14 }
+    desc:"【Z字そっくりOP】ATK+7・⚡奥義+20%（そっくり盤面で効果1.5倍！）",
+    sparkDesc:"異世界チートフラッシュ（ATK×2.15倍のミラクルコンボ！）",
+    stat:{ atk:7, sparkBoost:0.20 },
+    sparkEffect:{ type:"mimicPop", mult:2.15, coins:10 }
   },
   {
     id:"part_21", name:"改（仮）", namePos:"suf", short:"改仮", stars:5, color:"#e11d48", tags:["なかよし"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
-    desc:"【T字バディ奥義】バディ援護回数+1回＆バディATK+40%！",
-    sparkDesc:"相棒フルパレード！（バディがダブルアタック応援＋⚡複数踏みに応じて回数＆威力アップ！）",
-    stat:{ buddyHits:1, buddyAtkPct:0.40 },
-    sparkEffect:{ type:"buddyParade", baseHits:2, mult:1.45 }
+    desc:"【T字バディ奥義】バディ援護回数+1回＆バディATK+22%！",
+    sparkDesc:"相棒フルパレード！（バディが2連応援＋⚡3踏み以上でさらに回数UP！）",
+    stat:{ buddyHits:1, buddyAtkPct:0.22 },
+    sparkEffect:{ type:"buddyParade", baseHits:2, mult:1.25 }
   },
 
-  // --- v0.5 追加：楽しいふしぎ形OPパーツ ---
+  // --- ふしぎ形OPパーツ ---
   {
     id:"part_22", name:"デラックス", namePos:"suf", short:"DX", stars:3, color:"#059669", tags:["おやつ","なかよし"],
     cells:[[0,1],[1,0],[1,1]],
-    desc:"【逆L字】最大HP+32・毎Tシールド+12・バトル勝利時HP+16回復！",
-    sparkDesc:"優雅なデラックスタイム（HP+55回復＆シールド+38！）",
-    stat:{ maxHp:32, shield:12, winHeal:16 },
-    sparkEffect:{ type:"healShield", heal:55, shield:38 }
+    desc:"【逆L字】最大HP+20・毎Tシールド+7・バトル勝利時HP+10回復！",
+    sparkDesc:"優雅なデラックスタイム（HP+38回復＆シールド+26！）",
+    stat:{ maxHp:20, shield:7, winHeal:10 },
+    sparkEffect:{ type:"healShield", heal:38, shield:26 }
   },
   {
     id:"part_23", name:"ゴールド", namePos:"suf", short:"金", stars:3, color:"#7e22ce", tags:["そっくり","きらきら"], mimicOp:true,
     cells:[[0,0],[1,0]],
-    desc:"【縦2マス・そっくりOP】ATK+9・会心+10%（そっくり武器上では効果2倍！）",
-    sparkDesc:"まばゆいゴールドはなまる（ATK×1.7倍＆コイン+8！）",
-    stat:{ atk:9, crit:10 },
-    sparkEffect:{ type:"mimicPop", mult:1.7, coins:8 }
+    desc:"【縦2マス・そっくりOP】ATK+4・会心+6%（そっくり武器上では効果1.5倍！）",
+    sparkDesc:"まばゆいゴールドはなまる（ATK×1.45倍＆コイン+6！）",
+    stat:{ atk:4, crit:6 },
+    sparkEffect:{ type:"mimicPop", mult:1.45, coins:6 }
   },
   {
     id:"part_24", name:"《最終回》", namePos:"suf", short:"最終", stars:5, color:"#0369a1", tags:["きらきら","パワフル"],
     cells:[[0,1],[1,0],[1,1],[1,2],[2,1]],
-    desc:"【十字5マス大ロマン】ATK+24・会心+15%・⚡奥義+30%！（⚡を大量に踏める！）",
-    sparkDesc:"ここで急にエンディング演出！（ATK×2.9倍の特大フィニッシュ！）",
-    stat:{ atk:24, crit:15, sparkBoost:0.30 },
-    sparkEffect:{ type:"pop", mult:2.9 }
+    desc:"【十字5マス大ロマン】ATK+10・会心+9%・⚡奥義+18%！（⚡を大量に踏める！）",
+    sparkDesc:"ここで急にエンディング演出！（ATK×2.3倍の特大フィニッシュ！）",
+    stat:{ atk:10, crit:9, sparkBoost:0.18 },
+    sparkEffect:{ type:"pop", mult:2.3 }
   },
-  // --- v1.0.3 追加：幻のすり抜け構文＆実質無料 ---
+  // --- 幻のすり抜け構文＆実質無料 ---
   {
     id:"part_25", name:"とちゅ", namePos:"pre", short:"とちゅ", stars:2, color:"#e879f9", tags:["すり抜け"],
     cells:[[0,0]],
-    desc:"【1Tだけ激輝き】1ターン目だけATK+24＆防御すり抜け！2ターン目以降はなぜかATK+2にしぼむ幻の1マス構文",
-    sparkDesc:"一瞬だけ輝いた『とちゅ』アタック（ATK×1.35倍＆防御すり抜け！）",
-    stat:{ atk:2, firstTurnAtk:22, slipThroughOp:true },
-    sparkEffect:{ type:"pop", mult:1.35 }
+    desc:"【1Tだけ激輝き】1ターン目だけATK+13＆防御すり抜け！2ターン目以降はなぜかATK+1にしぼむ幻の1マス構文",
+    sparkDesc:"一瞬だけ輝いた『とちゅ』アタック（ATK×1.2倍＆防御すり抜け！）",
+    stat:{ atk:1, firstTurnAtk:12, slipThroughOp:true },
+    sparkEffect:{ type:"pop", mult:1.2 }
   },
   {
     id:"part_26", name:"ぱちゅ", namePos:"suf", short:"ぱちゅ", stars:2, color:"#f43f5e", tags:["すり抜け"],
     cells:[[0,0]],
-    desc:"【1Tだけ激輝き】1ターン目だけ会心+45%＆会心パワー+35%！2T目以降は急に正気に戻って会心+3%",
-    sparkDesc:"謎の『ぱちゅ』フラッシュ（ATK×1.45倍・確定会心！）",
-    stat:{ crit:3, firstTurnCrit:42, luckyPow:0.35 },
-    sparkEffect:{ type:"luckyPop", mult:1.45 }
+    desc:"【1Tだけ激輝き】1ターン目だけ会心+27%＆会心パワー+20%！2T目以降は急に正気に戻って会心+2%",
+    sparkDesc:"謎の『ぱちゅ』フラッシュ（ATK×1.25倍・確定会心！）",
+    stat:{ crit:2, firstTurnCrit:25, luckyPow:0.20 },
+    sparkEffect:{ type:"luckyPop", mult:1.25 }
   },
   {
     id:"part_27", name:"♡", namePos:"suf", short:"♡", stars:3, color:"#ec4899", tags:["すり抜け","なかよし"],
     cells:[[0,0]],
-    desc:"末尾に♡が付くだけで急に怪しくなる1マスパーツ！バディ援護ATK+22%＆1ターン目だけHP+14回復",
-    sparkDesc:"意味深ハート投げ♡（バディATK×1.4倍＆HP+22回復！）",
-    stat:{ buddyAtkPct:0.22, firstTurnHeal:14 },
-    sparkEffect:{ type:"buddyCheer", mult:1.4, heal:22 }
+    desc:"末尾に♡が付くだけで急に怪しくなる1マスパーツ！バディ援護ATK+14%＆1ターン目だけHP+8回復",
+    sparkDesc:"意味深ハート投げ♡（バディATK×1.25倍＆HP+16回復！）",
+    stat:{ buddyAtkPct:0.14, firstTurnHeal:8 },
+    sparkEffect:{ type:"buddyCheer", mult:1.25, heal:16 }
   },
   {
     id:"part_28", name:"あずける", namePos:"pre", short:"あず", stars:3, color:"#a855f7", tags:["すり抜け","もふもふ"],
     cells:[[0,0],[0,1]],
-    desc:"【防御すり抜け】ATK+8＆毎Tシールド+14（身をゆだねたのかと思いきや意外とガードが固い）",
-    sparkDesc:"ふわっと身をゆだねる構文（ATK×1.35倍＆シールド+42！）",
-    stat:{ atk:8, shield:14, slipThroughOp:true },
-    sparkEffect:{ type:"hybrid", mult:1.35, shield:42 }
+    desc:"【防御すり抜け】ATK+3＆毎Tシールド+8（身をゆだねたのかと思いきや意外とガードが固い）",
+    sparkDesc:"ふわっと身をゆだねる構文（ATK×1.2倍＆シールド+28！）",
+    stat:{ atk:3, shield:8, slipThroughOp:true },
+    sparkEffect:{ type:"hybrid", mult:1.2, shield:28 }
   },
   {
     id:"part_29", name:"ほどける", namePos:"suf", short:"ほど", stars:4, color:"#d946ef", tags:["すり抜け","きらきら"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字・1Tだけ奥義】1ターン目だけ防御すり抜け追撃どーん！2T目以降は「なんだったんだろう…」とATK+8",
-    sparkDesc:"夏の終わりに一瞬だけ輝いた幻の閃光（ATK×2.35倍＆コイン+7！）",
-    stat:{ atk:8, slipThroughOp:true, firstTurnEncore:true },
-    sparkEffect:{ type:"mimicPop", mult:2.35, coins:7 }
+    desc:"【L字・1Tだけ奥義】1ターン目だけ防御すり抜け追撃どーん！2T目以降は「なんだったんだろう…」とATK+3",
+    sparkDesc:"夏の終わりに一瞬だけ輝いた幻の閃光（ATK×1.85倍＆コイン+6！）",
+    stat:{ atk:3, slipThroughOp:true, firstTurnEncore:true },
+    sparkEffect:{ type:"mimicPop", mult:1.85, coins:6 }
   },
   {
     id:"part_30", name:"実質無料の", namePos:"pre", short:"無料", stars:3, color:"#10b981", tags:["そっくり","おやつ"], mimicOp:true,
     cells:[[0,0],[0,1]],
-    desc:"【そっくりOP】ATK+8・バトル勝利時コイン+8！（そっくり盤面で効果2倍！お金を使ってないと言い張る魔法）",
-    sparkDesc:"実質タダの大盤振る舞い（ATK×1.6倍＆コイン+12！）",
-    stat:{ atk:8, winCoins:8 },
-    sparkEffect:{ type:"mimicPop", mult:1.6, coins:12 }
+    desc:"【そっくりOP】ATK+3・バトル勝利時コイン+5！（そっくり盤面で効果1.5倍！お金を使ってないと言い張る魔法）",
+    sparkDesc:"実質タダの大盤振る舞い（ATK×1.35倍＆コイン+9！）",
+    stat:{ atk:3, winCoins:5 },
+    sparkEffect:{ type:"mimicPop", mult:1.35, coins:9 }
   },
-  // --- v1.0.5 追加：語録系おもしろOPパーツ13種 ---
+  // --- 語録系おもしろOPパーツ ---
   {
     id:"part_31", name:"やりますねぇ！", namePos:"suf", short:"やり", stars:3, color:"#e11d48", tags:["なかよし","パワフル"],
     cells:[[0,0],[0,1]],
-    desc:"ATK+6・バディ援護ATK+28%！（相棒のナイスプレーを全力で褒めちぎる2マスパーツ）",
-    sparkDesc:"バディ大絶賛アタック（バディATK×1.55倍＆HP+15回復！）",
-    stat:{ atk:6, buddyAtkPct:0.28 },
-    sparkEffect:{ type:"buddyCheer", mult:1.55, heal:15 }
+    desc:"ATK+2・バディ援護ATK+16%！（相棒のナイスプレーを全力で褒めちぎる2マスパーツ）",
+    sparkDesc:"バディ大絶賛アタック（バディATK×1.35倍＆HP+12回復！）",
+    stat:{ atk:2, buddyAtkPct:0.16 },
+    sparkEffect:{ type:"buddyCheer", mult:1.35, heal:12 }
   },
   {
     id:"part_32", name:"こ↑こ↓", namePos:"suf", short:"ここ", stars:2, color:"#7c3aed", tags:["きらきら","そっくり"], mimicOp:true,
     cells:[[0,0],[1,0]],
-    desc:"【縦2マス・そっくりOP】会心+14%・ATK+6（そっくり盤面で効果2倍！上下に急所を指さす）",
-    sparkDesc:"ピンポイント急所突き（ATK×1.5倍・確定会心！）",
-    stat:{ atk:6, crit:14 },
-    sparkEffect:{ type:"luckyPop", mult:1.5 }
+    desc:"【縦2マス・そっくりOP】会心+8%・ATK+2（そっくり盤面で効果1.5倍！上下に急所を指さす）",
+    sparkDesc:"ピンポイント急所突き（ATK×1.3倍・確定会心！）",
+    stat:{ atk:2, crit:8 },
+    sparkEffect:{ type:"luckyPop", mult:1.3 }
   },
   {
     id:"part_33", name:"まあ多少はね？", namePos:"suf", short:"多少", stars:2, color:"#475569", tags:["もふもふ","おやつ"],
     cells:[[0,0]],
-    desc:"最大HP+18・毎Tシールド+10（控えめに見えて意外と助かる1マスパーツ）",
-    sparkDesc:"まあ多少はガード（シールド+32＆HP+16回復！）",
-    stat:{ maxHp:18, shield:10 },
-    sparkEffect:{ type:"healShield", heal:16, shield:32 }
+    desc:"最大HP+12・毎Tシールド+6（控えめに見えて意外と助かる1マスパーツ）",
+    sparkDesc:"まあ多少はガード（シールド+22＆HP+12回復！）",
+    stat:{ maxHp:12, shield:6 },
+    sparkEffect:{ type:"healShield", heal:12, shield:22 }
   },
   {
     id:"part_34", name:"（便乗）", namePos:"suf", short:"便乗", stars:3, color:"#db2777", tags:["なかよし"],
     cells:[[0,0]],
-    desc:"バディ援護ATK+30%・20%で追加ヒット！（いい流れにすかさず乗っかる1マスパーツ）",
-    sparkDesc:"全力便乗アタック（バディATK×1.45倍＆HP+12回復！）",
-    stat:{ buddyAtkPct:0.30, extraHitChance:0.20 },
-    sparkEffect:{ type:"buddyCheer", mult:1.45, heal:12 }
+    desc:"バディ援護ATK+16%・12%で追加ヒット！（いい流れにすかさず乗っかる1マスパーツ）",
+    sparkDesc:"全力便乗アタック（バディATK×1.3倍＆HP+10回復！）",
+    stat:{ buddyAtkPct:0.16, extraHitChance:0.12 },
+    sparkEffect:{ type:"buddyCheer", mult:1.3, heal:10 }
   },
   {
     id:"part_35", name:"んにゃぴ", namePos:"pre", short:"んにゃ", stars:2, color:"#8b5cf6", tags:["そっくり","もふもふ"], mimicOp:true,
     cells:[[0,0]],
-    desc:"【そっくりOP】会心+10%・毎Tシールド+9（そっくり盤面で効果2倍！よくわからないけど効く）",
-    sparkDesc:"よくわからないけど会心（ATK×1.35倍・確定会心！）",
-    stat:{ crit:10, shield:9 },
-    sparkEffect:{ type:"luckyPop", mult:1.35 }
+    desc:"【そっくりOP】会心+6%・毎Tシールド+5（そっくり盤面で効果1.5倍！よくわからないけど効く）",
+    sparkDesc:"よくわからないけど会心（ATK×1.2倍・確定会心！）",
+    stat:{ crit:6, shield:5 },
+    sparkEffect:{ type:"luckyPop", mult:1.2 }
   },
   {
     id:"part_36", name:"（確信）", namePos:"suf", short:"確信", stars:4, color:"#0284c7", tags:["きらきら","パワフル"],
     cells:[[0,0],[0,1]],
-    desc:"会心率+24%・会心パワー+35%（根拠はないが絶対に当たる確信がある）",
-    sparkDesc:"確信の一撃（ATK×1.85倍・確定会心！）",
-    stat:{ crit:24, luckyPow:0.35 },
-    sparkEffect:{ type:"luckyPop", mult:1.85 }
+    desc:"会心率+14%・会心パワー+20%（根拠はないが絶対に当たる確信がある）",
+    sparkDesc:"確信の一撃（ATK×1.55倍・確定会心！）",
+    stat:{ crit:14, luckyPow:0.20 },
+    sparkEffect:{ type:"luckyPop", mult:1.55 }
   },
   {
     id:"part_37", name:"（迫真）", namePos:"suf", short:"迫真", stars:4, color:"#b91c1c", tags:["パワフル"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字】ATK+16・盤面ATK+22%・⚡奥義+20%（凄まじい気迫で相手を圧倒する）",
-    sparkDesc:"迫真のフルスイング（ATK×2.35倍！）",
-    stat:{ atk:16, atkPct:0.22, sparkBoost:0.20 },
-    sparkEffect:{ type:"pop", mult:2.35 }
+    desc:"【L字】ATK+6・武器ATK+10%・⚡奥義+12%（凄まじい気迫で相手を圧倒する）",
+    sparkDesc:"迫真のフルスイング（ATK×1.9倍！）",
+    stat:{ atk:6, atkPct:0.10, sparkBoost:0.12 },
+    sparkEffect:{ type:"pop", mult:1.9 }
   },
   {
     id:"part_38", name:"実家のような安心感の", namePos:"pre", short:"安心", stars:4, color:"#d97706", tags:["おやつ","もふもふ"],
     cells:[[0,0],[0,1],[1,0],[1,1]],
-    desc:"【2×2】最大HP+65・毎Tシールド+24・バトル勝利時HP+28回復（帰ってきたくなる絶対的安心感）",
-    sparkDesc:"実家バリア＆ほっこりお茶漬け（HP+65回復＆シールド+85！）",
-    stat:{ maxHp:65, shield:24, winHeal:28 },
-    sparkEffect:{ type:"healShield", heal:65, shield:85 }
+    desc:"【2×2】最大HP+38・毎Tシールド+13・バトル勝利時HP+16回復（帰ってきたくなる絶対的安心感）",
+    sparkDesc:"実家バリア＆ほっこりお茶漬け（HP+45回復＆シールド+58！）",
+    stat:{ maxHp:38, shield:13, winHeal:16 },
+    sparkEffect:{ type:"healShield", heal:45, shield:58 }
   },
   {
     id:"part_39", name:"センセンシャル", namePos:"pre", short:"セン", stars:3, color:"#6d28d9", tags:["きらきら","そっくり"], mimicOp:true,
     cells:[[0,0],[0,1],[0,2]],
-    desc:"【3マス棒・そっくりOP】ATK+12・35%で追加ヒット！（そっくり盤面で効果2倍！）",
-    sparkDesc:"謎のセンセンシャル3連発（ATK×0.72倍×3発！）",
-    stat:{ atk:12, extraHitChance:0.35 },
-    sparkEffect:{ type:"multiPop", hits:3, mult:0.72 }
+    desc:"【3マス棒・そっくりOP】ATK+5・20%で追加ヒット！（そっくり盤面で効果1.5倍！）",
+    sparkDesc:"謎のセンセンシャル3連発（ATK×0.60倍×3発！）",
+    stat:{ atk:5, extraHitChance:0.20 },
+    sparkEffect:{ type:"multiPop", hits:3, mult:0.60 }
   },
   {
     id:"part_40", name:"（良心）", namePos:"suf", short:"良心", stars:3, color:"#10b981", tags:["おやつ","なかよし"],
     cells:[[0,0],[1,0]],
-    desc:"【縦2マス】ヒット時HP+9回復・最大HP+24（カオスな武器名に最後の一筋の良心を添える）",
-    sparkDesc:"良心のヒーリング（HP+48回復＆シールド+24！）",
-    stat:{ maxHp:24, healOnHit:9 },
-    sparkEffect:{ type:"healShield", heal:48, shield:24 }
+    desc:"【縦2マス】ヒット時HP+6回復・最大HP+16（カオスな武器名に最後の一筋の良心を添える）",
+    sparkDesc:"良心のヒーリング（HP+34回復＆シールド+18！）",
+    stat:{ maxHp:16, healOnHit:6 },
+    sparkEffect:{ type:"healShield", heal:34, shield:18 }
   },
   {
     id:"part_41", name:"バッチェ", namePos:"pre", short:"バチェ", stars:3, color:"#0ea5e9", tags:["おやつ","いちご"],
     cells:[[0,0],[0,1]],
-    desc:"ATK+11・ヒット時【🍓いちご印】付与・勝利時コイン+6（バッチェ冷えてますよ！）",
-    sparkDesc:"キンキン冷え冷えアタック（ATK×1.55倍＆与えた分の35%HP回復！）",
-    stat:{ atk:11, berryMark:true, winCoins:6 },
-    sparkEffect:{ type:"sweetPop", mult:1.55, sweetRatio:0.35 }
+    desc:"ATK+4・ヒット時【🍓いちご印】付与・勝利時コイン+4（バッチェ冷えてますよ！）",
+    sparkDesc:"キンキン冷え冷えアタック（ATK×1.35倍＆与えた分の30%HP回復！）",
+    stat:{ atk:4, berryMark:true, winCoins:4 },
+    sparkEffect:{ type:"sweetPop", mult:1.35, sweetRatio:0.30 }
   },
   {
     id:"part_42", name:"（哲学）", namePos:"suf", short:"哲学", stars:5, color:"#4f46e5", tags:["きらきら","もふもふ"],
     cells:[[0,0],[0,1],[0,2],[1,1]],
-    desc:"【T字奥義】ATK+18・⚡奥義+40%・毎Tシールド+16（歪みねぇ悟りの境地）",
-    sparkDesc:"黄金の歪みインパクト（ATK×2.75倍の大パワー！）",
-    stat:{ atk:18, sparkBoost:0.40, shield:16 },
-    sparkEffect:{ type:"pop", mult:2.75 }
+    desc:"【T字奥義】ATK+7・⚡奥義+22%・毎Tシールド+10（歪みねぇ悟りの境地）",
+    sparkDesc:"黄金の歪みインパクト（ATK×2.2倍の大パワー！）",
+    stat:{ atk:7, sparkBoost:0.22, shield:10 },
+    sparkEffect:{ type:"pop", mult:2.2 }
   },
   {
     id:"part_43", name:"（震え声）", namePos:"suf", short:"震え", stars:2, color:"#ec4899", tags:["パワフル","すり抜け"],
     cells:[[0,0]],
-    desc:"ATK+7・防御すり抜け！（震えながらも意外と硬い相手の芯を食う1マスパーツ）",
-    sparkDesc:"（震え声）の渾身カウンター（ATK×1.25倍＆シールド+18！）",
-    stat:{ atk:7, slipThroughOp:true },
-    sparkEffect:{ type:"hybrid", mult:1.25, shield:18 }
+    desc:"ATK+3・防御すり抜け！（震えながらも意外と硬い相手の芯を食う1マスパーツ）",
+    sparkDesc:"（震え声）の渾身カウンター（ATK×1.15倍＆シールド+14！）",
+    stat:{ atk:3, slipThroughOp:true },
+    sparkEffect:{ type:"hybrid", mult:1.15, shield:14 }
   },
-  // --- v1.0.6 追加：黄金の歪み三本柱＆察し ---
+  // --- 黄金の歪み三本柱＆察し ---
   {
     id:"part_44", name:"あっ（察し）", namePos:"suf", short:"察し", stars:3, color:"#6366f1", tags:["きらきら","すり抜け"],
     cells:[[0,0]],
-    desc:"会心+16%・防御すり抜け！（一瞬ですべてを察して硬い守りの隙間を突く1マスパーツ）",
-    sparkDesc:"すべてを察した一撃（ATK×1.5倍・確定会心！）",
-    stat:{ crit:16, slipThroughOp:true },
-    sparkEffect:{ type:"luckyPop", mult:1.5 }
+    desc:"会心+9%・防御すり抜け！（一瞬ですべてを察して硬い守りの隙間を突く1マスパーツ）",
+    sparkDesc:"すべてを察した一撃（ATK×1.3倍・確定会心！）",
+    stat:{ crit:9, slipThroughOp:true },
+    sparkEffect:{ type:"luckyPop", mult:1.3 }
   },
   {
     id:"part_45", name:"だらしねぇ", namePos:"pre", short:"だら", stars:3, color:"#b45309", tags:["パワフル","もふもふ"],
     cells:[[0,0],[0,1]],
-    desc:"ATK+12・毎Tシールド+10（自分を戒めるストイックな2マス接頭辞）",
-    sparkDesc:"だらしねぇ自分への喝！（ATK×1.55倍＆シールド+28！）",
-    stat:{ atk:12, shield:10 },
-    sparkEffect:{ type:"hybrid", mult:1.55, shield:28 }
+    desc:"ATK+5・毎Tシールド+6（自分を戒めるストイックな2マス接頭辞）",
+    sparkDesc:"だらしねぇ自分への喝！（ATK×1.35倍＆シールド+20！）",
+    stat:{ atk:5, shield:6 },
+    sparkEffect:{ type:"hybrid", mult:1.35, shield:20 }
   },
   {
     id:"part_46", name:"歪みねぇ", namePos:"pre", short:"歪み", stars:4, color:"#d97706", tags:["パワフル","きらきら"],
     cells:[[0,0],[1,0],[1,1]],
-    desc:"【L字】ATK+16・会心+12%・⚡奥義+25%（最大級の賛美と慈悲がこもった名接頭辞）",
-    sparkDesc:"歪みねぇ黄金アタック（ATK×2.25倍！）",
-    stat:{ atk:16, crit:12, sparkBoost:0.25 },
-    sparkEffect:{ type:"pop", mult:2.25 }
+    desc:"【L字】ATK+6・会心+7%・⚡奥義+15%（最大級の賛美と慈悲がこもった名接頭辞）",
+    sparkDesc:"歪みねぇ黄金アタック（ATK×1.85倍！）",
+    stat:{ atk:6, crit:7, sparkBoost:0.15 },
+    sparkEffect:{ type:"pop", mult:1.85 }
   },
   {
     id:"part_47", name:"仕方ない", namePos:"suf", short:"仕方", stars:3, color:"#ec4899", tags:["なかよし","おやつ"],
     cells:[[0,0],[1,0]],
-    desc:"【縦2マス】バディ援護ATK+26%・最大HP+24・勝利時HP+18回復（すべてを笑って許す大らかさ）",
-    sparkDesc:"仕方ないねの笑顔タッチ（バディATK×1.6倍＆HP+32回復！）",
-    stat:{ buddyAtkPct:0.26, maxHp:24, winHeal:18 },
-    sparkEffect:{ type:"buddyCheer", mult:1.6, heal:32 }
+    desc:"【縦2マス】バディ援護ATK+15%・最大HP+16・勝利時HP+12回復（すべてを笑って許す大らかさ）",
+    sparkDesc:"仕方ないねの笑顔タッチ（バディATK×1.4倍＆HP+24回復！）",
+    stat:{ buddyAtkPct:0.15, maxHp:16, winHeal:12 },
+    sparkEffect:{ type:"buddyCheer", mult:1.4, heal:24 }
   }
 ];
 
@@ -5249,12 +5254,9 @@ function getWeaponCrushCoins(wepInst) {
 
 function createInitialState() {
   const st = {
-    version: "2.0.0",
+    version: "2.7.0",
     meta: {
       playerName: "あなた",
-      buddyName: "ヘパイストス",
-      playerAvatar: DEFAULT_P_SVG,
-      buddyAvatar: DEFAULT_B_SVG,
       gems: INITIAL_GEMS,
       freePulls: 0,
       stepDifficulty: "easy",
@@ -5273,7 +5275,6 @@ function createInitialState() {
       totalRuns: 1,
       bestLoop: 1,
       lastReachedLoop: 1,
-      equipped: { player: "gear_03" },
       equippedChar: { player: "hero_01", buddy: "buddy_01" },
       chars: {
         hero_01: { owned: true, dupes: 0, lv: 1, exp: 0 },
@@ -5282,8 +5283,7 @@ function createInitialState() {
       giftStats: {},
       giftGemsTotal: 0,
       weaponStats: {},
-      album: [],
-      weapons: {}
+      album: []
     },
     run: null,
     logs: []
@@ -5292,11 +5292,12 @@ function createInitialState() {
   return st;
 }
 
-/** セーブデータの安全正規化（v2.0.0 闇鍋＆バディ概念礼装構成） */
+/** セーブデータの安全正規化（v2.6.0 クリーン構成） */
 function migrateStateIfNeeded(st) {
   if (!st || !st.meta) return createInitialState();
   const m = st.meta;
-  if (typeof m.gems !== "number") m.gems = INITIAL_GEMS;
+  if (typeof m.playerName !== "string" || !m.playerName.trim()) m.playerName = "あなた";
+  if (typeof m.gems !== "number" || isNaN(m.gems)) m.gems = INITIAL_GEMS;
   if (typeof m.freePulls !== "number" || m.freePulls < 0) m.freePulls = 0;
   if (!m.stepDifficulty || !STEP_DIFFICULTIES[m.stepDifficulty]) m.stepDifficulty = "easy";
   if (typeof m.carrySteps !== "number" || isNaN(m.carrySteps) || m.carrySteps < 0) m.carrySteps = 0;
@@ -5304,71 +5305,6 @@ function migrateStateIfNeeded(st) {
   if (!Array.isArray(m.stepHistory)) m.stepHistory = [];
   if (!m.giftStats || typeof m.giftStats !== "object") m.giftStats = {};
   if (typeof m.giftGemsTotal !== "number") m.giftGemsTotal = 0;
-
-  const baseDaily = createInitialDailyState();
-  const prevDaily = (m.daily && typeof m.daily === "object") ? m.daily : null;
-  if (!prevDaily) {
-    m.daily = baseDaily;
-  } else {
-    m.daily = {
-      resetKey: prevDaily.resetKey || baseDaily.resetKey,
-      gathers: (prevDaily.gathers && typeof prevDaily.gathers === "object")
-        ? { grass: !!prevDaily.gathers.grass, fish: !!prevDaily.gathers.fish, bean: !!prevDaily.gathers.bean }
-        : { grass: false, fish: false, bean: false },
-      gatherDays: Number(prevDaily.gatherDays) || 0,
-      gatherCountedToday: !!prevDaily.gatherCountedToday,
-      scheduleBaseTime: typeof prevDaily.scheduleBaseTime === "string" ? prevDaily.scheduleBaseTime : "",
-      scheduleDone: Array.isArray(prevDaily.scheduleDone) && prevDaily.scheduleDone.length === 5
-        ? prevDaily.scheduleDone.map(Boolean)
-        : [false, false, false, false, false],
-      scheduleRewarded: Array.isArray(prevDaily.scheduleRewarded) && prevDaily.scheduleRewarded.length === 5
-        ? prevDaily.scheduleRewarded.map(Boolean)
-        : [false, false, false, false, false],
-      stampCount: Number(prevDaily.stampCount) || 0,
-      scheduleCompToday: !!prevDaily.scheduleCompToday,
-      scheduleCompTotal: Number(prevDaily.scheduleCompTotal) || 0,
-      scheduleStreak: Number(prevDaily.scheduleStreak) || 0,
-      scheduleLastCompKey: prevDaily.scheduleLastCompKey || "",
-      warmDone: !!prevDaily.warmDone,
-      warmTotal: Number(prevDaily.warmTotal) || 0,
-      customTodayCount: Number(prevDaily.customTodayCount) || 0,
-      customTotal: Number(prevDaily.customTotal) || 0,
-      customLastTime: typeof prevDaily.customLastTime === "string" ? prevDaily.customLastTime : "",
-      custom2TodayCount: Number(prevDaily.custom2TodayCount) || 0,
-      custom2Total: Number(prevDaily.custom2Total) || 0,
-      custom2RewardedToday: !!prevDaily.custom2RewardedToday,
-      custom2LastTime: typeof prevDaily.custom2LastTime === "string" ? prevDaily.custom2LastTime : "",
-      custom2LastTs: Number(prevDaily.custom2LastTs) || 0
-    };
-  }
-
-  if (m.weapons && typeof m.weapons === "object") {
-    Object.entries(m.weapons).forEach(([wid, rec]) => {
-      if (rec && typeof rec === "object") {
-        if (typeof rec.wins !== "number") rec.wins = 0;
-        if (typeof rec.godLocked !== "boolean") rec.godLocked = false;
-      }
-    });
-  }
-  if (st.run && typeof st.run === "object") {
-    if (typeof st.run.wins !== "number") st.run.wins = 0;
-    if (typeof st.run.bossWins !== "number") st.run.bossWins = 0;
-    if (typeof st.run.metalWins !== "number") st.run.metalWins = 0;
-    if (typeof st.run.bonusExp !== "number") st.run.bonusExp = 0;
-    if (!Array.isArray(st.run.items)) st.run.items = [];
-    if (!st.run.buffs || typeof st.run.buffs !== "object") {
-      st.run.buffs = { doubleDice: false, pickDice: false, nextShield: 0, luckyOp: false, forgeBoost: 0 };
-    } else if (typeof st.run.buffs.forgeBoost !== "number") {
-      st.run.buffs.forgeBoost = 0;
-    }
-    if (!Array.isArray(st.run.tiles) || st.run.tiles.length !== MAP_TILE_COUNT) {
-      const gen = generateLoopTiles(st.run.loop || 1, "normal");
-      st.run.tiles = gen.tiles;
-      st.run.stageTheme = gen.themeId;
-      st.run.pos = clamp(Number(st.run.pos) || 0, 0, MAP_GOAL_IDX);
-    }
-    if (!st.run.stageTheme || !STAGE_THEMES[st.run.stageTheme]) st.run.stageTheme = "normal";
-  }
   if (typeof m.soundOn !== "boolean") m.soundOn = true;
   if (typeof m.buddyBond !== "number" || m.buddyBond < 1) m.buddyBond = 1;
   if (typeof m.buddyBondExp !== "number") m.buddyBondExp = 0;
@@ -5376,20 +5312,24 @@ function migrateStateIfNeeded(st) {
   if (!Array.isArray(m.album)) m.album = [];
   if (typeof m.mergeCount !== "number") m.mergeCount = 0;
   if (typeof m.perfectFitTotal !== "number") m.perfectFitTotal = 0;
-  if (typeof m.lastReachedLoop !== "number" || m.lastReachedLoop < 1) m.lastReachedLoop = m.bestLoop || 1;
+  if (typeof m.totalRuns !== "number" || m.totalRuns < 1) m.totalRuns = 1;
+  if (typeof m.bestLoop !== "number" || m.bestLoop < 1) m.bestLoop = 1;
+  if (typeof m.lastReachedLoop !== "number" || m.lastReachedLoop < 1) m.lastReachedLoop = m.bestLoop;
 
-  const validWepIds = new Set(WEAPONS_DB.map(w => w.id));
-  if (!m.weaponStats || typeof m.weaponStats !== "object") m.weaponStats = {};
-  if (m.weapons && typeof m.weapons === "object") {
-    Object.entries(m.weapons).forEach(([k, r]) => {
-      if (!validWepIds.has(k)) return;
-      if (!m.weaponStats[k]) {
-        m.weaponStats[k] = { seen: 1, crushed: 0, bestPlus: 0, wins: (r && r.wins) || 0, bestLoop: (r && r.bestLoop) || 0 };
-      }
-    });
-  }
-  if (!m.equipped) m.equipped = { player: "gear_01" };
+  // デイリー状態の安全補完
+  const baseDaily = createInitialDailyState();
+  const pd = (m.daily && typeof m.daily === "object") ? m.daily : null;
+  m.daily = pd ? {
+    ...baseDaily,
+    ...pd,
+    gathers: (pd.gathers && typeof pd.gathers === "object")
+      ? { grass: !!pd.gathers.grass, fish: !!pd.gathers.fish, bean: !!pd.gathers.bean }
+      : baseDaily.gathers,
+    scheduleDone: Array.isArray(pd.scheduleDone) && pd.scheduleDone.length === 5 ? pd.scheduleDone.map(Boolean) : baseDaily.scheduleDone,
+    scheduleRewarded: Array.isArray(pd.scheduleRewarded) && pd.scheduleRewarded.length === 5 ? pd.scheduleRewarded.map(Boolean) : baseDaily.scheduleRewarded
+  } : baseDaily;
 
+  // キャラ＆武器図鑑統計の正規化
   const validCharIds = new Set(CHARACTERS_DB.map(c => c.id));
   if (!m.chars || typeof m.chars !== "object") m.chars = {};
   Object.keys(m.chars).forEach(k => { if (!validCharIds.has(k)) delete m.chars[k]; });
@@ -5409,14 +5349,15 @@ function migrateStateIfNeeded(st) {
     if (!m.chars[m.equippedChar.buddy]) m.equippedChar.buddy = "buddy_01";
   }
 
-  const today = getTodayKey();
-  if (m.todayDate !== today) {
-    m.todayDate = today;
-    m.todaySteps = 0;
-  } else if (typeof m.todaySteps !== "number") {
-    m.todaySteps = 0;
-  }
+  const validWepIds = new Set(WEAPONS_DB.map(w => w.id));
+  if (!m.weaponStats || typeof m.weaponStats !== "object") m.weaponStats = {};
+  delete m.weapons;
+  delete m.equipped;
 
+  // 歩数日付＆繰越精算
+  const today = getTodayKey();
+  if (m.todayDate !== today) { m.todayDate = today; m.todaySteps = 0; }
+  else if (typeof m.todaySteps !== "number") m.todaySteps = 0;
   const rule = STEP_DIFFICULTIES[m.stepDifficulty] || STEP_DIFFICULTIES.easy;
   if (m.carrySteps >= rule.stepsPerUnit) {
     const units = Math.floor(m.carrySteps / rule.stepsPerUnit);
@@ -5424,29 +5365,49 @@ function migrateStateIfNeeded(st) {
     m.gems += units * rule.gemsPerUnit;
   }
 
+  // ラン情報の正規化
   const validOpIds = new Set(OPS_DB.map(o => o.id));
-  if (st.run && typeof st.run === "object") {
-    if (!st.run.equippedWeapon || !st.run.equippedWeapon.wepId || !validWepIds.has(st.run.equippedWeapon.wepId)) {
-      const startW = generateWildWeapon(st.run.loop || 1, { forcedWepId: pick(["gear_01", "gear_02"]), forcedPlus: Math.max(0, ((st.run.loop || 1) - 1) * 3), opCount: 1, safeStarter: true, stateObj: st });
-      st.run.equippedWeapon = startW;
+  if (!st.run || typeof st.run !== "object") {
+    st.run = createFreshRunObj(st, 1);
+  } else {
+    const r = st.run;
+    if (typeof r.wins !== "number") r.wins = 0;
+    if (typeof r.bossWins !== "number") r.bossWins = 0;
+    if (typeof r.metalWins !== "number") r.metalWins = 0;
+    if (typeof r.bonusExp !== "number") r.bonusExp = 0;
+    if (typeof r.crushedThisRun !== "number") r.crushedThisRun = 0;
+    if (typeof r.inheritPity !== "number") r.inheritPity = 0;
+    r.pendingNextStage = !!r.pendingNextStage;
+    if (!Array.isArray(r.items)) r.items = [];
+    if (!r.buffs || typeof r.buffs !== "object") {
+      r.buffs = { doubleDice: false, pickDice: false, nextShield: 0, luckyOp: false, forgeBoost: 0 };
+    } else if (typeof r.buffs.forgeBoost !== "number") {
+      r.buffs.forgeBoost = 0;
+    }
+    if (!Array.isArray(r.tiles) || r.tiles.length !== MAP_TILE_COUNT) {
+      const gen = generateLoopTiles(r.loop || 1, "normal");
+      r.tiles = gen.tiles;
+      r.stageTheme = gen.themeId;
+      r.pos = clamp(Number(r.pos) || 0, 0, MAP_GOAL_IDX);
+    }
+    if (!r.stageTheme || !STAGE_THEMES[r.stageTheme]) r.stageTheme = "normal";
+    if (!r.equippedWeapon || !validWepIds.has(r.equippedWeapon.wepId)) {
+      const startW = generateWildWeapon(r.loop || 1, { forcedWepId: pick(["gear_01", "gear_02"]), forcedPlus: Math.max(0, ((r.loop || 1) - 1) * 3), opCount: 1, safeStarter: true, stateObj: st });
+      r.equippedWeapon = startW;
       markWeaponSeen(startW.wepId, startW.plus, st);
     } else {
-      st.run.equippedWeapon.placed = (st.run.equippedWeapon.placed || []).filter(p => p && validOpIds.has(p.opId));
+      r.equippedWeapon.placed = (r.equippedWeapon.placed || []).filter(p => p && validOpIds.has(p.opId));
     }
-    if (!Array.isArray(st.run.weaponBag)) st.run.weaponBag = [];
-    st.run.weaponBag = st.run.weaponBag
+    if (!Array.isArray(r.weaponBag)) r.weaponBag = [];
+    r.weaponBag = r.weaponBag
       .filter(w => w && validWepIds.has(w.wepId))
       .slice(0, MAX_WEAPON_BAG)
       .map(w => ({ ...w, placed: (w.placed || []).filter(p => p && validOpIds.has(p.opId)) }));
-    if (typeof st.run.crushedThisRun !== "number") st.run.crushedThisRun = 0;
-    if (typeof st.run.bestPlusThisRun !== "number") st.run.bestPlusThisRun = st.run.equippedWeapon.plus || 0;
-    if (typeof st.run.inheritPity !== "number") st.run.inheritPity = 0;
-    delete st.run.buddyBoard;
-    delete st.run.playerBoard;
-    delete st.run.opBag;
+    if (typeof r.bestPlusThisRun !== "number") r.bestPlusThisRun = r.equippedWeapon.plus || 0;
   }
+  if (!Array.isArray(st.logs)) st.logs = [];
 
-  st.version = "2.5.0";
+  st.version = "2.7.0";
   return st;
 }
 
@@ -5500,6 +5461,7 @@ function createFreshRunObj(st, startStage = 1) {
     crushedThisRun: 0,
     bestPlusThisRun: starterWep.plus || 0,
     inheritPity: 0,
+    pendingNextStage: false,
     items: stage > 1 ? [{ uid: genUid("itm"), itemId: "potion" }] : [],
     buffs: { doubleDice: false, pickDice: false, nextShield: 0, luckyOp: false, forgeBoost: 0 },
     equippedWeapon: starterWep,
@@ -6416,7 +6378,7 @@ function evaluateWeaponInstance(wepInst) {
       const other = byUid[nUid];
       const shared = it.def.tags.filter(t => other.def.tags.includes(t));
       if (shared.length > 0) {
-        it.synBonus += 0.25;
+        it.synBonus = Math.min(0.36, it.synBonus + 0.12);
         it.synPartners.push(other.def.name);
       }
     });
@@ -6425,13 +6387,13 @@ function evaluateWeaponInstance(wepInst) {
   const filledCount = Object.keys(cellToItem).length;
   const emptyCount = Math.max(0, validCells.length - filledCount);
   const perfectFit = filledCount === validCells.length && validCells.length > 0;
-  const fitMult = perfectFit ? 1.25 : 1.0;
+  const fitMult = perfectFit ? 1.15 : 1.0;
 
-  // 高＋値インフレの物理：＋値そのものが基礎ATK＆全OP効果の両方にガツンと乗る！（ST10のおたま+35 ＞ ST1のエクスカリバー+0）
-  const wepPlusAtkMult = 1 + plus * 0.14;
-  const wepPlusAtkFlat = plus * 2.5;
-  const wepPlusHpAdd = plus * 3.5;
-  const wepPlusOpMult = 1 + plus * 0.08;
+  // 武器＋値が土台（主役）＆OPは味付け：高＋値の道中武器へ気持ちよく換装が回る黄金比！
+  const wepPlusAtkMult = 1 + plus * 0.16;
+  const wepPlusAtkFlat = plus * 3.0;
+  const wepPlusHpAdd = plus * 5.0;
+  const wepPlusOpMult = 1 + plus * 0.03;
 
   const charInfo = getEquippedCharInfo("player");
   const cDef = charInfo.def;
@@ -6484,15 +6446,15 @@ function evaluateWeaponInstance(wepInst) {
 
   items.forEach(it => {
     const s = it.def.stat || {};
-    const mimicMult = (it.def.mimicOp && wepDef.mimic) ? 2.0 : 1.0;
-    const plusMult = 1.0 + (it.plus || 0) * 0.25;
+    const mimicMult = (it.def.mimicOp && wepDef.mimic) ? 1.5 : 1.0;
+    const plusMult = 1.0 + (it.plus || 0) * 0.15;
     const effMult = fitMult * (1 + it.synBonus) * mimicMult * plusMult * globalOpBonus;
     it.effMult = effMult;
     it.mimicBoosted = mimicMult > 1.0;
     it.plusMult = plusMult;
     if (s.atk) atkAdd += s.atk * effMult;
-    if (s.atkPct) atkPct += s.atkPct * Math.min(2.5, fitMult * (1 + it.synBonus) * mimicMult * plusMult);
-    if (s.crit) critAdd += s.crit * Math.min(2.2, fitMult * (1 + it.synBonus) * mimicMult * plusMult);
+    if (s.atkPct) atkPct += s.atkPct * Math.min(1.6, fitMult * (1 + it.synBonus) * mimicMult * plusMult);
+    if (s.crit) critAdd += s.crit * Math.min(1.6, fitMult * (1 + it.synBonus) * mimicMult * plusMult);
     if (s.luckyPow) luckyPowAdd += s.luckyPow * fitMult * (1 + it.synBonus) * mimicMult * plusMult;
     if (s.maxHp) maxHpAdd += s.maxHp * effMult;
     if (s.shield) shieldAdd += s.shield * effMult;
@@ -6559,13 +6521,15 @@ function getCombinedStats() {
   const p = evaluateBoard("player");
   const b = evaluateBuddyCrest();
   const bondBonus = ((state.meta.buddyBond || 1) - 1) * 0.04;
-  const totalBuddyAtkPct = 1.0 + p.buddyAtkPct + bondBonus;
+  // 装備武器の＋値に共鳴してバディ援護も最後まで一緒に伸びる！（武器+1ごとに+5%）
+  const wepResonance = (p.plus || 0) * 0.05;
+  const totalBuddyAtkPct = 1.0 + p.buddyAtkPct + bondBonus + wepResonance;
   const buddyFinalAtk = Math.round(b.baseAtk * totalBuddyAtkPct);
   const buddyTotalHits = b.hits + p.buddyHits;
   const maxHp = 115 + p.maxHpAdd;
   const turnShield = p.shield;
   const sparkMultTotal = p.sparkMultBonus;
-  return { p, b, maxHp, buddyFinalAtk, buddyTotalHits, turnShield, sparkMultTotal, bondBonus };
+  return { p, b, maxHp, buddyFinalAtk, buddyTotalHits, turnShield, sparkMultTotal, bondBonus, wepResonance };
 }
 
 /** 非バトル中のOPリセット・再編集・装備変更で一時的に下がったHPを元のHPまで自動復元する */
@@ -6679,7 +6643,7 @@ function detectPlacementCombos(wepDef, placedList, opDef, absCells, ignoreUid = 
   });
 
   if (opDef.mimicOp && wepDef.mimic) {
-    pushName("🎭そっくり2倍発動");
+    pushName("🎭そっくり1.5倍発動");
   }
 
   return { comboNames, partnerCells, synCount };
@@ -6736,7 +6700,7 @@ function analyzeOpForEquippedWeapon(opDef, eqInst) {
         if (sp > res.bestSparks) res.bestSparks = sp;
         const combo = detectPlacementCombos(wDef, placed, opDef, chk.absCells);
         combo.comboNames.forEach(cn => {
-          if (cn === "🎭そっくり2倍発動") return;
+          if (cn === "🎭そっくり1.5倍発動") return;
           if (tagNameVals.has(cn) || cn.startsWith("🔗")) tagSet.add(cn);
           else specialSet.add(cn);
         });
@@ -6789,7 +6753,7 @@ function analyzeWildWeaponForEquipped(wInst, curEv) {
   }
   if (hasMimic2x) {
     hasHot = true;
-    badges.push(`<span class="rec-badge-mimic">🎭 そっくり2倍OP!</span>`);
+    badges.push(`<span class="rec-badge-mimic">🎭 そっくり1.5倍OP!</span>`);
   }
   if (hasSparkFit) {
     badges.push(`<span class="rec-badge-spark">⚡ 空き⚡へ合成OK</span>`);
@@ -6804,6 +6768,31 @@ function analyzeWildWeaponForEquipped(wInst, curEv) {
   return { badges: badges.slice(0, 3), hasHot };
 }
 
+/** 野生武器カードのOPピル一覧を描画（現装備とコンボ／同名強化／そっくり1.5倍になる当たりOPを個別ハイライト！） */
+function renderWildOpPillsHtml(ev, eqInst, emptyText = "溶接OPなし") {
+  if (!ev || !ev.items || ev.items.length === 0) {
+    return `<span style="font-size:10px; color:var(--text-muted);">${emptyText}</span>`;
+  }
+  return ev.items.map(it => {
+    const info = eqInst ? analyzeOpForEquippedWeapon(it.def, eqInst) : null;
+    const isCombo = !!(info && (info.specialCombos.length > 0 || info.tagCombos.length > 0 || (info.mimicBoost && info.canPlace)));
+    const isFeed = !!(info && info.canSameNameFeed);
+    let cls = it.sparksHit > 0 ? "badge-gold" : "";
+    let prefix = "";
+    let tip = "";
+    if (isCombo) {
+      cls = "badge-op-hot";
+      prefix = "🔥";
+      tip = ` title="今の装備武器とコンボ／共鳴できる当たりOP！"`;
+    } else if (isFeed) {
+      cls = "badge-op-feed";
+      prefix = "✨";
+      tip = ` title="今の装備武器の同名OPを重ね強化できる！"`;
+    }
+    return `<span class="badge ${cls}"${tip}>${prefix}${it.def.name}${it.plus > 0 ? `+${it.plus}` : ""}${it.sparksHit > 0 ? `⚡${it.sparksHit}` : ""}</span>`;
+  }).join(" ");
+}
+
 /** 発動中⚡奥義の詳細リストHTMLを生成（装備中武器＆カバン内武器共通） */
 function renderActiveSparkUltsHtml(ev, compact = false) {
   if (!ev || !ev.sparkItems || ev.sparkItems.length === 0) {
@@ -6814,7 +6803,7 @@ function renderActiveSparkUltsHtml(ev, compact = false) {
   const rows = ev.sparkItems.map(it => {
     const pTag = it.plus > 0 ? `+${it.plus}` : "";
     const multTag = `⚡${it.sparksHit}→×${it.sparkMult.toFixed(1)}`;
-    const mimTag = it.mimicBoosted ? ` <span class="badge badge-purple" style="font-size:8.5px;">2倍</span>` : "";
+    const mimTag = it.mimicBoosted ? ` <span class="badge badge-purple" style="font-size:8.5px;">1.5倍</span>` : "";
     return `
       <div class="spark-ult-item">
         <strong class="r-${it.def.stars}">⚡ ${it.def.name}${pTag}</strong>
@@ -6866,7 +6855,6 @@ function setBuddyQuip(txt) {
 }
 
 let isMoving = false;
-let pendingNextStage = false;
 let currentPinAnim = "idle";
 
 function showStageBanner(text, accentColor = "#fde047") {
@@ -7005,7 +6993,7 @@ function useRunItem(uid) {
 
 /** ゴールBOSS撃破後、次の無限ステージ（新マップ＋特殊マップ抽選）を生成して0番スタートへ！ */
 function advanceToNextStage() {
-  pendingNextStage = false;
+  state.run.pendingNextStage = false;
   state.run.loop++;
   if (state.run.loop > state.meta.bestLoop) state.meta.bestLoop = state.run.loop;
 
@@ -7571,9 +7559,7 @@ function renderPickModal() {
           ? "pick-wep-card has-rec"
           : "pick-wep-card";
     const diffHtml = renderAtkDiffPill(diff, curEv.atk, true);
-    const opPills = ev.items.length
-      ? ev.items.map(it => `<span class="badge ${it.sparksHit > 0 ? "badge-gold" : ""}">${it.def.name}${it.plus > 0 ? `+${it.plus}` : ""}${it.sparksHit > 0 ? `⚡${it.sparksHit}` : ""}</span>`).join(" ")
-      : `<span style="font-size:10px; color:var(--text-muted);">溶接OPなし（全マス空き！）</span>`;
+    const opPills = renderWildOpPillsHtml(ev, curEv.inst, "溶接OPなし（全マス空き！）");
     const bagFull = (state.run.weaponBag || []).length >= MAX_WEAPON_BAG;
     const canBuy = !isShop || state.run.coins >= price;
     const crushVal = getWeaponCrushCoins(wInst);
@@ -7653,7 +7639,7 @@ function crushWeaponRecordAndCoins(wInst, sourceLabel = "") {
   showToast(`🔨 砕いた！🪙+${coins}（${wDef.name} 累計${statRec.crushed}本）`);
 }
 
-function chooseWildWeapon(idx, action = "equip") {
+function chooseWildWeapon(idx, action = "equip", shopPrice = 0, confirmedCrush = false) {
   const wInst = currentPickCtx?.choices?.[idx];
   if (!wInst) return;
   if (!Array.isArray(state.run.weaponBag)) state.run.weaponBag = [];
@@ -7661,9 +7647,46 @@ function chooseWildWeapon(idx, action = "equip") {
   if (action === "crush") {
     crushWeaponRecordAndCoins(wInst, "その場で");
     closeModal("modalPick");
-    if (pendingNextStage) advanceToNextStage();
+    if (state.run.pendingNextStage) advanceToNextStage();
     updateAllUI(); saveGame();
     return;
+  }
+
+  // カバン満杯（4/4）ですぐ装備する場合：現在の装備が自動粉砕されるためワンクッション確認！
+  if (action === "equip" && !confirmedCrush) {
+    const prev = getEquippedWeaponInst();
+    if (prev && state.run.weaponBag.length >= MAX_WEAPON_BAG) {
+      const prevEv = evaluateWeaponInstance(prev);
+      const nextEv = evaluateWeaponInstance(wInst);
+      const crushCoins = getWeaponCrushCoins(prev);
+      const priceNote = shopPrice > 0 ? `
+・購入コスト：🪙${shopPrice}` : "";
+      openConfirm(
+        "⚠️ カバン満杯・現装備粉砕の確認",
+        `武器カバンが満杯（${MAX_WEAPON_BAG}/${MAX_WEAPON_BAG}本）のため、
+` +
+        `新しく『${nextEv.composedName} +${wInst.plus}』(ATK ${nextEv.atk}) を装備すると
+` +
+        `現在装備中の『${prevEv.composedName} +${prev.plus}』(ATK ${prevEv.atk}) は
+` +
+        `自動的に粉砕され 🪙+${crushCoins} になります！${priceNote}
+
+` +
+        `このまま持ち替えてよろしいですか？`,
+        () => chooseWildWeapon(idx, "equip", shopPrice, true),
+        "🗡️ 現装備を砕いて持ち替える",
+        "btn-gold"
+      );
+      return;
+    }
+  }
+
+  if (shopPrice > 0) {
+    if (state.run.coins < shopPrice) {
+      showToast(`コインが足りません（🪙${shopPrice}必要）`);
+      return;
+    }
+    state.run.coins -= shopPrice;
   }
 
   const ev = evaluateWeaponInstance(wInst);
@@ -7679,7 +7702,6 @@ function chooseWildWeapon(idx, action = "equip") {
     addLog(`🎒 野生武器『${ev.composedName}+${wInst.plus}』(ATK ${ev.atk}) をカバンにしまった！`, "good");
     showToast(`🎒 『${ev.composedName}+${wInst.plus}』をカバンに収納！`);
   } else {
-    // すぐ装備する（旧装備はカバンに空きがあればカバンへ、満タンなら自動で砕いてコイン化！）
     const prev = getEquippedWeaponInst();
     state.run.equippedWeapon = wInst;
     if (forgeCtx) forgeCtx = null;
@@ -7702,18 +7724,20 @@ function chooseWildWeapon(idx, action = "equip") {
   }
 
   closeModal("modalPick");
-  if (pendingNextStage) advanceToNextStage();
+  if (state.run.pendingNextStage) advanceToNextStage();
   updateAllUI(); saveGame();
 }
 
 function buyShopWeapon(idx, price, equipNow = true) {
-  if (state.run.coins < price) return;
+  if (state.run.coins < price) {
+    showToast(`コインが足りません（🪙${price}必要）`);
+    return;
+  }
   if (!equipNow && (state.run.weaponBag || []).length >= MAX_WEAPON_BAG) {
     showToast(`カバンがいっぱいだよ（最大${MAX_WEAPON_BAG}本）`);
     return;
   }
-  state.run.coins -= price;
-  chooseWildWeapon(idx, equipNow ? "equip" : "bag");
+  chooseWildWeapon(idx, equipNow ? "equip" : "bag", price, false);
 }
 
 function equipFromWeaponBag(uid) {
@@ -7762,7 +7786,7 @@ function skipPick(amount = 12) {
   state.run.coins += gain;
   addLog(`🪙 今回は見送ってコイン +${gain} を手に入れた。`, "sys");
   closeModal("modalPick");
-  if (pendingNextStage) {
+  if (state.run.pendingNextStage) {
     advanceToNextStage();
   }
   updateAllUI(); saveGame();
@@ -7821,6 +7845,7 @@ function startBattle(kind) {
   const bio = getCurrentBiome();
   const theme = getCurrentStageTheme();
   const scale = 1 + (lp - 1) * 0.58 + Math.pow(lp - 1, 1.32) * 0.13;
+  const atkScale = 1 + (lp - 1) * 0.48 + Math.pow(lp - 1, 1.25) * 0.08;
   const isMetal = (kind === "metal" || kind === "metal_elite");
   const isStageBoss = (kind === "boss");
   const isBoss = (kind === "boss" || kind === "elite" || kind === "metal_elite");
@@ -7838,12 +7863,12 @@ function startBattle(kind) {
     moveName = "まぶしい銀色タックル";
   } else {
     const multHp = isStageBoss ? 3.1 : kind === "elite" ? 1.95 : 1.0;
-    const multAtk = isStageBoss ? 1.50 : kind === "elite" ? 1.22 : 1.0;
+    const multAtk = isStageBoss ? 1.42 : kind === "elite" ? 1.20 : 1.0;
     const rawMob = pick(mobPool) + (theme.mimicForce ? "（？）" : "");
     name = isStageBoss ? `👑 ${bDef.name}` : (kind === "elite" ? `👹 中BOSS・${rawMob}` : `👾 ${rawMob}`);
     rivalIcon = isStageBoss ? "👑" : (kind === "elite" ? "👹" : (theme.mimicForce ? "🎭" : "👾"));
     hp = Math.round(randInt(54, 72) * scale * multHp);
-    atk = Math.round(randInt(13, 18) * scale * multAtk);
+    atk = Math.round(randInt(13, 18) * atkScale * multAtk);
     def = Math.round((3 + lp * 2.2) * (isBoss ? 1.3 : 1.0));
     moveName = bDef ? bDef.specialMove : "全力ダッシュアタック";
   }
@@ -7935,15 +7960,15 @@ function runBattleTurn() {
     }
     if (p.parfaitEncore && battle.berryMark && battle.hp > 0) {
       battle.berryMark = false;
-      const ePt = Math.round(p.atk * 1.75);
+      const ePt = Math.round(p.atk * 1.10);
       battle.hp = Math.max(0, battle.hp - ePt);
       turnPt += ePt;
-      const eh = Math.max(4, Math.round(ePt * 0.35));
+      const eh = Math.max(3, Math.round(ePt * 0.30));
       state.run.hp = Math.min(state.run.maxHp, state.run.hp + eh);
       addBtLog(`🍓 《苺パフェ》いちご印解放！ ${ePt}ダメ＆HP+${eh}回復！`, "lg-gold");
     }
     if (p.candyShower && (isCrit || p.items.some(x => x.def.tags.includes("きらきら"))) && battle.hp > 0) {
-      const mPt = Math.round(p.atk * 1.85);
+      const mPt = Math.round(p.atk * 1.15);
       battle.hp = Math.max(0, battle.hp - mPt);
       turnPt += mPt;
       addBtLog(`✨ 《謎ビーム》きらきら追撃！ ${mPt}ダメ！`, "lg-gold");
@@ -7952,21 +7977,21 @@ function runBattleTurn() {
   }
 
   if (p.symphony && battle.hp > 0) {
-    const syPt = Math.round((p.atk * 0.9 + cs.buddyFinalAtk * 0.9));
+    const syPt = Math.round((p.atk * 0.55 + cs.buddyFinalAtk * 0.55));
     battle.hp = Math.max(0, battle.hp - syPt);
     turnPt += syPt;
-    state.run.hp = Math.min(state.run.maxHp, state.run.hp + 14);
-    addBtLog(`🏃 《二人三脚》息ぴったり連携 ${syPt}ダメ＆HP+14回復！`, "lg-buddy");
+    state.run.hp = Math.min(state.run.maxHp, state.run.hp + 10);
+    addBtLog(`🏃 《二人三脚》息ぴったり連携 ${syPt}ダメ＆HP+10回復！`, "lg-buddy");
   }
-  if (p.cottonProc && battle.hp > 0 && Math.random() < 0.35) {
-    const tPt = Math.round(p.atk * 1.9);
+  if (p.cottonProc && battle.hp > 0 && Math.random() < 0.28) {
+    const tPt = Math.round(p.atk * 1.25);
     battle.hp = Math.max(0, battle.hp - tPt);
     turnPt += tPt;
     addBtLog(`👏 《三本締め》パンパンパン3連続ヒット！ ${tPt}ダメ！`, "lg-gold");
   }
 
   if (isT1 && p.firstTurnEncore && battle.hp > 0) {
-    const fPt = battle.isMetal ? randInt(4, 6) : Math.round((pEffAtk + cs.buddyFinalAtk) * 0.95);
+    const fPt = battle.isMetal ? randInt(4, 6) : Math.round((pEffAtk + cs.buddyFinalAtk) * 0.65);
     battle.hp = Math.max(0, battle.hp - fPt);
     turnPt += fPt;
     spawnBattlePop("right", `${fPt}🫧`, "crit");
@@ -8010,7 +8035,7 @@ function runBattleTurn() {
     const bRec = (est.recommended === "buddy");
 
     document.getElementById("telegraphMsg").textContent =
-      `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次のアタック パワー2.2倍）割り込み奥義を放て！`;
+      `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次のアタック パワー2.0倍）割り込み奥義を放て！`;
 
     const btnP = document.getElementById("btnSparkPlayer");
     const btnB = document.getElementById("btnSparkBuddy");
@@ -8047,7 +8072,7 @@ function estimateSparkRecommendation(cs, bt) {
   const isMetal = !!(bt && bt.isMetal);
   const isBoss = !!(bt && bt.isBoss);
   const enemyHp = (bt && bt.hp) || 100;
-  const incomingSpecial = Math.round(((bt && bt.atk) || 20) * 2.15);
+  const incomingSpecial = Math.round(((bt && bt.atk) || 20) * 1.95);
 
   // --- 1. メイン武器⚡回路の試算 ---
   let pDmg = 0, pHeal = 0, pShield = 0, pCoins = 0;
@@ -8057,7 +8082,7 @@ function estimateSparkRecommendation(cs, bt) {
     p.sparkItems.forEach(it => {
       const ef = it.def.sparkEffect;
       if (!ef) return;
-      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.5 : 1.0) * (p.perfectFit ? 1.25 : 1.0) * (it.plusMult || 1.0);
+      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.25 : 1.0) * (p.perfectFit ? 1.15 : 1.0) * (it.plusMult || 1.0);
       if (ef.type === "pop" || ef.type === "luckyPop" || ef.type === "mimicPop") {
         const cm = ef.type === "luckyPop" ? p.luckyPow : 1.0;
         pDmg += Math.round(p.atk * ef.mult * mult * cm);
@@ -8239,7 +8264,7 @@ function activateSparkCircuit(who) {
     boardEval.sparkItems.forEach(it => {
       const ef = it.def.sparkEffect;
       if (!ef) return;
-      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.5 : 1.0) * (boardEval.perfectFit ? 1.25 : 1.0) * (it.plusMult || 1.0);
+      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.25 : 1.0) * (boardEval.perfectFit ? 1.15 : 1.0) * (it.plusMult || 1.0);
       const plusTag = it.plus > 0 ? `+${it.plus}` : "";
       const tagTxt = `${plusTag}[⚡${it.sparksHit}踏み ×${it.sparkMult.toFixed(1)}]`;
 
@@ -8341,7 +8366,7 @@ function runRivalTurn(isSpecialMove) {
   }
 
   const cs = getCombinedStats();
-  const raw = Math.round(battle.atk * (isSpecialMove ? 2.15 : 1.0));
+  const raw = Math.round(battle.atk * (isSpecialMove ? 1.95 : 1.0));
   const blocked = Math.min(state.run.shield, raw);
   state.run.shield = Math.max(0, state.run.shield - blocked);
   const takenPt = Math.max(0, raw - blocked);
@@ -8434,7 +8459,8 @@ function winBattle() {
   }
 
   if (b.isStageBoss) {
-    pendingNextStage = true;
+    state.run.pendingNextStage = true;
+    saveGame();
     openWeaponPickModal(`🏁 STAGE ${state.run.loop} クリア報酬！`, "高＋値＆レア野生武器を選んだら、次の新マップへ出発するよ！", true);
   } else if (b.isBoss || Math.random() < (0.58 + (theme.opDropBonus || 0))) {
     openWeaponPickModal(b.isBoss ? `👑 ${b.name}クリア報酬！` : "🎁 野生武器ドロップ！", "最初から変なOPが溶接された野生武器を1本選ぼう！", b.isBoss);
@@ -8453,7 +8479,7 @@ function confirmRetireRun() {
 }
 
 function endRunAndSettleExp(voluntary) {
-  pendingNextStage = false;
+  if (state && state.run) state.run.pendingNextStage = false;
   if (typeof forgeCtx !== "undefined" && forgeCtx) forgeCtx = null;
   document.getElementById("battleStage").classList.remove("active");
   document.getElementById("exploreStage").classList.remove("hidden");
@@ -8949,15 +8975,15 @@ function calcForgeProbability(eqInst, baitInst, opItem, targetMode) {
   };
 }
 
-/** 成功時にもらえる装備武器の＋値おすそ分け */
+/** 成功時にもらえる装備武器の＋値おすそ分け（格上素材のときのみ差分の一部を加算・同格以下は+0） */
 function calcForgePlusShare(eqInst, baitInst) {
   const eqP = Number(eqInst && eqInst.plus) || 0;
   const baitP = Number(baitInst && baitInst.plus) || 0;
-  if (baitP > eqP) return Math.max(1, Math.ceil((baitP - eqP) * 0.35));
-  return 1;
+  if (baitP > eqP) return Math.max(1, Math.floor((baitP - eqP) * 0.25));
+  return 0;
 }
 
-/** エサ武器を選んで鍛冶台モードを開く */
+/** 素材武器を選んで鍛冶台モードを開く */
 function openForgeWithBait(baitUid) {
   if (battle) { showToast("バトル中は鍛冶台を使えません"); return; }
   const bait = (state.run.weaponBag || []).find(w => w.uid === baitUid);
@@ -9163,7 +9189,7 @@ function autoPlaceForgePreview(silent = false) {
   }
 }
 
-/** 仮想的に移植が成功した場合の装備武器インスタンスを生成（ATK予想・合体名プレビュー用） */
+/** 仮想的にOP合成が成功した場合の装備武器インスタンスを生成（ATK予想・合体名プレビュー用） */
 function simulateForgeSuccessInst(eqInst, baitInst, opItem, ctx) {
   const clonePlaced = (eqInst.placed || []).map(p => ({ ...p }));
   const plusGain = calcForgePlusShare(eqInst, baitInst);
@@ -9289,7 +9315,7 @@ function performForgeInheritConfirmed() {
   const roll = Math.random() * 100;
   const success = roll < prob.total;
 
-  // 1. 成否に関わらず、エサ武器は必ず粉々にブッ壊れる！（カバンから消去＆図鑑粉砕数+1）
+  // 1. 成否に関わらず、素材武器は必ず粉々に砕け散る！（カバンから消去＆図鑑粉砕数+1）
   const baitEv = evaluateWeaponInstance(bait);
   const baitDef = getWepDef(bait.wepId);
   const bagIdx = (state.run.weaponBag || []).findIndex(w => w.uid === bait.uid);
@@ -9302,7 +9328,7 @@ function performForgeInheritConfirmed() {
   const wrap = document.getElementById("boardWrap");
 
   if (success) {
-    // 🎉 移植成功！
+    // 🎉 OP合成成功！
     const plusGain = calcForgePlusShare(eq, bait);
     eq.plus = (eq.plus || 0) + plusGain;
     markWeaponSeen(eq.wepId, eq.plus);
@@ -9356,10 +9382,11 @@ function performForgeInheritConfirmed() {
       wrap.classList.add("forge-ok-flash");
     }
 
-    const fitNote = afterEv.perfectFit ? " ✨PERFECT FIT!!(+25%)" : "";
+    const fitNote = afterEv.perfectFit ? " ✨PERFECT FIT!!(+15%)" : "";
+    const plusShareTxt = plusGain > 0 ? ` ＆ 格上おすそ分け <b>+${plusGain}</b>` : "";
     lastForgeBanner = {
       ok: true,
-      html: `🎉 <b>OP合成 大成功!!</b>（成功率 ${prob.total}%）<br>素材『${baitEv.composedName}+${bait.plus}』を砕き、${actionLabel} ＆ 武器＋値 <b>+${plusGain}</b>！${fitNote}<br>▶ 新装備：<b>${afterEv.composedName} +${eq.plus}</b>（実効ATK <b>${afterEv.atk}</b>）`
+      html: `🎉 <b>OP合成 大成功!!</b>（成功率 ${prob.total}%）<br>素材『${baitEv.composedName}+${bait.plus}』を砕き、${actionLabel}${plusShareTxt}！${fitNote}<br>▶ 新装備：<b>${afterEv.composedName} +${eq.plus}</b>（実効ATK <b>${afterEv.atk}</b>）`
     };
     addLog(`🔥 OP合成成功(${prob.total}%)！『${baitEv.composedName}+${bait.plus}』を砕き${actionLabel}！→『${afterEv.composedName}+${eq.plus}』(ATK ${afterEv.atk})`, "gold");
     showToast(`🎉 OP合成成功!! 『${afterEv.composedName} +${eq.plus}』！`);
@@ -9368,7 +9395,7 @@ function performForgeInheritConfirmed() {
       : `見事な腕前だ！『${afterEv.composedName}+${eq.plus}』、メチャクチャ強くなったぜ！`);
     setTimeout(() => { lastPlacedUid = null; }, 380);
   } else {
-    // 💥 移植失敗！（エサ武器は粉砕・次回継承率+5%蓄積・屑鉄コイン救済）
+    // 💥 OP合成失敗！（素材武器は粉砕・次回成功率+5%蓄積・屑鉄コイン救済）
     state.run.inheritPity = (state.run.inheritPity || 0) + 1;
     const nextPityPct = state.run.inheritPity * 5;
     const scrapCoins = Math.max(3, Math.floor(getWeaponCrushCoins(bait) * 0.5));
@@ -9432,7 +9459,7 @@ function renderPuzzle() {
     stripEl.innerHTML = `${bCrest.def.emoji} <b>バディ礼装：${bCrest.charInfo.displayName} Lv.${bCrest.lv}</b> ／ ${pTxt}`;
   }
 
-  // 鍛冶台モード中にエサ武器が消えていたら安全解除
+  // 鍛冶台モード中に素材武器が消えていたら安全解除
   if (forgeCtx && !getForgeBaitWeapon()) forgeCtx = null;
 
   const ev = evaluateBoard("player");
@@ -9447,7 +9474,7 @@ function renderPuzzle() {
   cirBadge.textContent = ev.cir.label;
 
   document.getElementById("pzFitBadge").className = "badge " + (ev.perfectFit ? "badge-gold" : "");
-  document.getElementById("pzFitBadge").textContent = ev.perfectFit ? "✨ PERFECT FIT!! (+25%)" : `${ev.filledCount}/${ev.totalCells}マス (空き${ev.emptyCount})`;
+  document.getElementById("pzFitBadge").textContent = ev.perfectFit ? "✨ PERFECT FIT!! (+15%)" : `${ev.filledCount}/${ev.totalCells}マス (空き${ev.emptyCount})`;
 
   const favHtml = ev.favMatch
     ? `<span class="fav-match-chip">✨ ${ev.charInfo.displayName}の得意武器！</span>`
@@ -9613,9 +9640,7 @@ function renderPuzzle() {
         const isGod = (wInst.circuit && (wInst.circuit.tier === "god" || wInst.circuit.tier === "ultra"));
         const cardCls = isGod ? "wbag-card is-god" : (diff > 0 ? "wbag-card is-upgrade" : "wbag-card");
         const diffHtml = renderAtkDiffPill(diff, ev.atk, true);
-        const opPills = wEv.items.length
-          ? wEv.items.map(it => `<span class="badge ${it.sparksHit > 0 ? "badge-gold" : ""}">${it.def.name}${it.plus > 0 ? `+${it.plus}` : ""}${it.sparksHit > 0 ? `⚡${it.sparksHit}` : ""}</span>`).join(" ")
-          : `<span style="font-size:10px; color:var(--text-muted);">溶接OPなし</span>`;
+        const opPills = renderWildOpPillsHtml(wEv, ev.inst, "溶接OPなし");
         const crushCoins = getWeaponCrushCoins(wInst);
         const hasOps = (wInst.placed && wInst.placed.length > 0);
         const recRowHtml = recInfo.badges.length > 0 ? `<div class="rec-op-row">${recInfo.badges.join("")}</div>` : "";
@@ -9683,7 +9708,7 @@ function renderForgePanelContent(curEv) {
         tagsHtml.push(`<span class="rec-badge-combo" style="font-size:9px; padding:1px 5px;">🔗共鳴!</span>`);
       }
       if (opCheck.mimicBoost) {
-        tagsHtml.push(`<span class="rec-badge-mimic" style="font-size:9px; padding:1px 5px;">🎭2倍</span>`);
+        tagsHtml.push(`<span class="rec-badge-mimic" style="font-size:9px; padding:1px 5px;">🎭1.5倍</span>`);
       }
       if (opCheck.canSameNameFeed) {
         tagsHtml.push(`<span class="rec-badge-feed" style="font-size:9px; padding:1px 5px;">✨同名+2可</span>`);
@@ -9728,7 +9753,7 @@ function renderForgePanelContent(curEv) {
     const comboLines = [];
     if (opCheck.specialCombos.length > 0) comboLines.push(...opCheck.specialCombos);
     else if (opCheck.tagCombos.length > 0) comboLines.push(...opCheck.tagCombos);
-    if (opCheck.mimicBoost) comboLines.push("🎭そっくり2倍発動");
+    if (opCheck.mimicBoost) comboLines.push("🎭そっくり1.5倍発動");
     const comboAlertHtml = comboLines.length > 0
       ? `<div class="forge-combo-alert">🔥 コンボお知らせ：このOPを装備武器へ合成すると <b>${comboLines.slice(0, 2).join(" × ")}</b> が発動できます！</div>`
       : "";
@@ -9765,9 +9790,9 @@ function renderForgePanelContent(curEv) {
         if (spHit > 0) effectBadges.push(`<span class="badge badge-gold">⚡${spHit}踏み(×${getSparkMult(spHit).toFixed(1)})</span>`);
         const combo = detectPlacementCombos(curEv.wepDef, eq.placed || [], opDef, abs);
         if (combo.comboNames.length > 0) {
-          placedComboBanner = `<div class="forge-combo-alert" style="margin-bottom:5px;">🔥 この位置でコンボ発動!! ${combo.comboNames.slice(0, 2).join(" × ")}${combo.synCount > 0 ? `（隣接共鳴 +${combo.synCount * 25}%）` : ""}</div>`;
+          placedComboBanner = `<div class="forge-combo-alert" style="margin-bottom:5px;">🔥 この位置でコンボ発動!! ${combo.comboNames.slice(0, 2).join(" × ")}${combo.synCount > 0 ? `（隣接共鳴 +${Math.min(36, combo.synCount * 12)}%）` : ""}</div>`;
         }
-        if (simEv.perfectFit) effectBadges.push(`<span class="badge badge-gold">✨PERFECT FIT!! (+25%)</span>`);
+        if (simEv.perfectFit) effectBadges.push(`<span class="badge badge-gold">✨PERFECT FIT!! (+15%)</span>`);
       } else {
         const tgt = (eq.placed || []).find(p => p.uid === forgeCtx.feedUid);
         const tgtDef = tgt ? getOpDef(tgt.opId) : opDef;
@@ -9781,7 +9806,7 @@ function renderForgePanelContent(curEv) {
       prevEl.innerHTML = `
         ${placedComboBanner}
         ${feedNotice}
-        <div style="font-size:10px; color:#93c5fd;">成功時の完成イメージ（おまけ武器＋値 <b>+${plusGain}</b>）：</div>
+        <div style="font-size:10px; color:#93c5fd;">成功時の完成イメージ（${plusGain > 0 ? `格上おすそ分け <b>+${plusGain}</b>` : "武器＋値はそのまま・OP合成のみ"}）：</div>
         <div style="margin-top:2px;"><strong class="r-${simEv.wepDef.stars}" style="font-size:12.5px;">${simEv.composedName}</strong><span class="wplus-pill">+${simInst.plus}</span></div>
         <div class="row-gap" style="gap:6px; margin-top:4px; align-items:center;">
           <span>実効ATK：${curEv.atk} → <b style="color:#fff; font-size:13.5px;">${simEv.atk}</b></span>
@@ -10240,7 +10265,7 @@ function openDexDetail(kind, id) {
           <div class="row-gap" style="gap:4px;">
             <span class="badge badge-gold">★${w.stars}</span>
             <span class="badge">${w.cat}</span>
-            ${w.mimic ? `<span class="badge badge-purple">🎭そっくり2倍</span>` : ""}
+            ${w.mimic ? `<span class="badge badge-purple">🎭そっくり1.5倍</span>` : ""}
           </div>
           <h3 class="r-${w.stars}" style="margin:5px 0 3px 0; font-size:16px;">${discovered ? w.name : "？？？"}</h3>
           <p style="font-size:11.3px; color:#e2e8f0; margin:4px 0 0 0; line-height:1.5;">${discovered ? w.desc : "島のバトルや宝箱から天然ドロップする野生武器！"}</p>
@@ -10269,7 +10294,7 @@ function openDexDetail(kind, id) {
             ${renderOpPosTag(op)}
             <span class="badge badge-gold">★${op.stars}</span>
             <span class="badge">${op.cells.length}マス</span>
-            ${op.mimicOp ? `<span class="badge badge-purple">🎭そっくり2倍対象</span>` : ""}
+            ${op.mimicOp ? `<span class="badge badge-purple">🎭そっくり1.5倍対象</span>` : ""}
           </div>
           <h3 class="r-${op.stars}" style="margin:5px 0 3px 0; font-size:16px;">${op.name}</h3>
           <div style="font-size:10.8px; color:#93c5fd;">共鳴タグ：<b>${op.tags.join(" ・ ")}</b></div>
@@ -10342,14 +10367,14 @@ function renderStatusPreview() {
           <div style="background:#172138; border:1px solid #2b3a60; border-radius:7px; padding:5px 8px; margin-top:4px; font-size:11px;">
             <strong class="r-${it.def.stars}">${it.def.name}${it.plus > 0 ? `<span class="op-plus-badge">+${it.plus}</span>` : ""}</strong>
             <span class="badge badge-gold">⚡${it.sparksHit}マス踏み → ×${it.sparkMult.toFixed(1)}</span>
-            ${it.mimicBoosted ? `<span class="badge badge-purple">🎭そっくり2倍!</span>` : ""}
+            ${it.mimicBoosted ? `<span class="badge badge-purple">🎭そっくり1.5倍!</span>` : ""}
             <div style="color:#fde68a; font-size:10.5px;">${it.def.sparkDesc}</div>
           </div>`).join("");
     return `
       <div style="background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:9px;">
         <div class="row-between">
           <strong>${title}：${ev.composedName} +${ev.plus} (${ev.cir.label})</strong>
-          <span class="badge badge-blue">実効ATK ${actorAtk}${ev.perfectFit ? " ✨FIT+25%" : ""}</span>
+          <span class="badge badge-blue">実効ATK ${actorAtk}${ev.perfectFit ? " ✨FIT+15%" : ""}</span>
         </div>
         <div style="margin-top:4px;">${list}</div>
       </div>`;
@@ -10358,7 +10383,7 @@ function renderStatusPreview() {
     <div style="background:linear-gradient(135deg, rgba(244,114,182,0.12), #0b1120); border:1px solid #831843; border-radius:10px; padding:9px;">
       <div class="row-between">
         <strong>${cs.b.def.emoji} バディ礼装：${cs.b.charInfo.displayName} Lv.${cs.b.lv} ${getRarityStarsHtml(cs.b.def.rarity, cs.b.def.lateBloomer)}</strong>
-        <span class="badge badge-purple">援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回</span>
+        <span class="badge badge-purple">援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回${cs.wepResonance > 0 ? ` (⚔️+${Math.round(cs.wepResonance * 100)}%)` : ""}</span>
       </div>
       <div style="font-size:11px; color:#86efac; margin-top:4px;"><b>${cs.b.awakened ? "🔥覚醒『" + cs.b.def.awakeTitle + "』" : cs.b.def.passiveTitle}</b>：${cs.b.awakened ? cs.b.def.awakeDesc : cs.b.def.passiveDesc}</div>
       <div style="font-size:10.8px; color:#fde68a; margin-top:4px;">⚡ BOSS割り込み奥義『${cs.b.def.ultName}』：${cs.b.def.ultDesc}</div>
@@ -10573,7 +10598,9 @@ function updateAllUI() {
   const assistSub = document.getElementById("uiBuddyAssistSub");
   if (assistTop) {
     const slipTxt = cs.b.buddySlip ? " 🚧貫通" : "";
-    assistTop.textContent = `${bChar.def.emoji} 救援：${bChar.displayName} Lv.${cs.b.lv}（援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回${slipTxt} ／ 💖きずなLv.${state.meta.buddyBond || 1}）`;
+    const resPct = Math.round((cs.wepResonance || 0) * 100);
+    const resTxt = resPct > 0 ? ` ／ ⚔️武器共鳴+${resPct}%` : "";
+    assistTop.textContent = `${bChar.def.emoji} 救援：${bChar.displayName} Lv.${cs.b.lv}（援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回${slipTxt}${resTxt}）`;
   }
   if (assistSub) {
     const pEffect = cs.b.awakened ? `🔥覚醒『${cs.b.def.awakeTitle}』(${cs.b.awakeSummary})` : cs.b.def.passiveDesc;
@@ -10633,9 +10660,16 @@ function askResetAllData() {
 function resetAllData() {
   try {
     localStorage.removeItem(SAVE_KEY);
-    LEGACY_SAVE_KEYS.forEach(k => localStorage.removeItem(k));
   } catch (e) {}
   location.reload();
+}
+
+function initFreshBootState() {
+  state = createInitialState();
+  const initCs = getCombinedStats();
+  state.run.maxHp = initCs.maxHp;
+  state.run.hp = initCs.maxHp;
+  addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ ${APP_VERSION}』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！神話バディ＆仲間を集めて島を冒険しよう！`, "gold");
 }
 
 window.onload = function () {
@@ -10643,16 +10677,7 @@ window.onload = function () {
     initTouchFeelGuards();
     initDragRotateShortcuts();
     let raw = null;
-    let loadedFromLegacy = false;
-    try {
-      raw = localStorage.getItem(SAVE_KEY);
-      if (!raw) {
-        for (const k of LEGACY_SAVE_KEYS) {
-          const v = localStorage.getItem(k);
-          if (v) { raw = v; loadedFromLegacy = true; break; }
-        }
-      }
-    } catch (storageErr) {}
+    try { raw = localStorage.getItem(SAVE_KEY); } catch (storageErr) {}
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.meta && parsed.run) {
@@ -10664,21 +10689,15 @@ window.onload = function () {
           state.run.maxHp = initCs.maxHp;
           state.run.hp = initCs.maxHp;
           saveGame();
-        }
-        if (loadedFromLegacy) {
-          saveGame();
-          try { LEGACY_SAVE_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
+        } else if (state.run && state.run.pendingNextStage) {
+          // ゴールBOSS撃破後の報酬画面でリロードされた場合：安全に次ステージへ進行！
+          advanceToNextStage();
         }
       } else {
-        state = createInitialState();
-        addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ ${APP_VERSION}』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！神話バディ＆仲間を集めて島を冒険しよう！`, "gold");
-    }
+        initFreshBootState();
+      }
     } else {
-      state = createInitialState();
-      const initCs = getCombinedStats();
-      state.run.maxHp = initCs.maxHp;
-      state.run.hp = initCs.maxHp;
-      addLog(`🏝️ ${state.meta.playerName}さん、『七花ループ ${APP_VERSION}』へようこそ！初期ガチャ石💎150個（3回分）をプレゼント！神話バディ＆仲間を集めて島を冒険しよう！`, "gold");
+      initFreshBootState();
     }
     updateAllUI();
     setInterval(saveGame, 25000);
