@@ -1,7 +1,7 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.4.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.5.0
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.4.0 引き継ぎ書）】
+  【現行システム構成（v2.5.0 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
@@ -19,11 +19,12 @@
   4. 🎲 縦長26マス冒険＆オートバトル＆1タップ割り込み奥義
      - 🚩スタート(0)→🏁ゴールBOSS(25)の無限ステージ制＋特殊マップ5種（メタル島／お宝／モンハウ／そっくり市場／温泉島）
      - 冒険タブ下部はメインキャラ中心の広々カード＋スリムなバディ救援バーに整理
-     - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種：回復・ダブル・ぴったり・おまもり・ラッキーお香・🪨職人の砥粉）／🛠️改造おじさん
-     - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火
+     - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種：回復・ダブル・ぴったり・おまもり・ラッキーお香・🪨職人の砥粉）／🛠️改造おじさん（50%で武器+3／失敗-3博打）
+     - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火（リアルタイム火力試算でおすすめ側を発光表示）
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
+  - v2.5.0：BOSS割り込み奥義の予想試算＆おすすめ発光表示／改造おじさんのバランス調整（OP強化廃止＆50%で武器＋値+3 or -3の半丁博打化）
   - v2.4.0：OP合成へ名称統一／装備＆カバンで発動奥義を即時表示／合成時コンボお知らせ＆OP詳細視認性UP／同形重ねレベル強化の確認モーダル／冒険タブのバディをスリム救援バー化／ドロップおすすめOPバッジ＆ATK UP強調／引き直し全廃（一期一会化＆ソラ調整）
   - v2.3.0 (Step 4)：コード大掃除＆未使用旧システム撤去／画面バージョン極小表記／道具屋に「🪨職人の砥粉(鍛冶+20%)」追加
   - v2.2.0 (Step 3)：2D鍛冶台（OP確率合成・重ね強化・失敗+5%蓄積）実装
@@ -37,14 +38,14 @@
   - ドット絵アニメ差し替えフック：
       * マップ移動ピン：[data-sprite-role="map-pin"][data-anim="idle|walk|warp"]
       * バトル舞台(#btArena)：[data-sprite-role="player|buddy|rival"][data-anim="idle|attack|attack-left|hit|win"]
-  - 現行セーブキー：nanahana_loop_v200_save（v2.0.0〜v2.4.0完全互換）
+  - 現行セーブキー：nanahana_loop_v200_save（v2.0.0〜v2.5.0完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.4.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.5.0</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1346,6 +1347,58 @@
     from { box-shadow: 0 0 6px rgba(248,113,113,0.3); }
     to { box-shadow: 0 0 16px rgba(251,191,36,0.7); }
   }
+  .spark-choice-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 7px 5px;
+    text-align: center;
+    line-height: 1.25;
+    min-height: 48px;
+  }
+  .spark-choice-btn .sc-main {
+    font-size: 11px;
+    font-weight: 900;
+    word-break: break-word;
+  }
+  .spark-choice-btn .sc-sub {
+    font-size: 9.2px;
+    font-weight: 700;
+    opacity: 0.92;
+  }
+  .spark-choice-btn .sc-rec-tag {
+    display: inline-block;
+    padding: 0.5px 6px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #fef08a, #facc15);
+    color: #422006;
+    box-shadow: 0 1px 6px rgba(250, 204, 21, 0.75);
+    margin-bottom: 1px;
+  }
+  .spark-choice-btn .sc-rec-tag.is-lethal {
+    background: linear-gradient(90deg, #fb7185, #fde047);
+    color: #3b0712;
+  }
+  .spark-choice-btn.spark-rec {
+    border: 2px solid #fef08a !important;
+    box-shadow: 0 3px 0 rgba(4, 8, 18, 0.75), 0 0 18px rgba(253, 224, 71, 0.92), inset 0 0 12px rgba(255, 255, 255, 0.22) !important;
+    animation: sparkRecPulse 0.85s ease-in-out infinite alternate;
+    z-index: 2;
+  }
+  .spark-choice-btn.spark-sub {
+    opacity: 0.74;
+    filter: saturate(0.8);
+  }
+  @keyframes sparkRecPulse {
+    from { transform: scale(1.0); box-shadow: 0 3px 0 rgba(4, 8, 18, 0.75), 0 0 12px rgba(253, 224, 71, 0.7), inset 0 0 8px rgba(255, 255, 255, 0.16); }
+    to { transform: scale(1.03); box-shadow: 0 3px 0 rgba(4, 8, 18, 0.75), 0 0 24px rgba(253, 224, 71, 1.0), inset 0 0 14px rgba(255, 255, 255, 0.34); }
+  }
+
   .bt-mini-log {
     background: #060a14;
     border: 1px solid #1e293b;
@@ -2197,7 +2250,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.4.0</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.5.0</span>
       </div>
     </div>
   </header>
@@ -2288,8 +2341,8 @@
                   ⚠️ BOSSのスペシャル技の合図！どちらの⚡スパーク回路を点火する？
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
-                  <button class="btn-sm btn-gold" onclick="activateSparkCircuit('player')" id="btnSparkPlayer">⚡ 自分の回路</button>
-                  <button class="btn-sm btn-pink" onclick="activateSparkCircuit('buddy')" id="btnSparkBuddy">🤝 バディ回路</button>
+                  <button class="btn-sm btn-gold spark-choice-btn" onclick="activateSparkCircuit('player')" id="btnSparkPlayer">⚡ 自分の回路</button>
+                  <button class="btn-sm btn-pink spark-choice-btn" onclick="activateSparkCircuit('buddy')" id="btnSparkBuddy">🤝 バディ奥義</button>
                 </div>
               </div>
 
@@ -2589,7 +2642,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.4.0</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.5.0</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -3031,7 +3084,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.4.0";
+const APP_VERSION = "v2.5.0";
 const SAVE_KEY = "nanahana_loop_v200_save"; // v2.0.0〜v2.3.0 共通セーブキー
 const LEGACY_SAVE_KEYS = [];
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
@@ -5393,7 +5446,7 @@ function migrateStateIfNeeded(st) {
     delete st.run.opBag;
   }
 
-  st.version = "2.4.0";
+  st.version = "2.5.0";
   return st;
 }
 
@@ -7207,14 +7260,14 @@ function handleTileLanding(tile, fromWarp = false) {
   }
 }
 
-/** ネタマス：🛠️ 謎の改造おじさん（ミニゲームなし・ワンタップ2択） */
+/** ネタマス：🛠️ 謎の改造おじさん（OP強化なし・50%で＋値+3／50%で－3の半丁博打） */
 function openModUncleModal() {
   const inst = getEquippedWeaponInst();
   const ev = evaluateWeaponInstance(inst);
   currentPickCtx = {
     mode: "mod",
     title: "🛠️ 謎の改造おじさん",
-    desc: `「おう、いい『${ev.composedName}+${inst.plus}』持ってるじゃねえか！タダで＋値+3 ＆ 溶接OPも1個魔改造してやろうか！」`,
+    desc: `「おう、いい『${ev.composedName} +${inst.plus}』持ってるじゃねえか！ 俺の勘で叩いてやろうか？ うまくいけば＋3だが、手元が狂ったら－3しちまうぞ！（OP強化なし・成功率50%）」`,
     choices: []
   };
   renderPickModal();
@@ -7224,21 +7277,39 @@ function openModUncleModal() {
 function acceptModUncleUpgrade() {
   const inst = getEquippedWeaponInst();
   closeModal("modalPick");
-  inst.plus = (inst.plus || 0) + 3;
-  markWeaponSeen(inst.wepId, inst.plus);
-  if (inst.plus > (state.run.bestPlusThisRun || 0)) state.run.bestPlusThisRun = inst.plus;
-  let opTxt = "";
-  if (inst.placed && inst.placed.length > 0) {
-    const target = pick(inst.placed);
-    target.plus = (target.plus || 0) + 1;
-    const def = getOpDef(target.opId);
-    opTxt = ` ＆ 『${def.name}+${target.plus}』`;
+  const before = Math.max(0, Number(inst.plus) || 0);
+  const success = Math.random() < 0.5;
+
+  if (success) {
+    inst.plus = before + 3;
+    markWeaponSeen(inst.wepId, inst.plus);
+    if (inst.plus > (state.run.bestPlusThisRun || 0)) state.run.bestPlusThisRun = inst.plus;
+    const cs = getCombinedStats();
+    syncRunHpPreserveEdit(cs);
+    haptic(20);
+    playSfx("merge");
+    const ev = evaluateWeaponInstance(inst);
+    addLog(`🛠️ 改造おじさんの博打に大成功!!『${ev.composedName}』が +${before} → +${inst.plus}（+3）に強化された！`, "gold");
+    showToast(`🛠️ 改造大成功!! 武器が +${inst.plus} に強化!!`);
+    setBuddyQuip(`おおっ、おじさんバッチリ決めたな！『${ev.composedName}+${inst.plus}』、メチャ強くなったぜ！`);
+  } else {
+    inst.plus = Math.max(0, before - 3);
+    const lost = before - inst.plus;
+    const cs = getCombinedStats();
+    syncRunHpPreserveEdit(cs);
+    haptic(28);
+    playSfx("fail");
+    const ev = evaluateWeaponInstance(inst);
+    if (lost > 0) {
+      addLog(`💥 ガキンッ!! 改造おじさんの手元が狂った…『${ev.composedName}』が +${before} → +${inst.plus}（-${lost}）にダウン！`, "warn");
+      showToast(`💥 改造失敗… 武器が +${inst.plus} (-${lost}) に下がってしまった！`);
+      setBuddyQuip(`うわっ削りすぎてるぞおじさん!! ……まあ博打だし仕方ない、次で取り返そうぜ！`);
+    } else {
+      addLog(`💥 ガキンッ!! 改造おじさんの手元が狂った…が、元々+0だったのでノーダメージだったｗ`, "sys");
+      showToast(`💥 改造失敗… でも元々+0だったのでセーフ！`);
+      setBuddyQuip(`あっぶねー！元が+0だから下がらずに済んだなｗ`);
+    }
   }
-  haptic(18);
-  playSfx("merge");
-  const ev = evaluateWeaponInstance(inst);
-  addLog(`🛠️ 改造おじさんが『${ev.composedName}』を +${inst.plus}${opTxt} に魔改造してくれた！`, "gold");
-  showToast(`🛠️ 武器が +${inst.plus} に魔改造!!`);
   updateAllUI(); saveGame();
 }
 
@@ -7456,15 +7527,22 @@ function renderPickModal() {
     return;
   }
   if (currentPickCtx.mode === "mod") {
+    const inst = getEquippedWeaponInst();
+    const curP = Math.max(0, Number(inst && inst.plus) || 0);
+    const okP = curP + 3;
+    const ngP = Math.max(0, curP - 3);
+    const riskTxt = curP === 0
+      ? `成功で <b style="color:#4ade80;">+${okP}</b>！失敗しても下限 <b>+0</b> なので今はノーリスク！（OP強化はなし）`
+      : `成功で <b style="color:#4ade80;">+${okP}</b> ／ 失敗で <b style="color:#f87171;">+${ngP}</b> にダウン…（OP強化はなし）`;
     grid.innerHTML = `
       <div class="pick-card" onclick="acceptModUncleUpgrade()">
         <div style="font-size:26px;">🛠️</div>
         <div style="flex:1;">
           <div class="row-between">
-            <strong style="color:#fde047;">無料でおまかせ +1 魔改造してもらう！</strong>
-            <span class="badge badge-gold">無料</span>
+            <strong style="color:#fde047;">運試しで魔改造してもらう！（50%）</strong>
+            <span class="badge badge-red">成功+3 / 失敗-3</span>
           </div>
-          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">装備中武器の＋値を一気に <b>+3</b> ＆ 溶接OPも1個 <b>+1</b> 強化！（上限なし！）</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">${riskTxt}</div>
         </div>
       </div>
       <div class="pick-card" onclick="skipPick(12)">
@@ -7472,9 +7550,9 @@ function renderPickModal() {
         <div style="flex:1;">
           <div class="row-between">
             <strong style="color:#86efac;">遠慮してコイン+12をもらう</strong>
-            <span class="badge badge-green">堅実</span>
+            <span class="badge badge-green">安全・堅実</span>
           </div>
-          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">「おっ、遠慮すんなよ！ほれお小遣いだ！」</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">「おっ、堅実だなぁ！ほれ、お小遣い持ってきな！」</div>
         </div>
       </div>`;
     return;
@@ -7927,10 +8005,28 @@ function runBattleTurn() {
     battle.telegraph = true;
     battle.waitingSpark = true;
     const pCnt = p.sparkItems.length;
+    const est = estimateSparkRecommendation(cs, battle);
+    const pRec = (est.recommended === "player");
+    const bRec = (est.recommended === "buddy");
+
     document.getElementById("telegraphMsg").textContent =
       `⚠️ ${battle.name}がスペシャル技『${battle.moveName}』の構え！（次のアタック パワー2.2倍）割り込み奥義を放て！`;
-    document.getElementById("btnSparkPlayer").textContent = `⚡ ${p.charInfo.displayName}回路 (${pCnt}個点火)`;
-    document.getElementById("btnSparkBuddy").textContent = `${b.def.emoji} ${b.def.ultName || "神話奥義"}`;
+
+    const btnP = document.getElementById("btnSparkPlayer");
+    const btnB = document.getElementById("btnSparkBuddy");
+    if (btnP) {
+      btnP.classList.toggle("spark-rec", pRec);
+      btnP.classList.toggle("spark-sub", !pRec);
+      const tag = pRec ? `<span class="sc-rec-tag ${est.player.lethal ? "is-lethal" : ""}">${est.player.lethal ? "💥撃破圏内・おすすめ!" : "✨おすすめ!"}</span>` : "";
+      btnP.innerHTML = `${tag}<span class="sc-main">⚡ ${p.charInfo.displayName}回路 (${pCnt}個)</span><span class="sc-sub">${est.player.subTxt}</span>`;
+    }
+    if (btnB) {
+      btnB.classList.toggle("spark-rec", bRec);
+      btnB.classList.toggle("spark-sub", !bRec);
+      const tag = bRec ? `<span class="sc-rec-tag ${est.buddy.lethal ? "is-lethal" : ""}">${est.buddy.lethal ? "💥撃破圏内・おすすめ!" : "✨おすすめ!"}</span>` : "";
+      btnB.innerHTML = `${tag}<span class="sc-main">${b.def.emoji} ${b.def.ultName || "神話奥義"}</span><span class="sc-sub">${est.buddy.subTxt}</span>`;
+    }
+
     document.getElementById("telegraphBox").classList.add("show");
     document.getElementById("btAutoStatus").textContent = "⚡ 1タップ割り込み待機中！";
     addBtLog(`⚠️ ${battle.name}が『${battle.moveName}』を溜めている！⚡回路かバディ奥義で割り込め！`, "lg-gold");
@@ -7941,6 +8037,121 @@ function runBattleTurn() {
   }
 
   runRivalTurn(false);
+}
+
+/** BOSS割り込み時に「メイン⚡回路」と「バディ奥義」の予想火力・回復・シールドを試算しておすすめ側を判定 */
+function estimateSparkRecommendation(cs, bt) {
+  const p = cs.p;
+  const b = cs.b;
+  const sparkGlobal = cs.sparkMultTotal;
+  const isMetal = !!(bt && bt.isMetal);
+  const isBoss = !!(bt && bt.isBoss);
+  const enemyHp = (bt && bt.hp) || 100;
+  const incomingSpecial = Math.round(((bt && bt.atk) || 20) * 2.15);
+
+  // --- 1. メイン武器⚡回路の試算 ---
+  let pDmg = 0, pHeal = 0, pShield = 0, pCoins = 0;
+  if (p.sparkItems.length === 0) {
+    pDmg = Math.round(p.atk * 1.2);
+  } else {
+    p.sparkItems.forEach(it => {
+      const ef = it.def.sparkEffect;
+      if (!ef) return;
+      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.5 : 1.0) * (p.perfectFit ? 1.25 : 1.0) * (it.plusMult || 1.0);
+      if (ef.type === "pop" || ef.type === "luckyPop" || ef.type === "mimicPop") {
+        const cm = ef.type === "luckyPop" ? p.luckyPow : 1.0;
+        pDmg += Math.round(p.atk * ef.mult * mult * cm);
+        if (ef.coins) pCoins += Math.round(ef.coins * it.sparkMult);
+      } else if (ef.type === "multiPop") {
+        pDmg += Math.round(p.atk * ef.mult * mult) * ef.hits;
+      } else if (ef.type === "sweetPop") {
+        const d = Math.round(p.atk * ef.mult * mult);
+        pDmg += d;
+        pHeal += Math.max(6, Math.round(d * ef.sweetRatio));
+      } else if (ef.type === "hybrid") {
+        pDmg += Math.round(p.atk * ef.mult * mult);
+        pShield += Math.round(ef.shield * mult);
+      } else if (ef.type === "healShield") {
+        pHeal += Math.round((ef.heal || 0) * mult);
+        pShield += Math.round((ef.shield || 0) * mult);
+        if (ef.ptMult) pDmg += Math.round(p.atk * ef.ptMult * mult);
+      } else if (ef.type === "buddyCheer") {
+        pDmg += Math.round(cs.buddyFinalAtk * ef.mult * mult);
+        pHeal += Math.round((ef.heal || 0) * mult);
+      } else if (ef.type === "buddyParade") {
+        const hits = ef.baseHits + (it.sparksHit >= 3 ? 1 : 0);
+        pDmg += Math.round(cs.buddyFinalAtk * ef.mult * mult) * hits;
+      } else if (ef.type === "symphonySpark") {
+        pDmg += Math.round((p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
+        pHeal += Math.round(ef.heal * mult);
+      }
+    });
+  }
+
+  // --- 2. バディ神様奥義の試算 ---
+  const u = (b.def && b.def.ult) || { type: "nuke", mult: 2.5 };
+  const bAtk = cs.buddyFinalAtk;
+  const calcBHit = (val) => isMetal ? Math.max(4, Math.round(val / 15)) : Math.max(10, Math.round(val));
+  let bDmg = 0, bHeal = 0, bShield = 0, bCoins = 0;
+
+  if (u.type === "shieldHit") {
+    bDmg = calcBHit(bAtk * u.mult * sparkGlobal);
+    bHeal = Math.round((u.heal || 0) * (1 + (b.lv - 1) * 0.05));
+    bShield = Math.round((u.shield || 0) * (1 + (b.lv - 1) * 0.05));
+  } else if (u.type === "coinHit" || u.type === "critCoin") {
+    const cm = u.type === "critCoin" ? 1.65 : 1.0;
+    bDmg = calcBHit(bAtk * u.mult * sparkGlobal * cm);
+    bCoins = u.coins || 10;
+    bHeal = u.heal || 0;
+  } else if (u.type === "multi" || u.type === "multiSlip" || u.type === "multiCrit" || u.type === "multiBoss") {
+    const hits = u.hits || 2;
+    const cm = u.type === "multiCrit" ? 1.65 : (u.type === "multiBoss" && isBoss ? 1.3 : 1.0);
+    bDmg = calcBHit(bAtk * u.mult * sparkGlobal * cm) * hits;
+    bHeal = u.heal || 0;
+  } else if (u.type === "critShield") {
+    bDmg = calcBHit(bAtk * u.mult * sparkGlobal * 1.65);
+    bShield = u.shield || 50;
+  } else if (u.type === "critSlip") {
+    bDmg = calcBHit(bAtk * u.mult * sparkGlobal * 1.65);
+  } else {
+    bDmg = calcBHit(bAtk * (u.mult || 3.0) * sparkGlobal);
+  }
+
+  // --- 3. 総合評価（実戦のHP状況＆撃破圏内を加味して「こっちの方が強い・助かる」を判定） ---
+  const hpRatio = state.run.maxHp > 0 ? (state.run.hp / state.run.maxHp) : 1;
+  const missingHp = Math.max(0, state.run.maxHp - state.run.hp);
+  const healWeight = hpRatio <= 0.35 ? 1.9 : hpRatio <= 0.60 ? 1.35 : 0.8;
+  const shieldWeight = hpRatio <= 0.55 ? 1.25 : 0.8;
+
+  const scoreOf = (dmg, heal, shield, coins) => {
+    const lethal = dmg >= enemyHp;
+    const effHeal = Math.min(missingHp + Math.round(incomingSpecial * 0.5), heal);
+    const effShield = Math.min(incomingSpecial, shield);
+    return dmg + effHeal * healWeight + effShield * shieldWeight + coins * 1.5 + (lethal ? 600 : 0);
+  };
+
+  const pLethal = pDmg >= enemyHp;
+  const bLethal = bDmg >= enemyHp;
+  const pScore = scoreOf(pDmg, pHeal, pShield, pCoins);
+  const bScore = scoreOf(bDmg, bHeal, bShield, bCoins);
+
+  const fmtSub = (dmg, heal, shield) => {
+    const parts = [];
+    if (dmg > 0) parts.push(`約${dmg}ダメ`);
+    if (shield > 0) parts.push(`🛡️+${shield}`);
+    if (heal > 0) parts.push(`💚+${heal}`);
+    return parts.join(" ") || "小ダメ";
+  };
+
+  // メインが⚡0個ならバディ優先、両方撃破圏内なら火力が高い方をおすすめ
+  let recommended = (pScore >= bScore) ? "player" : "buddy";
+  if (p.sparkItems.length === 0 && !pLethal) recommended = "buddy";
+
+  return {
+    recommended,
+    player: { dmg: pDmg, heal: pHeal, shield: pShield, lethal: pLethal, subTxt: fmtSub(pDmg, pHeal, pShield) },
+    buddy:  { dmg: bDmg, heal: bHeal, shield: bShield, lethal: bLethal, subTxt: fmtSub(bDmg, bHeal, bShield) }
+  };
 }
 
 function activateSparkCircuit(who) {
