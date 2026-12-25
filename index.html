@@ -1,7 +1,7 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.8.0
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.8.2
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.8.0 引き継ぎ書）】
+  【現行システム構成（v2.8.2 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
@@ -13,34 +13,48 @@
   3. 🔥 2D鍛冶台：OP合成（素材武器粉砕＆確率溶接）
      - カバンの素材武器を砕いて装備武器の空きマスへ座標＆90°回転指定でOP合成（空きマスあり同名OPは新規vsレベル強化2択確認モーダル付き）
      - 格上（素材＋値＞装備＋値）の合成時のみ＋値おすそ分け（差分の25%・最低+1）、同格以下はOP合成のみ
-     - タブ移動で前回の合成結果バナーを自動クリア
-  4. 🎲 縦長26マス冒険＆オートバトル＆難易度カーブ（v2.8.0調整済）
+     - タブ移動で前回の合成結果バナー＆振動／発光クラスを自動クリア
+  4. 🎲 縦長26マス冒険＆マス停止カットイン＆オートバトル＆難易度カーブ
      - 🚩スタート(0)→🏁ゴールBOSS(25)の無限ステージ制＋特殊マップ5種（メタル島／お宝／モンハウ／そっくり市場／温泉島）
+     - マス停止時にソシャゲ風斜め帯カットイン（epic/mid/lightの3段階強弱・1タップ即スキップ・メニューで「ぜんぶ／重要のみ／OFF」切替可能）
      - 敵HP(指数^1.92)・DEF(^1.40)・ATK(^1.55)・BOSS HP(×3.8)・BOSSスペシャル技(×1.90)で、Lv1素潜りはST10〜15帰還、育成でST20〜25+の壁を突破するテンポ設計
      - 🍵癒やし茶屋／🎒旅の道具屋（消費アイテム6種）／🛠️改造おじさん（50%で武器+3／失敗-3博打）
      - BOSSのスペシャル技予兆時のみ「メイン武器⚡回路」or「バディ神様奥義」を1タップ割り込み点火（リアルタイム試算でおすすめ発光）
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
+  - v2.8.2：マス停止時のグラフィカルカットイン演出（アタリ＆Antigravity差し込みフック TILE_CUTIN_DB / playTileCutin）を実装／3段階の強弱（epic/mid/light）・1タップ即スキップ・メニューでの表示モード切替（ぜんぶ／重要のみ／OFF）を追加
+  - v2.8.1：OP合成失敗／成功の振動・発光エフェクトがアニメ終了後も残ってタブ復帰時に再再生される不具合を修正／Antigravity向けドット絵推奨サイズ・マス中央足元アンカー仕様を引き継ぎ書に明記
   - v2.8.0：ワンプレイ短縮の難易度カーブ大調整（敵HP指数^1.92・ATK^1.55・DEF^1.40・BOSS HP×3.8・スペシャル技×1.90）／キャラLv成長強化（ATK+6.5%・HP+6%・バディ+16%/Lv）／野生武器＋値ペース＆HP補正微調整／セーブキーをv280へ刷新
   - v2.7.1：タブ移動でOP合成ログ自動クリア／空きマスあり同名OP合成時の新規vs強化2択確認モーダル
-  - v2.7.0：バディ武器＋値共鳴／耐久バランス／カバン満杯換装確認／BOSS撃破後リロード対策／おすすめOPピル個別発光
-  - v2.6.0：全47種OPナーフ＆乗算引き締め／格下OP合成おまけ＋値廃止
   ---------------------------------------------------------------------------
-  【Antigravity移行＆差し替えポイント】
-  - マスターデータ分離候補：WEAPONS_DB / CHARACTERS_DB / GIFT_CHARS_DB / OPS_DB / ITEMS_DB / STAGE_THEMES / BIOMES_DB
-  - 立ち絵差し替え：CHARACTERS_DB[].img に画像パスを設定すると即反映（未設定時はSVGプレースホルダ）
-  - ドット絵アニメ差し替えフック：
-      * マップ移動ピン：[data-sprite-role="map-pin"][data-anim="idle|walk|warp"]
-      * バトル舞台(#btArena)：[data-sprite-role="player|buddy|rival"][data-anim="idle|attack|attack-left|hit|win"]
-  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0 難易度調整＆クリーン刷新版）
+  【Antigravity移行＆差し替えポイント（ドット絵・立ち絵・演出仕様）】
+  - マスターデータ分離候補：WEAPONS_DB / CHARACTERS_DB / GIFT_CHARS_DB / OPS_DB / ITEMS_DB / STAGE_THEMES / BIOMES_DB / TILE_CUTIN_DB
+  - 立ち絵差し替え：CHARACTERS_DB[].img に画像パスを設定すると即反映（推奨比率 4:5 ／ 例：400×500px〜800×1000px）
+  - ドット絵スプライト推奨サイズ＆配置仕様（透過PNG・image-rendering: pixelated 推奨）：
+      * 盤面1マスの実寸目安（7列グリッド）：標準スマホ幅390pxで約48×44px（360px幅で約44×40px／最大560px幅で約71×52px）
+      * 【メイン＆バディ共通ドット絵（イチオシ基準）】：32×32px（頭身や帽子・武器を強調するなら縦長 32×40px〜32×48px）
+          - マップ盤面：現在は右上仮ピンだが、本番は「マス中央・足元アンカー（left: 50%; bottom: 4px; transform: translateX(-50%)）」で
+            32×32px（等倍）〜40×40px表示。頭が少し上枠にはみ出す“すごろくの駒”配置にすると視認性と立体感がベスト！
+          - バトル舞台(#btArena)：同じ 32×32px 素材を整数2倍＝64×64px（バディは48×48px〜64×64px）で流用するとドット滲みゼロ！
+      * 【敵・BOSSドット絵】：
+          - 雑魚敵：32×32px（バトル時2倍＝64×64px）
+          - 中BOSS／ゴールBOSS：48×48px〜64×64px（バトル時 96×96px〜128×128px）
+      * 差し替えフック：
+          - マップ移動キャラ：[data-sprite-role="map-pin"][data-anim="idle|walk|warp"]
+          - バトル舞台(#btArena)：[data-sprite-role="player|buddy|rival"][data-anim="idle|attack|attack-left|hit|win"]
+      * マス停止カットイン差し替えフック（v2.8.2実装済）：
+          - マスター：TILE_CUTIN_DB[tileType].img にカットイン用イラスト画像（推奨 1:1 または横長バナー）を設定すると即画像表示へ切替
+          - DOM：#tileCutinOverlay[data-cutin-type][data-cutin-tier] / #tcArtSlot[data-cutin-art-slot]
+          - 関数：playTileCutin(tile, onDone) の中身をAntigravity側でリッチ演出（Lottie/Canvas/パーティクル等）に丸ごと差し替え可能
+  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.8.2完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.8.0</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.8.2</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -1680,6 +1694,218 @@
   .pick-card:active,
   .pick-card.is-pressed { transform: translateY(2px) scale(0.97); }
 
+
+  /* ===== v2.8.2 マス停止カットイン（アタリ＆Antigravity差し替えフック） ===== */
+  .tile-cutin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 185;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    cursor: pointer;
+    overflow: hidden;
+    background: rgba(4, 8, 20, 0.42);
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+  }
+  .tile-cutin-overlay.show {
+    display: flex;
+    animation: cutinBgFade 0.16s ease-out forwards;
+  }
+  .tile-cutin-overlay[data-cutin-tier="light"] {
+    background: rgba(4, 8, 20, 0.20);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .tile-cutin-overlay[data-cutin-tier="epic"] {
+    background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.16), rgba(3, 6, 16, 0.72) 72%);
+  }
+  .tile-cutin-overlay.is-closing {
+    animation: cutinOut 0.14s ease-in forwards;
+  }
+  .tile-cutin-band {
+    position: relative;
+    width: 108%;
+    max-width: 600px;
+    transform: rotate(-2.2deg);
+    padding: 13px 22px;
+    border-top: 2.5px solid var(--tc-accent, #fbbf24);
+    border-bottom: 2.5px solid var(--tc-accent, #fbbf24);
+    background: var(--tc-bg, linear-gradient(110deg, #1e293b, #0f172a));
+    box-shadow: 0 0 32px rgba(0, 0, 0, 0.85), 0 0 24px var(--tc-glow, rgba(251, 191, 36, 0.5));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    overflow: hidden;
+  }
+  .tile-cutin-overlay.show .tile-cutin-band {
+    animation: cutinBandSlash 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .tile-cutin-overlay[data-cutin-tier="epic"] .tile-cutin-band {
+    padding: 18px 24px;
+    border-top-width: 3.5px;
+    border-bottom-width: 3.5px;
+  }
+  .tile-cutin-overlay[data-cutin-tier="light"] .tile-cutin-band {
+    padding: 9px 18px;
+    transform: rotate(-1.2deg);
+  }
+  /* 斜めに走る光のシマー帯 */
+  .tile-cutin-band::before {
+    content: "";
+    position: absolute;
+    inset: -30% auto -30% -40%;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-24deg);
+    pointer-events: none;
+  }
+  .tile-cutin-overlay.show .tile-cutin-band::before {
+    animation: cutinShimmer 0.55s ease-out 0.08s forwards;
+  }
+  /* epic専用の上下警告／祝賀ストライプ */
+  .tile-cutin-stripe {
+    display: none;
+    position: absolute;
+    left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--tc-accent, #fbbf24) 0px,
+      var(--tc-accent, #fbbf24) 10px,
+      rgba(9, 14, 26, 0.85) 10px,
+      rgba(9, 14, 26, 0.85) 20px
+    );
+    opacity: 0.85;
+  }
+  .tile-cutin-stripe.top { top: 0; }
+  .tile-cutin-stripe.bot { bottom: 0; }
+  .tile-cutin-overlay[data-cutin-tier="epic"] .tile-cutin-stripe {
+    display: block;
+  }
+  .tile-cutin-art {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 15px;
+    border: 2.5px solid var(--tc-accent, #fbbf24);
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(9, 14, 26, 0.82));
+    box-shadow: 0 0 18px var(--tc-glow, rgba(251, 191, 36, 0.45)), inset 0 1px 0 rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    flex-shrink: 0;
+    overflow: hidden;
+    transform: rotate(2.2deg);
+  }
+  .tile-cutin-overlay[data-cutin-tier="epic"] .tile-cutin-art {
+    width: 76px;
+    height: 76px;
+    font-size: 42px;
+    border-radius: 18px;
+  }
+  .tile-cutin-overlay[data-cutin-tier="light"] .tile-cutin-art {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    border-radius: 12px;
+  }
+  .tile-cutin-overlay.show .tile-cutin-art {
+    animation: cutinArtPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  .tile-cutin-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .tile-cutin-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    transform: rotate(2.2deg);
+    text-align: left;
+  }
+  .tile-cutin-overlay[data-cutin-tier="light"] .tile-cutin-text {
+    transform: rotate(1.2deg);
+  }
+  .tile-cutin-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    background: rgba(9, 14, 26, 0.72);
+    border: 1px solid var(--tc-accent, #fbbf24);
+    color: var(--tc-accent, #fde047);
+  }
+  .tile-cutin-title {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.18;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 12px var(--tc-glow, rgba(251, 191, 36, 0.4));
+    letter-spacing: 0.02em;
+  }
+  .tile-cutin-overlay[data-cutin-tier="epic"] .tile-cutin-title {
+    font-size: 22px;
+  }
+  .tile-cutin-overlay[data-cutin-tier="light"] .tile-cutin-title {
+    font-size: 16px;
+  }
+  .tile-cutin-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    opacity: 0.92;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+  .tile-cutin-skip {
+    position: absolute;
+    right: 18px;
+    bottom: 6px;
+    font-size: 9px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+  .tile-cutin-overlay[data-cutin-tier="light"] .tile-cutin-skip {
+    display: none;
+  }
+  @keyframes cutinBgFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes cutinOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.03); }
+  }
+  @keyframes cutinBandSlash {
+    0% { opacity: 0; transform: translateX(-36%) rotate(-2.2deg) scaleY(0.45); }
+    65% { opacity: 1; transform: translateX(2%) rotate(-2.2deg) scaleY(1.04); }
+    100% { opacity: 1; transform: translateX(0) rotate(-2.2deg) scaleY(1); }
+  }
+  @keyframes cutinArtPop {
+    0% { transform: rotate(2.2deg) scale(0.55); opacity: 0; }
+    70% { transform: rotate(2.2deg) scale(1.12); opacity: 1; }
+    100% { transform: rotate(2.2deg) scale(1); opacity: 1; }
+  }
+  @keyframes cutinShimmer {
+    0% { left: -45%; }
+    100% { left: 130%; }
+  }
+
   .toast {
     position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
     background: #1e293b; border: 1px solid var(--gold); color: #fef3c7;
@@ -2276,7 +2502,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.8.0</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.8.2</span>
       </div>
     </div>
   </header>
@@ -2668,7 +2894,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.8.0</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.8.2</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -2728,6 +2954,13 @@
         <span>
           <span class="st-ttl" id="sheetSettingsTtl">プレイヤー名・セーブ管理</span>
           <span class="st-sub">名前の変更・JSONバックアップ・初期化</span>
+        </span>
+      </button>
+      <button class="sheet-tile" style="grid-column:1 / -1;" onclick="toggleCutinMode();">
+        <span class="st-ico" id="sheetCutinIco">🎬</span>
+        <span>
+          <span class="st-ttl" id="sheetCutinTxt">マス演出カットイン：ぜんぶ表示</span>
+          <span class="st-sub" id="sheetCutinSub">タップで切替（ぜんぶ → 重要マスのみ → OFF）※カットイン中はタップ即スキップ可</span>
         </span>
       </button>
     </div>
@@ -3117,6 +3350,21 @@
   </div>
 </div>
 
+<!-- マス停止カットイン演出（アタリ＆Antigravity差し替えフック） -->
+<div class="tile-cutin-overlay" id="tileCutinOverlay" data-cutin-type="" data-cutin-tier="" onclick="skipTileCutin()">
+  <div class="tile-cutin-band" id="tileCutinBand">
+    <div class="tile-cutin-stripe top"></div>
+    <div class="tile-cutin-art" id="tcArtSlot" data-cutin-art-slot="icon">🎲</div>
+    <div class="tile-cutin-text">
+      <span class="tile-cutin-tag" id="tcTag">EVENT</span>
+      <div class="tile-cutin-title" id="tcTitle">イベント発生！</div>
+      <div class="tile-cutin-sub" id="tcSub">タップでスキップ</div>
+    </div>
+    <div class="tile-cutin-skip">▶ タップでスキップ</div>
+    <div class="tile-cutin-stripe bot"></div>
+  </div>
+</div>
+
 <div class="toast" id="toastEl"></div>
 
 <script>
@@ -3125,7 +3373,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.8.0";
+const APP_VERSION = "v2.8.2";
 const SAVE_KEY = "nanahana_loop_v280_save"; // v2.8.0 難易度刷新セーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
@@ -3250,6 +3498,22 @@ function toggleSound() {
   } else {
     showToast("🔇 効果音をOFFにしました");
   }
+}
+
+function toggleCutinMode() {
+  const order = ["all", "important", "off"];
+  const cur = order.includes(state.meta.cutinMode) ? state.meta.cutinMode : "all";
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  state.meta.cutinMode = next;
+  const labels = {
+    all: "🎬 カットイン：ぜんぶ表示（全マス演出）",
+    important: "⚡ カットイン：重要マスのみ（BOSS・お宝・施設など）",
+    off: "⏩ カットイン：OFF（最速テンポ）"
+  };
+  playSfx("snap");
+  showToast(labels[next]);
+  updateAllUI();
+  saveGame();
 }
 
 const DEFAULT_P_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#1e3a8a'/><circle cx='50' cy='42' r='22' fill='#fde68a'/><circle cx='42' cy='38' r='3' fill='#1e293b'/><circle cx='58' cy='38' r='3' fill='#1e293b'/><path d='M43 49 Q50 55 57 49' stroke='#1e293b' stroke-width='3' fill='none'/><path d='M25 90 Q50 65 75 90' fill='#60a5fa'/></svg>`);
@@ -5288,7 +5552,7 @@ function getWeaponCrushCoins(wepInst) {
 
 function createInitialState() {
   const st = {
-    version: "2.8.0",
+    version: "2.8.2",
     meta: {
       playerName: "あなた",
       gems: INITIAL_GEMS,
@@ -5301,6 +5565,7 @@ function createInitialState() {
       stepHistory: [],
       daily: createInitialDailyState(),
       soundOn: true,
+      cutinMode: "all",
       buddyBond: 1,
       buddyBondExp: 0,
       claimedMissions: {},
@@ -5340,6 +5605,7 @@ function migrateStateIfNeeded(st) {
   if (!m.giftStats || typeof m.giftStats !== "object") m.giftStats = {};
   if (typeof m.giftGemsTotal !== "number") m.giftGemsTotal = 0;
   if (typeof m.soundOn !== "boolean") m.soundOn = true;
+  if (!["all", "important", "off"].includes(m.cutinMode)) m.cutinMode = "all";
   if (typeof m.buddyBond !== "number" || m.buddyBond < 1) m.buddyBond = 1;
   if (typeof m.buddyBondExp !== "number") m.buddyBondExp = 0;
   if (!m.claimedMissions || typeof m.claimedMissions !== "object") m.claimedMissions = {};
@@ -5441,7 +5707,7 @@ function migrateStateIfNeeded(st) {
   }
   if (!Array.isArray(st.logs)) st.logs = [];
 
-  st.version = "2.8.0";
+  st.version = "2.8.2";
   return st;
 }
 
@@ -6957,7 +7223,7 @@ function renderExploreItemBar() {
 }
 
 function useRunItem(uid) {
-  if (battle || isMoving) { showToast("バトルや移動が終わってから使おう！"); return; }
+  if (battle || isMoving || isCutinPlaying) { showToast("バトルや移動・演出が終わってから使おう！"); return; }
   const items = state.run.items || [];
   const idx = items.findIndex(x => x.uid === uid);
   if (idx < 0) return;
@@ -7096,7 +7362,7 @@ function animateMoveSteps(steps, mode = "walk", onDone = null) {
 }
 
 function rollDice(fixedNum = null) {
-  if (battle || isMoving || document.querySelector(".modal-bg.open, .sheet-bg.open")) return;
+  if (battle || isMoving || isCutinPlaying || document.querySelector(".modal-bg.open, .sheet-bg.open")) return;
   if (!state.run.buffs) state.run.buffs = { doubleDice: false, pickDice: false, nextShield: 0, luckyOp: false };
 
   // ぴったりダイス待機中にメインボタンが押されたら案内
@@ -7166,7 +7432,208 @@ function rollDice(fixedNum = null) {
   }, 50);
 }
 
+/**
+ * 🎬 マス停止カットイン演出マスター（Antigravity差し替え前提）
+ * - img: "" にカットイン用イラスト画像パスを入れると自動で <img> 表示に切替
+ * - tier: "epic"(ド派手) | "mid"(中演出) | "light"(軽快テンポ)
+ */
+const TILE_CUTIN_DB = {
+  boss: {
+    tier: "epic", ms: 880, tag: "WARNING!! GOAL BOSS", title: "ゴールBOSS出現!!",
+    sub: "ステージ最奥の主が立ちはだかる！", icon: "👑", img: "",
+    bg: "linear-gradient(110deg, #450a0a, #991b1b 45%, #78350f)", accent: "#fde047", glow: "rgba(251, 191, 36, 0.72)", sfx: "spark"
+  },
+  elite: {
+    tier: "epic", ms: 760, tag: "CAUTION!! MID BOSS", title: "中BOSS 襲来!!",
+    sub: "強敵の気配！油断するな！", icon: "👹", img: "",
+    bg: "linear-gradient(110deg, #3b0764, #9f1239 55%, #4c0519)", accent: "#fb7185", glow: "rgba(244, 63, 94, 0.68)", sfx: "spark"
+  },
+  metal_elite: {
+    tier: "epic", ms: 780, tag: "ULTRA RARE!!", title: "王メタル降臨!!",
+    sub: "精算EXP特大チャンス！会心・貫通で仕留めろ！", icon: "💎", img: "",
+    bg: "linear-gradient(110deg, #1e293b, #64748b 50%, #334155)", accent: "#f8fafc", glow: "rgba(226, 232, 240, 0.80)", sfx: "perfect"
+  },
+  metal: {
+    tier: "epic", ms: 700, tag: "RARE ENCOUNTER!!", title: "ぴかぴかメタル出現!",
+    sub: "逃げられる前に倒せば精算EXP爆盛り！", icon: "✨", img: "",
+    bg: "linear-gradient(110deg, #1e293b, #475569 50%, #0f172a)", accent: "#e2e8f0", glow: "rgba(226, 232, 240, 0.70)", sfx: "gem"
+  },
+  treasure: {
+    tier: "epic", ms: 720, tag: "JACKPOT!!", title: "お宝ボックス発見!!",
+    sub: "コイン＋高レア野生武器のチャンス！", icon: "🎁", img: "",
+    bg: "linear-gradient(110deg, #451a03, #b45309 50%, #713f12)", accent: "#fde047", glow: "rgba(251, 191, 36, 0.72)", sfx: "perfect"
+  },
+  mod: {
+    tier: "mid", ms: 620, tag: "MYSTERY SMITH", title: "謎の改造おじさん!",
+    sub: "50%で＋3か、それとも－3か…運命のハンマー！", icon: "🛠️", img: "",
+    bg: "linear-gradient(110deg, #2e1065, #6b21a8 55%, #7c2d12)", accent: "#e879f9", glow: "rgba(192, 132, 252, 0.62)", sfx: "combo"
+  },
+  loot: {
+    tier: "mid", ms: 520, tag: "DRIFT WEAPON", title: "漂流コンテナ発見!",
+    sub: "一期一会の野生武器3択をチェック！", icon: "📦", img: "",
+    bg: "linear-gradient(110deg, #064e3b, #047857 55%, #0f172a)", accent: "#34d399", glow: "rgba(52, 211, 153, 0.56)", sfx: "place"
+  },
+  inn: {
+    tier: "mid", ms: 540, tag: "TEAHOUSE", title: "島の癒やし茶屋",
+    sub: "温かいお茶とごはんでHP回復♪", icon: "🍵", img: "",
+    bg: "linear-gradient(110deg, #14532d, #365314 55%, #0f172a)", accent: "#86efac", glow: "rgba(134, 239, 172, 0.52)", sfx: "gem"
+  },
+  itemshop: {
+    tier: "mid", ms: 540, tag: "ITEM SHOP", title: "旅の道具屋",
+    sub: "冒険の切り札アイテムを取り揃え中！", icon: "🎒", img: "",
+    bg: "linear-gradient(110deg, #431407, #9a3412 55%, #1c1917)", accent: "#fdba74", glow: "rgba(251, 146, 60, 0.58)", sfx: "place"
+  },
+  shop: {
+    tier: "mid", ms: 540, tag: "CAMPFIRE", title: "焚き火の交換所",
+    sub: "掘り出し物の武器と特製キャンプ鍋！", icon: "⚒️", img: "",
+    bg: "linear-gradient(110deg, #451a03, #92400e 55%, #1e1b4b)", accent: "#fbbf24", glow: "rgba(251, 191, 36, 0.55)", sfx: "place"
+  },
+  buddy: {
+    tier: "mid", ms: 560, tag: "BUDDY TIME", title: "相棒と作戦会議♪",
+    sub: "HP回復＆バディきずなアップ！", icon: "🤝", img: "",
+    bg: "linear-gradient(110deg, #500724, #9d174d 55%, #3b0764)", accent: "#f9a8d4", glow: "rgba(244, 114, 182, 0.62)", sfx: "combo"
+  },
+  warp: {
+    tier: "mid", ms: 500, tag: "TAILWIND WARP", title: "追い風ワープ!!",
+    sub: "一気に先へビューンッと急加速！", icon: "🌀", img: "",
+    bg: "linear-gradient(110deg, #083344, #0e7490 55%, #1e3a8a)", accent: "#67e8f9", glow: "rgba(34, 211, 238, 0.65)", sfx: "combo"
+  },
+  mystery: {
+    tier: "mid", ms: 560, tag: "MYSTERY EVENT", title: "はてなイベント!",
+    sub: "いいことか、びっくりか…何が起きる！？", icon: "❓", img: "",
+    bg: "linear-gradient(110deg, #1e1b4b, #4338ca 55%, #312e81)", accent: "#a5b4fc", glow: "rgba(129, 140, 248, 0.60)", sfx: "combo"
+  },
+  vending: {
+    tier: "light", ms: 440, tag: "LUCKY FIND", title: "自販機の下を覗いた!",
+    sub: "チャリーン！おこづかい発見の予感！", icon: "💰", img: "",
+    bg: "linear-gradient(110deg, #1a2e05, #3f6212 55%, #0f172a)", accent: "#bef264", glow: "rgba(132, 204, 22, 0.50)", sfx: "gem"
+  },
+  heal: {
+    tier: "light", ms: 420, tag: "SPRING HEAL", title: "澄んだ湧き水",
+    sub: "ひと休みしてHPリフレッシュ♪", icon: "💧", img: "",
+    bg: "linear-gradient(110deg, #042f2e, #0f766e 55%, #0c4a6e)", accent: "#5eead4", glow: "rgba(45, 212, 191, 0.52)", sfx: "gem"
+  },
+  battle: {
+    tier: "light", ms: 380, tag: "ENCOUNTER", title: "バトル発生!",
+    sub: "島のモンスターが飛び出してきた！", icon: "👾", img: "",
+    bg: "linear-gradient(110deg, #1e1024, #581c87 55%, #172554)", accent: "#d8b4fe", glow: "rgba(192, 132, 252, 0.50)", sfx: "snap"
+  },
+  start: {
+    tier: "light", ms: 420, tag: "BASE CAMP", title: "スタート拠点",
+    sub: "ひと休みして次の冒険へ！", icon: "🚩", img: "",
+    bg: "linear-gradient(110deg, #0c4a6e, #1d4ed8 55%, #0f172a)", accent: "#7dd3fc", glow: "rgba(56, 189, 248, 0.52)", sfx: "snap"
+  }
+};
+
+let isCutinPlaying = false;
+let cutinCloseTimer = null;
+let cutinDoneTimer = null;
+let cutinPendingDone = null;
+
+function skipTileCutin() {
+  if (!isCutinPlaying) return;
+  clearTimeout(cutinCloseTimer);
+  clearTimeout(cutinDoneTimer);
+  cutinCloseTimer = null;
+  cutinDoneTimer = null;
+  const ov = document.getElementById("tileCutinOverlay");
+  if (ov) {
+    ov.classList.remove("show", "is-closing");
+    ov.dataset.cutinType = "";
+    ov.dataset.cutinTier = "";
+  }
+  const cb = cutinPendingDone;
+  cutinPendingDone = null;
+  isCutinPlaying = false;
+  const btn = document.getElementById("btnDice");
+  if (btn && !isMoving && !battle) btn.disabled = false;
+  if (typeof cb === "function") cb();
+}
+
+/**
+ * マス停止時カットインの差し込み口（Antigravity側でリッチ演出へ差し替え可能）
+ */
+function playTileCutin(tile, onDone, opts = {}) {
+  const mode = (state && state.meta && state.meta.cutinMode) || "all";
+  const tKey = (tile && tile.type === "camp") ? "start" : (tile && tile.type);
+  const spec = TILE_CUTIN_DB[tKey];
+
+  // OFF設定、未定義マス、2連続ワープ抑止時、または「重要マスのみ」時のlightマスは即実行
+  if (!spec || mode === "off" || (opts.fromWarp && tKey === "warp") || (mode === "important" && spec.tier === "light")) {
+    if (typeof onDone === "function") onDone();
+    return;
+  }
+
+  const ov = document.getElementById("tileCutinOverlay");
+  const band = document.getElementById("tileCutinBand");
+  const art = document.getElementById("tcArtSlot");
+  const tagEl = document.getElementById("tcTag");
+  const titleEl = document.getElementById("tcTitle");
+  const subEl = document.getElementById("tcSub");
+  if (!ov || !band || !art || !tagEl || !titleEl || !subEl) {
+    if (typeof onDone === "function") onDone();
+    return;
+  }
+
+  // マスごとの動的タイトル・サブ文・グラフィックを組み立て
+  let dispTitle = spec.title;
+  let dispSub = spec.sub;
+  let artHtml = spec.img ? `<img src="${spec.img}" alt="">` : (tile.icon || spec.icon);
+
+  if (tKey === "boss") {
+    const lp = (state && state.run && state.run.loop) || 1;
+    const bDef = BOSS_DEFS[(lp + 1) % BOSS_DEFS.length];
+    if (bDef) dispSub = `${bDef.name} が待ち構える！`;
+  } else if (tKey === "buddy") {
+    const bInfo = getEquippedCharInfo("buddy");
+    dispTitle = `${bInfo.displayName}と作戦会議♪`;
+    artHtml = `<img src="${bInfo.imgSrc}" alt="${bInfo.displayName}">`;
+  } else if (tKey === "loot" && getCurrentStageTheme().mimicForce) {
+    dispTitle = "🎭 そっくり武器発見!";
+    dispSub = "そっくり市場の珍品コンテナ3択！";
+  }
+
+  isCutinPlaying = true;
+  cutinPendingDone = onDone;
+  const btn = document.getElementById("btnDice");
+  if (btn) btn.disabled = true;
+
+  ov.dataset.cutinType = tKey;
+  ov.dataset.cutinTier = spec.tier;
+  band.style.setProperty("--tc-bg", spec.bg);
+  band.style.setProperty("--tc-accent", spec.accent);
+  band.style.setProperty("--tc-glow", spec.glow);
+  art.innerHTML = artHtml;
+  tagEl.textContent = spec.tag;
+  titleEl.textContent = dispTitle;
+  subEl.textContent = dispSub;
+
+  ov.classList.remove("show", "is-closing");
+  void ov.offsetWidth;
+  ov.classList.add("show");
+
+  if (spec.sfx) playSfx(spec.sfx);
+  if (spec.tier === "epic") haptic(22);
+  else if (spec.tier === "mid") haptic(10);
+
+  const holdMs = Math.round(spec.ms * (battleFast ? 0.72 : 1.0));
+  clearTimeout(cutinCloseTimer);
+  clearTimeout(cutinDoneTimer);
+  cutinCloseTimer = setTimeout(() => {
+    if (!isCutinPlaying) return;
+    ov.classList.add("is-closing");
+    cutinDoneTimer = setTimeout(() => {
+      skipTileCutin();
+    }, 140);
+  }, holdMs);
+}
+
 function handleTileLanding(tile, fromWarp = false) {
+  if (!tile) return;
+  playTileCutin(tile, () => executeTileLanding(tile, fromWarp), { fromWarp });
+}
+
+function executeTileLanding(tile, fromWarp = false) {
   if (!tile) return;
   const bio = getCurrentBiome();
   const theme = getCurrentStageTheme();
@@ -7287,6 +7754,7 @@ function handleTileLanding(tile, fromWarp = false) {
   } else if (tile.type === "battle" || tile.type === "elite" || tile.type === "boss" || tile.type === "metal" || tile.type === "metal_elite") {
     startBattle(tile.type);
   }
+  saveGame();
 }
 
 /** ネタマス：🛠️ 謎の改造おじさん（OP強化なし・50%で＋値+3／50%で－3の半丁博打） */
@@ -9465,6 +9933,25 @@ function executeForgeInherit() {
   }, `🔥 OP合成する (${prob.total}%)`, "btn-gold");
 }
 
+let forgeEffectTimer = null;
+function clearForgeBoardEffects() {
+  clearTimeout(forgeEffectTimer);
+  forgeEffectTimer = null;
+  const wrap = document.getElementById("boardWrap");
+  if (wrap) wrap.classList.remove("forge-ok-flash", "forge-fail-shake");
+}
+function triggerForgeBoardEffect(cls) {
+  const wrap = document.getElementById("boardWrap");
+  if (!wrap) return;
+  clearForgeBoardEffects();
+  void wrap.offsetWidth;
+  wrap.classList.add(cls);
+  forgeEffectTimer = setTimeout(() => {
+    wrap.classList.remove("forge-ok-flash", "forge-fail-shake");
+    forgeEffectTimer = null;
+  }, 560);
+}
+
 function performForgeInheritConfirmed() {
   if (battle || !forgeCtx) return;
   const eq = getEquippedWeaponInst();
@@ -9546,11 +10033,7 @@ function performForgeInheritConfirmed() {
       playSfx("merge");
     }
 
-    if (wrap) {
-      wrap.classList.remove("forge-ok-flash", "forge-fail-shake");
-      void wrap.offsetWidth;
-      wrap.classList.add("forge-ok-flash");
-    }
+    triggerForgeBoardEffect("forge-ok-flash");
 
     const fitNote = afterEv.perfectFit ? " ✨PERFECT FIT!!(+15%)" : "";
     const plusShareTxt = plusGain > 0 ? ` ＆ 格上おすそ分け <b>+${plusGain}</b>` : "";
@@ -9574,11 +10057,7 @@ function performForgeInheritConfirmed() {
 
     haptic(30);
     playSfx("fail");
-    if (wrap) {
-      wrap.classList.remove("forge-ok-flash", "forge-fail-shake");
-      void wrap.offsetWidth;
-      wrap.classList.add("forge-fail-shake");
-    }
+    triggerForgeBoardEffect("forge-fail-shake");
 
     lastForgeBanner = {
       ok: false,
@@ -10643,8 +11122,9 @@ function closeMenuSheet() {
 
 function switchTab(tab) {
   closeMenuSheet();
-  // タブ移動したら前回のOP合成結果ログ（バナー）はきれいさっぱり消す
+  // タブ移動したら前回のOP合成結果ログ（バナー）＆振動・発光クラスもきれいさっぱり消す
   lastForgeBanner = null;
+  clearForgeBoardEffects();
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".view-screen").forEach(p => p.classList.toggle("active", p.id === "view-" + tab));
   const mainEl = document.getElementById("appMain");
@@ -10699,6 +11179,17 @@ function updateAllUI() {
   const sTxt = document.getElementById("sheetSoundTxt");
   if (sIco) sIco.textContent = state.meta.soundOn ? "🔊" : "🔇";
   if (sTxt) sTxt.textContent = state.meta.soundOn ? "効果音：ON" : "効果音：OFF";
+  const cMode = state.meta.cutinMode || "all";
+  const cIco = document.getElementById("sheetCutinIco");
+  const cTxt = document.getElementById("sheetCutinTxt");
+  const cSub = document.getElementById("sheetCutinSub");
+  if (cIco) cIco.textContent = cMode === "off" ? "⏩" : cMode === "important" ? "⚡" : "🎬";
+  if (cTxt) cTxt.textContent = cMode === "off" ? "マス演出カットイン：OFF" : cMode === "important" ? "マス演出カットイン：重要マスのみ" : "マス演出カットイン：ぜんぶ表示";
+  if (cSub) cSub.textContent = cMode === "off"
+    ? "最速テンポで即イベントへ進みます（タップで切替）"
+    : cMode === "important"
+      ? "BOSS・お宝・改造屋・ショップ・相棒など重要マスだけ演出！"
+      : "全マスで強弱つき演出を表示（タップ即スキップ可）";
 
   const claimableM = getClaimableMissionCount();
   const sMSub = document.getElementById("sheetMissionSub");
