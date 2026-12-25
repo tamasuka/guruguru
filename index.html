@@ -1,7 +1,7 @@
 <!-- =========================================================================
-  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.9.1
+  『七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜』v2.9.2
   ---------------------------------------------------------------------------
-  【現行システム構成（v2.9.1 引き継ぎ書）】
+  【現行システム構成（v2.9.2 引き継ぎ書）】
   1. 🌌 FGO式・歩数闇鍋ガチャ（メイン冒険者＋世界の神話バディ概念礼装）
      - 歩数（手入力・3段階難易度・端数自動繰越）＆デイリー（毎朝5:00リセット）で💎石を獲得（1回転=💎50）
      - 排出率：★5(2.5%) / ★4(12%) / ★3(34%) / ★2石運び(50%・💎+10お返し) / 🔥★1大器晩成(1.5%・Lv.10覚醒で★5超え)
@@ -27,6 +27,7 @@
      - 帰還精算で編成中のメインキャラ＆バディ神様Lvが青天井成長。🏛️殿堂入りアルバム（最大30枠）完備
   ---------------------------------------------------------------------------
   【簡易更新履歴】
+  - v2.9.2：クリーンアップ＆堅牢化（メタル装甲を貫通・会心のみ有効＆⚡スパーク奥義無効へ厳格化／帰還二重精算＆ショートカット0歩稼ぎ防止／アクティブタブ限定描画で軽量化／PERFECT FIT倍率動的反映＆じぇみー得意表記＆モーダル競合修正／HTMLエスケープ対応）
   - v2.9.1：永続おたから全15種の天井・確定配布を完全撤廃し、激渋ハクスラ確率（同期遺物3〜7%・通常おたから1.5〜8%）へ大幅調整
   - v2.9.0：永続おたから（通常10種＋同期遺物5種＝全15種）＆未確認通信ターミナルを実装／同期遺物5種コンプで隠しプレイアブル「🔥★1 じぇみー」解放（解放後は闇鍋ガチャ★1枠に自動混入）／全マスカットイン表示時間を0.76秒へ統一
   - v2.8.3：マス停止カットインの表示時間を約2倍へ延長／出現位置を探索ログ周辺（ダイスボタン上・実座標自動追従）へ上方調整
@@ -53,14 +54,14 @@
           - マスター：TILE_CUTIN_DB[tileType].img にカットイン用イラスト画像を設定すると即画像表示へ切替
           - DOM：#tileCutinOverlay[data-cutin-type][data-cutin-tier] / #tcArtSlot[data-cutin-art-slot]
           - 関数：playTileCutin(tile, onDone) の中身をAntigravity側でリッチ演出に丸ごと差し替え可能
-  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.9.1完全互換）
+  - 現行セーブキー：nanahana_loop_v280_save（v2.8.0〜v2.9.2完全互換）
 ========================================================================= -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.9.1</title>
+<title>七花ループ 〜ふしぎパーツと歩数ガチャの無人島〜 v2.9.2</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b1530'/%3E%3Cstop offset='100%25' stop-color='%231e3a5f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cg transform='translate(32,32)'%3E%3Crect x='-18' y='-18' width='16' height='16' rx='3' fill='%2360a5fa'/%3E%3Crect x='2' y='-18' width='16' height='16' rx='3' fill='%23fbbf24'/%3E%3Crect x='-18' y='2' width='16' height='16' rx='3' fill='%23c084fc'/%3E%3Crect x='2' y='2' width='16' height='16' rx='3' fill='%234ade80'/%3E%3Ctext x='0' y='6' text-anchor='middle' font-size='20' fill='%230b101d' font-weight='bold'%3E⚡%3C/text%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -2614,7 +2615,7 @@
       <div class="slim-status-right">
         <span id="uiStepChip" class="slim-chip cyan pressable" style="cursor:pointer;" onclick="openStepModal()" title="タップして歩数を入力">👣 あと15歩</span>
         <span id="uiOwnerChip" class="slim-chip purple pressable" style="cursor:pointer; max-width:86px; overflow:hidden; text-overflow:ellipsis;" onclick="openSettings()" title="タップしてプレイヤー名を変更">👤 あなた</span>
-        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.9.1</span>
+        <span id="uiVerTag" class="ver-micro" title="現在のアプリバージョン">v2.9.2</span>
       </div>
     </div>
   </header>
@@ -3024,7 +3025,7 @@
   <div class="sheet-box">
     <div class="sheet-handle"></div>
     <div class="row-between" style="margin-bottom:8px;">
-      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.9.1</span></strong>
+      <strong style="font-size:13.5px;">🏝️ 七花ループ メニュー <span id="sheetVerTag" class="ver-micro" style="font-size:10px;">v2.9.2</span></strong>
       <button class="btn-sm" onclick="closeMenuSheet()">閉じる</button>
     </div>
 
@@ -3535,7 +3536,7 @@
 /* =========================================================
    1. 定数・歩数レート定義・ユーティリティ
    ========================================================= */
-const APP_VERSION = "v2.9.1";
+const APP_VERSION = "v2.9.2";
 const SAVE_KEY = "nanahana_loop_v280_save"; // v2.8.0 難易度刷新セーブキー
 const GACHA_COST = 50;                     // ガチャ1回転 ＝ 石50個
 const GEMS_PER_STEP_UNIT = 1;              // 細かい単位ごとに💎+1（単発1回分＝💎50に揃える）
@@ -3683,6 +3684,18 @@ const DEFAULT_P_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmln
 function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function clamp(v, mn, mx) { return Math.max(mn, Math.min(mx, v)); }
+function escapeHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+function formatFavTag(tag) {
+  if (!tag) return "";
+  return tag === "ALL" ? "全武器" : tag;
+}
 
 /** 今日の日付キー（YYYY-MM-DD）を取得 */
 function getTodayKey() {
@@ -3729,8 +3742,19 @@ function showToast(msg) {
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove("show"), 2500);
 }
+let pendingSecretUnlock = false;
 function openModal(id) { document.getElementById(id).classList.add("open"); }
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("open");
+  if (pendingSecretUnlock && id !== "modalSecretUnlock" && !battle && !document.querySelector(".modal-bg.open")) {
+    pendingSecretUnlock = false;
+    setTimeout(() => {
+      if (!battle && !document.querySelector(".modal-bg.open")) openSecretGeminiUnlockModal();
+      else pendingSecretUnlock = true;
+    }, 180);
+  }
+}
 function openConfirm(title, msg, onOk, okLabel = "実行する", okClass = "btn-coral") {
   document.getElementById("cfmTitle").textContent = title;
   document.getElementById("cfmMsg").textContent = msg;
@@ -4906,9 +4930,15 @@ function grantRelic(relicId, opts = {}) {
     haptic(30);
     addLog("📡✨ 同期率100%達成!! 隠しプレイアブルキャラ【🔥★1 じぇみー】が電撃合流!!（闇鍋ガチャ★1枠にも追加！）", "gold");
     setBuddyQuip("うわっ、未確認通信がつながったぞ!! じぇみーがこっちの無人島に合流したみたいだ!!");
+    pendingSecretUnlock = true;
     setTimeout(() => {
-      if (!battle) openSecretGeminiUnlockModal();
-      else showToast("📡 同期率100%!! 🔥★1 じぇみーが控え室に合流したよ！");
+      if (!pendingSecretUnlock) return;
+      if (!battle && !document.querySelector(".modal-bg.open")) {
+        pendingSecretUnlock = false;
+        openSecretGeminiUnlockModal();
+      } else {
+        showToast("📡 同期率100%!! 🔥★1 じぇみーが控え室に合流したよ！");
+      }
     }, opts.silent ? 250 : 650);
   }
   return true;
@@ -5725,7 +5755,8 @@ let battleTimer = null;
 let battleFast = false;
 let currentPickCtx = null;
 let stepInputMode = "add"; // "add" | "total"
-let statusSubTab = "circuit"; // "circuit" | "album" | "dex" | "mission" | "log"
+let activeTab = "explore"; // "explore" | "puzzle" | "gacha" | "status"
+let statusSubTab = "circuit"; // "circuit" | "relic" | "album" | "dex" | "mission" | "log"
 let dexCat = "buddy"; // "hero" | "buddy" | "gift" | "weapon" | "op"
 let charFilter = "all"; // "all" | "player" | "buddy" 
 
@@ -6098,7 +6129,7 @@ function getWeaponCrushCoins(wepInst) {
 
 function createInitialState() {
   const st = {
-    version: "2.9.1",
+    version: "2.9.2",
     meta: {
       playerName: "あなた",
       gems: INITIAL_GEMS,
@@ -6230,6 +6261,8 @@ function migrateStateIfNeeded(st) {
     if (typeof r.crushedThisRun !== "number") r.crushedThisRun = 0;
     if (typeof r.inheritPity !== "number") r.inheritPity = 0;
     r.pendingNextStage = !!r.pendingNextStage;
+    if (typeof r.startStage !== "number" || r.startStage < 1) r.startStage = 1;
+    r.settled = !!r.settled;
     if (!Array.isArray(r.items)) r.items = [];
     if (!r.buffs || typeof r.buffs !== "object") {
       r.buffs = { doubleDice: false, pickDice: false, nextShield: 0, luckyOp: false, forgeBoost: 0 };
@@ -6259,7 +6292,7 @@ function migrateStateIfNeeded(st) {
   }
   if (!Array.isArray(st.logs)) st.logs = [];
 
-  st.version = "2.9.1";
+  st.version = "2.9.2";
   return st;
 }
 
@@ -6297,6 +6330,8 @@ function createFreshRunObj(st, startStage = 1) {
   const gen = generateLoopTiles(stage, stage === 1 ? "normal" : null);
   return {
     loop: stage,
+    startStage: stage,
+    settled: false,
     stageTheme: gen.themeId,
     pos: 0,
     hp: 160,
@@ -6557,7 +6592,7 @@ function renderStepModalUI() {
         <div class="row-between" style="border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:3px;">
           <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
             <b>${h.steps.toLocaleString()}歩</b>
-            ${h.memo ? `<small style="color:#a5f3fc; margin-left:4px;">📝${h.memo}</small>` : `<small style="color:#93c5fd; margin-left:3px;">(${h.source})</small>`}
+            ${h.memo ? `<small style="color:#a5f3fc; margin-left:4px;">📝${escapeHtml(h.memo)}</small>` : `<small style="color:#93c5fd; margin-left:3px;">(${escapeHtml(h.source)})</small>`}
           </span>
           <span style="flex-shrink:0; font-size:10px;">
             <span style="color:var(--text-muted);">${h.time}</span> /
@@ -9059,34 +9094,50 @@ function runBattleTurn() {
     }
     if (p.parfaitEncore && battle.berryMark && battle.hp > 0) {
       battle.berryMark = false;
-      const ePt = Math.round(p.atk * 1.10);
-      battle.hp = Math.max(0, battle.hp - ePt);
-      turnPt += ePt;
-      const eh = Math.max(3, Math.round(ePt * 0.30));
-      state.run.hp = Math.min(state.run.maxHp, state.run.hp + eh);
-      addBtLog(`🍓 《苺パフェ》いちご印解放！ ${ePt}ダメ＆HP+${eh}回復！`, "lg-gold");
+      if (battle.isMetal) {
+        addBtLog(`🍓 《苺パフェ》メタルボディに弾かれた！(0ダメ)`, "lg-sys");
+      } else {
+        const ePt = Math.round(p.atk * 1.10);
+        battle.hp = Math.max(0, battle.hp - ePt);
+        turnPt += ePt;
+        const eh = Math.max(3, Math.round(ePt * 0.30));
+        state.run.hp = Math.min(state.run.maxHp, state.run.hp + eh);
+        addBtLog(`🍓 《苺パフェ》いちご印解放！ ${ePt}ダメ＆HP+${eh}回復！`, "lg-gold");
+      }
     }
     if (p.candyShower && (isCrit || p.items.some(x => x.def.tags.includes("きらきら"))) && battle.hp > 0) {
-      const mPt = Math.round(p.atk * 1.15);
-      battle.hp = Math.max(0, battle.hp - mPt);
-      turnPt += mPt;
-      addBtLog(`✨ 《謎ビーム》きらきら追撃！ ${mPt}ダメ！`, "lg-gold");
+      if (battle.isMetal) {
+        addBtLog(`✨ 《謎ビーム》メタルボディに弾かれた！(0ダメ)`, "lg-sys");
+      } else {
+        const mPt = Math.round(p.atk * 1.15);
+        battle.hp = Math.max(0, battle.hp - mPt);
+        turnPt += mPt;
+        addBtLog(`✨ 《謎ビーム》きらきら追撃！ ${mPt}ダメ！`, "lg-gold");
+      }
     }
     if (p.berryMark) battle.berryMark = true;
   }
 
   if (p.symphony && battle.hp > 0) {
-    const syPt = Math.round((p.atk * 0.55 + cs.buddyFinalAtk * 0.55));
-    battle.hp = Math.max(0, battle.hp - syPt);
-    turnPt += syPt;
     state.run.hp = Math.min(state.run.maxHp, state.run.hp + 10);
-    addBtLog(`🏃 《二人三脚》息ぴったり連携 ${syPt}ダメ＆HP+10回復！`, "lg-buddy");
+    if (battle.isMetal) {
+      addBtLog(`🏃 《二人三脚》メタルに弾かれたがHP+10回復！`, "lg-buddy");
+    } else {
+      const syPt = Math.round((p.atk * 0.55 + cs.buddyFinalAtk * 0.55));
+      battle.hp = Math.max(0, battle.hp - syPt);
+      turnPt += syPt;
+      addBtLog(`🏃 《二人三脚》息ぴったり連携 ${syPt}ダメ＆HP+10回復！`, "lg-buddy");
+    }
   }
   if (p.cottonProc && battle.hp > 0 && Math.random() < 0.28) {
-    const tPt = Math.round(p.atk * 1.25);
-    battle.hp = Math.max(0, battle.hp - tPt);
-    turnPt += tPt;
-    addBtLog(`👏 《三本締め》パンパンパン3連続ヒット！ ${tPt}ダメ！`, "lg-gold");
+    if (battle.isMetal) {
+      addBtLog(`👏 《三本締め》メタルボディに弾かれた！(0ダメ)`, "lg-sys");
+    } else {
+      const tPt = Math.round(p.atk * 1.25);
+      battle.hp = Math.max(0, battle.hp - tPt);
+      turnPt += tPt;
+      addBtLog(`👏 《三本締め》パンパンパン3連続ヒット！ ${tPt}ダメ！`, "lg-gold");
+    }
   }
 
   if (isT1 && p.firstTurnEncore && battle.hp > 0) {
@@ -9173,49 +9224,59 @@ function estimateSparkRecommendation(cs, bt) {
   const enemyHp = (bt && bt.hp) || 100;
   const incomingSpecial = Math.round(((bt && bt.atk) || 20) * 1.90);
 
-  // --- 1. メイン武器⚡回路の試算 ---
+  // --- 1. メイン武器⚡回路の試算（メタル敵には⚡スパーク奥義ダメージ無効・補助効果のみ！） ---
   let pDmg = 0, pHeal = 0, pShield = 0, pCoins = 0;
   if (p.sparkItems.length === 0) {
-    pDmg = Math.round(p.atk * 1.2);
+    pDmg = isMetal ? 0 : Math.round(p.atk * 1.2);
   } else {
     p.sparkItems.forEach(it => {
       const ef = it.def.sparkEffect;
       if (!ef) return;
-      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.25 : 1.0) * (p.perfectFit ? 1.15 : 1.0) * (it.plusMult || 1.0);
+      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.25 : 1.0) * (p.fitMult || 1.0) * (it.plusMult || 1.0);
       if (ef.type === "pop" || ef.type === "luckyPop" || ef.type === "mimicPop") {
         const cm = ef.type === "luckyPop" ? p.luckyPow : 1.0;
-        pDmg += Math.round(p.atk * ef.mult * mult * cm);
+        if (!isMetal) pDmg += Math.round(p.atk * ef.mult * mult * cm);
         if (ef.coins) pCoins += Math.round(ef.coins * it.sparkMult);
       } else if (ef.type === "multiPop") {
-        pDmg += Math.round(p.atk * ef.mult * mult) * ef.hits;
+        if (!isMetal) pDmg += Math.round(p.atk * ef.mult * mult) * ef.hits;
       } else if (ef.type === "sweetPop") {
-        const d = Math.round(p.atk * ef.mult * mult);
-        pDmg += d;
-        pHeal += Math.max(6, Math.round(d * ef.sweetRatio));
+        if (!isMetal) {
+          const d = Math.round(p.atk * ef.mult * mult);
+          pDmg += d;
+          pHeal += Math.max(6, Math.round(d * ef.sweetRatio));
+        }
       } else if (ef.type === "hybrid") {
-        pDmg += Math.round(p.atk * ef.mult * mult);
+        if (!isMetal) pDmg += Math.round(p.atk * ef.mult * mult);
         pShield += Math.round(ef.shield * mult);
       } else if (ef.type === "healShield") {
         pHeal += Math.round((ef.heal || 0) * mult);
         pShield += Math.round((ef.shield || 0) * mult);
-        if (ef.ptMult) pDmg += Math.round(p.atk * ef.ptMult * mult);
+        if (ef.ptMult && !isMetal) pDmg += Math.round(p.atk * ef.ptMult * mult);
       } else if (ef.type === "buddyCheer") {
-        pDmg += Math.round(cs.buddyFinalAtk * ef.mult * mult);
+        if (!isMetal) pDmg += Math.round(cs.buddyFinalAtk * ef.mult * mult);
         pHeal += Math.round((ef.heal || 0) * mult);
       } else if (ef.type === "buddyParade") {
         const hits = ef.baseHits + (it.sparksHit >= 3 ? 1 : 0);
-        pDmg += Math.round(cs.buddyFinalAtk * ef.mult * mult) * hits;
+        if (!isMetal) pDmg += Math.round(cs.buddyFinalAtk * ef.mult * mult) * hits;
       } else if (ef.type === "symphonySpark") {
-        pDmg += Math.round((p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
+        if (!isMetal) pDmg += Math.round((p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
         pHeal += Math.round(ef.heal * mult);
       }
     });
   }
 
-  // --- 2. バディ神様奥義の試算 ---
+  // --- 2. バディ神様奥義の試算（メタル敵には貫通または確定会心の奥義のみ有効！） ---
   const u = (b.def && b.def.ult) || { type: "nuke", mult: 2.5 };
   const bAtk = cs.buddyFinalAtk;
-  const calcBHit = (val) => isMetal ? Math.max(4, Math.round(val / 15)) : Math.max(10, Math.round(val));
+  const bHasSlip = !!b.buddySlip || u.type === "multiSlip" || u.type === "critSlip" || u.type === "nukeSlip";
+  const bHasCrit = u.type === "critCoin" || u.type === "multiCrit" || u.type === "critShield" || u.type === "critSlip";
+  const calcBHit = (val) => {
+    if (!isMetal) return Math.max(10, Math.round(val));
+    if (bHasCrit && bHasSlip) return 11;
+    if (bHasCrit) return 8;
+    if (bHasSlip) return 5;
+    return 0;
+  };
   let bDmg = 0, bHeal = 0, bShield = 0, bCoins = 0;
 
   if (u.type === "shieldHit") {
@@ -9262,9 +9323,10 @@ function estimateSparkRecommendation(cs, bt) {
   const fmtSub = (dmg, heal, shield) => {
     const parts = [];
     if (dmg > 0) parts.push(`約${dmg}ダメ`);
+    else if (isMetal) parts.push(`✨弾かれる`);
     if (shield > 0) parts.push(`🛡️+${shield}`);
     if (heal > 0) parts.push(`💚+${heal}`);
-    return parts.join(" ") || "小ダメ";
+    return parts.join(" ") || "0ダメ";
   };
 
   // メインが⚡0個ならバディ優先、両方撃破圏内なら火力が高い方をおすすめ
@@ -9299,11 +9361,22 @@ function activateSparkCircuit(who) {
     const gMult = cs.sparkMultTotal;
     addBtLog(`${b.def.emoji}⚡ ${b.charInfo.displayName}のバディ奥義『${b.def.ultName}』発動!!`, "lg-gold");
     let totalPt = 0;
+    const bHasSlip = !!b.buddySlip || u.type === "multiSlip" || u.type === "critSlip" || u.type === "nukeSlip";
+    const bHasCrit = u.type === "critCoin" || u.type === "multiCrit" || u.type === "critShield" || u.type === "critSlip";
     const applyHit = (val, isCrit = false) => {
-      const d = battle.isMetal ? Math.max(4, Math.round(val / 15)) : Math.max(10, Math.round(val));
+      let d;
+      if (battle.isMetal) {
+        const effCrit = isCrit || bHasCrit;
+        if (effCrit && bHasSlip) d = randInt(9, 14);
+        else if (effCrit) d = randInt(6, 10);
+        else if (bHasSlip) d = randInt(4, 6);
+        else d = 0;
+      } else {
+        d = Math.max(10, Math.round(val));
+      }
       battle.hp = Math.max(0, battle.hp - d);
       totalPt += d;
-      spawnBattlePop("right", `${d}${isCrit ? "💥" : ""}`, "crit");
+      spawnBattlePop("right", d > 0 ? `${d}${isCrit ? "💥" : ""}` : "0(弾)", d > 0 ? "crit" : "normal");
       return d;
     };
 
@@ -9338,8 +9411,8 @@ function activateSparkCircuit(who) {
       const d = applyHit(atk * u.mult * gMult * 1.65, true);
       addBtLog(`✨ ${b.def.ultName}！ 貫通・確定会心 ${d}ダメ！`, "lg-gold");
     } else {
-      const d = applyHit(atk * (u.mult || 3.0) * gMult, true);
-      addBtLog(`✨ ${b.def.ultName}！ 超絶 ${d}ダメ！`, "lg-gold");
+      const d = applyHit(atk * (u.mult || 3.0) * gMult, false);
+      addBtLog(d > 0 ? `✨ ${b.def.ultName}！ 超絶 ${d}ダメ！` : `✨ ${b.def.ultName}はメタルボディに弾かれた！(0ダメ)`, d > 0 ? "lg-gold" : "lg-sys");
     }
 
     if (totalPt > state.run.maxHitPt) state.run.maxHitPt = totalPt;
@@ -9354,56 +9427,69 @@ function activateSparkCircuit(who) {
   const sparkGlobal = cs.sparkMultTotal;
   addBtLog(`⚡⚡ ${actorName}の『${boardEval.composedName}』スパーク回路・全開点火!!`, "lg-gold");
 
+  const isMetalTarget = !!battle.isMetal;
   if (boardEval.sparkItems.length === 0) {
-    const fb = Math.round(actorAtk * 1.2);
-    battle.hp = Math.max(0, battle.hp - fb);
-    addBtLog(`💨 ⚡マスにOPなし！気合いのダッシュアタックで ${fb}ダメ！（⚡マスにOPを載せておこう）`, "lg-warn");
+    if (isMetalTarget) {
+      spawnBattlePop("right", "0(弾)", "normal");
+      addBtLog(`💨 ⚡マスにOPなし！気合いのダッシュアタックもメタルボディに弾かれた！(0ダメ)`, "lg-sys");
+    } else {
+      const fb = Math.round(actorAtk * 1.2);
+      battle.hp = Math.max(0, battle.hp - fb);
+      spawnBattlePop("right", `${fb}`, "crit");
+      addBtLog(`💨 ⚡マスにOPなし！気合いのダッシュアタックで ${fb}ダメ！（⚡マスにOPを載せておこう）`, "lg-warn");
+    }
   } else {
     let sparkTotalPt = 0;
+    if (isMetalTarget) {
+      spawnBattlePop("right", "0(弾)", "normal");
+      addBtLog(`✨ メタルボディは⚡スパーク奥義をすべて弾き返す！（貫通・会心の通常攻撃か対応バディ奥義を狙おう）`, "lg-sys");
+    }
     boardEval.sparkItems.forEach(it => {
       const ef = it.def.sparkEffect;
       if (!ef) return;
-      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.25 : 1.0) * (boardEval.perfectFit ? 1.15 : 1.0) * (it.plusMult || 1.0);
+      const mult = it.sparkMult * sparkGlobal * (it.mimicBoosted ? 1.25 : 1.0) * (boardEval.fitMult || 1.0) * (it.plusMult || 1.0);
       const plusTag = it.plus > 0 ? `+${it.plus}` : "";
       const tagTxt = `${plusTag}[⚡${it.sparksHit}踏み ×${it.sparkMult.toFixed(1)}]`;
 
       if (ef.type === "pop" || ef.type === "luckyPop" || ef.type === "mimicPop") {
         const cm = ef.type === "luckyPop" ? boardEval.luckyPow : 1.0;
-        const hitPt = Math.round(actorAtk * ef.mult * mult * cm);
+        const hitPt = isMetalTarget ? 0 : Math.round(actorAtk * ef.mult * mult * cm);
         battle.hp = Math.max(0, battle.hp - hitPt);
         sparkTotalPt += hitPt;
         if (ef.coins) state.run.coins += Math.round(ef.coins * it.sparkMult);
-        addBtLog(`⚡ ${it.def.name}${tagTxt}！ ${hitPt}ダメ！${ef.coins ? `(+🪙${Math.round(ef.coins * it.sparkMult)})` : ""}`, "lg-gold");
+        addBtLog(`⚡ ${it.def.name}${tagTxt}！ ${isMetalTarget ? "弾かれた(0ダメ)" : `${hitPt}ダメ！`}${ef.coins ? `(+🪙${Math.round(ef.coins * it.sparkMult)})` : ""}`, isMetalTarget ? "lg-sys" : "lg-gold");
       } else if (ef.type === "multiPop") {
         let sum = 0;
-        for (let k = 0; k < ef.hits; k++) {
-          const hitPt = Math.round(actorAtk * ef.mult * mult);
-          battle.hp = Math.max(0, battle.hp - hitPt);
-          sum += hitPt;
+        if (!isMetalTarget) {
+          for (let k = 0; k < ef.hits; k++) {
+            const hitPt = Math.round(actorAtk * ef.mult * mult);
+            battle.hp = Math.max(0, battle.hp - hitPt);
+            sum += hitPt;
+          }
         }
         sparkTotalPt += sum;
-        addBtLog(`⚡ ${it.def.name}${tagTxt} ${ef.hits}連発！計 ${sum}ダメ！`, "lg-gold");
+        addBtLog(`⚡ ${it.def.name}${tagTxt} ${ef.hits}連発！${isMetalTarget ? "すべて弾かれた(0ダメ)" : `計 ${sum}ダメ！`}`, isMetalTarget ? "lg-sys" : "lg-gold");
       } else if (ef.type === "sweetPop") {
-        const hitPt = Math.round(actorAtk * ef.mult * mult);
+        const hitPt = isMetalTarget ? 0 : Math.round(actorAtk * ef.mult * mult);
         battle.hp = Math.max(0, battle.hp - hitPt);
         sparkTotalPt += hitPt;
-        const h = Math.max(6, Math.round(hitPt * ef.sweetRatio));
-        state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
-        addBtLog(`🍓 ${it.def.name}${tagTxt}！ ${hitPt}ダメ＆HP+${h}回復！`, "lg-gold");
+        const h = isMetalTarget ? 0 : Math.max(6, Math.round(hitPt * ef.sweetRatio));
+        if (h > 0) state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
+        addBtLog(`🍓 ${it.def.name}${tagTxt}！ ${isMetalTarget ? "弾かれた(0ダメ)" : `${hitPt}ダメ＆HP+${h}回復！`}`, isMetalTarget ? "lg-sys" : "lg-gold");
       } else if (ef.type === "hybrid") {
-        const hitPt = Math.round(actorAtk * ef.mult * mult);
+        const hitPt = isMetalTarget ? 0 : Math.round(actorAtk * ef.mult * mult);
         const sh = Math.round(ef.shield * mult);
         battle.hp = Math.max(0, battle.hp - hitPt);
         state.run.shield += sh;
         sparkTotalPt += hitPt;
-        addBtLog(`🛡️ ${it.def.name}${tagTxt}！ ${hitPt}ダメ＆シールド+${sh}！`, "lg-good");
+        addBtLog(`🛡️ ${it.def.name}${tagTxt}！ ${isMetalTarget ? "弾かれた(0ダメ)" : `${hitPt}ダメ`}＆シールド+${sh}！`, "lg-good");
       } else if (ef.type === "healShield") {
         const h = Math.round((ef.heal || 0) * mult);
         const sh = Math.round((ef.shield || 0) * mult);
         state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
         state.run.shield += sh;
         let extra = "";
-        if (ef.ptMult) {
+        if (ef.ptMult && !isMetalTarget) {
           const hitPt = Math.round(actorAtk * ef.ptMult * mult);
           battle.hp = Math.max(0, battle.hp - hitPt);
           sparkTotalPt += hitPt;
@@ -9411,31 +9497,34 @@ function activateSparkCircuit(who) {
         }
         addBtLog(`💚 ${it.def.name}${tagTxt}！ HP+${h} / シールド+${sh}${extra}！`, "lg-good");
       } else if (ef.type === "buddyCheer") {
-        const hitPt = Math.round(cs.buddyFinalAtk * ef.mult * mult);
+        const hitPt = isMetalTarget ? 0 : Math.round(cs.buddyFinalAtk * ef.mult * mult);
         const h = Math.round((ef.heal || 0) * mult);
         battle.hp = Math.max(0, battle.hp - hitPt);
         state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
         sparkTotalPt += hitPt;
-        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${cs.b.charInfo.displayName}が ${hitPt}ダメ＆HP+${h}回復！`, "lg-buddy");
+        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${cs.b.charInfo.displayName}が ${isMetalTarget ? "弾かれたが" : `${hitPt}ダメ＆`}HP+${h}回復！`, "lg-buddy");
       } else if (ef.type === "buddyParade") {
         const hits = ef.baseHits + (it.sparksHit >= 3 ? 1 : 0);
         let sum = 0;
-        for (let k = 0; k < hits; k++) {
-          const hitPt = Math.round(cs.buddyFinalAtk * ef.mult * mult);
-          battle.hp = Math.max(0, battle.hp - hitPt);
-          sum += hitPt;
+        if (!isMetalTarget) {
+          for (let k = 0; k < hits; k++) {
+            const hitPt = Math.round(cs.buddyFinalAtk * ef.mult * mult);
+            battle.hp = Math.max(0, battle.hp - hitPt);
+            sum += hitPt;
+          }
         }
         sparkTotalPt += sum;
-        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${cs.b.charInfo.displayName}が${hits}回連続アタック・計 ${sum}ダメ！`, "lg-buddy");
+        addBtLog(`🤝 ${it.def.name}${tagTxt}！ ${cs.b.charInfo.displayName}が${hits}回連続アタック・${isMetalTarget ? "弾かれた(0ダメ)" : `計 ${sum}ダメ！`}`, isMetalTarget ? "lg-sys" : "lg-buddy");
       } else if (ef.type === "symphonySpark") {
-        const hitPt = Math.round((cs.p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
+        const hitPt = isMetalTarget ? 0 : Math.round((cs.p.atk * ef.pMult + cs.buddyFinalAtk * ef.bMult) * mult);
         const h = Math.round(ef.heal * mult);
         battle.hp = Math.max(0, battle.hp - hitPt);
         state.run.hp = Math.min(state.run.maxHp, state.run.hp + h);
         sparkTotalPt += hitPt;
-        addBtLog(`🏃 ${it.def.name}${tagTxt}！ 二人三脚ダッシュ ${hitPt}ダメ＆HP+${h}回復！`, "lg-buddy");
+        addBtLog(`🏃 ${it.def.name}${tagTxt}！ 二人三脚ダッシュ ${isMetalTarget ? "弾かれたが" : `${hitPt}ダメ＆`}HP+${h}回復！`, "lg-buddy");
       }
     });
+    if (sparkTotalPt > 0 && !isMetalTarget) spawnBattlePop("right", `${sparkTotalPt}⚡`, "crit");
     if (sparkTotalPt > state.run.maxHitPt) state.run.maxHitPt = sparkTotalPt;
   }
 
@@ -9488,9 +9577,13 @@ function runRivalTurn(isSpecialMove) {
 
   const mikanCounter = cs.p.mikanCounter;
   if (mikanCounter > 0 && state.run.hp > 0) {
-    battle.hp = Math.max(0, battle.hp - mikanCounter);
-    addBtLog(`🍊 くまさんこたつみかんお返し！ ${mikanCounter}ダメ！`, "lg-good");
-    if (battle.hp <= 0) { winBattle(); return; }
+    if (battle.isMetal) {
+      addBtLog(`🍊 みかんお返しはメタルボディに弾かれた！(0ダメ)`, "lg-sys");
+    } else {
+      battle.hp = Math.max(0, battle.hp - mikanCounter);
+      addBtLog(`🍊 くまさんこたつみかんお返し！ ${mikanCounter}ダメ！`, "lg-good");
+      if (battle.hp <= 0) { winBattle(); return; }
+    }
   }
 
   renderBattleUI();
@@ -9574,13 +9667,19 @@ function winBattle() {
    10. 帰還精算＆武器レベルアップ
    ========================================================= */
 function confirmRetireRun() {
+  if (battle || isMoving || isCutinPlaying) {
+    showToast("バトルや移動が終わってから精算してね！");
+    return;
+  }
   openConfirm("🏳️ 今回の冒険を精算しますか？", "今回の野生武器やカバンはリセットされますが、ここまでの成果（＋メタル島などのEXP貯金）が編成中のメインキャラ＆バディ神様に永続EXPとして精算されます。", () => {
     endRunAndSettleExp(true);
   });
 }
 
 function endRunAndSettleExp(voluntary) {
-  if (state && state.run) state.run.pendingNextStage = false;
+  if (!state || !state.run || state.run.settled) return;
+  state.run.settled = true;
+  state.run.pendingNextStage = false;
   if (typeof forgeCtx !== "undefined" && forgeCtx) forgeCtx = null;
   document.getElementById("battleStage").classList.remove("active");
   document.getElementById("exploreStage").classList.remove("hidden");
@@ -9588,8 +9687,12 @@ function endRunAndSettleExp(voluntary) {
 
   const r = state.run;
   state.meta.lastReachedLoop = r.loop;
-  const baseExp = 20 + (r.loop - 1) * 50 + r.wins * 12 + r.bossWins * 38 + r.perfectWins * 15;
+  const startSt = Math.max(1, Number(r.startStage) || 1);
+  const progStages = Math.max(0, r.loop - startSt);
   const bonusExp = r.bonusExp || 0;
+  const hasProgress = (r.wins > 0 || progStages > 0 || bonusExp > 0);
+  const stageExp = progStages * 50 + (progStages > 0 ? Math.floor((startSt - 1) * 15) : 0);
+  const baseExp = (hasProgress ? 20 : 0) + stageExp + r.wins * 12 + r.bossWins * 38 + r.perfectWins * 15;
   const relicExpMult = 1 + (getRelicBonuses().expBonus || 0);
   const gainExp = Math.round((baseExp + bonusExp) * relicExpMult);
 
@@ -10636,7 +10739,8 @@ function performForgeInheritConfirmed() {
 
     triggerForgeBoardEffect("forge-ok-flash");
 
-    const fitNote = afterEv.perfectFit ? " ✨PERFECT FIT!!(+15%)" : "";
+    const fitPct = Math.round(((afterEv.fitMult || 1.15) - 1) * 100);
+    const fitNote = afterEv.perfectFit ? ` ✨PERFECT FIT!!(+${fitPct}%)` : "";
     const plusShareTxt = plusGain > 0 ? ` ＆ 格上おすそ分け <b>+${plusGain}</b>` : "";
     lastForgeBanner = {
       ok: true,
@@ -10725,11 +10829,11 @@ function renderPuzzle() {
   cirBadge.textContent = ev.cir.label;
 
   document.getElementById("pzFitBadge").className = "badge " + (ev.perfectFit ? "badge-gold" : "");
-  document.getElementById("pzFitBadge").textContent = ev.perfectFit ? "✨ PERFECT FIT!! (+15%)" : `${ev.filledCount}/${ev.totalCells}マス (空き${ev.emptyCount})`;
+  document.getElementById("pzFitBadge").textContent = ev.perfectFit ? `✨ PERFECT FIT!! (+${Math.round(((ev.fitMult || 1.15) - 1) * 100)}%)` : `${ev.filledCount}/${ev.totalCells}マス (空き${ev.emptyCount})`;
 
   const favHtml = ev.favMatch
     ? `<span class="fav-match-chip">✨ ${ev.charInfo.displayName}の得意武器！</span>`
-    : `<span style="color:var(--text-muted);">担当：${ev.charInfo.displayName}（得意：${ev.charInfo.def.favTag}）</span>`;
+    : `<span style="color:var(--text-muted);">担当：${ev.charInfo.displayName}（得意：${formatFavTag(ev.charInfo.def.favTag)}）</span>`;
   const hasOtherFavChar = CHARACTERS_DB.some(c =>
     c.role === "player" && state.meta.chars[c.id] && c.id !== ev.charInfo.def.id && isFavWeapon(c, wDef)
   );
@@ -11043,7 +11147,7 @@ function renderForgePanelContent(curEv) {
         if (combo.comboNames.length > 0) {
           placedComboBanner = `<div class="forge-combo-alert" style="margin-bottom:5px;">🔥 この位置でコンボ発動!! ${combo.comboNames.slice(0, 2).join(" × ")}${combo.synCount > 0 ? `（隣接共鳴 +${Math.min(36, combo.synCount * 12)}%）` : ""}</div>`;
         }
-        if (simEv.perfectFit) effectBadges.push(`<span class="badge badge-gold">✨PERFECT FIT!! (+15%)</span>`);
+        if (simEv.perfectFit) effectBadges.push(`<span class="badge badge-gold">✨PERFECT FIT!! (+${Math.round(((simEv.fitMult || 1.15) - 1) * 100)}%)</span>`);
       } else {
         const tgt = (eq.placed || []).find(p => p.uid === forgeCtx.feedUid);
         const tgtDef = tgt ? getOpDef(tgt.opId) : opDef;
@@ -11591,7 +11695,7 @@ function openDexDetail(kind, id) {
             </div>
             <h3 style="margin:5px 0 2px 0; font-size:16px; color:#fff;">${c.emoji} ${c.name}</h3>
             <div style="font-size:11px; color:#fde68a; font-weight:700;">${c.title}</div>
-            <div style="font-size:10.3px; color:#93c5fd; margin-top:2px;">${c.group || ""}${c.region ? ` ／ 📍 ${c.region}` : ""}${c.favTag ? ` ／ 得意:${c.favTag}` : ""}</div>
+            <div style="font-size:10.3px; color:#93c5fd; margin-top:2px;">${c.group || ""}${c.region ? ` ／ 📍 ${c.region}` : ""}${c.favTag ? ` ／ 得意:${formatFavTag(c.favTag)}` : ""}</div>
           </div>
         </div>
 
@@ -11716,130 +11820,129 @@ function claimMission(missionId) {
 }
 
 function renderStatusPreview() {
-  const cs = getCombinedStats();
-
-  // バディきずなカード
-  const bondEl = document.getElementById("buddyBondCard");
-  if (bondEl) {
-    const lv = state.meta.buddyBond || 1;
-    const exp = state.meta.buddyBondExp || 0;
-    const nextE = getBuddyBondNextExp(lv);
-    const pct = clamp(Math.round((exp / nextE) * 100), 0, 100);
-    bondEl.innerHTML = `
-      <div class="row-between">
-        <strong style="color:#fbcfe8; font-size:12px;">💖 ${cs.b.charInfo.displayName}とのきずな Lv.${lv}</strong>
-        <span class="badge badge-purple">バディ援護ATK +${(lv - 1) * 4}%</span>
-      </div>
-      <div style="font-size:10.3px; color:#cbd5e1; margin-top:3px;">相棒マス・周回達成・バディ奥義の発動できずなが深まります！</div>
-      <div class="bar-wrap" style="margin-top:5px;">
-        <div class="bar-lbl" style="font-size:9.5px;"><span>きずなEXP</span><span>${exp} / ${nextE}</span></div>
-        <div class="bar-bg" style="height:6px;"><div class="bar-fill bar-exp" style="width:${pct}%"></div></div>
-      </div>`;
-  }
-
-  const buildCard = (title, ev, actorAtk) => {
-    const list = ev.sparkItems.length === 0
-      ? `<div style="color:var(--text-muted); font-size:11px;">⚡マスにOPが乗っていません（⚔️ 武器タブの鍛冶台で⚡の上にOP合成しよう！）</div>`
-      : ev.sparkItems.map(it => `
-          <div style="background:#172138; border:1px solid #2b3a60; border-radius:7px; padding:5px 8px; margin-top:4px; font-size:11px;">
-            <strong class="r-${it.def.stars}">${it.def.name}${it.plus > 0 ? `<span class="op-plus-badge">+${it.plus}</span>` : ""}</strong>
-            <span class="badge badge-gold">⚡${it.sparksHit}マス踏み → ×${it.sparkMult.toFixed(1)}</span>
-            ${it.mimicBoosted ? `<span class="badge badge-purple">🎭そっくり1.5倍!</span>` : ""}
-            <div style="color:#fde68a; font-size:10.5px;">${it.def.sparkDesc}</div>
-          </div>`).join("");
-    return `
-      <div style="background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:9px;">
+  if (statusSubTab === "circuit") {
+    const cs = getCombinedStats();
+    const bondEl = document.getElementById("buddyBondCard");
+    if (bondEl) {
+      const lv = state.meta.buddyBond || 1;
+      const exp = state.meta.buddyBondExp || 0;
+      const nextE = getBuddyBondNextExp(lv);
+      const pct = clamp(Math.round((exp / nextE) * 100), 0, 100);
+      bondEl.innerHTML = `
         <div class="row-between">
-          <strong>${title}：${ev.composedName} +${ev.plus} (${ev.cir.label})</strong>
-          <span class="badge badge-blue">実効ATK ${actorAtk}${ev.perfectFit ? " ✨FIT+15%" : ""}</span>
+          <strong style="color:#fbcfe8; font-size:12px;">💖 ${cs.b.charInfo.displayName}とのきずな Lv.${lv}</strong>
+          <span class="badge badge-purple">バディ援護ATK +${(lv - 1) * 4}%</span>
         </div>
-        <div style="margin-top:4px;">${list}</div>
-      </div>`;
-  };
-  const bCard = `
-    <div style="background:linear-gradient(135deg, rgba(244,114,182,0.12), #0b1120); border:1px solid #831843; border-radius:10px; padding:9px;">
-      <div class="row-between">
-        <strong>${cs.b.def.emoji} バディ礼装：${cs.b.charInfo.displayName} Lv.${cs.b.lv} ${getRarityStarsHtml(cs.b.def.rarity, cs.b.def.lateBloomer)}</strong>
-        <span class="badge badge-purple">援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回${cs.wepResonance > 0 ? ` (⚔️+${Math.round(cs.wepResonance * 100)}%)` : ""}</span>
-      </div>
-      <div style="font-size:11px; color:#86efac; margin-top:4px;"><b>${cs.b.awakened ? "🔥覚醒『" + cs.b.def.awakeTitle + "』" : cs.b.def.passiveTitle}</b>：${cs.b.awakened ? cs.b.def.awakeDesc : cs.b.def.passiveDesc}</div>
-      <div style="font-size:10.8px; color:#fde68a; margin-top:4px;">⚡ BOSS割り込み奥義『${cs.b.def.ultName}』：${cs.b.def.ultDesc}</div>
-    </div>`;
-  document.getElementById("statusPreviewWrap").innerHTML =
-    buildCard(`🗡️ ${cs.p.charInfo.displayName}の⚡スパーク回路`, cs.p, cs.p.atk) + bCard;
+        <div style="font-size:10.3px; color:#cbd5e1; margin-top:3px;">相棒マス・周回達成・バディ奥義の発動できずなが深まります！</div>
+        <div class="bar-wrap" style="margin-top:5px;">
+          <div class="bar-lbl" style="font-size:9.5px;"><span>きずなEXP</span><span>${exp} / ${nextE}</span></div>
+          <div class="bar-bg" style="height:6px;"><div class="bar-fill bar-exp" style="width:${pct}%"></div></div>
+        </div>`;
+    }
 
-  // 殿堂入りアルバムレンダリング
-  const album = Array.isArray(state.meta.album) ? state.meta.album : [];
-  const albBadge = document.getElementById("albumCountBadge");
-  if (albBadge) albBadge.textContent = `${album.length} / 30枠`;
-  const albList = document.getElementById("albumList");
-  if (albList) {
-    if (album.length === 0) {
-      albList.innerHTML = `<div style="background:#0b1120; border:1px dashed var(--border); border-radius:10px; padding:14px; text-align:center; color:var(--text-muted); font-size:11px;">まだ殿堂入りのトンチキ武器はありません。<br>お気に入りの武器が組めたら⚔️ 武器画面の「🏛️ 飾る」で残してみよう！</div>`;
-    } else {
-      albList.innerHTML = album.map(a => {
-        const wDef = getWepDef(a.wepId);
-        const opTags = (a.ops || []).map(o => `<span class="badge">${o.name}${o.plus > 0 ? `+${o.plus}` : ""}</span>`).join(" ");
-        return `
-          <div class="album-card">
-            <div class="row-between" style="align-items:flex-start;">
-              <strong class="r-${a.wepStars || 3}" style="font-size:12.5px; word-break:break-all; flex:1;">
-                🏛️ ${a.composedName}
-              </strong>
-              <button class="btn-sm" style="padding:2px 6px; font-size:10px;" onclick="deleteAlbumEntry('${a.id}')" title="削除">×</button>
-            </div>
-            <div class="row-gap" style="align-items:center;">
-              ${renderAlbumMiniBoard(wDef, a.cellColors, a.sparks)}
-              <div style="flex:1; min-width:0; font-size:10.3px; color:#cbd5e1;">
-                <div>${a.charEmoji} <b>${a.charName}</b> ／ <span class="badge badge-gold">${a.circuitLabel}</span> ${a.perfectFit ? `<span class="badge badge-gold">✨FIT!</span>` : ""}</div>
-                <div style="margin-top:2px;">実効ATK <b>${a.atk}</b> ／ 会心 <b>${a.crit}%</b> ／ 到達 <b>STAGE ${a.stage}</b> <span style="color:var(--text-muted);">(${a.date})</span></div>
+    const buildCard = (title, ev, actorAtk) => {
+      const list = ev.sparkItems.length === 0
+        ? `<div style="color:var(--text-muted); font-size:11px;">⚡マスにOPが乗っていません（⚔️ 武器タブの鍛冶台で⚡の上にOP合成しよう！）</div>`
+        : ev.sparkItems.map(it => `
+            <div style="background:#172138; border:1px solid #2b3a60; border-radius:7px; padding:5px 8px; margin-top:4px; font-size:11px;">
+              <strong class="r-${it.def.stars}">${it.def.name}${it.plus > 0 ? `<span class="op-plus-badge">+${it.plus}</span>` : ""}</strong>
+              <span class="badge badge-gold">⚡${it.sparksHit}マス踏み → ×${it.sparkMult.toFixed(1)}</span>
+              ${it.mimicBoosted ? `<span class="badge badge-purple">🎭そっくり1.5倍!</span>` : ""}
+              <div style="color:#fde68a; font-size:10.5px;">${it.def.sparkDesc}</div>
+            </div>`).join("");
+      return `
+        <div style="background:#0b1120; border:1px solid var(--border); border-radius:10px; padding:9px;">
+          <div class="row-between">
+            <strong>${title}：${ev.composedName} +${ev.plus} (${ev.cir.label})</strong>
+            <span class="badge badge-blue">実効ATK ${actorAtk}${ev.perfectFit ? ` ✨FIT+${Math.round(((ev.fitMult || 1.15) - 1) * 100)}%` : ""}</span>
+          </div>
+          <div style="margin-top:4px;">${list}</div>
+        </div>`;
+    };
+    const bCard = `
+      <div style="background:linear-gradient(135deg, rgba(244,114,182,0.12), #0b1120); border:1px solid #831843; border-radius:10px; padding:9px;">
+        <div class="row-between">
+          <strong>${cs.b.def.emoji} バディ礼装：${cs.b.charInfo.displayName} Lv.${cs.b.lv} ${getRarityStarsHtml(cs.b.def.rarity, cs.b.def.lateBloomer)}</strong>
+          <span class="badge badge-purple">援護ATK ${cs.buddyFinalAtk} × ${cs.buddyTotalHits}回${cs.wepResonance > 0 ? ` (⚔️+${Math.round(cs.wepResonance * 100)}%)` : ""}</span>
+        </div>
+        <div style="font-size:11px; color:#86efac; margin-top:4px;"><b>${cs.b.awakened ? "🔥覚醒『" + cs.b.def.awakeTitle + "』" : cs.b.def.passiveTitle}</b>：${cs.b.awakened ? cs.b.def.awakeDesc : cs.b.def.passiveDesc}</div>
+        <div style="font-size:10.8px; color:#fde68a; margin-top:4px;">⚡ BOSS割り込み奥義『${cs.b.def.ultName}』：${cs.b.def.ultDesc}</div>
+      </div>`;
+    document.getElementById("statusPreviewWrap").innerHTML =
+      buildCard(`🗡️ ${cs.p.charInfo.displayName}の⚡スパーク回路`, cs.p, cs.p.atk) + bCard;
+  } else if (statusSubTab === "album") {
+    const album = Array.isArray(state.meta.album) ? state.meta.album : [];
+    const albBadge = document.getElementById("albumCountBadge");
+    if (albBadge) albBadge.textContent = `${album.length} / 30枠`;
+    const albList = document.getElementById("albumList");
+    if (albList) {
+      if (album.length === 0) {
+        albList.innerHTML = `<div style="background:#0b1120; border:1px dashed var(--border); border-radius:10px; padding:14px; text-align:center; color:var(--text-muted); font-size:11px;">まだ殿堂入りのトンチキ武器はありません。<br>お気に入りの武器が組めたら⚔️ 武器画面の「🏛️ 飾る」で残してみよう！</div>`;
+      } else {
+        albList.innerHTML = album.map(a => {
+          const wDef = getWepDef(a.wepId);
+          const opTags = (a.ops || []).map(o => `<span class="badge">${o.name}${o.plus > 0 ? `+${o.plus}` : ""}</span>`).join(" ");
+          return `
+            <div class="album-card">
+              <div class="row-between" style="align-items:flex-start;">
+                <strong class="r-${a.wepStars || 3}" style="font-size:12.5px; word-break:break-all; flex:1;">
+                  🏛️ ${a.composedName}
+                </strong>
+                <button class="btn-sm" style="padding:2px 6px; font-size:10px;" onclick="deleteAlbumEntry('${a.id}')" title="削除">×</button>
               </div>
+              <div class="row-gap" style="align-items:center;">
+                ${renderAlbumMiniBoard(wDef, a.cellColors, a.sparks)}
+                <div style="flex:1; min-width:0; font-size:10.3px; color:#cbd5e1;">
+                  <div>${a.charEmoji} <b>${a.charName}</b> ／ <span class="badge badge-gold">${a.circuitLabel}</span> ${a.perfectFit ? `<span class="badge badge-gold">✨FIT!</span>` : ""}</div>
+                  <div style="margin-top:2px;">実効ATK <b>${a.atk}</b> ／ 会心 <b>${a.crit}%</b> ／ 到達 <b>STAGE ${a.stage}</b> <span style="color:var(--text-muted);">(${a.date})</span></div>
+                </div>
+              </div>
+              <div class="row-gap" style="gap:3px;">${opTags}</div>
+            </div>`;
+        }).join("");
+      }
+    }
+  } else if (statusSubTab === "relic") {
+    renderRelicSection();
+  } else if (statusSubTab === "dex") {
+    renderDexSection();
+  } else if (statusSubTab === "mission") {
+    const mList = document.getElementById("missionList");
+    const claimedCnt = MISSIONS_DB.filter(m => state.meta.claimedMissions[m.id]).length;
+    const mBadge = document.getElementById("missionCountBadge");
+    if (mBadge) mBadge.textContent = `${claimedCnt} / ${MISSIONS_DB.length}達成`;
+    if (mList) {
+      mList.innerHTML = MISSIONS_DB.map(m => {
+        const claimed = !!state.meta.claimedMissions[m.id];
+        const done = m.check(state);
+        const cls = claimed ? "claimed" : done ? "ready" : "";
+        const btn = claimed
+          ? `<span class="badge badge-green">✅ 受取済</span>`
+          : done
+            ? `<button class="btn-sm btn-gold" onclick="claimMission('${m.id}')">💎 +${m.reward} 受取</button>`
+            : `<span class="badge">報酬 💎${m.reward}</span>`;
+        return `
+          <div class="mission-card ${cls}">
+            <div style="min-width:0;">
+              <strong>${m.title}</strong>
+              <div style="font-size:10px; color:var(--text-muted);">${m.desc}</div>
             </div>
-            <div class="row-gap" style="gap:3px;">${opTags}</div>
+            <div style="flex-shrink:0;">${btn}</div>
           </div>`;
       }).join("");
     }
-  }
-
-  // 永続おたから＆同期通信レンダリング
-  renderRelicSection();
-
-  // キャラ・武器・OP 図鑑レンダリング
-  renderDexSection();
-
-  // ミッションレンダリング
-  const mList = document.getElementById("missionList");
-  const claimedCnt = MISSIONS_DB.filter(m => state.meta.claimedMissions[m.id]).length;
-  const mBadge = document.getElementById("missionCountBadge");
-  if (mBadge) mBadge.textContent = `${claimedCnt} / ${MISSIONS_DB.length}達成`;
-  if (mList) {
-    mList.innerHTML = MISSIONS_DB.map(m => {
-      const claimed = !!state.meta.claimedMissions[m.id];
-      const done = m.check(state);
-      const cls = claimed ? "claimed" : done ? "ready" : "";
-      const btn = claimed
-        ? `<span class="badge badge-green">✅ 受取済</span>`
-        : done
-          ? `<button class="btn-sm btn-gold" onclick="claimMission('${m.id}')">💎 +${m.reward} 受取</button>`
-          : `<span class="badge">報酬 💎${m.reward}</span>`;
-      return `
-        <div class="mission-card ${cls}">
-          <div style="min-width:0;">
-            <strong>${m.title}</strong>
-            <div style="font-size:10px; color:var(--text-muted);">${m.desc}</div>
-          </div>
-          <div style="flex-shrink:0;">${btn}</div>
-        </div>`;
-    }).join("");
+  } else if (statusSubTab === "log") {
+    renderLogs();
   }
 }
 
 function renderLogs() {
-  const html = state.logs.map(l => `<div class="${l.cls ? "lg-" + l.cls : ""}">${l.txt}</div>`).join("");
-  const full = document.getElementById("fullLogBox");
-  if (full) full.innerHTML = html;
   const mini = document.getElementById("miniExploreLog");
-  if (mini) mini.innerHTML = state.logs.slice(0, 8).map(l => `<div class="${l.cls ? "lg-" + l.cls : ""}">${l.txt}</div>`).join("");
+  if (mini) mini.innerHTML = state.logs.slice(0, 8).map(l => `<div class="${l.cls ? "lg-" + l.cls : ""}">${escapeHtml(l.txt)}</div>`).join("");
+  if (activeTab === "status" && statusSubTab === "log") {
+    const full = document.getElementById("fullLogBox");
+    if (full) full.innerHTML = state.logs.map(l => `<div class="${l.cls ? "lg-" + l.cls : ""}">${escapeHtml(l.txt)}</div>`).join("");
+  }
 }
 
 function openMenuSheet() {
@@ -11852,6 +11955,7 @@ function closeMenuSheet() {
 }
 
 function switchTab(tab) {
+  activeTab = tab;
   closeMenuSheet();
   // タブ移動したら前回のOP合成結果ログ（バナー）＆振動・発光クラスもきれいさっぱり消す
   lastForgeBanner = null;
@@ -11860,6 +11964,7 @@ function switchTab(tab) {
   document.querySelectorAll(".view-screen").forEach(p => p.classList.toggle("active", p.id === "view-" + tab));
   const mainEl = document.getElementById("appMain");
   if (mainEl) mainEl.scrollTop = 0;
+  if (tab === "explore") { renderExploreItemBar(); renderLoopBoard(); renderLogs(); }
   if (tab === "puzzle") renderPuzzle();
   if (tab === "gacha") renderGachaAndWeapons();
   if (tab === "status") renderStatusPreview();
@@ -12015,11 +12120,16 @@ function updateAllUI() {
   }
 
   updateNavBadges();
-  renderExploreItemBar();
-  renderLoopBoard();
-  renderPuzzle();
-  renderGachaAndWeapons();
-  renderStatusPreview();
+  if (activeTab === "explore") {
+    renderExploreItemBar();
+    renderLoopBoard();
+  } else if (activeTab === "puzzle") {
+    renderPuzzle();
+  } else if (activeTab === "gacha") {
+    renderGachaAndWeapons();
+  } else if (activeTab === "status") {
+    renderStatusPreview();
+  }
   renderLogs();
 }
 
@@ -12056,7 +12166,27 @@ function importJson() {
   try {
     const p = JSON.parse(document.getElementById("txtJson").value.trim());
     if (!p || !p.meta || !p.run) throw new Error("形式が不正です");
+    clearTimeout(battleTimer);
+    battle = null;
+    isMoving = false;
+    skipTileCutin();
+    forgeCtx = null;
+    lastForgeBanner = null;
+    selectedBoardOpUid = null;
+    clearForgeBoardEffects();
+    const btEl = document.getElementById("battleStage");
+    const exEl = document.getElementById("exploreStage");
+    const tgEl = document.getElementById("telegraphBox");
+    if (btEl) btEl.classList.remove("active");
+    if (exEl) exEl.classList.remove("hidden");
+    if (tgEl) tgEl.classList.remove("show");
     state = migrateStateIfNeeded(p);
+    if (state.run && (state.run.hp <= 0 || state.run.settled)) {
+      state.run = createFreshRunObj(state, 1);
+      const initCs = getCombinedStats();
+      state.run.maxHp = initCs.maxHp;
+      state.run.hp = initCs.maxHp;
+    }
     saveGame(); updateAllUI(); closeModal("modalSettings");
     showToast("📥 セーブを読み込みました！");
   } catch (e) { showToast("読込エラー: " + e.message); }
@@ -12089,8 +12219,8 @@ window.onload = function () {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.meta && parsed.run) {
         state = migrateStateIfNeeded(parsed);
-        // HP0帰還直後にリロードされた場合の安全復帰ガード
-        if (state.run && state.run.hp <= 0) {
+        // HP0・精算済みの直後にリロードされた場合の安全復帰ガード（二重精算も防止）
+        if (state.run && (state.run.hp <= 0 || state.run.settled)) {
           state.run = createFreshRunObj(state, 1);
           const initCs = getCombinedStats();
           state.run.maxHp = initCs.maxHp;
