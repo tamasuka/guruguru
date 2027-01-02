@@ -835,6 +835,121 @@
     --bf-glow: 0 1px 7px rgba(0, 0, 0, 0.56), 0 0 11px rgba(244, 114, 182, 0.44);
   }
 
+  /* ===== 武器の強さ＆内訳ダッシュボード ===== */
+  .wep-power-bar {
+    margin-top: 6px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(212, 175, 90, 0.14), #0c1221 62%);
+    border: 1px solid rgba(212, 175, 90, 0.48);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .wep-power-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wep-power-hero {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  .wep-power-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .wep-power-metric .wm-lbl {
+    font-size: 9.8px;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+  .wep-power-metric .wm-val {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  }
+  .wep-power-metric .wm-val.is-gold { color: #fde047; }
+  .wep-power-metric .wm-val.is-atk { color: #f4efe6; font-size: 16px; }
+  .wep-bd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .wep-bd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1.5px 6px;
+    border-radius: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #0d1526;
+    border: 1px solid #2b3c5e;
+    color: #dbe4f2;
+    font-variant-numeric: tabular-nums;
+  }
+  .wep-bd-chip b { color: #f4efe6; }
+  .wep-bd-chip.is-char { border-color: rgba(168, 130, 217, 0.48); }
+  .wep-bd-chip.is-op { border-color: rgba(90, 194, 140, 0.45); }
+  .wep-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .wep-stat-cell {
+    background: #0d1526;
+    border: 1px solid #2b3c5e;
+    border-radius: 8px;
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .ws-lbl {
+    font-size: 9.2px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ws-val {
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .ws-val.is-atk { color: #fde047; }
+  .ws-val.is-hp { color: #86efac; }
+  .ws-val.is-crit { color: #7dd3fc; }
+  .ws-val.is-shd { color: #93c5fd; }
+  .ws-val.is-spk { color: #f5d278; }
+  .ws-val.is-sub { color: #f9a8d4; }
+  .ws-sub {
+    font-size: 8.8px;
+    color: #a3b3ce;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
 </style>
 <style>/* css/layout.css */
   /* ===== ソシャゲ風モバイルアプリフレーム（深海ネイビー × アンティークゴールド） ===== */
@@ -4134,6 +4249,66 @@
     gap: 3px;
   }
 
+  /* ===== キャラ強さ・成長数値表示 ===== */
+  .char-stat-strip {
+    background: #0c1221;
+    border: 1px solid #2b3c5e;
+    border-radius: 8px;
+    padding: 4px 6px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 5px;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .cs-item {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    min-width: 0;
+  }
+  .cs-k {
+    font-size: 8.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cs-v {
+    font-size: 10.8px;
+    font-weight: 900;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cs-v.is-gold { color: #fde047; }
+  .cs-v.is-green { color: #86efac; }
+  .cs-v.is-cyan { color: #7dd3fc; }
+  .cs-v.is-pink { color: #f9a8d4; }
+  .qchar-stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lvup-diff-strip {
+    background: #0c1221;
+    border: 1px solid rgba(212, 175, 90, 0.42);
+    border-radius: 7px;
+    padding: 4px 7px;
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: #f4efe6;
+    font-variant-numeric: tabular-nums;
+  }
+  .lvup-diff-strip.is-up {
+    border-color: #4ade80;
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.16), #0c1221);
+  }
+
 
 </style>
 </head>
@@ -4352,6 +4527,7 @@
                 <div id="pzWepSub" style="font-size:10px; color:var(--text-muted); margin-top:2px;"></div>
               </div>
             </div>
+            <div id="pzWeaponPowerBar" class="wep-power-bar"></div>
             <div class="wgrid" id="wgrid"></div>
             <div id="pzBoardSummary" style="font-size:10.3px; color:#ece7de; margin-top:4px; line-height:1.45;"></div>
             <div id="selOpDetail" style="margin-top:6px; padding:6px 8px; border-radius:8px; background:var(--bg-well); border:1px solid var(--border); font-size:10.5px; color:var(--text-muted);">
@@ -7632,6 +7808,8 @@ function openCharRoster(role = "player", opts = {}) {
   }
 
   if (listEl) {
+    const curEv = evaluateBoard("player");
+    const curBuddy = evaluateBuddyWithResonance(null, curEv);
     listEl.innerHTML = ownedChars.map(c => {
       const rec = state.meta.chars[c.id] || { lv: 1, dupes: 0 };
       const isEq = c.id === curId;
@@ -7641,6 +7819,33 @@ function openCharRoster(role = "player", opts = {}) {
       const hasIcon = !!(c.iconImg && c.iconImg.trim());
       const fb = buildSampleCharSvg(c);
       const rowCls = fav ? "qchar-row fav-hot" : (isEq ? "qchar-row is-eq" : "qchar-row");
+
+      let statRowHtml = "";
+      if (quickCharRole === "player") {
+        const sum = evaluatePlayerCharSummary(c.id);
+        const atkDiff = sum.withEq.atk - curEv.atk;
+        const diffBadge = isEq ? "" : (atkDiff > 0 ? `<span class="badge badge-green">▲+${atkDiff}</span>` : atkDiff < 0 ? `<span class="badge badge-red">▼${atkDiff}</span>` : `<span class="badge">±0</span>`);
+        statRowHtml = `
+          <div class="qchar-stat-row">
+            <span class="badge badge-gold">実効ATK ${sum.withEq.atk}</span>${diffBadge}
+            <span class="badge badge-green">❤️ HP ${sum.withEq.totalMaxHp}</span>
+            <span class="badge badge-purple">倍率 ×${sum.selfAtkMult.toFixed(2)}</span>
+            <span class="badge badge-cyan">⚔️P ${sum.withEq.weaponPower.toLocaleString()}</span>
+          </div>`;
+      } else {
+        const bs = evaluateBuddyWithResonance(c.id, curEv);
+        const totalD = bs.finalAtk * bs.totalHits;
+        const curTotalD = curBuddy.finalAtk * curBuddy.totalHits;
+        const bDiff = totalD - curTotalD;
+        const bDiffBadge = isEq ? "" : (bDiff > 0 ? `<span class="badge badge-green">▲+${bDiff}</span>` : bDiff < 0 ? `<span class="badge badge-red">▼${bDiff}</span>` : `<span class="badge">±0</span>`);
+        statRowHtml = `
+          <div class="qchar-stat-row">
+            <span class="badge badge-purple">援護ATK ${bs.finalAtk}×${bs.totalHits}</span>${bDiffBadge}
+            <span class="badge badge-gold">⚡奥義 約${bs.ultFinalDmg}</span>
+            <span class="badge badge-green">成長 ×${(bs.lvScale * bs.dupMult).toFixed(2)}</span>
+          </div>`;
+      }
+
       return `
         <div class="${rowCls}" onclick="pickQuickChar('${quickCharRole}','${c.id}')">
           <div class="main-icon-frame is-qchar" data-rarity="${c.rarity}" data-awakened="${isAwake ? "true" : "false"}">
@@ -7655,6 +7860,7 @@ function openCharRoster(role = "player", opts = {}) {
                 ${isEq ? `<span class="badge badge-blue">編成中</span>` : ""}
               </div>
             </div>
+            ${statRowHtml}
             <div style="font-size:10px; color:#fde68a; margin-top:2px;"><b>${isAwake ? c.awakeTitle : c.passiveTitle}</b>：${isAwake ? c.awakeDesc : c.passiveDesc}</div>
           </div>
         </div>`;
@@ -9920,10 +10126,17 @@ function canPlaceOp(wepDef, placedList, opId, anchorR, anchorC, rot, ignoreUid =
 }
 
 /** サポート神様（固定能力）の現在ステータスと覚醒スキルを計算 */
-function evaluateBuddyCrest() {
-  const bInfo = getEquippedCharInfo("buddy");
-  const def = bInfo.def;
-  const rec = bInfo.rec || { lv: 1, dupes: 0 };
+function evaluateBuddyCrest(charIdOverride = null) {
+  let bInfo, def, rec;
+  if (charIdOverride) {
+    def = getCharDef(charIdOverride);
+    rec = (state && state.meta && state.meta.chars && state.meta.chars[def.id]) || { owned: false, dupes: 0, lv: 1, exp: 0 };
+    bInfo = { def, rec, displayName: def.name, imgSrc: getCharPortraitSrc(def), iconSrc: getCharIconSrc(def) };
+  } else {
+    bInfo = getEquippedCharInfo("buddy");
+    def = bInfo.def;
+    rec = bInfo.rec || { lv: 1, dupes: 0 };
+  }
   const lv = Math.max(1, rec.lv || 1);
   const dupes = Math.min(20, rec.dupes || 0);
   const isLate = !!def.lateBloomer;
@@ -10002,17 +10215,55 @@ function evaluateBuddyCrest() {
     }
   }
 
+  const roundedBaseAtk = Math.round(rawAtk);
+  const roundedCrit = clamp(Math.round(crit), 0, 95);
+  const ultMult = (def.ult && def.ult.mult) || 2.5;
+  const ultHits = (def.ult && def.ult.hits) || 1;
+  const ultEstDmg = Math.round(roundedBaseAtk * ultMult * ultHits);
+  const buddyPower = Math.round(
+    roundedBaseAtk * hits * (1 + roundedCrit / 200) * 10 +
+    shieldAdd * 4 + regen * 5 + maxHpAdd * 1.5 +
+    atkPct * 400 + sparkBonus * 200 + allOpBonus * 250 +
+    critAdd * 8 + extraHitChance * 300
+  );
+
   return {
     charInfo: bInfo, def, rec, lv, dupes, isLate, awakened, awakeSummary,
-    baseAtk: Math.round(rawAtk),
-    hits, crit: clamp(Math.round(crit), 0, 95),
+    lvScale, dupMult, ultEstDmg, buddyPower,
+    baseAtk: roundedBaseAtk,
+    hits, crit: roundedCrit,
     atkPct, allOpBonus, shieldAdd, regen, winHeal, maxHpAdd,
     critAdd, luckyPow, sparkBonus, coinBonus, bossBonus, extraHitChance, buddySlip
   };
 }
 
+/** 現在のきずな＆装備武器＋値共鳴＆盤面サポート補正込みのサポート実力を計算 */
+function evaluateBuddyWithResonance(charIdOverride = null, boardEv = null) {
+  const b = evaluateBuddyCrest(charIdOverride);
+  const eqInst = getEquippedWeaponInst();
+  const bondBonus = ((state && state.meta && state.meta.buddyBond) || 1) - 1;
+  const bondBonusPct = bondBonus * 0.04;
+  const wepResonance = ((boardEv ? boardEv.plus : (eqInst && eqInst.plus)) || 0) * 0.045;
+  const opBuddyPct = boardEv ? (boardEv.buddyAtkPct || 0) : 0;
+  const opBuddyHits = boardEv ? (boardEv.buddyHits || 0) : 0;
+  const totalPct = 1.0 + opBuddyPct + bondBonusPct + wepResonance;
+  const finalAtk = Math.round(b.baseAtk * totalPct);
+  const totalHits = b.hits + opBuddyHits;
+  const ultMult = (b.def.ult && b.def.ult.mult) || 2.5;
+  const ultHits = (b.def.ult && b.def.ult.hits) || 1;
+  const ultFinalDmg = Math.round(finalAtk * ultMult * ultHits);
+  return {
+    ...b,
+    bondBonus: bondBonusPct,
+    wepResonance,
+    finalAtk,
+    totalHits,
+    ultFinalDmg
+  };
+}
+
 /** 任意の野生武器インスタンスを評価（装備中・カバン控え・3択比較すべて共通！） */
-function evaluateWeaponInstance(wepInst) {
+function evaluateWeaponInstance(wepInst, playerCharIdOverride = null) {
   const inst = wepInst || getEquippedWeaponInst();
   const wepDef = getWepDef(inst ? inst.wepId : "gear_01");
   const cir = (inst && inst.circuit) || { sparks: [], label: "🪨無印の器(⚡0)", tier: "dud" };
@@ -10067,9 +10318,16 @@ function evaluateWeaponInstance(wepInst) {
   const wepPlusHpAdd = plus * 3.8;
   const wepPlusOpMult = 1 + plus * 0.025;
 
-  const charInfo = getEquippedCharInfo("player");
-  const cDef = charInfo.def;
-  const cRec = charInfo.rec || { lv: 1, dupes: 0 };
+  let charInfo, cDef, cRec;
+  if (playerCharIdOverride) {
+    cDef = getCharDef(playerCharIdOverride);
+    cRec = (state && state.meta && state.meta.chars && state.meta.chars[cDef.id]) || { owned: false, dupes: 0, lv: 1, exp: 0 };
+    charInfo = { def: cDef, rec: cRec, displayName: cDef.name, imgSrc: getCharPortraitSrc(cDef), iconSrc: getCharIconSrc(cDef) };
+  } else {
+    charInfo = getEquippedCharInfo("player");
+    cDef = charInfo.def;
+    cRec = charInfo.rec || { lv: 1, dupes: 0 };
+  }
   const favMatch = isFavWeapon(cDef, wepDef);
   const dupes = Math.min(20, cRec.dupes || 0);
   const charLv = Math.max(1, cRec.lv || 1);
@@ -10112,10 +10370,12 @@ function evaluateWeaponInstance(wepInst) {
 
   const geminiSparkAwake = (awakened && cDef.awakeSkill === "relic_scale") ? ((relB.count || 0) * 0.07) : 0;
   let atkAdd = (cDef.baseAtkBonus || 0) + (relB.atkAdd || 0);
+  let opAtkRaw = 0;
   let atkPct = 1.0;
   let critAdd = 0;
   let luckyPowAdd = (pPass.luckyPow || 0) + bCrest.luckyPow;
   let maxHpAdd = (cDef.baseHpBonus || 0) + bCrest.maxHpAdd + (relB.maxHpAdd || 0);
+  let opHpRaw = 0;
   let shieldAdd = (wepDef.baseShield || 0) + (pPass.shieldAdd || 0) + bCrest.shieldAdd + (relB.shieldAdd || 0);
   let sparkMultBonus = 1.0 + (wepDef.sparkCircuitBonus || 0) + (pPass.sparkBonus || 0) + bCrest.sparkBonus + (relB.sparkBonus || 0) + geminiSparkAwake;
   let buddyAtkPct = 0, buddyHits = 0;
@@ -10137,11 +10397,11 @@ function evaluateWeaponInstance(wepInst) {
     it.effMult = effMult;
     it.mimicBoosted = mimicMult > 1.0;
     it.plusMult = plusMult;
-    if (s.atk) atkAdd += s.atk * effMult;
+    if (s.atk) { atkAdd += s.atk * effMult; opAtkRaw += s.atk * effMult; }
     if (s.atkPct) atkPct += s.atkPct * Math.min(1.6, fitMult * (1 + it.synBonus) * mimicMult * plusMult);
     if (s.crit) critAdd += s.crit * Math.min(1.6, fitMult * (1 + it.synBonus) * mimicMult * plusMult);
     if (s.luckyPow) luckyPowAdd += s.luckyPow * fitMult * (1 + it.synBonus) * mimicMult * plusMult;
-    if (s.maxHp) maxHpAdd += s.maxHp * effMult;
+    if (s.maxHp) { maxHpAdd += s.maxHp * effMult; opHpRaw += s.maxHp * effMult; }
     if (s.shield) shieldAdd += s.shield * effMult;
     if (s.sparkBoost) sparkMultBonus += s.sparkBoost * fitMult * (1 + it.synBonus) * mimicMult * plusMult;
     if (s.buddyAtkPct) buddyAtkPct += s.buddyAtkPct * fitMult * (1 + it.synBonus) * mimicMult * plusMult;
@@ -10170,17 +10430,63 @@ function evaluateWeaponInstance(wepInst) {
   const sparkItems = items.filter(it => it.sparksHit > 0);
   const composedName = composeWeaponName(wepDef, items);
 
+  const weaponBaseAtk = Math.round(wepDef.baseAtk);
+  const weaponOwnAtk = Math.round(baseWeaponAtk);
+  const weaponPlusAtk = Math.max(0, weaponOwnAtk - weaponBaseAtk);
+  const weaponOwnHp = Math.round((wepDef.baseHp || 0) + wepPlusHpAdd);
+  const opAtkAdd = Math.round(opAtkRaw);
+  const opHpAdd = Math.round(opHpRaw);
+  const finalCrit = clamp(Math.round(wepDef.crit + critAdd + charCritAdd), 0, 95);
+  const finalLuckyPow = 1.65 + (wepDef.luckyPowBonus || 0) + luckyPowAdd;
+  const finalMaxHpAdd = Math.round((wepDef.baseHp + wepPlusHpAdd + maxHpAdd) * charHpMult);
+  const totalMaxHp = 115 + finalMaxHpAdd;
+  const finalShield = Math.round(shieldAdd);
+  const clampedExtraHit = Math.min(0.85, extraHitChance);
+  const expectedAtk = Math.round(
+    finalAtk *
+    (1 + (finalCrit / 100) * (finalLuckyPow - 1)) *
+    (1 + clampedExtraHit * 0.65)
+  );
+  const weaponPower = Math.round(
+    expectedAtk * 10 +
+    totalMaxHp * 1.2 +
+    finalShield * 3.5 +
+    sparkItems.length * 45 * sparkMultBonus +
+    (perfectFit ? 80 : 0)
+  );
+
   return {
     inst, wepDef, plus, cir, items, sparkItems, cellToItem, composedName,
     rec: { lv: plus + 1 }, // 後方互換用
     charInfo, favMatch, dupes, awakened,
     filledCount, emptyCount, totalCells: validCells.length, perfectFit, fitMult,
     wepPlusOpMult,
+    totalMaxHp,
+    expectedAtk,
+    weaponPower,
+    breakdown: {
+      weaponBaseAtk,
+      weaponPlusAtk,
+      weaponOwnAtk,
+      weaponOwnHp,
+      opAtkAdd,
+      opAtkPct: atkPct,
+      opHpAdd,
+      charBaseAtk: cDef.baseAtkBonus || 0,
+      relicAtkAdd: relB.atkAdd || 0,
+      charLv,
+      charLvAtkMult,
+      charLvHpMult,
+      charAtkMult,
+      charHpMult,
+      favAtkMult,
+      favHpMult
+    },
     atk: finalAtk,
-    crit: clamp(Math.round(wepDef.crit + critAdd + charCritAdd), 0, 95),
-    luckyPow: 1.65 + (wepDef.luckyPowBonus || 0) + luckyPowAdd,
-    maxHpAdd: Math.round((wepDef.baseHp + wepPlusHpAdd + maxHpAdd) * charHpMult),
-    shield: Math.round(shieldAdd),
+    crit: finalCrit,
+    luckyPow: finalLuckyPow,
+    maxHpAdd: finalMaxHpAdd,
+    shield: finalShield,
     sparkMultBonus,
     buddyAtkPct, buddyHits,
     healOnHit: Math.round(healOnHit),
@@ -10192,7 +10498,7 @@ function evaluateWeaponInstance(wepInst) {
     firstTurnAtk: Math.round(firstTurnAtk),
     firstTurnCrit: Math.round(firstTurnCrit),
     firstTurnHeal: Math.round(firstTurnHeal),
-    extraHitChance: Math.min(0.85, extraHitChance),
+    extraHitChance: clampedExtraHit,
     mikanCounter: Math.round(mikanCounter),
     berryMark, parfaitEncore, symphony, candyShower, cottonProc,
     slipThroughOp, firstTurnEncore,
@@ -10217,6 +10523,59 @@ function getCombinedStats() {
   const turnShield = p.shield;
   const sparkMultTotal = p.sparkMultBonus;
   return { p, b, maxHp, buddyFinalAtk, buddyTotalHits, turnShield, sparkMultTotal, bondBonus, wepResonance };
+}
+
+/** プレイアブルキャラ単体の成長倍率・基礎ステ・現武器装備時パフォーマンスを取得 */
+function evaluatePlayerCharSummary(charId) {
+  const cDef = getCharDef(charId);
+  const cRec = (state && state.meta && state.meta.chars && state.meta.chars[cDef.id]) || { owned: false, dupes: 0, lv: 1, exp: 0 };
+  const lv = Math.max(1, cRec.lv || 1);
+  const dupes = Math.min(20, cRec.dupes || 0);
+  const isLate = !!cDef.lateBloomer;
+  const awakened = isLate && lv >= 10;
+  const pPass = cDef.passive || {};
+  const relB = getRelicBonuses();
+
+  let lvAtkMult = isLate
+    ? (awakened ? (1.95 + (lv - 10) * 0.12) : (0.78 + (lv - 1) * 0.025))
+    : (1 + (lv - 1) * 0.065);
+  let lvHpMult = isLate
+    ? (awakened ? (1.80 + (lv - 10) * 0.10) : (0.80 + (lv - 1) * 0.025))
+    : (1 + (lv - 1) * 0.060);
+  if (awakened) {
+    if (cDef.awakeSkill === "stage_scale") {
+      lvAtkMult *= (1 + (state.meta.bestLoop || 1) * 0.14);
+      lvHpMult *= (1 + (state.meta.bestLoop || 1) * 0.08);
+    } else if (cDef.awakeSkill === "dex_scale") {
+      const dCnt = getDexDiscoveryTotal();
+      lvAtkMult *= (1 + dCnt * 0.05);
+      lvHpMult *= (1 + dCnt * 0.03);
+    } else if (cDef.awakeSkill === "relic_scale") {
+      const rCnt = relB.count || 0;
+      lvAtkMult *= (1 + rCnt * 0.07);
+      lvHpMult *= (1 + rCnt * 0.04);
+    }
+  }
+  const selfAtkMult = lvAtkMult * (1 + dupes * 0.06) * (1 + (pPass.atkPct || 0));
+  const selfHpMult = lvHpMult * (1 + dupes * 0.05);
+  const withEq = evaluateWeaponInstance(getEquippedWeaponInst(), cDef.id);
+
+  return {
+    def: cDef, rec: cRec, lv, dupes, isLate, awakened,
+    baseAtkBonus: cDef.baseAtkBonus || 0,
+    baseHpBonus: cDef.baseHpBonus || 0,
+    lvAtkMult, lvHpMult, selfAtkMult, selfHpMult,
+    favAtkPct: Math.round((pPass.favAtk || 0.12) * 100),
+    favHpPct: Math.round((pPass.favHp || 0.10) * 100),
+    favCrit: pPass.favCrit || 5,
+    withEq
+  };
+}
+
+/** メイン武器パワー＋サポート援護火力の総合戦力スコア */
+function computeTotalPower(cs) {
+  if (!cs || !cs.p) return 0;
+  return cs.p.weaponPower + Math.round((cs.buddyFinalAtk || 0) * (cs.buddyTotalHits || 1) * 8);
 }
 
 /** 非バトル中のOPリセット・再編集・装備変更で一時的に下がったHPを元のHPまで自動復元する */
@@ -11610,6 +11969,8 @@ function renderPickModal() {
     const recRowHtml = recInfo.badges.length > 0 ? `<div class="rec-op-row">${recInfo.badges.join("")}</div>` : "";
     const ultHtml = ev.sparkItems.length > 0 ? renderActiveSparkUltsHtml(ev, true) : "";
 
+    const pDiff = ev.weaponPower - curEv.weaponPower;
+    const pDiffTxt = pDiff > 0 ? `<span style="color:#86efac;">+${pDiff.toLocaleString()}</span>` : pDiff < 0 ? `<span style="color:#fca5a5;">${pDiff.toLocaleString()}</span>` : `±0`;
     return `
       <div class="${cardCls}" style="${canBuy ? "" : "opacity:0.5;"}">
         ${recRowHtml}
@@ -11629,7 +11990,10 @@ function renderPickModal() {
               <span>実効ATK <b style="color:#fff; font-size:13px;">${ev.atk}</b></span>
               ${diffHtml}
             </div>
-            <div style="margin-top:2px; font-size:10px;">
+            <div style="margin-top:2px; font-size:9.8px; color:#fde68a;">
+              ⚔️パワー <b>${ev.weaponPower.toLocaleString()}</b> (${pDiffTxt}) ／ 武器土台ATK <b>${ev.breakdown.weaponOwnAtk}</b> ／ HP+<b>${ev.maxHpAdd}</b>
+            </div>
+            <div style="margin-top:1px; font-size:10px;">
               会心 <b>${ev.crit}%</b> ／ 埋まり <b>${ev.filledCount}/${ev.totalCells}</b>（空き${ev.emptyCount}） ／ ⚡点火 <b>${ev.sparkItems.length}個</b>
             </div>
             <div class="row-gap" style="gap:3px; margin-top:4px;">${opPills}</div>
@@ -12781,21 +13145,32 @@ function endRunAndSettleExp(voluntary) {
     const rec = state.meta.chars[cInfo.def.id];
     if (!rec) return "";
     const oldLv = rec.lv || 1;
+    const oldSnap = (who === "player") ? evaluatePlayerCharSummary(cInfo.def.id) : evaluateBuddyCrest(cInfo.def.id);
     rec.exp = (rec.exp || 0) + gainExp;
     while (rec.exp >= getCharNextExp(rec.lv || 1, cInfo.def)) {
       rec.exp -= getCharNextExp(rec.lv || 1, cInfo.def);
       rec.lv = (rec.lv || 1) + 1;
     }
+    const newSnap = (who === "player") ? evaluatePlayerCharSummary(cInfo.def.id) : evaluateBuddyCrest(cInfo.def.id);
+    const leveledUp = rec.lv > oldLv;
     const justAwakened = !!(cInfo.def.lateBloomer && oldLv < 10 && rec.lv >= 10);
     const lvUpTxt = justAwakened
       ? `<span class="badge badge-late">🔥 Lv.10 覚醒!! (${oldLv}→${rec.lv})</span>`
-      : rec.lv > oldLv
+      : leveledUp
         ? `<span class="badge badge-gold">🎉 LV UP! ${oldLv} → ${rec.lv}</span>`
         : `<span class="badge badge-purple">Lv.${rec.lv}</span>`;
-    const pct = Math.min(100, Math.round((rec.exp / getCharNextExp(rec.lv, cInfo.def)) * 100));
+    const nextNeed = getCharNextExp(rec.lv, cInfo.def);
+    const pct = Math.min(100, Math.round((rec.exp / nextNeed) * 100));
     const lateNote = cInfo.def.lateBloomer
       ? (rec.lv >= 10 ? `🔥 覚醒『${cInfo.def.awakeTitle}』発動中！` : `🔥 大器晩成：Lv.10覚醒まであと${10 - rec.lv}Lv！`)
       : `青天井成長中！（現在 Lv.${rec.lv}）`;
+    const growthStripHtml = (who === "player")
+      ? (leveledUp
+          ? `<div class="lvup-diff-strip is-up">📈 成長：ATK倍率 <b>×${oldSnap.selfAtkMult.toFixed(2)} → <span style="color:#fde047;">×${newSnap.selfAtkMult.toFixed(2)}</span></b> ／ HP倍率 <b>×${oldSnap.selfHpMult.toFixed(2)} → <span style="color:#86efac;">×${newSnap.selfHpMult.toFixed(2)}</span></b></div>`
+          : `<div class="lvup-diff-strip">📊 現在倍率：ATK <b>×${newSnap.selfAtkMult.toFixed(2)}</b> ／ HP <b>×${newSnap.selfHpMult.toFixed(2)}</b> <span style="color:var(--text-muted);">(次Lvまであと${Math.max(0, nextNeed - rec.exp).toLocaleString()} EXP)</span></div>`)
+      : (leveledUp
+          ? `<div class="lvup-diff-strip is-up">📈 成長：援護ATK <b>${oldSnap.baseAtk} → <span style="color:#fde047;">${newSnap.baseAtk}</span></b>${newSnap.baseAtk > oldSnap.baseAtk ? ` <span style="color:#86efac;">(+${newSnap.baseAtk - oldSnap.baseAtk} UP!)</span>` : ""} ／ 成長倍率 <b>×${(newSnap.lvScale * newSnap.dupMult).toFixed(2)}</b></div>`
+          : `<div class="lvup-diff-strip">📊 現在援護ATK：<b>${newSnap.baseAtk}</b> ／ 成長倍率 <b>×${(newSnap.lvScale * newSnap.dupMult).toFixed(2)}</b> <span style="color:var(--text-muted);">(次Lvまであと${Math.max(0, nextNeed - rec.exp).toLocaleString()} EXP)</span></div>`);
     return `
       <div style="background:linear-gradient(135deg, rgba(244,114,182,0.12), var(--bg-card)); border:1px solid ${justAwakened ? "#fb7185" : "rgba(244,114,182,0.4)"}; border-radius:9px; padding:7px 8px; margin-top:5px;">
         <div class="row-between">
@@ -12803,6 +13178,7 @@ function endRunAndSettleExp(voluntary) {
           ${lvUpTxt}
         </div>
         <div style="font-size:10.5px; color:#fbcfe8; margin-top:2px;">EXP +${gainExp.toLocaleString()} ／ ${lateNote}</div>
+        ${growthStripHtml}
         <div class="bar-bg" style="margin-top:4px;"><div class="bar-fill bar-exp" style="width:${pct}%"></div></div>
       </div>`;
   };
@@ -13639,6 +14015,9 @@ function renderCharGachaSection() {
     return (state.meta.chars[b.id]?.lv || 1) - (state.meta.chars[a.id]?.lv || 1);
   });
 
+  const eqBoardEv = evaluateBoard("player");
+  const curEqBuddy = evaluateBuddyWithResonance(null, eqBoardEv);
+
   grid.innerHTML = filtered.map(c => {
     const rec = state.meta.chars[c.id];
     const roleTxt = c.role === "player" ? "🗡️ メイン" : "✨ サポート";
@@ -13665,6 +14044,32 @@ function renderCharGachaSection() {
     const isAwake = !!(c.lateBloomer && (rec.lv || 1) >= 10);
     const rCls = c.rarity === 5 ? "is-r5" : c.rarity === 1 ? "is-r1" : "";
 
+    let statStripHtml = "";
+    if (c.role === "player") {
+      const sum = evaluatePlayerCharSummary(c.id);
+      const atkDiff = sum.withEq.atk - eqBoardEv.atk;
+      const diffTxt = isEq ? "" : (atkDiff > 0 ? ` <span style="color:#86efac;">+${atkDiff}</span>` : atkDiff < 0 ? ` <span style="color:#fca5a5;">${atkDiff}</span>` : "");
+      statStripHtml = `
+        <div class="char-stat-strip">
+          <div class="cs-item"><span class="cs-k">ATK倍率</span><span class="cs-v ${sum.selfAtkMult > 1.001 ? "is-gold" : ""}">×${sum.selfAtkMult.toFixed(2)}</span></div>
+          <div class="cs-item"><span class="cs-k">HP倍率</span><span class="cs-v ${sum.selfHpMult > 1.001 ? "is-green" : ""}">×${sum.selfHpMult.toFixed(2)}</span></div>
+          <div class="cs-item"><span class="cs-k">基礎ステ</span><span class="cs-v">A+${sum.baseAtkBonus}/H+${sum.baseHpBonus}</span></div>
+          <div class="cs-item"><span class="cs-k">現武器ATK</span><span class="cs-v is-cyan">⚔️${sum.withEq.atk}${diffTxt}</span></div>
+        </div>`;
+    } else {
+      const bs = evaluateBuddyWithResonance(c.id, eqBoardEv);
+      const growthMult = bs.lvScale * bs.dupMult;
+      const bDiff = (bs.finalAtk * bs.totalHits) - (curEqBuddy.finalAtk * curEqBuddy.totalHits);
+      const bDiffTxt = isEq ? "" : (bDiff > 0 ? ` <span style="color:#86efac;">+${bDiff}</span>` : bDiff < 0 ? ` <span style="color:#fca5a5;">${bDiff}</span>` : "");
+      statStripHtml = `
+        <div class="char-stat-strip">
+          <div class="cs-item"><span class="cs-k">援護ATK</span><span class="cs-v is-pink">⚔️${bs.finalAtk}×${bs.totalHits}${bDiffTxt}</span></div>
+          <div class="cs-item"><span class="cs-k">奥義目安</span><span class="cs-v is-gold">⚡約${bs.ultFinalDmg}</span></div>
+          <div class="cs-item"><span class="cs-k">Lv/凸成長</span><span class="cs-v ${growthMult > 1.001 ? "is-green" : ""}">×${growthMult.toFixed(2)}</span></div>
+          <div class="cs-item"><span class="cs-k">会心率</span><span class="cs-v is-cyan">🎯${bs.crit}%</span></div>
+        </div>`;
+    }
+
     return `
       <div class="char-card ${rCls} ${isEq ? (c.role === "player" ? "eq-p" : "eq-b") : ""}" data-rarity="${c.rarity}" data-awakened="${isAwake ? "true" : "false"}">
         <div class="char-portrait-frame" data-rarity="${c.rarity}" data-awakened="${isAwake ? "true" : "false"}" style="cursor:pointer;" onclick="openDexDetail('${c.role === "player" ? "hero" : "buddy"}','${c.id}')">
@@ -13678,6 +14083,7 @@ function renderCharGachaSection() {
             <strong style="font-size:12px; color:#fff;">${c.emoji} ${c.name}</strong>
             <span class="badge badge-purple">Lv.${rec.lv || 1}</span>
           </div>
+          ${statStripHtml}
           <div style="font-size:9.8px; color:#fde68a; font-weight:700;">${isAwake ? c.awakeTitle : c.passiveTitle}</div>
           <div style="font-size:9.8px; color:#cbd5e1; line-height:1.35;">${isAwake ? c.awakeDesc : c.passiveDesc}</div>
         </div>
@@ -14713,6 +15119,39 @@ function renderPuzzle() {
   const plusMultTxt = `武器＋値補正：全OP効果 <b>×${ev.wepPlusOpMult.toFixed(2)}</b>`;
   document.getElementById("pzWepSub").innerHTML = `${wDef.cat} ／ ${plusMultTxt} ／ ${wDef.desc}<div class="row-between" style="margin-top:4px; gap:4px;"><div>${favHtml}</div><button class="${swapBtnCls}" style="padding:3px 7px; font-size:10px;" onclick="openCharRoster('player')">${swapBtnTxt}</button></div>`;
 
+  const powerBarEl = document.getElementById("pzWeaponPowerBar");
+  if (powerBarEl) {
+    const bd = ev.breakdown || {};
+    const ownAtkDetail = ev.plus > 0
+      ? `(素${bd.weaponBaseAtk}+強化${bd.weaponPlusAtk})`
+      : `(素${bd.weaponBaseAtk})`;
+    const opPctTxt = (bd.opAtkPct && bd.opAtkPct > 1.001) ? ` ×${bd.opAtkPct.toFixed(2)}` : "";
+    const charMeta = [`Lv.${bd.charLv || 1}`];
+    if (ev.favMatch) charMeta.push("✨得意");
+    powerBarEl.innerHTML = `
+      <div class="wep-power-head">
+        <div class="wep-power-hero">
+          <div class="wep-power-metric">
+            <span class="wm-lbl">⚔️ 武器パワー</span>
+            <span class="wm-val is-gold">${ev.weaponPower.toLocaleString()}</span>
+          </div>
+          <div class="wep-power-metric">
+            <span class="wm-lbl">実効ATK</span>
+            <span class="wm-val is-atk">${ev.atk.toLocaleString()}</span>
+          </div>
+        </div>
+        <div class="row-gap" style="gap:4px;">
+          <span class="badge badge-green">❤️ 最大HP ${ev.totalMaxHp.toLocaleString()}</span>
+          <span class="badge badge-gold">期待火力 ~${ev.expectedAtk.toLocaleString()}</span>
+        </div>
+      </div>
+      <div class="wep-bd-chips">
+        <span class="wep-bd-chip">🗡️ 武器土台 ATK <b>${bd.weaponOwnAtk}</b> ${ownAtkDetail}</span>
+        <span class="wep-bd-chip is-op">🧩 OP加算 <b>+${bd.opAtkAdd}</b>${opPctTxt}</span>
+        <span class="wep-bd-chip is-char">✨ キャラ補正 <b>×${(bd.charAtkMult || 1).toFixed(2)}</b> (${charMeta.join("・")})</span>
+      </div>`;
+  }
+
   const sparkSet = new Set((ev.cir.sparks || []).map(([r, c]) => `${r},${c}`));
   const byUid = {};
   ev.items.forEach(it => byUid[it.uid] = it);
@@ -14804,9 +15243,45 @@ function renderPuzzle() {
     }
   }
 
+  const sixthTile = ev.extraHitChance > 0
+    ? { lbl: "追撃発生率", val: `${Math.round(ev.extraHitChance * 100)}%`, sub: `OP倍率 ×${ev.wepPlusOpMult.toFixed(2)}` }
+    : ev.bossBonus > 0
+      ? { lbl: "ボス特効", val: `+${Math.round(ev.bossBonus * 100)}%`, sub: `OP倍率 ×${ev.wepPlusOpMult.toFixed(2)}` }
+      : { lbl: "コイン獲得", val: `+${Math.round((ev.coinBonus || 0) * 100)}%`, sub: `OP倍率 ×${ev.wepPlusOpMult.toFixed(2)}` };
   document.getElementById("pzBoardSummary").innerHTML = `
-    <div>実効ATK: <b style="color:#fff; font-size:11.5px;">${ev.atk}</b> ／ 会心: <b>${ev.crit}%</b> ／ 毎Tシールド: <b>${ev.shield}</b> ／ 隣接共鳴: <b>${ev.synCount}個</b></div>
-    <div style="margin-top:4px; font-size:10.3px; color:#fde68a; font-weight:800;">⚡ 発動中の奥義内容 (${ev.sparkItems.length}個)：</div>
+    <div class="wep-stat-grid">
+      <div class="wep-stat-cell">
+        <span class="ws-lbl">⚔️ 実効ATK</span>
+        <span class="ws-val is-atk">${ev.atk.toLocaleString()}</span>
+        <span class="ws-sub">期待 ~${ev.expectedAtk.toLocaleString()}</span>
+      </div>
+      <div class="wep-stat-cell">
+        <span class="ws-lbl">❤️ 最大HP</span>
+        <span class="ws-val is-hp">${ev.totalMaxHp.toLocaleString()}</span>
+        <span class="ws-sub">補正 +${ev.maxHpAdd.toLocaleString()}</span>
+      </div>
+      <div class="wep-stat-cell">
+        <span class="ws-lbl">🎯 会心率</span>
+        <span class="ws-val is-crit">${ev.crit}%</span>
+        <span class="ws-sub">会心倍率 ×${ev.luckyPow.toFixed(2)}</span>
+      </div>
+      <div class="wep-stat-cell">
+        <span class="ws-lbl">🛡️ 毎T盾</span>
+        <span class="ws-val is-shd">+${ev.shield}</span>
+        <span class="ws-sub">${ev.healOnHit > 0 ? `撃時回復 +${ev.healOnHit}` : `再生 +${ev.regen || 0}/T`}</span>
+      </div>
+      <div class="wep-stat-cell">
+        <span class="ws-lbl">⚡ 奥義倍率</span>
+        <span class="ws-val is-spk">×${ev.sparkMultBonus.toFixed(2)}</span>
+        <span class="ws-sub">点火${ev.sparkItems.length}個 / 共鳴${ev.synCount}</span>
+      </div>
+      <div class="wep-stat-cell">
+        <span class="ws-lbl">${sixthTile.lbl}</span>
+        <span class="ws-val is-sub">${sixthTile.val}</span>
+        <span class="ws-sub">${sixthTile.sub}</span>
+      </div>
+    </div>
+    <div style="margin-top:6px; font-size:10.3px; color:#fde68a; font-weight:800;">⚡ 発動中の奥義内容 (${ev.sparkItems.length}個)：</div>
     ${renderActiveSparkUltsHtml(ev, false)}`;
 
   // 溶接済みOPタップ詳細（鍛冶台モード中は隠してスッキリさせる）
@@ -14866,6 +15341,8 @@ function renderPuzzle() {
         const isGod = (wInst.circuit && (wInst.circuit.tier === "god" || wInst.circuit.tier === "ultra"));
         const cardCls = isGod ? "wbag-card is-god" : (diff > 0 ? "wbag-card is-upgrade" : "wbag-card");
         const diffHtml = renderAtkDiffPill(diff, ev.atk, true);
+        const pDiff = wEv.weaponPower - ev.weaponPower;
+        const pDiffTxt = pDiff > 0 ? `<b style="color:#86efac;">+${pDiff.toLocaleString()}</b>` : pDiff < 0 ? `<b style="color:#fca5a5;">${pDiff.toLocaleString()}</b>` : `±0`;
         const opPills = renderWildOpPillsHtml(wEv, ev.inst, "溶接OPなし");
         const crushCoins = getWeaponCrushCoins(wInst);
         const hasOps = (wInst.placed && wInst.placed.length > 0);
@@ -14886,9 +15363,10 @@ function renderPuzzle() {
               ${renderWeaponInstanceMiniBoard(wInst)}
               <div style="flex:1; min-width:0; font-size:10.3px; color:#cbd5e1;">
                 <div class="row-gap" style="gap:5px; align-items:center;">
-                  <span>実効ATK <b style="color:#fff; font-size:12.5px;">${wEv.atk}</b></span>
+                  <span>実効ATK <b style="color:#fff; font-size:12.5px;">${wEv.atk.toLocaleString()}</b></span>
                   ${diffHtml}
                 </div>
+                <div style="margin-top:2px; font-size:9.8px; color:#fde68a; font-variant-numeric:tabular-nums;">⚔️パワー <b>${wEv.weaponPower.toLocaleString()}</b> (${pDiffTxt}) ／ 武器土台ATK ${wEv.breakdown.weaponOwnAtk} ／ HP+${wEv.maxHpAdd}</div>
                 <div style="margin-top:2px; font-size:9.8px;">会心 ${wEv.crit}% ／ 空き${wEv.emptyCount}マス ／ ⚡点火 ${wEv.sparkItems.length}個</div>
                 <div class="row-gap" style="gap:3px; margin-top:3px;">${opPills}</div>
               </div>
@@ -15004,6 +15482,13 @@ function renderForgePanelContent(curEv) {
       const simEv = evaluateWeaponInstance(simInst);
       const atkDiff = simEv.atk - curEv.atk;
       const diffTxt = renderAtkDiffPill(atkDiff, curEv.atk, true);
+      const pwrDiff = simEv.weaponPower - curEv.weaponPower;
+      const pwrDiffTxt = pwrDiff > 0 ? `<b style="color:#86efac;">+${pwrDiff.toLocaleString()}</b>` : pwrDiff < 0 ? `<b style="color:#fca5a5;">${pwrDiff.toLocaleString()}</b>` : `<span style="color:#a3b3ce;">±0</span>`;
+      const hpDiff = simEv.totalMaxHp - curEv.totalMaxHp;
+      const shdDiff = simEv.shield - curEv.shield;
+      const extraDeltas = [];
+      if (hpDiff !== 0) extraDeltas.push(`<span class="badge ${hpDiff > 0 ? "badge-green" : "badge-red"}">❤️最大HP ${hpDiff > 0 ? "+" : ""}${hpDiff.toLocaleString()}</span>`);
+      if (shdDiff !== 0) extraDeltas.push(`<span class="badge ${shdDiff > 0 ? "badge-cyan" : "badge-red"}">🛡️毎T ${shdDiff > 0 ? "+" : ""}${shdDiff}</span>`);
 
       let effectBadges = [];
       let placedComboBanner = "";
@@ -15035,10 +15520,14 @@ function renderForgePanelContent(curEv) {
         ${feedNotice}
         <div style="font-size:10px; color:#93c5fd;">成功時の完成イメージ（${plusGain > 0 ? `格上おすそ分け <b>+${plusGain}</b>` : "武器＋値はそのまま・OP合成のみ"}）：</div>
         <div style="margin-top:2px;"><strong class="r-${simEv.wepDef.stars}" style="font-size:12.5px;">${simEv.composedName}</strong><span class="wplus-pill">+${simInst.plus}</span></div>
-        <div class="row-gap" style="gap:6px; margin-top:4px; align-items:center;">
-          <span>実効ATK：${curEv.atk} → <b style="color:#fff; font-size:13.5px;">${simEv.atk}</b></span>
+        <div class="row-gap" style="gap:6px; margin-top:4px; align-items:center; font-variant-numeric:tabular-nums;">
+          <span>⚔️武器パワー：${curEv.weaponPower.toLocaleString()} → <b style="color:#fde047; font-size:13.5px;">${simEv.weaponPower.toLocaleString()}</b> (${pwrDiffTxt})</span>
+        </div>
+        <div class="row-gap" style="gap:6px; margin-top:3px; align-items:center; font-variant-numeric:tabular-nums;">
+          <span>実効ATK：${curEv.atk.toLocaleString()} → <b style="color:#fff; font-size:13.5px;">${simEv.atk.toLocaleString()}</b></span>
           ${diffTxt}
           <span style="font-size:10.5px; color:#cbd5e1;">会心 ${simEv.crit}%</span>
+          ${extraDeltas.join("")}
         </div>
         ${effectBadges.length ? `<div class="row-gap" style="gap:4px; margin-top:4px;">${effectBadges.join("")}</div>` : ""}`;
     } else {
@@ -15684,6 +16173,37 @@ function openDexDetail(kind, id) {
             <small>重ね限界突破</small>
             <strong style="color:#fde047;">凸 +${dupes}</strong>
           </div>
+          ${(() => {
+            if (c.role === "player" && typeof evaluatePlayerCharSummary === "function") {
+              const sm = evaluatePlayerCharSummary(c.id);
+              const we = sm.withEq;
+              return `
+          <div class="dex-stat-box">
+            <small>キャラ成長倍率（Lv・凸・覚醒）</small>
+            <strong style="color:#e9d5ff; font-size:12px;">ATK ×${sm.selfAtkMult.toFixed(2)} ／ HP ×${sm.selfHpMult.toFixed(2)}</strong>
+            <div style="font-size:9.5px; color:#a3b3ce; margin-top:2px;">基礎 +${sm.baseAtkBonus} ／ HP+${sm.baseHpBonus}</div>
+          </div>
+          <div class="dex-stat-box">
+            <small>現在の装備武器での実力</small>
+            <strong style="color:#fde047; font-size:12px;">⚔️ ATK ${we.atk.toLocaleString()} ／ ❤️ HP ${we.totalMaxHp.toLocaleString()}</strong>
+            <div style="font-size:9.5px; color:#a3b3ce; margin-top:2px;">武器パワー ${we.weaponPower.toLocaleString()}${we.favMatch ? "（✨得意一致）" : ""}</div>
+          </div>`;
+            } else if (c.role === "buddy" && typeof evaluateBuddyWithResonance === "function") {
+              const br = evaluateBuddyWithResonance(c.id);
+              return `
+          <div class="dex-stat-box">
+            <small>現在の援護火力（Lv・凸・共鳴込）</small>
+            <strong style="color:#e9d5ff; font-size:12px;">⚔️ ${br.finalAtk.toLocaleString()} × ${br.totalHits}回（会心 ${br.crit}%）</strong>
+            <div style="font-size:9.5px; color:#a3b3ce; margin-top:2px;">基礎援護ATK ${br.baseAtk.toLocaleString()} ／ 基礎成長 ×${(br.lvScale * br.dupMult).toFixed(2)}</div>
+          </div>
+          <div class="dex-stat-box">
+            <small>サポート奥義の想定ダメージ</small>
+            <strong style="color:#fde047; font-size:12px;">⚡ 約 ${br.ultFinalDmg.toLocaleString()} ダメ</strong>
+            <div style="font-size:9.5px; color:#a3b3ce; margin-top:2px;">基礎成長 ×${(br.lvScale * br.dupMult).toFixed(2)}（Lv.${br.lv}・凸+${br.dupes}）</div>
+          </div>`;
+            }
+            return "";
+          })()}
           <div class="dex-stat-box" style="grid-column:1/-1;">
             <small>固定パッシブ『${c.passiveTitle}』</small>
             <strong style="font-size:11.5px; color:#86efac;">${c.passiveDesc}</strong>
@@ -16120,12 +16640,16 @@ function updateAllUI() {
   const pFullEl = document.getElementById("uiPWepFull");
   if (pFullEl) {
     pFullEl.classList.toggle("perfect", !!cs.p.perfectFit);
-    pFullEl.innerHTML = `<span class="r-${cs.p.wepDef.stars}">${typeof renderWeaponIconHtml === "function" ? renderWeaponIconHtml(cs.p.wepDef, "inline") : "🗡️"} ${cs.p.composedName} +${cs.p.plus}</span>` + (cs.p.perfectFit ? ` <span class="badge badge-gold" style="font-size:8.5px;">FIT!</span>` : "");
+    pFullEl.innerHTML = `<div class="row-between" style="gap:6px; align-items:center; width:100%;"><span class="r-${cs.p.wepDef.stars}" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${typeof renderWeaponIconHtml === "function" ? renderWeaponIconHtml(cs.p.wepDef, "inline") : "🗡️"} ${cs.p.composedName} +${cs.p.plus}${cs.p.perfectFit ? ` <span class="badge badge-gold" style="font-size:8.5px;">FIT!</span>` : ""}</span><span style="flex-shrink:0; font-size:9.8px; font-weight:800; color:#fde047; background:#090e1a; border:1px solid rgba(212,175,90,0.55); border-radius:999px; padding:1px 6px; font-variant-numeric:tabular-nums;">⚔️${cs.p.atk.toLocaleString()}｜P${cs.p.weaponPower.toLocaleString()}</span></div>`;
   }
   document.getElementById("uiPHpTxt").textContent = `${state.run.hp}/${state.run.maxHp}`;
   document.getElementById("uiShieldTxt").textContent = state.run.shield > 0 ? `(🛡️+${state.run.shield})` : "";
   document.getElementById("barPHp").style.width = (state.run.hp / state.run.maxHp * 100) + "%";
-  document.getElementById("uiPStatLine").textContent = `ATK ${cs.p.atk} ／ 会心 ${cs.p.crit}% ／ 毎T🛡️+${cs.turnShield} ／ ⚡${cs.p.sparkItems.length}個${cs.p.perfectFit ? " ✨FIT" : ""}`;
+  const totPow = (typeof computeTotalPower === "function") ? computeTotalPower(cs) : cs.p.weaponPower;
+  const pCharLv = (pChar.rec && pChar.rec.lv) || 1;
+  const pCharDupes = (pChar.rec && pChar.rec.dupes) || 0;
+  const charMultPart = (pCharLv > 1 || pCharDupes > 0) && cs.p.breakdown ? ` ／ キャラ×${cs.p.breakdown.charAtkMult.toFixed(2)}` : "";
+  document.getElementById("uiPStatLine").innerHTML = `⚔️ ATK ${cs.p.atk.toLocaleString()} ／ 🎯 ${cs.p.crit}% ／ 🛡️+${cs.turnShield} ／ ⚡${cs.p.sparkItems.length} ／ <b style="color:#fde047;">💪戦力 ${totPow.toLocaleString()}</b>${charMultPart}${cs.p.perfectFit ? " ✨FIT" : ""}`;
 
   // スリムサポート救援バー（救援内容だけサッと見れる）
   const assistTop = document.getElementById("uiBuddyAssistTop");
